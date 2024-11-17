@@ -1,6 +1,18 @@
 <?php
 
+use App\Http\Controllers\Admin\BrandCommissionController;
+use App\Http\Controllers\Admin\ParentSubcategoryController;
+use App\Http\Controllers\Admin\ChildSubcategoryController;
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\SliderController;
+use App\Http\Controllers\Admin\CouponsController;
+use App\Http\Controllers\Admin\MainPageSeoController;
+use App\Http\Controllers\Admin\WithdrawController;
+use App\Http\Controllers\Front\CuponsController;
+use App\Http\Controllers\Admin\OrderController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Front\HomeController;
+use App\Http\Controllers\Admin\DashboardController;
 
 /*
 |--------------------------------------------------------------------------
@@ -13,6 +25,257 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
+// Route::get('/', function () {
+//     return view('welcome');
+// });
+
+// Route::get('/dashboard', function () {
+//     return view('dashboard');
+// })->middleware(['auth'])->name('dashboard');
+
+require __DIR__.'/auth.php';
+
+Route::get('/', [HomeController::class,'index'])->name('home');
+
+//admin route
+Route::middleware(['auth', 'admin','prevent-back-history'])->group(function (){
+
+
+    //main page seo
+    Route::get('admin/mainPage_seo/create', [MainPageSeoController::class,'create'])->name('admin.mainPage_seo.create');
+    Route::post('admin/mainPage_seo/store',[MainPageSeoController::class,'store'])->name('admin.mainPage_seo.store');
+    Route::put('admin/mainPage_seo/update/{id}',[MainPageSeoController::class,'update'])->name('admin.mainPage_seo.update');
+
+    //customer Message
+    Route::get('admin/customer-message','Admin\CustomerMessageController@index')->name('admin.customerMessage');
+    Route::get('admin/send-message/customer/{id}','Admin\CustomerMessageController@show')->name('admin.sendMessage.customer');
+    Route::get('admin/message/details/{id}', 'Admin\CustomerMessageController@details')->name('admin.customerMessage.details');
+//    Route::get('customer/delete/{id}','Admin\CustomerMessageController@delete')->name('delete.customer.message');
+    Route::post( 'admin/customer-send-email','Admin\CustomerMessageController@sendEmail')->name('admin.customer.send.message');
+
+    //backup Controller
+    Route::resource('backups','Admin\BackupController');
+    Route::get('backups/download/{file_name}','Admin\BackupController@download')->name('backups.download');
+    Route::post('backups/clean','Admin\BackupController@clean')->name('backups.clean');
+
+    //Cache clear
+    Route::post('admin/cache-clear','Admin\CacheController@cacheclear')->name('admin.cacheClear');
+
+    //Admin login
+    Route::get('/admin/dashboard', [DashboardController::class,'index'])->name('admin.dashboard');
+
+    //admin Profile Information
+    Route::get('admin/view-profile',[DashboardController::class,'viewProfile'])->name('admin.view.profile');
+    Route::get('admin/view-profile-image',[DashboardController::class,'viewProfileImage'])->name('profile.image.upload');
+    Route::get('admin/profile-info/edit/{id}',[DashboardController::class,'editProInfo'])->name('profile.information.edit');
+    Route::put('admin/profile-info/update/{id}',[DashboardController::class,'updateProInfo'])->name('profile.information.update');
+    Route::put('admin/profile-image/store',[DashboardController::class,'proImageStore'])->name('profile.image.store');
+
+    // user
+    Route::resource('user', 'Admin\UserController');
+    Route::get('admin/vendor/delete/{id}', 'Admin\UserController@delete')->name('admin.vendor.delete');
+
+    //Slider
+    Route::resource('admin/slider', SliderController::class);
+    Route::get('admin/slider/delete/{id}', [SliderController::class,'deleteSlider'])->name('admin.slider.delete');
+
+    //Category
+    Route::resource('admin/category', CategoryController::class);
+    Route::get('admin/category/delete/{id}', [CategoryController::class,'deleteCat'])->name('admin.category.delete');
+
+            //parent-sub-Category
+            Route::get('create/admin/parent-sub-category/',[ParentSubcategoryController::class,'view'])->name('admin.parent-sub-category');
+            Route::get('admin/parent-sub-category/list',[ParentSubcategoryController::class,'index'])->name('admin.parent-sub-category.list');
+            Route::post('store/admin/parent-sub-category/',[ParentSubcategoryController::class,'store'])->name('admin.parent-sub-category.store');
+            Route::get('edit/admin/parent-sub-category/{id}',[ParentSubcategoryController::class,'edit'])->name('admin.parent-sub-category.edit');
+            Route::post('update/admin/parent-sub-category/{id}',[ParentSubcategoryController::class,'update'])->name('admin.parent-sub-category.update');
+            Route::get('delete/admin/parent-sub-category/{id}',[ParentSubcategoryController::class,'delete'])->name('admin.parent-sub-category.delete');
+
+                    //child-sub-Category
+                    Route::get('create/admin/child-sub-category/',[ChildSubcategoryController::class,'view'])->name('admin.child-sub-category');
+                    Route::get('admin/child-sub-category/list',[ChildSubcategoryController::class,'index'])->name('admin.child-sub-category.list');
+                    Route::post('store/admin/child-sub-category/',[ChildSubcategoryController::class,'store'])->name('admin.child-sub-category.store');
+                    Route::get('edit/admin/child-sub-category/{id}',[ChildSubcategoryController::class,'edit'])->name('admin.child-sub-category.edit');
+                    Route::post('update/admin/child-sub-category/{id}',[ChildSubcategoryController::class,'update'])->name('admin.child-sub-category.update');
+                    Route::get('delete/admin/child-sub-category/{id}',[ChildSubcategoryController::class,'delete'])->name('admin.child-sub-category.delete');
+
+                //ajax parent category data fetch
+                Route::get('/get/parent_sub_cat-list/{id}',[ChildSubcategoryController::class,'getSubCat']);
+
+                //ajax child category data fetch
+                Route::get('/get/child_sub_cat-list/{id}',[ChildSubcategoryController::class,'getChildSubCat']);
+
+            // Route::resource('admin/parent-sub-category', 'Admin\ParentSubCategoryController');
+            // Route::get('admin/parent-sub-category/delete/{id}', 'Admin\ParentSubCategoryController@deleteParentSubCat')->name('admin.parent-sub-category.delete');
+
+            // //child-sub-Category
+            // Route::resource('admin/child-sub-category', 'Admin\ChildSubCategoryController');
+            // Route::get('admin/child-sub-category/delete/{id}', 'Admin\ChildSubCategoryController@deleteChildSubCat')->name('admin.child-sub-category.delete');
+
+
+    //professional category route
+    Route::get('admin/professional_category/create', 'Admin\ProfessionalCategoryController@create')->name('admin.professional_category.create');
+    Route::post('admin/professional_category/store', 'Admin\ProfessionalCategoryController@store')->name('admin.professional_category.store');
+    Route::get('admin/professional_category/list', 'Admin\ProfessionalCategoryController@index')->name('admin.professional_category.index');
+    Route::get('admin/professional_category/edit/{id}', 'Admin\ProfessionalCategoryController@edit')->name('admin.professional_category.edit');
+    Route::post('admin/professional_category/update/{id}', 'Admin\ProfessionalCategoryController@update')->name('admin.professional_category.update');
+    Route::get('admin/professional_category/delete/{id}', 'Admin\ProfessionalCategoryController@delete')->name('admin.professional_category.delete');
+
+    //professional category product route
+    Route::get('admin/professional_category_product/create', 'Admin\ProfessionalCategoryProductController@create')->name('admin.professional_category_product.create');
+    Route::post('admin/professional_category_product/store', 'Admin\ProfessionalCategoryProductController@store')->name('admin.professional_category_product.store');
+    Route::get('admin/professional_category_product/list', 'Admin\ProfessionalCategoryProductController@index')->name('admin.professional_category_product.index');
+    Route::get('admin/professional_category_product/edit/{id}', 'Admin\ProfessionalCategoryProductController@edit')->name('admin.professional_category_product.edit');
+    Route::post('admin/professional_category_product/update/{id}', 'Admin\ProfessionalCategoryProductController@update')->name('admin.professional_category_product.update');
+    Route::get('admin/professional_category_product/delete/{id}', 'Admin\ProfessionalCategoryProductController@delete')->name('admin.professional_category_product.delete');
+
+    //Advertisement-banner
+    Route::resource('advertisement-banner', 'Admin\BannerController');
+    Route::get('advertisement-banner/delete/{id}', 'Admin\BannerController@deleteBanner')->name('advertisement-banner.delete');
+
+    //brand_commission
+    Route::resource('brand-commission', BrandCommissionController::class);
+    Route::get('admin/brand-commission/delete/{id}', [BrandCommissionController::class,'deleteBrandCommissionList'])->name('admin.brandCommission.delete');
+
+    Route::get('/get/user-list/{id}','Admin\BrandCommissionController@getBrand');
+
+    //delivery_charge
+    Route::resource('delivery_charge', 'Admin\DeliveryChargeController');
+    Route::get('admin/delivery_charge/delete/{id}', 'Admin\DeliveryChargeController@delete')->name('admin.delivery_charge.delete');
+
+        //vat
+        Route::get('admin/vat/create', 'Admin\VatController@create')->name('admin.vat.create');
+        Route::post('admin/vat/store', 'Admin\VatController@store')->name('admin.vat.store');
+        Route::get('admin/vat/list', 'Admin\VatController@index')->name('admin.vat.index');
+        Route::get('admin/vat/edit/{id}', 'Admin\VatController@edit')->name('admin.vat.edit');
+        Route::post('admin/vat/update/{id}', 'Admin\VatController@update')->name('admin.vat.update');
+        Route::get('admin/vat/delete/{id}', 'Admin\VatController@delete')->name('admin.vat.delete');
+
+
+    //Sub Category
+    Route::resource('sub-category', 'Admin\SubCategoryController');
+
+    //Campaign
+    Route::resource('campaign', 'Admin\CampaignController');
+    Route::get('admin/campaign/delete/{id}', 'Admin\CampaignController@delete')->name('admin.campaign.delete');
+
+
+    //brands
+    Route::resource('admin/Brand','Admin\CreateBrandController');
+    Route::get('admin/Brand/destroy/{id}','Admin\CreateBrandController@delete')->name('admin.brand.delete');
+
+    //Create new products
+    Route::get('admin/products/create', 'Admin\CreateProductController@create')->name('admin.products.create');
+    Route::post('admin/products/store', 'Admin\CreateProductController@store')->name('admin.products.store');
+    Route::get('admin/products/list', 'Admin\CreateProductController@index')->name('admin.products.index');
+    Route::get('admin/products/edit/{id}', 'Admin\CreateProductController@edit')->name('admin.products.edit');
+    Route::post('admin/products/update/{id}', 'Admin\CreateProductController@update')->name('admin.products.update');
+    Route::get('admin/Products/delete/{id}', 'Admin\CreateProductController@delete')->name('admin.products.delete');
+    Route::get('admin/Products/details/{id}', 'Admin\CreateProductController@details')->name('admin.product.details');
+
+    //subscriber view
+    Route::get('subscriber','Admin\SubscriberController@index')->name('admin.subscriber');
+    Route::get('send-message/subscriber/{id}','Admin\SubscriberController@show')->name('sendMessage.subscriber');
+    Route::get('subscriber/delete/{id}','Admin\SubscriberController@delete')->name('delete.subscriber');
+    Route::post( 'subscribe-send-email','Admin\SubscriberController@sendEmail')->name('subscriber.send.message');
+
+    //brands approval
+    Route::get('brand/approval','Admin\BrandController@index')->name('admin.brand.approval');
+    Route::get('brand/edit/{id}','Admin\BrandController@edit')->name('admin.brand.edit');
+    Route::put('brand/update/{id}','Admin\BrandController@update')->name('admin.brand.update');
+    Route::get('brand/delete/{id}','Admin\BrandController@delete')->name('admin.brand.destroy');
+
+    //products
+    Route::get('product/approval','Admin\ProductController@index')->name('admin.product.approval');
+    Route::get('product/edit/{id}','Admin\ProductController@edit')->name('admin.product.edit');
+    Route::put('product/update/{id}','Admin\ProductController@update')->name('admin.product.update');
+    Route::get('admin/products/delete/{id}', 'Admin\ProductController@delete')->name('admin.product.delete');
+    Route::get('admin/products/details/{id}', 'Admin\ProductController@details')->name('admin.product.details');
+
+    //attributes
+    Route::match(['get','post'], '/admin/add/attributes/{id}','Admin\AttributesController@addAttributes')->name('admin.add.attributes');
+    Route::get('/admin/delete/attributes/{id}','Admin\AttributesController@deleteAttribute')->name('admin.delete.attributes');
+    Route::get('/admin/edit/attributes/{id}','Admin\AttributesController@editAttribute')->name('admin.edit.attributes');
+    Route::put('/admin/update/attributes/{id}','Admin\AttributesController@update')->name('admin.update.attribute');
+
+    //stock Update
+    Route::get('admin/stock/product/','Admin\CreateProductController@productList')->name('admin.stock.product');
+    Route::get('admin/stock/edit/{id}','Admin\CreateProductController@stockEdit')->name('admin.stock.edit');
+    Route::put('admin/stock/update/{id}','Admin\CreateProductController@stockUpdate')->name('admin.stock.update');
+
+    //User Management
+
+        // Add new user on admin panel
+        Route::get('admin/create-new-user','Admin\UserManageController@addUser')->name('admin.new.user');
+        Route::post('admin/new-user-store','Admin\UserManageController@store')->name('admin.store.user');
+        Route::get('admin/user-list','Admin\UserManageController@userList')->name('admin.userList');
+        Route::get('admin/edit/user/{id}','Admin\UserManageController@editUser')->name('admin.editUser');
+        Route::put('admin/update/user/{id}','Admin\UserManageController@updateUser')->name('admin.updateUser');
+        Route::get('admin/delete/user/{id}','Admin\UserManageController@deleteUser')->name('admin.deleteUser');
+
+        //customer manage
+        Route::get('admin/customer/list','Admin\UserManageController@customerList')->name('admin.customerList');
+        Route::get('admin/edit/customer/{id}','Admin\UserManageController@editCustomer')->name('admin.editCustomer');
+        Route::put('admin/update/customer/{id}','Admin\UserManageController@updateCustomer')->name('admin.updateCustomer');
+        Route::get('admin/delete/customer/{id}','Admin\UserManageController@deleteCustomer')->name('admin.deleteCustomer');
+        Route::get('send-message/customer/{id}','Admin\UserManageController@description')->name('sendMessage.customer');
+        Route::post( 'customer-send-email','Admin\UserManageController@sendEmail')->name('customer.send.message');
+
+
+    //seller manage
+        Route::get('admin/seller/list','Admin\UserManageController@sellerList')->name('admin.sellerList');
+        Route::get('admin/edit/seller/{id}','Admin\UserManageController@editSeller')->name('admin.editSeller');
+        Route::put('admin/update/seller/{id}','Admin\UserManageController@updateSeller')->name('admin.updateSeller');
+        Route::get('admin/delete/seller/{id}','Admin\UserManageController@deleteSeller')->name('admin.deleteSeller');
+
+    //Coupons Route
+    Route::match(['get','post'],'/admin/add-coupon',[CouponsController::class,'addCoupon'])->name('add-coupon');
+    Route::match(['get','post'],'/admin/view-coupons',[CouponsController::class,'viewCoupons'])->name('view-coupons');
+    Route::match(['get','post'],'/admin/edit-coupon/{id}',[CouponsController::class,'editCoupon'])->name('edit-coupons');
+    Route::get('/admin/delete-coupon/{id}',[CouponsController::class,'deleteCoupon'])->name('delete-coupon');
+    Route::post('/admin/update-coupon-status',[CouponsController::class,'updateStatus'])->name('update-coupon-status');
+
+    //customer Rating route
+    Route::get('rating/approval','Admin\RatingController@index')->name('admin.rating.approval');
+    Route::get('rating/edit/{id}','Admin\RatingController@edit')->name('admin.rating.edit');
+    Route::get('rating/details/{id}','Admin\RatingController@details')->name('admin.rating.details');
+    Route::put('rating/update/{id}','Admin\RatingController@update')->name('admin.rating.update');
+    Route::get('rating/delete/{id}','Admin\RatingController@delete')->name('admin.rating.delete');
+
+    //orderlist
+    Route::get('admin/order-list',[OrderController::class,'index'])->name('order.index');
+    Route::get('admin/order/details/{id}',[OrderController::class,'show'])->name('admin.order.show');
+    Route::put('admin/order/{id}/{status}',[OrderController::class,'change_status'])->name('admin.order.change.status');
+    Route::get('admin/orders/export/{status}', [OrderController::class,'export'])->name('admin.order.export');
+
+    //Invoice
+    Route::get('invoice/{id}', [OrderController::class,'invoice'])->name('invoice');
+
+    //Invoice pdf
+    Route::get('pdf/{id}',[OrderController::class,'invoicePdf'])->name('invoice-pdf');
+
+    //Invoice print
+    Route::get('print/{id}',[OrderController::class,'invoicePrint'])->name('invoice-print');
+
+    // Sales Report
+    Route::get('daily/report',[OrderController::class,'dailyReport'])->name('daily.report');
+    Route::get('daily/report/details/{id}',[OrderController::class,'salesDetails'])->name('admin.sales.details');
+    Route::get('monthly/report',[OrderController::class,'monthlyReport'])->name('monthly.report');
+    Route::get('yearly/report',[OrderController::class,'yearlyReport'])->name('yearly.report');
+
+        //Withdraw
+        Route::get('admin/withdraw',[WithdrawController::class,'index'])->name('withdraw.index');
+        Route::get('admin/withdraw/edit/{id}',[WithdrawController::class,'withdrawEdit'])->name('admin.withdrawl.edit');
+        Route::post('admin/withdraw/update/{id}',[WithdrawController::class,'withdrawUpdate'])->name('admin.withdrawl.update');
+        Route::get('admin/withdraw/details/{id}',[WithdrawController::class,'withdrawDetails'])->name('admin.withdrawl.details');
+
 });
+
+
+//front route
+
+//coupon apply in ajax
+Route::post('/cart/apply-coupon',[CuponsController::class,'applyCoupon']);
+
+//coupon apply in php
+Route::post('/cart/apply-coupon/php',[CuponsController::class,'applyCouponPhp'])->name('cart.applyCoupon.php');
