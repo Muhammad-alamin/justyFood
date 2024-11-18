@@ -21,7 +21,7 @@
 <!-- app-root @e -->
 
 @include('admin.layouts._jsScript')
-{!! Toastr::message() !!}
+{{-- {!! Toastr::message() !!} --}}
 </body>
 
 </html>

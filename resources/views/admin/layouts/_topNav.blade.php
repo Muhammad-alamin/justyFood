@@ -12,12 +12,12 @@
                 </div><!-- .nk-header-brand -->
                 <div class="nk-header-tools">
                     <ul class="nk-quick-nav">
-                        <form method="post" action="{{route('admin.cacheClear')}}">
+                        {{-- <form method="post" action="{{route('admin.cacheClear')}}">
                             @csrf
                             <div class="nk-header-search ms-3 ms-xl-0 d-mb-flex hide-mb-xs">
                                 <button type="submit" class="btn btn-outline-info">Clear Cache</button>
                             </div><!-- .nk-header-news -->
-                        </form>
+                        </form> --}}
                         <li class="">
                             <a href="{{route('home')}}" class=" nk-quick-nav-icon" >
                                 <div class="icon-status icon-status-na"><em class="icon ni ni-globe"></em></div>

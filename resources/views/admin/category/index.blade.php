@@ -76,7 +76,7 @@
                                                     <ul class="nk-tb-actions gx-1">
                                                         <li>
                                                             <div class="drodown">
-                                                                <a href="#" class="dropdown-toggle btn btn-icon btn-trigger" data-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
+                                                                <a href="javascript:void(0)" class="dropdown-toggle btn btn-icon btn-trigger" data-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
                                                                 <div class="dropdown-menu dropdown-menu-right">
                                                                     <ul class="link-list-opt no-bdr">
                                                                         <li><a href="{{route('category.edit' , encrypt($category->id))}}"><em class="icon ni ni-edit"></em><span>Edit</span></a></li>

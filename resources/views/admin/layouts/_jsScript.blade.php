@@ -1,6 +1,7 @@
 
 <script src="{{asset('assets/js/bundle.js')}}"></script>
 <script src="{{asset('assets/js/scripts.js')}}"></script>
+<script src="{{asset('assets/js/charts/chart-ecommerce.js?ver=3.0.0')}}"></script>
 <script src="{{asset('assets/js/libs/editors/summernote.js?ver=2.2.0')}}"></script>
 <script src="{{asset('assets/js/editors.js?ver=2.2.0')}}"></script>
 <script src="https://code.jquery.com/jquery-3.6.0.js"></script>

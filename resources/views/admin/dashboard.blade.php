@@ -1,7 +1,7 @@
 @extends('admin.layouts.master')
 @section('content')
     <!-- content @s -->
-    <div class="nk-content ">
+    <div class="nk-content">
         <div class="container-fluid">
             <div class="nk-content-inner">
                 <div class="nk-content-body">
@@ -13,91 +13,104 @@
                         </div><!-- .nk-block-between -->
                     </div><!-- .nk-block-head -->
                     <div class="nk-block">
-                        <div class="row">
-                            <div class="col-xl-3 col-md-6 mb-4">
-                                <div class="card h-75">
-                                    <div class="card-body">
-                                        <div class="row align-items-center">
-                                            <div class="col mr-2">
-                                                <div class="text-xs font-weight-bold text-uppercase mb-1">Today Sale</div>
-                                                @if (isset($today_sale))
-                                                <div class="h5 mb-0 font-weight-bold text-gray-800">€ {{number_format($today_sale)}}</div>
-                                                @endif
-                                                <span class="text-success mr-2">including delivery charge</span>
-                                                <div class="mt-2 mb-0 text-muted text-xs">
-                                                    <span class="text-success mr-2"><i class="fa fa-arrow-up"></i></span>
-                                                    <span></span>
+                        <div class="row g-gs">
+                            <div class="col-xxl-3 col-sm-6">
+                                <div class="card" style="background: #abbaab;  /* fallback for old browsers */
+background: -webkit-linear-gradient(to right, #ffffff, #abbaab);  /* Chrome 10-25, Safari 5.1-6 */
+background: linear-gradient(to right, #ffffff, #abbaab); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */">
+                                    <div class="nk-ecwg nk-ecwg6">
+                                        <div class="card-inner">
+                                            <div class="card-title-group">
+                                                <div class="card-title">
+                                                    <h6 class="title">Today Sale</h6>
                                                 </div>
                                             </div>
-                                            <div class="col-auto">
-                                                <i class="fas fa-calendar fa-2x text-primary"></i>
+                                            <div class="data">
+                                                <div class="data-group">
+                                                    @if (isset($today_sale))
+                                                    <div class="amount">€ {{number_format($today_sale)}}</div>
+                                                    @endif
+                                                    {{-- <div class="nk-ecwg6-ck">
+                                                        <canvas class="ecommerce-line-chart-s3 chartjs-render-monitor" id="todayOrders" width="100" height="40" style="display: block; width: 100px; height: 40px;"></canvas>
+                                                    </div> --}}
+                                                </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                        </div><!-- .card-inner -->
+                                    </div><!-- .nk-ecwg -->
+                                </div><!-- .card -->
                             </div>
-                            <div class="col-xl-3 col-md-6 mb-4">
-                                <div class="card h-75">
-                                    <div class="card-body">
-                                        <div class="row align-items-center">
-                                            <div class="col mr-2">
-                                                <div class="text-xs font-weight-bold text-uppercase mb-1">Today Orders</div>
-                                                @if (isset($today_orders))
-                                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{$today_orders}}</div>
-                                                @endif
-                                                <div class="mt-2 mb-0 text-muted text-xs">
-                                                    <span class="text-success mr-2"><i class="fa fa-arrow-up"></i></span>
-                                                    <span></span>
+                            <div class="col-xxl-3 col-sm-6">
+                                <div class="card" style="background: #C9FFBF;  /* fallback for old browsers */
+background: -webkit-linear-gradient(to right, #FFAFBD, #C9FFBF);  /* Chrome 10-25, Safari 5.1-6 */
+background: linear-gradient(to right, #FFAFBD, #C9FFBF); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */">
+                                    <div class="nk-ecwg nk-ecwg6">
+                                        <div class="card-inner">
+                                            <div class="card-title-group">
+                                                <div class="card-title">
+                                                    <h6 class="title">Today Orders</h6>
                                                 </div>
                                             </div>
-                                            <div class="col-auto">
-                                                <i class="fas fa-calendar fa-2x text-primary"></i>
+                                            <div class="data">
+                                                <div class="data-group">
+                                                    @if (isset($today_orders))
+                                                    <div class="amount">{{$today_orders}}</div>
+                                                    @endif
+                                                    {{-- <div class="nk-ecwg6-ck"><div class="chartjs-size-monitor"><div class="chartjs-size-monitor-expand"><div class=""></div></div><div class="chartjs-size-monitor-shrink"><div class=""></div></div></div>
+                                                        <canvas class="ecommerce-line-chart-s3 chartjs-render-monitor" id="todayRevenue" width="100" height="40" style="display: block; width: 100px; height: 40px;"></canvas>
+                                                    </div> --}}
+                                                </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                        </div><!-- .card-inner -->
+                                    </div><!-- .nk-ecwg -->
+                                </div><!-- .card -->
                             </div>
-                            <div class="col-xl-3 col-md-6 mb-4">
-                                <div class="card h-75">
-                                    <div class="card-body">
-                                        <div class="row align-items-center">
-                                            <div class="col mr-2">
-                                                <div class="text-xs font-weight-bold text-uppercase mb-1">Today Customers</div>
-                                                @if (isset($today_customers))
-                                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{$today_customers}}</div>
-                                                @endif
-                                                <div class="mt-2 mb-0 text-muted text-xs">
-                                                    <span class="text-success mr-2"><i class="fa fa-arrow-up"></i></span>
-                                                    <span></span>
+                            <div class="col-xxl-3 col-sm-6">
+                                <div class="card" style="background: rgb(238,174,202); background: radial-gradient(circle, rgba(238,174,202,1) 0%, rgba(148,187,233,1) 100%);">
+                                    <div class="nk-ecwg nk-ecwg6">
+                                        <div class="card-inner">
+                                            <div class="card-title-group">
+                                                <div class="card-title">
+                                                    <h6 class="title">Today Customers</h6>
                                                 </div>
                                             </div>
-                                            <div class="col-auto">
-                                                <i class="fas fa-calendar fa-2x text-primary"></i>
+                                            <div class="data">
+                                                <div class="data-group">
+                                                    @if (isset($today_customers))
+                                                    <div class="amount">{{$today_customers}}</div>
+                                                    @endif
+                                                    {{-- <div class="nk-ecwg6-ck"><div class="chartjs-size-monitor"><div class="chartjs-size-monitor-expand"><div class=""></div></div><div class="chartjs-size-monitor-shrink"><div class=""></div></div></div>
+                                                        <canvas class="ecommerce-line-chart-s3 chartjs-render-monitor" id="todayVisitors" width="100" height="40" style="display: block; width: 100px; height: 40px;"></canvas>
+                                                    </div> --}}
+                                                </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                        </div><!-- .card-inner -->
+                                    </div><!-- .nk-ecwg -->
+                                </div><!-- .card -->
                             </div>
-                            <div class="col-xl-3 col-md-6 mb-4">
-                                <div class="card h-75">
-                                    <div class="card-body">
-                                        <div class="row align-items-center">
-                                            <div class="col mr-2">
-                                                <div class="text-xs font-weight-bold text-uppercase mb-1">Today Subscription</div>
-                                                @if (isset($today_subscription))
-                                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{$today_subscription}}</div>
-                                                @endif
-                                                <div class="mt-2 mb-0 text-muted text-xs">
-                                                    <span class="text-success mr-2"><i class="fa fa-arrow-up"></i></span>
-                                                    <span></span>
+                            <div class="col-xxl-3 col-sm-6">
+                                <div class="card" style="background: #A1FFCE;  /* fallback for old browsers */
+background: -webkit-linear-gradient(to right, #FAFFD1, #A1FFCE);  /* Chrome 10-25, Safari 5.1-6 */
+background: linear-gradient(to right, #FAFFD1, #A1FFCE); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */">
+                                    <div class="nk-ecwg nk-ecwg6">
+                                        <div class="card-inner">
+                                            <div class="card-title-group">
+                                                <div class="card-title">
+                                                    <h6 class="title">Today Subscription</h6>
                                                 </div>
                                             </div>
-                                            <div class="col-auto">
-                                                <i class="fas fa-calendar fa-2x text-primary"></i>
+                                            <div class="data">
+                                                <div class="data-group">
+                                                    @if (isset($today_subscription))
+                                                    <div class="amount">{{$today_subscription}}</div>
+                                                    @endif
+                                                    {{-- <div class="nk-ecwg6-ck"><div class="chartjs-size-monitor"><div class="chartjs-size-monitor-expand"><div class=""></div></div><div class="chartjs-size-monitor-shrink"><div class=""></div></div></div>
+                                                        <canvas class="ecommerce-line-chart-s3 chartjs-render-monitor" id="todayCustomers" width="100" height="40" style="display: block; width: 100px; height: 40px;"></canvas>
+                                                    </div> --}}
+                                                </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                        </div><!-- .card-inner -->
+                                    </div><!-- .nk-ecwg -->
+                                </div><!-- .card -->
                             </div>
                             <div class="col-xxl-4">
                                 <div class="row g-gs">
