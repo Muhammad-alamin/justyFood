@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\MainPageSeoController;
 use App\Http\Controllers\Admin\WithdrawController;
 use App\Http\Controllers\Front\CuponsController;
 use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Front\CustomerController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Front\HomeController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -279,3 +280,25 @@ Route::post('/cart/apply-coupon',[CuponsController::class,'applyCoupon']);
 
 //coupon apply in php
 Route::post('/cart/apply-coupon/php',[CuponsController::class,'applyCouponPhp'])->name('cart.applyCoupon.php');
+
+//front cusstomer reg/login
+Route::resource('customer',CustomerController::class);
+
+//Customer Account information
+Route::middleware('auth','prevent-back-history')->group(function (){
+    Route::match(['get','post'],'/checkout','Front\CheckoutController@index')->name('checkout');
+    Route::get('dashboard/{id}',[\App\Http\Controllers\Front\DashboardController::class,'index'])->name('customer.dashboard');
+    Route::get('/orders','Front\DashboardController@orders')->name('customer.orders');
+    Route::get('/orders/details/{id}','Front\DashboardController@details')->name('customer.orders.details');
+    Route::get('/address','Front\DashboardController@address')->name('customer.address');
+    Route::get('/edit-address/{id}','Front\DashboardController@edit')->name('customer.edit.address');
+    Route::post('/address/update/{id}','Front\DashboardController@update')->name('customer.address.update');
+    Route::post('/get-vat-rate', 'Front\CheckoutController@getVatRate');
+
+    //front Invoice
+    Route::get('front/invoice/{id}', 'Front\DashboardController@invoice')->name('front.invoice')->middleware('localization');
+
+    //front Invoice print
+    Route::get('front/print/{id}','Front\DashboardController@invoicePrint')->name('front.invoice-print')->middleware('localization');
+
+});

@@ -48,8 +48,6 @@ class AuthenticatedSessionController extends Controller
             else{
                 return redirect()->route('home');
             }
-
-
         // return redirect()->intended(RouteServiceProvider::HOME);
     }
 

@@ -159,8 +159,8 @@ class DashboardController extends Controller
                 $path = 'images/profile/';
                 $img = $request->file('image');
                 $file_name = rand(0000,9999).'-'.$img->getFilename().'.'.$img->getClientOriginalExtension();
-                Image::make($img)->resize(100, 100)->save(public_path('images/profile/').$file_name);
-//            $img->move($path,$file_name);
+                // Image::make($img)->resize(100, 100)->save(public_path('images/profile/').$file_name);
+                $img->move($path,$file_name);
 
                 $user->avatar = $file_name;
 

@@ -34,16 +34,17 @@ use Illuminate\Support\Facades\Session;
 class HomeController extends Controller
 {
     public function index(){
-        $data['categories'] = Category::all();
-        $data['subCategories'] = ParentSubCategory::all();
-        $data['sliders'] = Slider::all();
-        $data['featured_products'] = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->where('featured_products',1)->limit(4)->get();
+    //     $data['categories'] = Category::all();
+    //     $data['subCategories'] = ParentSubCategory::all();
+    //     $data['sliders'] = Slider::all();
+    //     $data['featured_products'] = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->where('featured_products',1)->limit(4)->get();
 
-       $data['best_selling_products'] = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->where('best_selling_products',1)->limit(4)->get();
+    //    $data['best_selling_products'] = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->where('best_selling_products',1)->limit(4)->get();
 
-       $data['popular_products'] = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->where('popular_products',1)->limit(4)->get();
-        $products = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->get();
-        return view("front.home",$data , compact('products'));
+    //    $data['popular_products'] = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->where('popular_products',1)->limit(4)->get();
+    //     $products = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->get();
+    //     return view("front.home",$data , compact('products'));
+        return view("front.home");
     }
 
     public function vendorDetails($id)

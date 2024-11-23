@@ -24,17 +24,18 @@
                                                             @error('category_name')<i class="text-danger">{{$message}}</i>@enderror
                                                         </div>
                                                     </div>
+                                                    <div class="form-group">
+                                                        <label for="meta_title">Meta Title</label>
+                                                        <input type="text" name="meta_title" class="form-control" id="meta_title" value="{{ $category->meta_title }}">
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        <label for="meta_description">Meta Description</label>
+                                                        <textarea name="meta_description" class="form-control" id="meta_description">{{ $category->meta_description }}</textarea>
+                                                    </div>
                                                 </div>
                                             </div>
-                                            <div class="form-group">
-                                                <label for="meta_title">Meta Title</label>
-                                                <input type="text" name="meta_title" class="form-control" id="meta_title" value="{{ $category->meta_title }}">
-                                            </div>
 
-                                            <div class="form-group">
-                                                <label for="meta_description">Meta Description</label>
-                                                <textarea name="meta_description" class="form-control" id="meta_description">{{ $category->meta_description }}</textarea>
-                                            </div>
                                             <div class="row g-3 align-center">
                                                 <div class="col-lg-10">
                                                     <div class="form-group">
@@ -58,14 +59,15 @@
                                                     </div>
                                                 </div>
                                             </div>
-
-                                            <div class="form-group">
-                                                <label class="form-label" for="default-06">Category Image Upload</label>
-                                                <div class="form-control-wrap">
-                                                    <div class="custom-file">
-                                                        <input type="file" name="image" id="image" multiple class="custom-file-input" value="{{old('image', isset($category)?$category->category_image:null)}}">
-                                                        <label class="custom-file-label" for="customFile">Choose file</label>
-                                                        @error('image')<i class="text-danger">{{$message}}</i>@enderror
+                                            <div class="col-lg-10">
+                                                <div class="form-group">
+                                                    <label class="form-label" for="default-06">Category Image Upload</label>
+                                                    <div class="form-control-wrap">
+                                                        <div class="custom-file">
+                                                            <input type="file" name="image" id="image" multiple class="custom-file-input" value="{{old('image', isset($category)?$category->category_image:null)}}">
+                                                            <label class="custom-file-label" for="customFile">Choose file</label>
+                                                            @error('image')<i class="text-danger">{{$message}}</i>@enderror
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>

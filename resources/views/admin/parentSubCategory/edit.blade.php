@@ -40,15 +40,15 @@
                                                         <label class="form-label" for="default-06">Sub Category Image Upload</label>
                                                         <div class="form-control-wrap">
                                                             <div class="custom-file">
-                                                                <input type="file" name="image" id="image" multiple class="custom-file-input" value="{{old('image', isset($category)?$category->category_image:null)}}">
+                                                                <input type="file" name="image" id="image" multiple class="custom-file-input" value="{{old('image', isset($sub_category)?$sub_category->sub_cat_image:null)}}">
                                                                 <label class="custom-file-label" for="customFile">Choose file</label>
                                                                 @error('image')<i class="text-danger">{{$message}}</i>@enderror
                                                             </div>
                                                         </div>
                                                     </div>
 
-                                                    @if (isset($category))
-                                                        <img src="{{asset($category->sub_cat_image)}}" width="150px;">
+                                                    @if (isset($sub_category))
+                                                        <img src="{{asset($sub_category->sub_cat_image)}}" width="150px;">
                                                     @endif
                                                 </div>
                                             </div>

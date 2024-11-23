@@ -49,35 +49,47 @@
                                                 <div class="form-control-wrap ">
                                                     <div class="form-control-select">
                                                         <select class="form-control" id="default-06" name="country">
-                                                            <option selected="" disabled="" >Select Country</option>
-                                                            <option  value="Bangladesh"{{$user->country == "Bangladesh" ? 'selected' : ''}}>Bangladesh</option>
-                                                            <option  value="India"{{$user->country == "India" ? 'selected' : ''}}>India</option>
-                                                            <option  value="Pakistan"{{$user->country == "Pakistan" ? 'selected' : ''}}>Pakistan</option>
+                                                            <option selected="" disabled="">Select Country</option>
+                                                            @foreach([
+                                                                'Afghanistan', 'Albania', 'Algeria', 'Andorra', 'Angola', 'Antigua and Barbuda', 'Argentina',
+                                                                'Armenia', 'Australia', 'Austria', 'Azerbaijan', 'Bahamas', 'Bahrain', 'Bangladesh', 'Barbados',
+                                                                'Belarus', 'Belgium', 'Belize', 'Benin', 'Bhutan', 'Bolivia', 'Bosnia and Herzegovina', 'Botswana',
+                                                                'Brazil', 'Brunei', 'Bulgaria', 'Burkina Faso', 'Burundi', 'Cabo Verde', 'Cambodia', 'Cameroon',
+                                                                'Canada', 'Central African Republic', 'Chad', 'Chile', 'China', 'Colombia', 'Comoros', 'Congo',
+                                                                'Costa Rica', 'Croatia', 'Cuba', 'Cyprus', 'Czech Republic', 'Denmark', 'Djibouti', 'Dominica',
+                                                                'Dominican Republic', 'Ecuador', 'Egypt', 'El Salvador', 'Equatorial Guinea', 'Eritrea', 'Estonia',
+                                                                'Eswatini', 'Ethiopia', 'Fiji', 'Finland', 'France', 'Gabon', 'Gambia', 'Georgia', 'Germany',
+                                                                'Ghana', 'Greece', 'Grenada', 'Guatemala', 'Guinea', 'Guinea-Bissau', 'Guyana', 'Haiti', 'Honduras',
+                                                                'Hungary', 'Iceland', 'India', 'Indonesia', 'Iran', 'Iraq', 'Ireland', 'Israel', 'Italy', 'Jamaica',
+                                                                'Japan', 'Jordan', 'Kazakhstan', 'Kenya', 'Kiribati', 'Kuwait', 'Kyrgyzstan', 'Laos', 'Latvia',
+                                                                'Lebanon', 'Lesotho', 'Liberia', 'Libya', 'Liechtenstein', 'Lithuania', 'Luxembourg', 'Madagascar',
+                                                                'Malawi', 'Malaysia', 'Maldives', 'Mali', 'Malta', 'Marshall Islands', 'Mauritania', 'Mauritius',
+                                                                'Mexico', 'Micronesia', 'Moldova', 'Monaco', 'Mongolia', 'Montenegro', 'Morocco', 'Mozambique',
+                                                                'Myanmar', 'Namibia', 'Nauru', 'Nepal', 'Netherlands', 'New Zealand', 'Nicaragua', 'Niger', 'Nigeria',
+                                                                'North Korea', 'North Macedonia', 'Norway', 'Oman', 'Pakistan', 'Palau', 'Palestine', 'Panama',
+                                                                'Papua New Guinea', 'Paraguay', 'Peru', 'Philippines', 'Poland', 'Portugal', 'Qatar', 'Romania',
+                                                                'Russia', 'Rwanda', 'Saint Kitts and Nevis', 'Saint Lucia', 'Saint Vincent and the Grenadines',
+                                                                'Samoa', 'San Marino', 'Sao Tome and Principe', 'Saudi Arabia', 'Senegal', 'Serbia', 'Seychelles',
+                                                                'Sierra Leone', 'Singapore', 'Slovakia', 'Slovenia', 'Solomon Islands', 'Somalia', 'South Africa',
+                                                                'South Korea', 'South Sudan', 'Spain', 'Sri Lanka', 'Sudan', 'Suriname', 'Sweden', 'Switzerland',
+                                                                'Syria', 'Taiwan', 'Tajikistan', 'Tanzania', 'Thailand', 'Timor-Leste', 'Togo', 'Tonga', 'Trinidad and Tobago',
+                                                                'Tunisia', 'Turkey', 'Turkmenistan', 'Tuvalu', 'Uganda', 'Ukraine', 'United Arab Emirates',
+                                                                'United Kingdom', 'United States', 'Uruguay', 'Uzbekistan', 'Vanuatu', 'Vatican City', 'Venezuela',
+                                                                'Vietnam', 'Yemen', 'Zambia', 'Zimbabwe'
+                                                            ] as $country)
+                                                                <option value="{{ $country }}" {{ old('country', isset($user) ? $user->country : null) == $country ? 'selected' : '' }}>{{ $country }}</option>
+                                                            @endforeach
                                                         </select>
-                                                        @error('country')<i class="text-danger">{{$message}}</i>@enderror
+                                                        @error('country')<i class="text-danger">{{ $message }}</i>@enderror
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="form-group">
-                                                <label class="form-label" for="default-06">Select City</label>
-                                                <div class="form-control-wrap ">
-                                                    <div class="form-control-select">
-                                                        <select class="form-control" id="default-06" name="city">
-                                                            <option selected="" disabled="" >Select City</option>
-                                                            <option  value="Dhaka" {{$user->city == "Dhaka" ? 'selected' : ''}}>Dhaka</option>
-                                                            <option  value="Chittagong"{{$user->city == "Chittagong" ? 'selected' : ''}}>Chittagong</option>
-                                                            <option  value="Khulna"{{$user->city == "Khulna" ? 'selected' : ''}}>Khulna</option>
-                                                            <option  value="Sylhet"{{$user->city == "Sylhet" ? 'selected' : ''}}>Sylhet</option>
-                                                            <option  value="Rajshahi"{{$user->city == "Rajshahi" ? 'selected' : ''}}>Rajshahi</option>
-                                                            <option  value="Mymensingh"{{$user->city == "Mymensingh" ? 'selected' : ''}}>Mymensingh</option>
-                                                            <option  value="Barisal"{{$user->city == "Barisal" ? 'selected' : ''}}>Barisal</option>
-                                                            <option  value="Rangpur"{{$user->city == "Rangpur" ? 'selected' : ''}}>Rangpur</option>
-                                                            <option  value="Comilla"{{$user->city == "Comilla" ? 'selected' : ''}}>Comilla</option>
-                                                            <option  value="Narayanganj"{{$user->city == "Narayanganj" ? 'selected' : ''}}>Narayanganj</option>
-                                                            <option  value="Gazipur"{{$user->city == "Gazipur" ? 'selected' : ''}}>Gazipur</option>
-                                                        </select>
-                                                        @error('city')<i class="text-danger">{{$message}}</i>@enderror
-                                                    </div>
+                                                <label for="city" class="form-label">City</label>
+                                                <div class="form-control-wrap">
+                                                    <input type="text" name="city" class="form-control form-control-lg" id="city"
+                                                           value="{{ old('city', isset($user) ? $user->city : null) }}" placeholder="Enter Your City">
+                                                    @error('city')<i class="text-danger">{{ $message }}</i>@enderror
                                                 </div>
                                             </div>
                                             <div class="form-group">
@@ -90,7 +102,7 @@
                                                 <input type="text" name="zip" class="form-control form-control-lg" id="zip" value="{{old('zip', isset($user)?$user->zip:null)}}" placeholder="Enter Zip">
                                                 @error('zip')<i class="text-danger">{{$message}}</i>@enderror
                                             </div>
-                                            <div class="form-group">
+                                            {{-- <div class="form-group">
                                                 <label class="form-label" for="default-06">Select Role</label>
                                                 <div class="form-control-wrap ">
                                                     <div class="form-control-select">
@@ -109,7 +121,7 @@
                                                 <label for="name" class="form-label">NID Number</label>
                                                 <input type="text" name="nid" class="form-control form-control-lg" id="nid" value="{{old('nid', isset($user)?$user->nid:null)}}" placeholder="Enter Nid Number">
                                                 @error('nid')<i class="text-danger">{{$message}}</i>@enderror
-                                            </div>
+                                            </div> --}}
                                             <div class="row g-3 align-center">
                                                 <div class="col-lg-10">
                                                     <div class="form-group">

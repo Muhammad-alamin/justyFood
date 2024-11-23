@@ -132,7 +132,7 @@ class BrandCommissionController extends Controller
 //        return redirect()->route('brand-commission.index');
     }
 
-    public function delete($id)
+    public function deleteBrandCommissionList($id)
     {
         if (auth()->user()->demo_id == 1){
             session()->flash('error', 'Demo account are not change anything! thanks');

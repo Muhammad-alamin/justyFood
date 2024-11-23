@@ -6,9 +6,25 @@
                 </div>
                 <div class="nk-header-brand d-xl-none">
                     <a href="{{route('admin.dashboard')}}" class="logo-link">
-                        <img class="logo-light logo-img" src="{{asset('assets/admin_logo.png')}}" srcset="{{asset('assets/admin_logo.png')}} 2x" alt="logo">
-                        <img class="logo-dark logo-img" src="{{asset('assets/admin_logo.png')}}" srcset="{{asset('assets/admin_logo.png')}} 2x" alt="logo-dark">
+                        <img class="logo-light logo-img" src="{{asset('assets/admin_logo1.png')}}" srcset="{{asset('assets/admin_logo1.png')}} 2x" alt="logo">
+                        <img class="logo-dark logo-img" src="{{asset('assets/admin_logo1.png')}}" srcset="{{asset('assets/admin_logo1.png')}} 2x" alt="logo-dark">
                     </a>
+                    <style>
+                        .logo-container {
+                            position: relative;
+                            height: 100px;
+                        }
+
+                        .logo {
+                            width: 150px;
+                            margin-top: 20px;
+                            height: auto;
+                            position: relative;
+                            top: 50%;
+                            left: 50%;
+                            transform: translate(-50%, -50%);
+                        }
+                    </style>
                 </div><!-- .nk-header-brand -->
                 <div class="nk-header-tools">
                     <ul class="nk-quick-nav">

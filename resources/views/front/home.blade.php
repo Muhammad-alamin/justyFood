@@ -1,1051 +1,1010 @@
-<!-- <!doctype html>
-<html lang="de">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Amogusto.com</title>
-    <style>
-      html, body {
-        height: 100%;
-      }
-      body {
-        background-color: #fff;
-        background: radial-gradient(circle at center, #fff 0%, #f8f8f8 75%, #ebebeb 100%);
-        color: #222;
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
-        font-size: 1rem;
-        line-height: 1.5;
-        margin: 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-      main {
-        padding: 1rem;
-        text-align: center;
-      }
-      h1 {
-        font-size: 2.5rem;
-        line-height: 1.1;
-        margin: 0;
-      }
-      @media screen and (max-width: 480px) {
-        h1 {
-          font-size: 1.5rem;
-        }
-      }
-      h1::after {
-        content: "";
-        background-color: #ffe800;
-        background: repeating-linear-gradient(45deg, #ffe800, #ffe800 0.5rem, #222 0.5rem, #222 1.0rem);
-        display: block;
-        height: 0.5rem;
-        margin-top: 1rem;
-      }
-      img {
-        max-width: 100%;
-        height: auto;
-      }
-      p {
-        margin: 1rem 0 0 0;
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>Amogusto.com</h1>
-      <p>Unsere Website befindet sich im Aufbau.</p>
-    </main>
-  </body>
-</html> -->
-
-
-@extends('front.homeLayouts.master')
+@extends('front.layouts.master')
 @section('content')
 
-<style>
-    /* Adjust product image size for smaller screens */
-    @media (max-width: 767px) {
-    .product-image {
-        max-height: 140px;
-        width: auto; /* Optional: Ensure images scale proportionally */
-    }
-}
-
-</style>
-
-<style>
-
-/* Styles for smaller screens */
-    @media (max-width: 768px) { /* Adjust the max-width to match your mobile breakpoint */
-        .banner-title {
-            font-size: 2rem !important; /* Adjust this size for mobile */
-        }
-    }
-
-    .category-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    height: 100%;  /* Ensures all cards are of equal height */
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    transition: transform 0.3s ease;
-}
-
-.category-card img {
-    max-height: 150px;
-    object-fit: cover;
-    border-radius: 10px;
-}
-
-.category-card h4 {
-    font-size: 16px;
-    font-weight: 600;
-    margin-top: 10px;
-    text-align: center;
-    min-height: 40px;  /* Minimum height to make text more consistent */
-}
-
-</style>
-
-
-    <!-- Start of Main-->
-    <br>
-    <main class="main">
-        <div class="container pb-2">
-            <div class="intro-section">
-                <div class="swiper-container swiper-theme nav-inner pg-inner animation-slider pg-xxl-hide pg-show nav-xxl-show nav-hide" data-swiper-options="{
-                    'slidesPerView': 1,
-                    'autoplay': {
-                        'delay': 4000,
-                        'disableOnInteraction': false
-                    }
-                }">
-                    <div class="swiper-wrapper">
-                        @foreach($sliders as $slider)
-                            <div class="swiper-slide banner banner-fixed intro-slide" style="background-image: url('{{ $slider->slider_image }}'); background-color: #f1f0f0;">
-                                <div class="container">
-                                    <figure class="slide-image floating-item slide-animate" data-animation-options="{
-                                        'name': 'fadeInDownShorter', 'duration': '1s'
-                                    }" data-options="{'relativeInput':true,'clipRelativeInput':true,'invertX':true,'invertY':true}" data-child-depth="0.2">
-                                        {{-- <img src="" alt="Slider Image" width="729" height="570" class="layer" data-depth="0.2"> --}}
-                                    </figure>
-                                    <div class="banner-content text-center y-50 mx-auto">
-                                        <h5 class="banner-title font-weight-bolder text-dark mb-0 ls-25 slide-animate fadeInUpShorter show-content" data-animation-options="{
-                                            'name': 'fadeInUpShorter',
-                                            'duration': '1s',
-                                            'delay': '.4s'
-                                        }" style="animation-duration: 1s; animation-delay: 0.4s; color: red !important;">
-                                            @lang('public.wholesale_coffee')
-                                        </h5>
-                                        <a href="{{route('front.shop')}}" class="btn btn-dark btn-outline btn-rounded btn-icon-right slide-animate" data-animation-options="{
-                                            'name': 'fadeInUpShorter', 'duration': '1s'
-                                        }" style="border-color: yellow; margin-top: 40px;">
-                                            <span style="color: green;">
-                                                @lang('public.save_now')
-                                            </span>
-                                            <i class="w-icon-long-arrow-right"></i>
-                                        </a>
-                                        <p style="margin-top: 35px !important; margin-bottom: 5px; color: green; font-size: 16px !important;" class="ls-25 slide-animate mb-1" data-animation-options="{
-                                            'name': 'fadeInUpShorter', 'duration': '1s'
-                                        }">
-                                            @lang('public.best_varieties')
-                                        </p>
-
-                                        <p style="margin-bottom: 5px; color: green; font-size: 16px !important;" class="ls-25 slide-animate mb-1" data-animation-options="{
-                                                                                    'name': 'fadeInUpShorter', 'duration': '1s'
-                                                                                }">
-                                            @lang('public.fast_delivery_buyer_protection')
-                                        </p>
-
-                                        <p style="margin-bottom: 5px; color: green; font-size: 16px !important;" class="ls-25 slide-animate mb-1" data-animation-options="{
-                                                                                    'name': 'fadeInUpShorter', 'duration': '1s'
-                                                                                }">
-                                            @lang('public.personal_contact')
-                                        </p>
-
-                                    </div>
-                                    <!-- End of .banner-content -->
-                                </div>
-                                <!-- End of .container -->
+<!-- start hero header (waves) -->
+<div class="hero-header-waves overflow-hidden dark-overlay position-relative">
+    <!-- start background image -->
+    <div class="js-bg-image bg-cover bottom-0 end-0 position-absolute start-0 top-0" data-image-src="assets/images/header/lg-09.jpg"></div>
+    <!-- end /. background image -->
+    <div class="inner-header position-relative z-2">
+        <div class="container">
+            <h1 class="display-1 fw-bold hero-header_title text-capitalize text-white text-center mb-5">Spot Flavors <span class="font-caveat text-span">Near</span> You.</h1>
+            <div class="lead mb-4 mb-sm-5 text-center text-white">You'll get comprehensive results based on the provided location.</div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <!-- start search content -->
+                    <div class="border-0 card d-flex flex-md-row position-relative search-wrapper">
+                        <div class="align-items-center d-flex search-field w-100">
+                            <div class="svg-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
+                                </svg>
                             </div>
-                        @endforeach
-                        <!-- End of dynamic slides -->
+                            <!-- start input -->
+                            <input type="email" class="form-control search-input" placeholder="Search for restaurant, cuisine or a dish">
+                            <!-- end /. input -->
+                        </div>
+                        <div class="vertical-divider"></div>
+                        <div class="align-items-center d-flex search-field w-100">
+                            <div class="svg-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-geo-alt" viewBox="0 0 16 16">
+                                    <path d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A31.493 31.493 0 0 1 8 14.58a31.481 31.481 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94zM8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10z" />
+                                    <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+                                </svg>
+                            </div>
+                            <!-- start select -->
+                            <select class="form-select search-select-field">
+                                <option selected>Location</option>
+                                <option value="1">Florence, Italy</option>
+                                <option value="2">Second choice</option>
+                                <option value="3">Third choice</option>
+                            </select>
+                            <!-- end /. select -->
+                        </div>
+                        <input type="submit" value="Search cars" class="btn btn-primary rounded-5 mt-3 mt-md-0">
                     </div>
-                    <div class="swiper-pagination swiper-pagination-clickable swiper-pagination-bullets"></div>
-                    <button class="swiper-button-next" tabindex="0" aria-label="Next slide" aria-controls="swiper-wrapper" aria-disabled="false"></button>
-                    <button class="swiper-button-prev" tabindex="0" aria-label="Previous slide" aria-controls="swiper-wrapper" aria-disabled="false"></button>
-                    <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span>
+                    <!-- end /. search content -->
                 </div>
             </div>
-            <!-- End of Intro Wrapper -->
-
-            <style>
-                .swiper-container {
-                width: 100%;
-                height: auto; /* Adjust height as per your design */
-            }
-
-            .swiper-slide {
-                width: auto; /* Ensure each slide takes the width it needs */
-            }
-
-            </style>
-
-            <div class="swiper-container swiper-theme icon-box-wrapper appear-animate br-sm mt-6 mb-10"
-                 data-swiper-options="{
-                    'loop': true,
-                    'autoplay': {
-                        'delay': 4000,
-                        'disableOnInteraction': false
-                    },
-                    'slidesPerView': 1,
-                    'breakpoints': {
-                        '576': {
-                            'slidesPerView': 2
-                        },
-                        '768': {
-                            'slidesPerView': 3
-                        },
-                        '992': {
-                            'slidesPerView': 3
-                        }
-                    }
-                }">
-                <div class="swiper-wrapper row cols-md-4 cols-sm-3 cols-1">
-                    <!--<div class="swiper-slide icon-box icon-box-side text-dark">-->
-                    <!--    <span class="icon-box-icon icon-shipping">-->
-                    <!--        <i class="w-icon-truck"></i>-->
-                    <!--    </span>-->
-                    <!--    <div class="icon-box-content">-->
-                    <!--        <h4 class="icon-box-title">@lang('public.free_shipping')</h4>-->
-                    <!--        <p class="text-default">@lang('public.orders_over_99')</p>-->
-                    <!--    </div>-->
-                    <!--</div>-->
-                    <div class="swiper-slide icon-box icon-box-side text-dark">
-                        <span class="icon-box-icon icon-payment">
-                            <i class="w-icon-bag"></i>
-                        </span>
-                        <div class="icon-box-content">
-                            <!--<h4 class="icon-box-title">@lang('public.secure_payment')</h4>-->
-                            <!--<p class="text-default">@lang('public.ensure_secure_payment')</p>-->
-                            <h4 class="icon-box-title">@lang('public.secure_payment_home')</h4>
-                            <p class="text-default">@lang('public.buyer_protection')</p>
-                        </div>
-                    </div>
-                    <div class="swiper-slide icon-box icon-box-side text-dark icon-box-money">
-                        <span class="icon-box-icon icon-money">
-                            <i class=" w-icon-wallet2"></i>
-                        </span>
-                        <div class="icon-box-content">
-                            <h4 class="icon-box-title">@lang('public.money_back')</h4>
-                            <p class="text-default">@lang('public.money_back_30_days')</p>
-                        </div>
-                    </div>
-                    <div class="swiper-slide icon-box icon-box-side text-dark icon-box-chat">
-                        <span class="icon-box-icon icon-chat">
-                            <i class="w-icon-chat"></i>
-                        </span>
-                        <div class="icon-box-content">
-                            <h4 class="icon-box-title">@lang('public.customer_support')</h4>
-                            <p class="text-default">@lang('public.call_or_email')</p>
-                        </div>
-                    </div>
+        </div>
+    </div>
+    <!-- waves container -->
+    <div class="position-relative z-2">
+        <svg class="waves waves-light" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+            <defs>
+                <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+            </defs>
+            <g class="parallax">
+                <use xlink:href="#gentle-wave" x="48" y="0" />
+                <use xlink:href="#gentle-wave" x="48" y="3" />
+                <use xlink:href="#gentle-wave" x="48" y="5" />
+                <use xlink:href="#gentle-wave" x="48" y="7" />
+            </g>
+        </svg>
+    </div>
+    <!-- end /. waves container -->
+</div>
+<!-- end /. hero header (waves) -->
+<!-- start categories section -->
+<div class="py-5 position-relative overflow-hidden bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-sm-10 col-md-10 col-lg-8 col-xl-7">
+                <!-- start section header -->
+                <div class="section-header text-center mb-5" data-aos="fade-down">
+                    <!-- start subtitle -->
+                    <div class="d-inline-block font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-primary">Brands</div>
+                    <!-- end /. subtitle -->
+                    <!-- start title -->
+                    <h2 class="display-6 fw-semibold mb-3 section-header__title text-capitalize">Popular Categories</h2>
+                    <!-- end /. title -->
+                    <!-- start description -->
+                    <div class="sub-title fs-16">Discover exciting categories. <span class="text-primary fw-semibold">Find what you’re looking for.</span></div>
+                    <!-- end /. description -->
                 </div>
+                <!-- end /. section header -->
             </div>
-
-            @if(isset($professional_categories))
-            <div class="container">
-                <div class="row justify-content-center">
-                    <h2 class="title title-center text-capitalize pt-7 mb-7">@lang('public.professional_category')</h2>
-                    @foreach($professional_categories as $professional_category)
-                        <div class="col-6 col-md-4 col-lg-2-4 mb-4">  <!-- Custom col-lg-2-4 for 5 columns -->
-                            <div class="category-card text-center">
-                                <a href="{{ route('front.professional_category', encrypt($professional_category->id)) }}">
-                                    <img src="{{ asset($professional_category->category_image) }}" alt="Category" class="img-fluid mb-2" style="border-radius: 10px;">
-                                    <h4 class="category-name">
-                                        @if (app()->getLocale() == 'gr')
-                                            {{ $professional_category->professional_category_name_german }}
-                                        @elseif (app()->getLocale() == 'it')
-                                            {{ $professional_category->professional_category_name_italian }}
-                                        @elseif (app()->getLocale() == 'fr')
-                                            {{ $professional_category->professional_category_name_french }}
-                                        @elseif (app()->getLocale() == 'es')
-                                            {{ $professional_category->professional_category_name_spanish }}
-                                        @else
-                                            {{ $professional_category->professional_category_name }}
-                                        @endif
-                                    </h4>
-                                </a>
-                            </div>
-                        </div>
-                    @endforeach
+        </div>
+        <div class="row align-items-center justify-content-center g-2 g-sm-3 g-md-4">
+            <div class="col-sm-6 col-lg-4 col-xl-3">
+                <a href="listings-map.html" class="border-0 card card-hover d-block overflow-hidden px-3 py-4 rounded-4">
+                    <div class="fs-18 fw-semibold">Fast Food</div>
+                    <div class="small">Avg price $63</div>
+                    <img src="assets/images/icon/fast-food.png" class="bottom-0 end-0 position-absolute" alt="..." height="105">
+                </a>
+            </div>
+            <div class="col-sm-6 col-lg-4 col-xl-3">
+                <a href="listings-map.html" class="border-0 card card-hover d-block overflow-hidden px-3 py-4 rounded-4">
+                    <div class="fs-17 fw-semibold">Breakfast And Brunch</div>
+                    <div class="small">Avg price $63</div>
+                    <img src="assets/images/icon/breakfast-cuisine.png" class="bottom-0 end-0 position-absolute" alt="..." height="105">
+                </a>
+            </div>
+            <div class="col-sm-6 col-lg-4 col-xl-3">
+                <a href="listings-map.html" class="border-0 card card-hover d-block overflow-hidden px-3 py-4 rounded-4">
+                    <div class="fs-18 fw-semibold">Japanese Food</div>
+                    <div class="small">Avg price $63</div>
+                    <img src="assets/images/icon/japanese-cuisine.png" class="bottom-0 end-0 position-absolute" alt="..." height="105">
+                </a>
+            </div>
+            <div class="col-sm-6 col-lg-4 col-xl-3">
+                <a href="listings-map.html" class="border-0 card card-hover d-block overflow-hidden px-3 py-4 rounded-4">
+                    <div class="fs-18 fw-semibold">Thai Food</div>
+                    <div class="small">Avg price $63</div>
+                    <img src="assets/images/icon/thai-cuisine.png" class="bottom-0 end-0 position-absolute" alt="..." height="105">
+                </a>
+            </div>
+            <div class="col-sm-6 col-lg-4 col-xl-3">
+                <a href="listings-map.html" class="border-0 card card-hover d-block overflow-hidden px-3 py-4 rounded-4">
+                    <div class="fs-18 fw-semibold">Taiwanese Food</div>
+                    <div class="small">Avg price $63</div>
+                    <img src="assets/images/icon/taiwanese-cuisine.png" class="bottom-0 end-0 position-absolute" alt="..." height="105">
+                </a>
+            </div>
+            <div class="col-sm-6 col-lg-4 col-xl-3">
+                <a href="listings-map.html" class="border-0 card card-hover d-block overflow-hidden px-3 py-4 rounded-4">
+                    <div class="fs-18 fw-semibold">Indian Food</div>
+                    <div class="small">Avg price $63</div>
+                    <img src="assets/images/icon/Indian-cuisine.png" class="bottom-0 end-0 position-absolute" alt="..." height="105">
+                </a>
+            </div>
+            <div class="col-sm-6 col-lg-4 col-xl-3">
+                <a href="listings-map.html" class="border-0 card card-hover d-block overflow-hidden px-3 py-4 rounded-4">
+                    <div class="fs-18 fw-semibold">Healthy Food</div>
+                    <div class="small">Avg price $63</div>
+                    <img src="assets/images/icon/healthy-cuisine.png" class="bottom-0 end-0 position-absolute" alt="..." height="105">
+                </a>
+            </div>
+            <div class="col-sm-6 col-lg-4 col-xl-3">
+                <a href="listings-map.html" class="border-0 card card-hover d-block overflow-hidden px-3 py-4 rounded-4">
+                    <div class="fs-18 fw-semibold">Mexican Food</div>
+                    <div class="small">Avg price $63</div>
+                    <img src="assets/images/icon/mexican-cuisine.png" class="bottom-0 end-0 position-absolute" alt="..." height="105">
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end /. categories section -->
+<!-- start listing section -->
+<div class="py-5 bg-light rounded-4 mx-3 mt-3 bg-size-contain js-bg-image js-bg-image-lines" data-image-src="assets/images/lines.svg">
+    <div class="container">
+        <div class="align-items-end row g-4 mb-5" data-aos="fade-down">
+            <div class="col">
+                <!-- start section header -->
+                <div class="section-header">
+                    <!-- start subtitle -->
+                    <div class="font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-center text-primary text-xl-start">Restaurants</div>
+                    <!-- end /. subtitle -->
+                    <!-- start title -->
+                    <h2 class="fw-semibold mb-0 section-header__title text-capitalize text-center text-xl-start display-6">Restaurants Near You</h2>
+                    <!-- end /. title -->
+                    <!-- start description -->
+                    <div class="sub-title fs-16 text-center text-xl-start">Discover exciting categories. <span class="text-primary fw-semibold">Find what you’re looking for.</span></div>
+                    <!-- end /. description -->
                 </div>
+                <!-- end /. section header -->
             </div>
-            <br>
-            @endif
-
-            <style>
-                /* Custom class to achieve 5 columns */
-                @media (min-width: 1200px) {
-                    .col-lg-2-4 {
-                        flex: 0 0 19.2%; /* Adjust width for 5 columns */
-                        max-width: 19.2%;
-                    }
-                }
-
-            </style>
-
-            <div class="swiper-container swiper-theme category-banner-3cols pt-2 pb-10"
-                 data-swiper-options="{
-                 'loop': true,
-                    'autoplay': {
-                        'delay': 4000,
-                        'disableOnInteraction': false
-                    },
-                    'spaceBetween': 20,
-                    'slidesPerView': 1,
-                    'breakpoints': {
-                        '576': {
-                            'slidesPerView': 2
-                        },
-                        '992': {
-                            'slidesPerView': 3
-                        }
-                    }
-                }">
-                <div class="swiper-wrapper row cols-lg-3 cols-sm-2 cols-1">
-                    @foreach($marketing_banners as $marketing_banner)
-                    <div class="swiper-slide banner banner-fixed category-banner br-sm">
-                        <a href="{{route('front.shop')}}">
-
-                        <figure>
-                            <img src="{{asset($marketing_banner->banner_image)}}" style="width: 447px; height: 230px" alt="Category Banner" width="447"
-                                 height="230" style="background-color: #333" />
-                            <div class="slide-animate" data-animation-options="{
-                                        'name': 'flipInY', 'duration': '1s'
-                                    }">
-                            </div>
-                        </figure>
+            <div class="col-12 col-xl-auto">
+                <!-- start button -->
+                <a href="listings-map-grid-1.html" class="align-items-center d-flex fs-14 fw-bold gap-2 justify-content-center justify-content-xl-end l-spacing-1 text-primary text-uppercase">
+                    See All
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-up-right" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0v-6z"></path>
+                    </svg>
+                </a>
+                <!-- end /. button -->
+            </div>
+        </div>
+        <div class="items-carousel owl-carousel owl-theme owl-nav-center">
+            <!-- start listing card -->
+            <div class="bg-transparent border-0 card card-hover-bg flex-fill overflow-hidden rounded-4 card-width">
+                <!-- start card image wrap -->
+                <div class="card-img-wrap card-image-hover overflow-hidden dark-overlay rounded-4">
+                    <!-- start card link -->
+                    <a href="listing-details.html" class="stretched-link"></a>
+                    <!-- end /. card link -->
+                    <img src="assets/images/place/17.jpg" alt="" class="img-fluid w-100">
+                    <div class="align-items-center bg-blur border-0 card-badge d-flex d-inline-block fw-semibold gap-1 position-absolute start-0 text-uppercase text-white z-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-fire" viewBox="0 0 16 16">
+                            <path d="M8 16c3.314 0 6-2 6-5.5 0-1.5-.5-4-2.5-6 .25 1.5-1.25 2-1.25 2C11 4 9 .5 6 0c.357 2 .5 4-2 6-1.25 1-2 2.729-2 4.5C2 14 4.686 16 8 16m0-1c-1.657 0-3-1-3-2.75 0-.75.25-2 1.25-3C6.125 10 7 10.5 7 10.5c-.375-1.25.5-3.25 2-3.5-.179 1-.25 2 1 3 .625.5 1 1.364 1 2.25C11 14 9.657 15 8 15"></path>
+                        </svg>
+                        10% OFF
+                    </div>
+                    <div class="align-items-center bg-blur border-0 card-badge d-flex d-inline-block fw-semibold gap-1 position-absolute start-0 text-uppercase text-white z-2">$100 off $399: eblwc</div>
+                    <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
+                        <a href="" class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Bookmark">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
+                                <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"></path>
+                            </svg>
                         </a>
                     </div>
-                @endforeach
-                    <!-- End of Category Banner -->
                 </div>
-                <div class="swiper-pagination"></div>
+                <!-- end /. card image wrap -->
+                <div class="row g-1 pt-2">
+                    <div class="col-sm-auto">
+                        <div class="badge border border-danger fw-semibold text-danger text-uppercase">Closed</div>
+                    </div>
+                    <div class="col-sm order-sm-first">
+                        <!-- start card title -->
+                        <h4 class="fs-5 fw-semibold restaurant-text-truncate overflow-hidden mb-0">
+                            <span>Vorta Vaji Restaurant</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-patch-check-fill text-success" viewBox="0 0 16 16">
+                                <path d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01-.622-.636zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708z"></path>
+                            </svg>
+                        </h4>
+                        <!-- end /. card title -->
+                        <!-- start card description -->
+                        <p class="mb-0 fs-13">CoWorking, Dedicated Desk, Serviced Offices POA</p>
+                        <!-- end /. card description -->
+                    </div>
+                </div>
+                <!-- start price -->
+                <div class="fs-6 fw-bold text-primary text-uppercase mt-3"> $120 off above $199</div>
+                <!-- end /. price -->
             </div>
-
-             <div class="top-categories-wrapper appear-animate fadeIn appear-animation-visible" style="animation-duration: 1.2s;">
-                <h2 class="title title-center text-capitalize pt-7 mb-7">@lang('public.top_categories')</h2>
-                <div class="pl-2 pr-2">
-                    <div class="swiper-container swiper-theme shadow-swiper swiper-container-initialized swiper-container-horizontal swiper-container-pointer-events" data-swiper-options="{
-                        'spaceBetween': 40,
-                        'breakpoints': {
-                            '0': {
-                                'slidesPerView': 2
-                            },
-                            '576': {
-                                'slidesPerView': 3
-                            },
-                            '768': {
-                                'slidesPerView': 4
-                            },
-                            '992': {
-                                'slidesPerView': 5
-                            },
-                            '1200': {
-                                'slidesPerView': 5
-                            }
-                            }
-                        }">
-                        <div class="swiper-wrapper " id="swiper-wrapper-116a4910553bd87e6" aria-live="polite" style="transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;">
-
-                            @foreach ($child_sub_cat as $eachChildSubcat)
-                                <div class="swiper-slide category category-ellipse swiper-slide-active" role="group" aria-label="1 / 8" style="width: 125.375px; margin-right: 40px;">
-                                    <figure class="category-media">
-                                        <a href="{{ route('childSubCategory.product', encrypt($eachChildSubcat->id)) }}">
-                                            <img src="{{ asset($eachChildSubcat->child_sub_cat_image) }}" alt="Categroy" width="190" height="190" style="background-color: #C1C6CC;">
+            <!-- end /. listing card -->
+            <!-- start listing card -->
+            <div class="bg-transparent border-0 card card-hover-bg flex-fill overflow-hidden rounded-4 card-width">
+                <!-- start card image wrap -->
+                <div class="card-img-wrap card-image-hover overflow-hidden dark-overlay rounded-4">
+                    <!-- start card link -->
+                    <a href="listing-details.html" class="stretched-link"></a>
+                    <!-- end /. card link -->
+                    <img src="assets/images/place/20.jpg" alt="" class="img-fluid w-100">
+                    <div class="align-items-center bg-blur border-0 card-badge d-flex d-inline-block fw-semibold gap-1 position-absolute start-0 text-uppercase text-white z-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-fire" viewBox="0 0 16 16">
+                            <path d="M8 16c3.314 0 6-2 6-5.5 0-1.5-.5-4-2.5-6 .25 1.5-1.25 2-1.25 2C11 4 9 .5 6 0c.357 2 .5 4-2 6-1.25 1-2 2.729-2 4.5C2 14 4.686 16 8 16m0-1c-1.657 0-3-1-3-2.75 0-.75.25-2 1.25-3C6.125 10 7 10.5 7 10.5c-.375-1.25.5-3.25 2-3.5-.179 1-.25 2 1 3 .625.5 1 1.364 1 2.25C11 14 9.657 15 8 15"></path>
+                        </svg>
+                        10% OFF
+                    </div>
+                    <div class="align-items-center bg-blur border-0 card-badge d-flex d-inline-block fw-semibold gap-1 position-absolute start-0 text-uppercase text-white z-2">$100 off $399: eblwc</div>
+                    <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
+                        <a href="" class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Bookmark">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
+                                <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <!-- end /. card image wrap -->
+                <div class="row g-1 pt-2">
+                    <div class="col-sm-auto">
+                        <div class="badge border border-success fw-semibold text-success text-uppercase">Now Open</div>
+                    </div>
+                    <div class="col-sm order-sm-first">
+                        <!-- start card title -->
+                        <h4 class="fs-5 fw-semibold restaurant-text-truncate overflow-hidden mb-0">
+                            <span>Star Kabab & Restaurant - Elephant Road</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-patch-check-fill text-success" viewBox="0 0 16 16">
+                                <path d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01-.622-.636zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708z"></path>
+                            </svg>
+                        </h4>
+                        <!-- end /. card title -->
+                        <!-- start card description -->
+                        <p class="mb-0 fs-13">CoWorking, Dedicated Desk, Serviced Offices POA</p>
+                        <!-- end /. card description -->
+                    </div>
+                </div>
+                <!-- start price -->
+                <div class="fs-6 fw-bold text-primary text-uppercase mt-3"> $120 off above $199</div>
+                <!-- end /. price -->
+            </div>
+            <!-- end /. listing card -->
+            <!-- start listing card -->
+            <div class="bg-transparent border-0 card card-hover-bg flex-fill overflow-hidden rounded-4 card-width">
+                <!-- start card image wrap -->
+                <div class="card-img-wrap card-image-hover overflow-hidden dark-overlay rounded-4">
+                    <!-- start card link -->
+                    <a href="listing-details.html" class="stretched-link"></a>
+                    <!-- end /. card link -->
+                    <img src="assets/images/place/23.jpg" alt="" class="img-fluid w-100">
+                    <div class="align-items-center bg-blur border-0 card-badge d-flex d-inline-block fw-semibold gap-1 position-absolute start-0 text-uppercase text-white z-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-fire" viewBox="0 0 16 16">
+                            <path d="M8 16c3.314 0 6-2 6-5.5 0-1.5-.5-4-2.5-6 .25 1.5-1.25 2-1.25 2C11 4 9 .5 6 0c.357 2 .5 4-2 6-1.25 1-2 2.729-2 4.5C2 14 4.686 16 8 16m0-1c-1.657 0-3-1-3-2.75 0-.75.25-2 1.25-3C6.125 10 7 10.5 7 10.5c-.375-1.25.5-3.25 2-3.5-.179 1-.25 2 1 3 .625.5 1 1.364 1 2.25C11 14 9.657 15 8 15"></path>
+                        </svg>
+                        10% OFF
+                    </div>
+                    <div class="align-items-center bg-blur border-0 card-badge d-flex d-inline-block fw-semibold gap-1 position-absolute start-0 text-uppercase text-white z-2">$100 off $399: eblwc</div>
+                    <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
+                        <a href="" class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Bookmark">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
+                                <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <!-- end /. card image wrap -->
+                <div class="row g-1 pt-2">
+                    <div class="col-sm-auto">
+                        <div class="badge border border-danger fw-semibold text-danger text-uppercase">Closed</div>
+                    </div>
+                    <div class="col-sm order-sm-first">
+                        <!-- start card title -->
+                        <h4 class="fs-5 fw-semibold restaurant-text-truncate overflow-hidden mb-0">
+                            <span>Oyster Restaurant</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-patch-check-fill text-success" viewBox="0 0 16 16">
+                                <path d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01-.622-.636zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708z"></path>
+                            </svg>
+                        </h4>
+                        <!-- end /. card title -->
+                        <!-- start card description -->
+                        <p class="mb-0 fs-13">CoWorking, Dedicated Desk, Serviced Offices POA</p>
+                        <!-- end /. card description -->
+                    </div>
+                </div>
+                <!-- start price -->
+                <div class="fs-6 fw-bold text-primary text-uppercase mt-3"> $120 off above $199</div>
+                <!-- end /. price -->
+            </div>
+            <!-- end /. listing card -->
+            <!-- start listing card -->
+            <div class="bg-transparent border-0 card card-hover-bg flex-fill overflow-hidden rounded-4 card-width">
+                <!-- start card image wrap -->
+                <div class="card-img-wrap card-image-hover overflow-hidden dark-overlay rounded-4">
+                    <!-- start card link -->
+                    <a href="listing-details.html" class="stretched-link"></a>
+                    <!-- end /. card link -->
+                    <img src="assets/images/place/20.jpg" alt="" class="img-fluid w-100">
+                    <div class="align-items-center bg-blur border-0 card-badge d-flex d-inline-block fw-semibold gap-1 position-absolute start-0 text-uppercase text-white z-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-fire" viewBox="0 0 16 16">
+                            <path d="M8 16c3.314 0 6-2 6-5.5 0-1.5-.5-4-2.5-6 .25 1.5-1.25 2-1.25 2C11 4 9 .5 6 0c.357 2 .5 4-2 6-1.25 1-2 2.729-2 4.5C2 14 4.686 16 8 16m0-1c-1.657 0-3-1-3-2.75 0-.75.25-2 1.25-3C6.125 10 7 10.5 7 10.5c-.375-1.25.5-3.25 2-3.5-.179 1-.25 2 1 3 .625.5 1 1.364 1 2.25C11 14 9.657 15 8 15"></path>
+                        </svg>
+                        10% OFF
+                    </div>
+                    <div class="align-items-center bg-blur border-0 card-badge d-flex d-inline-block fw-semibold gap-1 position-absolute start-0 text-uppercase text-white z-2">$100 off $399: eblwc</div>
+                    <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
+                        <a href="" class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Bookmark">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
+                                <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <!-- end /. card image wrap -->
+                <div class="row g-1 pt-2">
+                    <div class="col-sm-auto">
+                        <div class="badge border border-danger fw-semibold text-danger text-uppercase">Closed</div>
+                    </div>
+                    <div class="col-sm order-sm-first">
+                        <!-- start card title -->
+                        <h4 class="fs-5 fw-semibold restaurant-text-truncate overflow-hidden mb-0">
+                            <span>Kafi's Kitchen</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-patch-check-fill text-success" viewBox="0 0 16 16">
+                                <path d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01-.622-.636zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708z"></path>
+                            </svg>
+                        </h4>
+                        <!-- end /. card title -->
+                        <!-- start card description -->
+                        <p class="mb-0 fs-13">CoWorking, Dedicated Desk, Serviced Offices POA</p>
+                        <!-- end /. card description -->
+                    </div>
+                </div>
+                <!-- start price -->
+                <div class="fs-6 fw-bold text-primary text-uppercase mt-3"> $120 off above $199</div>
+                <!-- end /. price -->
+            </div>
+            <!-- end /. listing card -->
+        </div>
+        <!-- start banner -->
+        <div class="banner banne-restaurant dark-overlay mt-5 overflow-hidden position-relative rounded-4">
+            <img src="assets/images/banner-bg-02.jpg" class="bg-image js-image-parallax" alt="">
+            <div class="align-items-center g-4 h-100 justify-content-between p-3 p-sm-5 position-relative row text-white wrapper z-1">
+                <div class="col-md-7 col-lg-6 text-center text-md-start">
+                    <div class="fs-14 l-spacing-1">SPECIAL OFFER</div>
+                    <h2 class="display-5 fw-semibold lh-1">Fast Food Dishes<br> at Just $19</h2>
+                    <p>Hamburger, Chips, Sausages, Beer, Chicken Fries</p>
+                    <a href="grid-listing-filterscol.html" class="btn btn-primary mt-3">Reserve now !</a>
+                </div>
+                <div class="col-md-5 col-lg-4">
+                    <img src="assets/images/png-img/happy-hour.png" alt="" class="img-fluid">
+                </div>
+            </div>
+            <!-- /wrapper -->
+        </div>
+        <!-- end /. banner -->
+    </div>
+</div>
+<!-- end /. listing section -->
+<!-- start popular restaurants -->
+<div class="py-5 bg-light rounded-4 mx-3 my-3 bg-size-contain js-bg-image js-bg-image-lines" data-image-src="assets/images/lines.svg">
+    <div class="container">
+        <div class="align-items-end row g-4 mb-5" data-aos="fade-down">
+            <div class="col">
+                <!-- start section header -->
+                <div class="section-header">
+                    <!-- start subtitle -->
+                    <div class="font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-center text-primary text-xl-start">Popular</div>
+                    <!-- end /. subtitle -->
+                    <!-- start title -->
+                    <h2 class="fw-semibold mb-0 section-header__title text-capitalize text-center text-xl-start display-6">Popular Restaurants</h2>
+                    <!-- end /. title -->
+                    <!-- start description -->
+                    <div class="sub-title fs-16 text-center text-xl-start">Discover exciting categories. <span class="text-primary fw-semibold">Find what you’re looking for.</span></div>
+                    <!-- end /. description -->
+                </div>
+                <!-- end /. section header -->
+            </div>
+            <div class="col-12 col-xl-auto">
+                <!-- start button -->
+                <a href="listings-map-grid-1.html" class="align-items-center d-flex fs-14 fw-bold gap-2 justify-content-center justify-content-xl-end l-spacing-1 text-primary text-uppercase">
+                    See All
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-up-right" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0v-6z"></path>
+                    </svg>
+                </a>
+                <!-- end /. button -->
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-6 d-flex">
+                <!-- start card list -->
+                <div class="border-0 card card-hover flex-fill overflow-hidden rounded-4 w-100">
+                    <a href="listing-details.html" class="stretched-link"></a>
+                    <div class="card-body p-0">
+                        <div class="g-0 h-100 row">
+                            <div class="bg-white col-lg-5 col-md-5 col-xxl-5 position-relative">
+                                <div class="card-image-hover dark-overlay h-100 overflow-hidden position-relative">
+                                    <!-- start image -->
+                                    <img src="assets/images/place/17.jpg" alt="" class="h-100 w-100 object-fit-cover">
+                                    <!-- end /. image -->
+                                    <div class="align-items-center bg-blur border-0 card-badge d-flex d-inline-block fw-semibold gap-1 position-absolute start-0 text-uppercase text-white z-2"><i class="fa-solid fa-percent me-1"></i>CRAZY+20% OFF</div>
+                                    <div class="align-items-center bg-blur border-0 card-badge d-flex d-inline-block fw-semibold gap-1 position-absolute start-0 text-uppercase text-white z-2">$100 off $399: eblwc</div>
+                                </div>
+                            </div>
+                            <div class="col-lg-7 col-md-7 col-xxl-7 p-3 p-lg-4 p-md-3 p-sm-4">
+                                <div class="d-flex flex-column h-100">
+                                    <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
+                                        <a href="" class="align-items-center bg-light btn-icon d-flex justify-content-center rounded-circle text-primary" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Bookmark">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
+                                                <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"></path>
+                                            </svg>
                                         </a>
-                                    </figure>
-                                    <div class="category-content">
-                                        <h6 class="category-name">
-                                                @if (app()->getLocale() == 'gr')
-                                                    <a href="{{ route('childSubCategory.product', encrypt($eachChildSubcat->id)) }}">{{$eachChildSubcat->child_sub_cat_name_german}}</a>
-                                                @elseif (app()->getLocale() == 'it')
-                                                    <a href="{{ route('childSubCategory.product', encrypt($eachChildSubcat->id)) }}">{{ $eachChildSubcat->child_sub_cat_name_italian }}</a>
-
-                                                @elseif (app()->getLocale() == 'fr')
-                                                    <a href="{{ route('childSubCategory.product', encrypt($eachChildSubcat->id)) }}">{{ $eachChildSubcat->child_sub_cat_name_french }}</a>
-
-                                                @elseif (app()->getLocale() == 'sp')
-                                                    <a href="{{ route('childSubCategory.product', encrypt($eachChildSubcat->id)) }}">{{ $eachChildSubcat->child_sub_cat_name_spanish }}</a>
-
-                                                @else
-                                                    <a href="{{ route('childSubCategory.product', encrypt($eachChildSubcat->id)) }}">{{ $eachChildSubcat->child_sub_cat_name }}</a>
-                                                @endif
-                                        </h4>
                                     </div>
+                                    <div class="align-items-center d-flex flex-wrap gap-1 text-primary  card-start mb-2">
+                                        <!-- start ratings -->
+                                        <i class="fa-solid fa-star"></i>
+                                        <!-- end /. ratings -->
+                                        <!-- start rating counter text -->
+                                        <span class="fw-medium text-primary"><span class="fs-6 fw-semibold me-1">(4.5)</span>2,391 reviews</span>
+                                        <!-- end /. rating counter text -->
+                                    </div>
+                                    <!-- start card title -->
+                                    <h4 class="fs-19 fw-semibold mb-0">
+                                        <span>Vorta Vaji Restaurant</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-patch-check-fill text-success" viewBox="0 0 16 16">
+                                            <path d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01-.622-.636zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708z"></path>
+                                        </svg>
+                                    </h4>
+                                    <!-- end /. card title -->
+                                    <!-- start card description -->
+                                    <p class="mt-1 fs-14 text-muted">904, Sobha Ivory II, AL ASAYEL ST, Business Bay, Dubai, UAE.</p>
+                                    <!-- end /. card description -->
+                                    <!-- start contact content -->
+                                    <div class="d-flex flex-wrap gap-3 gap-lg-2 gap-xl-3 mt-auto z-1">
+                                        <a href="tel:+4733378901" class="d-flex gap-2 align-items-center fs-13 fw-semibold">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="#9b9b9b" class="bi bi-telephone" viewBox="0 0 16 16">
+                                                <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z" />
+                                            </svg>
+                                            <span>+1 754-399-1127</span>
+                                        </a>
+                                        <a href="#" class="d-flex gap-2 align-items-center fs-13 fw-semibold">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#9b9b9b" class="bi bi-compass" viewBox="0 0 16 16">
+                                                <path d="M8 16.016a7.5 7.5 0 0 0 1.962-14.74A1 1 0 0 0 9 0H7a1 1 0 0 0-.962 1.276A7.5 7.5 0 0 0 8 16.016zm6.5-7.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z" />
+                                                <path d="m6.94 7.44 4.95-2.83-2.83 4.95-4.949 2.83 2.828-4.95z" />
+                                            </svg>
+                                            <span>Directions</span>
+                                        </a>
+                                    </div>
+                                    <!-- end contact content -->
                                 </div>
-                            @endforeach
+                            </div>
                         </div>
-                        <div class="swiper-pagination swiper-pagination-clickable swiper-pagination-bullets" style="display: none;"><span class="swiper-pagination-bullet swiper-pagination-bullet-active" tabindex="0" role="button" aria-label="Go to slide 1"></span></div>
-                    <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span></div>
+                    </div>
+                </div>
+                <!-- end /. card list -->
+            </div>
+            <div class="col-lg-6 d-flex">
+                <!-- start card list -->
+                <div class="border-0 card card-hover flex-fill overflow-hidden rounded-4 w-100">
+                    <a href="listing-details.html" class="stretched-link"></a>
+                    <div class="card-body p-0">
+                        <div class="g-0 h-100 row">
+                            <div class="bg-white col-lg-5 col-md-5 col-xxl-5 position-relative">
+                                <div class="card-image-hover dark-overlay h-100 overflow-hidden position-relative">
+                                    <!-- start image -->
+                                    <img src="assets/images/place/18.jpg" alt="" class="h-100 w-100 object-fit-cover">
+                                    <!-- end /. image -->
+                                    <div class="align-items-center bg-blur border-0 card-badge d-flex d-inline-block fw-semibold gap-1 position-absolute start-0 text-uppercase text-white z-2"><i class="fa-solid fa-star me-1"></i>Featured</div>
+                                    <div class="align-items-centercol-lg-6 bg-blur border-0 card-badge d-flex d-inline-block fw-semibold gap-1 position-absolute start-0 text-uppercase text-white z-2">$100 off $399: eblwc</div>
+                                </div>
+                            </div>
+                            <div class="col-lg-7 col-md-7 col-xxl-7 p-3 p-lg-4 p-md-3 p-sm-4">
+                                <div class="d-flex flex-column h-100">
+                                    <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
+                                        <a href="" class="align-items-center bg-light btn-icon d-flex justify-content-center rounded-circle text-primary" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Bookmark">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
+                                                <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"></path>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                    <div class="align-items-center d-flex flex-wrap gap-1 text-primary  card-start mb-2">
+                                        <!-- start ratings -->
+                                        <i class="fa-solid fa-star"></i>
+                                        <!-- end /. ratings -->
+                                        <!-- start rating counter text -->
+                                        <span class="fw-medium text-primary"><span class="fs-6 fw-semibold me-1">(4.5)</span>2,391 reviews</span>
+                                        <!-- end /. rating counter text -->
+                                    </div>
+                                    <!-- start card title -->
+                                    <h4 class="fs-19 fw-semibold mb-0">
+                                        Chuijhal Hotel And Restaurant
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-patch-check-fill text-success" viewBox="0 0 16 16">
+                                            <path d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01-.622-.636zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708z"></path>
+                                        </svg>
+                                    </h4>
+                                    <!-- end /. card title -->
+                                    <!-- start card description -->
+                                    <p class="mt-1 fs-14 text-muted">1115 Broadway, 16 Madison Square West 12th Floor, New York, NY 100101115 Broadway, USA.</p>
+                                    <!-- end /. card description -->
+                                    <!-- start contact content -->
+                                    <div class="d-flex flex-wrap gap-3 gap-lg-2 gap-xl-3 mt-auto z-1">
+                                        <a href="tel:+4733378901" class="d-flex gap-2 align-items-center fs-13 fw-semibold">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="#9b9b9b" class="bi bi-telephone" viewBox="0 0 16 16">
+                                                <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z" />
+                                            </svg>
+                                            <span>+1 754-399-1127</span>
+                                        </a>
+                                        <a href="#" class="d-flex gap-2 align-items-center fs-13 fw-semibold">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#9b9b9b" class="bi bi-compass" viewBox="0 0 16 16">
+                                                <path d="M8 16.016a7.5 7.5 0 0 0 1.962-14.74A1 1 0 0 0 9 0H7a1 1 0 0 0-.962 1.276A7.5 7.5 0 0 0 8 16.016zm6.5-7.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z" />
+                                                <path d="m6.94 7.44 4.95-2.83-2.83 4.95-4.949 2.83 2.828-4.95z" />
+                                            </svg>
+                                            <span>Directions</span>
+                                        </a>
+                                    </div>
+                                    <!-- end contact content -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- end /. card list -->
+            </div>
+            <div class="col-lg-6 d-flex">
+                <!-- start card list -->
+                <div class="border-0 card card-hover flex-fill overflow-hidden rounded-4 w-100">
+                    <a href="listing-details.html" class="stretched-link"></a>
+                    <div class="card-body p-0">
+                        <div class="g-0 h-100 row">
+                            <div class="bg-white col-lg-5 col-md-5 col-xxl-5 position-relative">
+                                <div class="card-image-hover dark-overlay h-100 overflow-hidden position-relative">
+                                    <!-- start image -->
+                                    <img src="assets/images/place/19.jpg" alt="" class="h-100 w-100 object-fit-cover">
+                                    <!-- end /. image -->
+                                    <div class="align-items-center bg-blur border-0 card-badge d-flex d-inline-block fw-semibold gap-1 position-absolute start-0 text-uppercase text-white z-2"><i class="fa-solid fa-star me-1"></i>Featured</div>
+                                    <div class="align-items-center bg-blur border-0 card-badge d-flex d-inline-block fw-semibold gap-1 position-absolute start-0 text-uppercase text-white z-2">$100 off $399: eblwc</div>
+                                </div>
+                            </div>
+                            <div class="col-lg-7 col-md-7 col-xxl-7 p-3 p-lg-4 p-md-3 p-sm-4">
+                                <div class="d-flex flex-column h-100">
+                                    <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
+                                        <a href="" class="align-items-center bg-light btn-icon d-flex justify-content-center rounded-circle text-primary" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Bookmark">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
+                                                <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"></path>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                    <div class="align-items-center d-flex flex-wrap gap-1 text-primary  card-start mb-2">
+                                        <!-- start ratings -->
+                                        <i class="fa-solid fa-star"></i>
+                                        <!-- end /. ratings -->
+                                        <!-- start rating counter text -->
+                                        <span class="fw-medium text-primary"><span class="fs-6 fw-semibold me-1">(4.5)</span>2,391 reviews</span>
+                                        <!-- end /. rating counter text -->
+                                    </div>
+                                    <!-- start card title -->
+                                    <h4 class="fs-19 fw-semibold mb-0">
+                                        The Barber's Lounge
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-patch-check-fill text-success" viewBox="0 0 16 16">
+                                            <path d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01-.622-.636zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708z"></path>
+                                        </svg>
+                                    </h4>
+                                    <!-- end /. card title -->
+                                    <!-- start card description -->
+                                    <p class="mt-1 fs-14 text-muted">13/P Mymensingh Ln, Dhaka 1000,Bangladesh</p>
+                                    <!-- end /. card description -->
+                                    <!-- start contact content -->
+                                    <div class="d-flex flex-wrap gap-3 gap-lg-2 gap-xl-3 mt-auto z-1">
+                                        <a href="tel:+4733378901" class="d-flex gap-2 align-items-center fs-13 fw-semibold">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="#9b9b9b" class="bi bi-telephone" viewBox="0 0 16 16">
+                                                <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z" />
+                                            </svg>
+                                            <span>+1 754-399-1127</span>
+                                        </a>
+                                        <a href="#" class="d-flex gap-2 align-items-center fs-13 fw-semibold">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#9b9b9b" class="bi bi-compass" viewBox="0 0 16 16">
+                                                <path d="M8 16.016a7.5 7.5 0 0 0 1.962-14.74A1 1 0 0 0 9 0H7a1 1 0 0 0-.962 1.276A7.5 7.5 0 0 0 8 16.016zm6.5-7.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z" />
+                                                <path d="m6.94 7.44 4.95-2.83-2.83 4.95-4.949 2.83 2.828-4.95z" />
+                                            </svg>
+                                            <span>Directions</span>
+                                        </a>
+                                    </div>
+                                    <!-- end contact content -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- end /. card list -->
+            </div>
+            <div class="col-lg-6 d-flex">
+                <!-- start card list -->
+                <div class="border-0 card card-hover flex-fill overflow-hidden rounded-4 w-100">
+                    <a href="listing-details.html" class="stretched-link"></a>
+                    <div class="card-body p-0">
+                        <div class="g-0 h-100 row">
+                            <div class="bg-white col-lg-5 col-md-5 col-xxl-5 position-relative">
+                                <div class="card-image-hover dark-overlay h-100 overflow-hidden position-relative">
+                                    <!-- start image -->
+                                    <img src="assets/images/place/20.jpg" alt="" class="h-100 w-100 object-fit-cover">
+                                    <!-- end /. image -->
+                                    <div class="align-items-center bg-blur border-0 card-badge d-flex d-inline-block fw-semibold gap-1 position-absolute start-0 text-uppercase text-white z-2"><i class="fa-solid fa-star me-1"></i>Featured</div>
+                                    <div class="align-items-center bg-blur border-0 card-badge d-flex d-inline-block fw-semibold gap-1 position-absolute start-0 text-uppercase text-white z-2">$100 off $399: eblwc</div>
+                                </div>
+                            </div>
+                            <div class="col-lg-7 col-md-7 col-xxl-7 p-3 p-lg-4 p-md-3 p-sm-4">
+                                <div class="d-flex flex-column h-100">
+                                    <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
+                                        <a href="" class="align-items-center bg-light btn-icon d-flex justify-content-center rounded-circle text-primary" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Bookmark">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
+                                                <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"></path>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                    <div class="align-items-center d-flex flex-wrap gap-1 text-primary  card-start mb-2">
+                                        <!-- start ratings -->
+                                        <i class="fa-solid fa-star"></i>
+                                        <!-- end /. ratings -->
+                                        <!-- start rating counter text -->
+                                        <span class="fw-medium text-primary"><span class="fs-6 fw-semibold me-1">(4.5)</span>2,391 reviews</span>
+                                        <!-- end /. rating counter text -->
+                                    </div>
+                                    <!-- start card title -->
+                                    <h4 class="fs-19 fw-semibold mb-0">
+                                        Gaming Expo Spectacle
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-patch-check-fill text-success" viewBox="0 0 16 16">
+                                            <path d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01-.622-.636zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708z"></path>
+                                        </svg>
+                                    </h4>
+                                    <!-- end /. card title -->
+                                    <!-- start card description -->
+                                    <p class="mt-1 fs-14 text-muted">13/P Mymensingh Ln, Dhaka 1000,Bangladesh</p>
+                                    <!-- end /. card description -->
+                                    <!-- start contact content -->
+                                    <div class="d-flex flex-wrap gap-3 gap-lg-2 gap-xl-3 mt-auto z-1">
+                                        <a href="tel:+4733378901" class="d-flex gap-2 align-items-center fs-13 fw-semibold">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="#9b9b9b" class="bi bi-telephone" viewBox="0 0 16 16">
+                                                <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z" />
+                                            </svg>
+                                            <span>+1 754-399-1127</span>
+                                        </a>
+                                        <a href="#" class="d-flex gap-2 align-items-center fs-13 fw-semibold">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#9b9b9b" class="bi bi-compass" viewBox="0 0 16 16">
+                                                <path d="M8 16.016a7.5 7.5 0 0 0 1.962-14.74A1 1 0 0 0 9 0H7a1 1 0 0 0-.962 1.276A7.5 7.5 0 0 0 8 16.016zm6.5-7.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z" />
+                                                <path d="m6.94 7.44 4.95-2.83-2.83 4.95-4.949 2.83 2.828-4.95z" />
+                                            </svg>
+                                            <span>Directions</span>
+                                        </a>
+                                    </div>
+                                    <!-- end contact content -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- end /. card list -->
+            </div>
+            <div class="col-lg-6 d-flex">
+                <!-- start card list -->
+                <div class="border-0 card card-hover flex-fill overflow-hidden rounded-4 w-100">
+                    <a href="listing-details.html" class="stretched-link"></a>
+                    <div class="card-body p-0">
+                        <div class="g-0 h-100 row">
+                            <div class="bg-white col-lg-5 col-md-5 col-xxl-5 position-relative">
+                                <div class="card-image-hover dark-overlay h-100 overflow-hidden position-relative">
+                                    <!-- start image -->
+                                    <img src="assets/images/place/21.jpg" alt="" class="h-100 w-100 object-fit-cover">
+                                    <!-- end /. image -->
+                                    <div class="align-items-center bg-blur border-0 card-badge d-flex d-inline-block fw-semibold gap-1 position-absolute start-0 text-uppercase text-white z-2"><i class="fa-solid fa-star me-1"></i>Featured</div>
+                                    <div class="align-items-center bg-blur border-0 card-badge d-flex d-inline-block fw-semibold gap-1 position-absolute start-0 text-uppercase text-white z-2">$100 off $399: eblwc</div>
+                                </div>
+                            </div>
+                            <div class="col-lg-7 col-md-7 col-xxl-7 p-3 p-lg-4 p-md-3 p-sm-4">
+                                <div class="d-flex flex-column h-100">
+                                    <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
+                                        <a href="" class="align-items-center bg-light btn-icon d-flex justify-content-center rounded-circle text-primary" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Bookmark">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
+                                                <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"></path>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                    <div class="align-items-center d-flex flex-wrap gap-1 text-primary  card-start mb-2">
+                                        <!-- start ratings -->
+                                        <i class="fa-solid fa-star"></i>
+                                        <!-- end /. ratings -->
+                                        <!-- start rating counter text -->
+                                        <span class="fw-medium text-primary"><span class="fs-6 fw-semibold me-1">(4.5)</span>2,391 reviews</span>
+                                        <!-- end /. rating counter text -->
+                                    </div>
+                                    <!-- start card title -->
+                                    <h4 class="fs-19 fw-semibold mb-0">
+                                        Burnowl Tours & Travels
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-patch-check-fill text-success" viewBox="0 0 16 16">
+                                            <path d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01-.622-.636zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708z"></path>
+                                        </svg>
+                                    </h4>
+                                    <!-- end /. card title -->
+                                    <!-- start card description -->
+                                    <p class="mt-1 fs-14 text-muted">13/P Mymensingh Ln, Dhaka 1000,Bangladesh</p>
+                                    <!-- end /. card description -->
+                                    <!-- start contact content -->
+                                    <div class="d-flex flex-wrap gap-3 gap-lg-2 gap-xl-3 mt-auto z-1">
+                                        <a href="tel:+4733378901" class="d-flex gap-2 align-items-center fs-13 fw-semibold">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="#9b9b9b" class="bi bi-telephone" viewBox="0 0 16 16">
+                                                <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z" />
+                                            </svg>
+                                            <span>+1 754-399-1127</span>
+                                        </a>
+                                        <a href="#" class="d-flex gap-2 align-items-center fs-13 fw-semibold">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#9b9b9b" class="bi bi-compass" viewBox="0 0 16 16">
+                                                <path d="M8 16.016a7.5 7.5 0 0 0 1.962-14.74A1 1 0 0 0 9 0H7a1 1 0 0 0-.962 1.276A7.5 7.5 0 0 0 8 16.016zm6.5-7.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z" />
+                                                <path d="m6.94 7.44 4.95-2.83-2.83 4.95-4.949 2.83 2.828-4.95z" />
+                                            </svg>
+                                            <span>Directions</span>
+                                        </a>
+                                    </div>
+                                    <!-- end contact content -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- end /. card list -->
+            </div>
+            <div class="col-lg-6 d-flex">
+                <!-- start card list -->
+                <div class="border-0 card card-hover flex-fill overflow-hidden rounded-4 w-100">
+                    <a href="listing-details.html" class="stretched-link"></a>
+                    <div class="card-body p-0">
+                        <div class="g-0 h-100 row">
+                            <div class="bg-white col-lg-5 col-md-5 col-xxl-5 position-relative">
+                                <div class="card-image-hover dark-overlay h-100 overflow-hidden position-relative">
+                                    <!-- start image -->
+                                    <img src="assets/images/place/22.jpg" alt="" class="h-100 w-100 object-fit-cover">
+                                    <!-- end /. image -->
+                                    <div class="align-items-center bg-blur border-0 card-badge d-flex d-inline-block fw-semibold gap-1 position-absolute start-0 text-uppercase text-white z-2"><i class="fa-solid fa-star me-1"></i>Featured</div>
+                                    <div class="align-items-center bg-blur border-0 card-badge d-flex d-inline-block fw-semibold gap-1 position-absolute start-0 text-uppercase text-white z-2">$100 off $399: eblwc</div>
+                                </div>
+                            </div>
+                            <div class="col-lg-7 col-md-7 col-xxl-7 p-3 p-lg-4 p-md-3 p-sm-4">
+                                <div class="d-flex flex-column h-100">
+                                    <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
+                                        <a href="" class="align-items-center bg-light btn-icon d-flex justify-content-center rounded-circle text-primary" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Bookmark">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
+                                                <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"></path>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                    <div class="align-items-center d-flex flex-wrap gap-1 text-primary  card-start mb-2">
+                                        <!-- start ratings -->
+                                        <i class="fa-solid fa-star"></i>
+                                        <!-- end /. ratings -->
+                                        <!-- start rating counter text -->
+                                        <span class="fw-medium text-primary"><span class="fs-6 fw-semibold me-1">(4.5)</span>2,391 reviews</span>
+                                        <!-- end /. rating counter text -->
+                                    </div>
+                                    <!-- start card title -->
+                                    <h4 class="fs-19 fw-semibold mb-0">
+                                        Exclusive Education Aid
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-patch-check-fill text-success" viewBox="0 0 16 16">
+                                            <path d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01-.622-.636zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708z"></path>
+                                        </svg>
+                                    </h4>
+                                    <!-- end /. card title -->
+                                    <!-- start card description -->
+                                    <p class="mt-1 fs-14 text-muted">13/P Mymensingh Ln, Dhaka 1000,Bangladesh</p>
+                                    <!-- end /. card description -->
+                                    <!-- start contact content -->
+                                    <div class="d-flex flex-wrap gap-3 gap-lg-2 gap-xl-3 mt-auto z-1">
+                                        <a href="tel:+4733378901" class="d-flex gap-2 align-items-center fs-13 fw-semibold">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="#9b9b9b" class="bi bi-telephone" viewBox="0 0 16 16">
+                                                <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z" />
+                                            </svg>
+                                            <span>+1 754-399-1127</span>
+                                        </a>
+                                        <a href="#" class="d-flex gap-2 align-items-center fs-13 fw-semibold">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#9b9b9b" class="bi bi-compass" viewBox="0 0 16 16">
+                                                <path d="M8 16.016a7.5 7.5 0 0 0 1.962-14.74A1 1 0 0 0 9 0H7a1 1 0 0 0-.962 1.276A7.5 7.5 0 0 0 8 16.016zm6.5-7.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z" />
+                                                <path d="m6.94 7.44 4.95-2.83-2.83 4.95-4.949 2.83 2.828-4.95z" />
+                                            </svg>
+                                            <span>Directions</span>
+                                        </a>
+                                    </div>
+                                    <!-- end contact content -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- end /. card list -->
+            </div>
+        </div>
+        <!-- start banner -->
+        <div class="banner banne-restaurant dark-overlay mt-5 overflow-hidden position-relative rounded-4">
+            <img src="assets/images/banner-bg-03.jpg" class="bg-image js-image-parallax" alt="">
+            <div class="align-items-center g-4 h-100 justify-content-between p-3 p-sm-5 position-relative row text-white wrapper z-1">
+                <div class="col-md-7 col-lg-6 text-center text-md-start">
+                    <div class="fs-14 l-spacing-1">SPECIAL OFFER</div>
+                    <h2 class="display-5 fw-semibold lh-1">Fast Food Dishes<br class="d-none d-lg-block"> at Just $19</h2>
+                    <p>Hamburger, Chips, Sausages, Beer, Chicken Fries</p>
+                    <a href="grid-listing-filterscol.html" class="btn btn-primary mt-3">Reserve now !</a>
+                </div>
+                <div class="col-md-5 col-lg-4">
+                    <img src="assets/images/png-img/happy-hour-02.png" alt="" class="img-fluid">
                 </div>
             </div>
-
-            <!-- End of Swiper Container -->
-
-            <!-- End of Tab Content -->
-            <section class="white-section appear-animate">
-                <div class="container mb-2">
-                    <div class="title-link-wrapper mb-2">
-                        <h2 class="title">@lang('public.featured_products')</h2>
-                        <a href="{{ route('front.shop') }}">@lang('public.more_products')<i class="w-icon-long-arrow-right"></i></a>
-                    </div>
-
-                    <div class="tab-content product-wrapper appear-animate">
-                        <div class="tab-pane active pt-4" id="tab1-1">
-                            <div class="row cols-xl-5 cols-md-4 cols-sm-3 cols-2">
-                            @foreach($featured_products as $product)
-                                <div class="compare-col compare-product">
-                                    <div class="product text-center">
-                                        <figure class="product-media">
-                                            <a href="{{ route('product.details', encrypt($product->id)) }}">
-                                                <img class="product-image" src="{{ asset('images/products/' . $product->product_thumbnail_image) }}" alt="Product"
-                                                    width="300" height="338" style="height: 300px;" />
-                                            </a>
-                                            <div class="product-action-horizontal">
-                                                <input type="hidden" value="{{ $product->id }}" name="pro_id">
-                                                <input type="hidden" value="{{ $product->brand_id }}" name="brand_id">
-                                                <input type="hidden" value="{{ $product->category_id }}" name="category_id">
-                                                <input type="hidden" value="{{ $product->product_name }}" name="pro_name">
-                                                <input type="hidden" value="{{ $product->product_code }}" name="pro_code">
-                                                <input type="hidden" id="price" value="{{ number_format($product->product_regular_price,2) }}" name="pro_price">
-                                                @php
-                                                    $countWishlist = $product->wishlists->count();
-                                                @endphp
-                                                @if(auth()->check())
-                                                    <button type="button" class="updateWishlist btn-product-icon btn-sm" data-pro_id="{{ $product->id }}">
-                                                        <i class=" @if($countWishlist > 0) w-icon-heart-full @else w-icon-heart @endif"></i>
-                                                    </button>
-                                                @else
-                                                    <button type="button" class="userLogin btn-product-icon btn-sm">
-                                                        <i class="w-icon-heart"></i>
-                                                    </button>
-                                                @endif
-                                                @php
-                                                    $countComparelist = $product->comparisons->count();
-                                                @endphp
-                                                <button type="button" class="btn-product-icon btn-md btn-icon-left updateCompare" data-product_id="{{ $product->id }}">
-                                                    <i class="@if($countComparelist > 0) w-icon-check-solid @else w-icon-compare @endif"></i>
-                                                </button>
-                                            </div>
-                                            <div class="product-label-group">
-                                                @if($product->product_discount_percent > 0)
-                                                    <label class="product-label label-discount">{{ $product->product_discount_percent }}% @lang('public.discount_off')</label>
-                                                @elseif($product->product_discount_amount > 0)
-                                                    <label class="product-label label-discount" style="background-color: blueviolet">{{ $product->product_discount_amount }} Taka Off</label>
-                                                @endif
-                                                @if($product->attributes->count() > 0)
-                                                    <!-- Additional label logic if needed -->
-                                                @elseif($product->product_quantity < 1)
-                                                    <label class="product-label label-discount" style="color: white; background-color: red">Stock Out</label>
-                                                @endif
-                                            </div>
-                                        </figure>
-                                        <div class="product-details">
-                                            @if (app()->getLocale() == 'gr')
-                                                <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name_german }}</a></h4>
-                                            @elseif (app()->getLocale() == 'it')
-                                                <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name_italian }}</a></h4>
-                                            @elseif (app()->getLocale() == 'fr')
-                                                <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name_french }}</a></h4>
-                                            @elseif (app()->getLocale() == 'sp')
-                                                <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name_spanish }}</a></h4>
-                                            @else
-                                                <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name }}</a></h4>
-                                            @endif
-                                            <div class="ratings-container">
-                                                @if($product->ratings->where('rating_approval', 'Approved')->count() > 0)
-                                                    @php
-                                                        $relatedRatingSum = $product->ratings->where('rating_approval', 'Approved')->sum('rating');
-                                                        $relatedRatingCount = $product->ratings->where('rating_approval', 'Approved')->count();
-                                                        $relatedAvarageRating = round($relatedRatingSum / $relatedRatingCount, 2);
-                                                        $relatedAvarageStarRating = round($relatedRatingSum / $relatedRatingCount);
-                                                    @endphp
-                                                    <div class="ratings-container">
-                                                        @for($star = 1; $star <= $relatedAvarageStarRating; $star++)
-                                                            <i class="fas fa-star" style="color: darkorange"></i>
-                                                        @endfor
-                                                        @for($j = $relatedAvarageStarRating + 1; $j <= 5; $j++)
-                                                            <i class="fas fa-star" style="color: lightgrey"></i>
-                                                        @endfor
-                                                        <a href="{{ route('product.details', encrypt($product->id)) }}" >({{ $relatedRatingCount }} reviews)</a>
-                                                    </div>
-                                                @else
-                                                    <span>@lang('public.no_review')</span>
-                                                @endif
-                                            </div>
-                                            <div class="product-price">
-                                                @if($product->product_discount_price == null)
-                                                    <ins class="new-price">€ {{ number_format($product->product_regular_price,2) }}</ins>
-                                                @else
-                                                    <ins class="new-price">€ {{ number_format($product->product_discount_price,2) }}</ins>
-                                                    {{-- <del class="old-price">€ {{ number_format($product->product_regular_price,2) }}</del> --}}
-                                                @endif
-                                            </div>
-                                        </div>
-                                        <div class="product-cat">
-                                            <a href="shop-banner-sidebar.html">Mindestbestellmenge 20 kg</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endforeach
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End of Tab Content -->
-                </div>
-                <!-- End of Container -->
-            </section>
-            <!-- End of Grey Section -->
-
-            <section class="white-section appear-animate">
-                <div class="container mb-2">
-                    <div class="title-link-wrapper mb-2">
-                        <h2 class="title">@lang('public.best_selling')</h2>
-                        <a href="{{ route('front.shop') }}">@lang('public.more_products')<i class="w-icon-long-arrow-right"></i></a>
-                    </div>
-
-                    <div class="tab-content product-wrapper appear-animate">
-                        <div class="tab-pane active pt-4" id="tab1-1">
-                            <div class="row cols-xl-5 cols-md-4 cols-sm-3 cols-2">
-                                @foreach($best_selling_products as $product)
-                                    <div class="compare-col compare-product">
-                                        <div class="product text-center">
-                                            <figure class="product-media">
-                                                <a href="{{route('product.details',encrypt($product->id))}}">
-                                                    <img class="product-image" src="{{asset('images/products/'.$product->product_thumbnail_image)}}" alt="Product"
-                                                         width="300" height="338" style="height: 300px;"/>
-                                                </a>
-                                                <div class="product-action-horizontal">
-                                                    <input type="hidden" value="{{$product->id}}" name="pro_id">
-                                                    <input type="hidden" value="{{$product->brand_id}}" name="brand_id">
-                                                    <input type="hidden" value="{{$product->category_id}}" name="category_id">
-                                                    <input type="hidden" value="{{$product->product_name}}" name="pro_name">
-                                                    <input type="hidden" value="{{$product->product_code}}" name="pro_code">
-                                                    <input type="hidden" id="price" value="{{$product->product_regular_price}}" name="pro_price">
-                                                    <?php $attributes = \App\Model\Attributes::where('product_id',$product->id)->count(); ?>
-                                                    @php($countWishlist = 0 )
-                                                    @if(\Illuminate\Support\Facades\Auth::check())
-                                                        @php($countWishlist = \App\Model\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $product->id ])->count())
-                                                        <button type="button" class="updateWishlist btn-product-icon btn-sm" data-pro_id="{{$product->id}}"> <i class=" @if($countWishlist > 0) w-icon-heart-full @else w-icon-heart @endif ">
-                                                            </i>
-                                                        </button>
-                                                    @else
-                                                        <button type="button" class="userLogin btn-product-icon btn-sm"> <i class="w-icon-heart"></i></button>
-                                                    @endif
-
-                                                    @php($countComparelist = 0 )
-                                                    @php($countComparelist = \App\Model\Compare::where(['product_id' => $product->id, 'session_id' => \Illuminate\Support\Facades\Session::get('session_id') ])->count())
-                                                    <button type="button" class="btn-product-icon btn-md btn-icon-left updateCompare" data-product_id="{{$product->id}}"><i class="@if($countComparelist > 0)  w-icon-check-solid @else w-icon-compare @endif"></i></button>
-                                                </div>
-                                                <div class="product-label-group">
-                                                    @if($product->product_discount_percent > 0)
-                                                        <label class="product-label label-discount">{{$product->product_discount_percent}}% @lang('public.discount_off')</label>
-                                                    @elseif($product->product_discount_amount > 0)
-                                                        <label class="product-label label-discount"style="background-color: blueviolet">{{$product->product_discount_amount}} Taka Off</label>
-                                                    @endif
-                                                    <?php $attr_products = \App\Model\Attributes::where('product_id',$product->id)->count(); ?>
-
-                                                    @if($attr_products > 0)
-
-                                                    @elseif($product->product_quantity < 1)
-
-                                                        <label class="product-label label-discount" style="color: white; background-color: red">Stock Out</label>
-                                                    @endif
-                                                </div>
-                                            </figure>
-                                            <div class="product-details">
-                                                @if (app()->getLocale() == 'gr')
-                                                <h4 class="product-name"><a href="{{route('product.details',encrypt($product->id))}}">{{$product->product_name_german}}</a></h4>
-                                                @elseif (app()->getLocale() == 'it')
-                                                <h4 class="product-name"><a href="{{route('product.details',encrypt($product->id))}}">{{$product->product_name_italian}}</a></h4>
-
-                                                @elseif (app()->getLocale() == 'fr')
-                                                <h4 class="product-name"><a href="{{route('product.details',encrypt($product->id))}}">{{$product->product_name_french}}</a></h4>
-
-                                                @elseif (app()->getLocale() == 'sp')
-                                                <h4 class="product-name"><a href="{{route('product.details',encrypt($product->id))}}">{{$product->product_name_spanish}}</a></h4>
-
-                                                @else
-                                                <h4 class="product-name"><a href="{{route('product.details',encrypt($product->id))}}">{{$product->product_name}}</a></h4>
-                                                @endif                                             <div class="ratings-container">
-                                                    @if(App\Model\Rating::where('rating_approval','=', 'Approved')
-                                                                    ->where('product_id',$product->id)->sum('rating'))
-                                                        <?php
-                                                        $relatedRatingSum = App\Model\Rating::where('rating_approval','=', 'Approved')
-                                                            ->where('product_id',$product->id)->sum('rating');
-                                                        $relatedRatingCount = App\Model\Rating::where('rating_approval','=', 'Approved')
-                                                            ->where('product_id',$product->id)->count();
-
-                                                        if ($relatedRatingCount>0){
-                                                            $relatedAvarageRating = round($relatedRatingSum/$relatedRatingCount,2);
-                                                            $relatedAvarageStarRating = round($relatedRatingSum/$relatedRatingCount);
-                                                        }else{
-                                                            $relatedAvarageStarRating = 0;
-                                                            $relatedAvarageRating = 0;
-                                                        }
-                                                        ?>
-
-                                                        <div class="ratings-container">
-
-                                                            @for($star = 1; $star <= $relatedAvarageStarRating; $star++)
-
-                                                                <i class="fas fa-star" style="color: darkorange"></i>
-                                                            @endfor
-
-                                                            @for ($j = $relatedAvarageStarRating+1; $j <= 5; $j++)
-
-                                                                <i class="fas fa-star" style="color: lightgrey"></i>
-                                                            @endfor
-
-                                                            <a href="{{route('product.details',encrypt($product->id))}}" >({{$relatedRatingCount}} reviews)</a>
-                                                        </div>
-                                                    @else
-                                                        <span href="{{route('product.details',encrypt($product->id))}}" >@lang('public.no_review')</span>
-                                                    @endif
-                                                </div>
-                                                @if(\Illuminate\Support\Facades\Auth::check())
-                                                <div class="product-price">
-                                                    @if($product->product_discount_price == null)
-                                                        <ins class="new-price">€ {{ number_format($product->product_regular_price,2) }}</ins>
-                                                    @else
-                                                        <ins class="new-price">€ {{ number_format($product->product_discount_price,2) }}</ins>
-                                                        {{-- <del class="old-price">€ {{ number_format($product->product_regular_price,2) }}</del> --}}
-                                                    @endif
-                                                </div>
-                                                @endif
-                                            </div>
-                                            <div class="product-cat">
-                                                <a href="shop-banner-sidebar.html">Mindestbestellmenge 20 kg</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                @endforeach
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End of Tab Content -->
-                </div>
-                <!-- End of Container -->
-            </section>
-            <!-- End of Grey Section -->
-
-            <section class="white-section appear-animate">
-                <div class="container mb-2">
-                    <div class="title-link-wrapper mb-2">
-                        <h2 class="title">@lang('public.popular_products')</h2>
-                        <a href="{{route('front.shop')}}">@lang('public.more_products')<i class="w-icon-long-arrow-right"></i></a>
-                    </div>
-                    <div class="tab-content product-wrapper appear-animate">
-                        <div class="tab-pane active pt-4" id="tab1-1">
-                            <div class="row cols-xl-5 cols-md-4 cols-sm-3 cols-2">
-                                @foreach($popular_products as $product)
-                                <div class="compare-col compare-product">
-                                    <div class="product text-center">
-                                        <figure class="product-media">
-                                            <a href="{{ route('product.details', encrypt($product->id)) }}">
-                                                <img class="product-image" src="{{ asset('images/products/' . $product->product_thumbnail_image) }}" alt="Product" width="300" height="338" style="height: 300px;" />
-                                            </a>
-                                            <div class="product-action-horizontal">
-                                                <input type="hidden" value="{{ $product->id }}" name="pro_id">
-                                                <input type="hidden" value="{{ $product->brand_id }}" name="brand_id">
-                                                <input type="hidden" value="{{ $product->category_id }}" name="category_id">
-                                                <input type="hidden" value="{{ $product->product_name }}" name="pro_name">
-                                                <input type="hidden" value="{{ $product->product_code }}" name="pro_code">
-                                                <input type="hidden" id="price" value="{{ number_format($product->product_regular_price,2) }}" name="pro_price">
-                                                <?php $attributes = \App\Model\Attributes::where('product_id', $product->id)->count(); ?>
-
-                                                @php($countWishlist = 0)
-                                                @if(\Illuminate\Support\Facades\Auth::check())
-                                                    @php($countWishlist = \App\Model\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $product->id])->count())
-                                                    <button type="button" class="updateWishlist btn-product-icon btn-sm" data-pro_id="{{ $product->id }}">
-                                                        <i class=" @if($countWishlist > 0) w-icon-heart-full @else w-icon-heart @endif "></i>
-                                                    </button>
-                                                @else
-                                                    <button type="button" class="userLogin btn-product-icon btn-sm"><i class="w-icon-heart"></i></button>
-                                                @endif
-
-                                                @php($countComparelist = 0)
-                                                @php($countComparelist = \App\Model\Compare::where(['product_id' => $product->id, 'session_id' => \Illuminate\Support\Facades\Session::get('session_id')])->count())
-                                                <button type="button" class="btn-product-icon btn-md btn-icon-left updateCompare" data-product_id="{{ $product->id }}">
-                                                    <i class="@if($countComparelist > 0) w-icon-check-solid @else w-icon-compare @endif"></i>
-                                                </button>
-                                            </div>
-                                            <div class="product-label-group">
-                                                @if($product->product_discount_percent > 0)
-                                                    <label class="product-label label-discount">{{ $product->product_discount_percent }}% @lang('public.discount_off')</label>
-                                                @elseif($product->product_discount_amount > 0)
-                                                    <label class="product-label label-discount" style="background-color: blueviolet">{{ $product->product_discount_amount }} Taka Off</label>
-                                                @endif
-                                                <?php $attr_products = \App\Model\Attributes::where('product_id', $product->id)->count(); ?>
-                                                @if($attr_products > 0)
-                                                @elseif($product->product_quantity < 1)
-                                                    <label class="product-label label-discount" style="color: white; background-color: red">Stock Out</label>
-                                                @endif
-                                            </div>
-                                        </figure>
-                                        <div class="product-details">
-                                            @if (app()->getLocale() == 'gr')
-                                                <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name_german }}</a></h4>
-                                            @elseif (app()->getLocale() == 'it')
-                                                <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name_italian }}</a></h4>
-                                            @elseif (app()->getLocale() == 'fr')
-                                                <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name_french }}</a></h4>
-                                            @elseif (app()->getLocale() == 'sp')
-                                                <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name_spanish }}</a></h4>
-                                            @else
-                                                <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name }}</a></h4>
-                                            @endif
-                                            <div class="ratings-container">
-                                                @if(App\Model\Rating::where('rating_approval', 'Approved')->where('product_id', $product->id)->sum('rating'))
-                                                    <?php
-                                                    $relatedRatingSum = App\Model\Rating::where('rating_approval', 'Approved')->where('product_id', $product->id)->sum('rating');
-                                                    $relatedRatingCount = App\Model\Rating::where('rating_approval', 'Approved')->where('product_id', $product->id)->count();
-                                                    if ($relatedRatingCount > 0) {
-                                                        $relatedAvarageRating = round($relatedRatingSum / $relatedRatingCount, 2);
-                                                        $relatedAvarageStarRating = round($relatedRatingSum / $relatedRatingCount);
-                                                    } else {
-                                                        $relatedAvarageStarRating = 0;
-                                                        $relatedAvarageRating = 0;
-                                                    }
-                                                    ?>
-                                                    <div class="ratings-container">
-                                                        @for($star = 1; $star <= $relatedAvarageStarRating; $star++)
-                                                            <i class="fas fa-star" style="color: darkorange"></i>
-                                                        @endfor
-                                                        @for ($j = $relatedAvarageStarRating + 1; $j <= 5; $j++)
-                                                            <i class="fas fa-star" style="color: lightgrey"></i>
-                                                        @endfor
-                                                        <a href="{{ route('product.details', encrypt($product->id)) }}" >({{ $relatedRatingCount }} reviews)</a>
-                                                    </div>
-                                                @else
-                                                    <span href="{{ route('product.details', encrypt($product->id)) }}" >@lang('public.no_review')</span>
-                                                @endif
-                                            </div>
-                                            @if(\Illuminate\Support\Facades\Auth::check())
-                                                <div class="product-price">
-                                                    @if($product->product_discount_price == null)
-                                                        <ins class="new-price">€ {{ number_format($product->product_regular_price,2) }}</ins>
-                                                    @else
-                                                        <ins class="new-price">€ {{ number_format($product->product_discount_price,2) }}</ins>
-                                                        {{-- <del class="old-price">€ {{ number_format($product->product_regular_price,2) }}</del> --}}
-                                                    @endif
-                                                </div>
-                                            @endif
-                                        </div>
-                                        <div class="product-cat">
-                                            <a href="shop-banner-sidebar.html">Mindestbestellmenge 20 kg</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endforeach
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End of Tab Content -->
-                </div>
-                <!-- End of Container -->
-            </section>
-            <!-- End of Grey Section -->
-
+            <!-- /wrapper -->
         </div>
-
-        <div class="container">
-            <h2 class="title justify-content-center ls-normal mb-4 mt-10 pt-1 appear-animate">@lang('public.popular_departments')
-            </h2>
-            <div class="tab tab-nav-boxed tab-nav-outline appear-animate">
-                <ul class="nav nav-tabs justify-content-center" role="tablist">
-                    <?php
-                    $cat_loop_count = 1;
-                    ?>
-                    @foreach($home_categories as $eachCat)
-                        <?php
-                        $li_class = "";
-                        if($cat_loop_count == 1){
-                            $li_class = "active";
-                            $cat_loop_count++;
-                        }
-                        ?>
-                        <li class="nav-item mr-2 mb-2">
-                             @if (app()->getLocale() == 'gr')
-                            <a class="nav-link {{$li_class}} br-sm font-size-md ls-normal" href="#cat{{$eachCat->id}}">{{$eachCat->category_name_german}}</a>
-                             @elseif (app()->getLocale() == 'it')
-                             <a class="nav-link {{$li_class}} br-sm font-size-md ls-normal" href="#cat{{$eachCat->id}}">{{$eachCat->category_name_italian}}</a>
-                              @elseif (app()->getLocale() == 'fr')
-                              <a class="nav-link {{$li_class}} br-sm font-size-md ls-normal" href="#cat{{$eachCat->id}}">{{$eachCat->category_name_french}}</a>
-                               @elseif (app()->getLocale() == 'sp')
-                               <a class="nav-link {{$li_class}} br-sm font-size-md ls-normal" href="#cat{{$eachCat->id}}">{{$eachCat->category_name_spanish}}</a>
-                               @else
-                                <a class="nav-link {{$li_class}} br-sm font-size-md ls-normal" href="#cat{{$eachCat->id}}">{{$eachCat->category_name}}</a>
-                               @endif
-                        </li>
-                    @endforeach
-                </ul>
+        <!-- end /. banner -->
+    </div>
+</div>
+<!-- end /. popular restaurants -->
+<!-- start news section -->
+<div class="py-5 bg-light overflow-hidden position-relative">
+    <div class="decoration blur-2 z-1"></div>
+    <div class="decoration blur-3 z-1"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-4 sidebar">
+                <!-- start section header -->
+                <div class="section-header mb-5" data-aos="fade-down">
+                    <!-- start subtitle -->
+                    <div class="d-inline-block font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-primary">Our Latest Articles</div>
+                    <!-- end /. subtitle -->
+                    <!-- start title -->
+                    <h2 class="display-6 fw-semibold mb-3 section-header__title text-capitalize">Discover Our Latest News And Articles</h2>
+                    <!-- end /. title -->
+                    <!-- start description -->
+                    <div class="sub-title fs-16">Read our informative blog articles to stay updated with the latest trends, technological applications, products, and news. Our articles will provide you with tips and insights that can be very helpful while traveling.</div>
+                    <!-- end /. description -->
+                    <div>
+                        <a href="blog.html" class="btn btn-primary mt-4">View All Posts</a>
+                    </div>
+                    <svg class="text-primary mt-4 d-none d-xl-block" width="200" height="211" viewBox="0 0 200 211" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M198.804 194.488C189.279 189.596 179.529 185.52 169.407 182.07L169.384 182.049C169.227 181.994 169.07 181.939 168.912 181.884C166.669 181.139 165.906 184.546 167.669 185.615C174.053 189.473 182.761 191.837 189.146 195.695C156.603 195.912 119.781 196.591 91.266 179.049C62.5221 161.368 48.1094 130.695 56.934 98.891C84.5539 98.7247 112.556 84.0176 129.508 62.667C136.396 53.9724 146.193 35.1448 129.773 30.2717C114.292 25.6624 93.7109 41.8875 83.1971 51.3147C70.1109 63.039 59.63 78.433 54.2039 95.0087C52.1221 94.9842 50.0776 94.8683 48.0703 94.6608C30.1803 92.8027 11.2197 83.6338 5.44902 65.1074C-1.88449 41.5699 14.4994 19.0183 27.9202 1.56641C28.6411 0.625793 27.2862 -0.561638 26.5419 0.358501C13.4588 16.4098 -0.221091 34.5242 0.896608 56.5659C1.8218 74.6941 14.221 87.9401 30.4121 94.2058C37.7076 97.0203 45.3454 98.5003 53.0334 98.8449C47.8679 117.532 49.2961 137.487 60.7729 155.283C87.7615 197.081 139.616 201.147 184.786 201.155L174.332 206.827C172.119 208.033 174.345 211.287 176.537 210.105C182.06 207.125 187.582 204.122 193.084 201.144C193.346 201.147 195.161 199.887 195.423 199.868C197.08 198.548 193.084 201.144 195.528 199.81C196.688 199.192 197.846 198.552 199.006 197.935C200.397 197.167 200.007 195.087 198.804 194.488ZM60.8213 88.0427C67.6894 72.648 78.8538 59.1566 92.1207 49.0388C98.8475 43.9065 106.334 39.2953 114.188 36.1439C117.295 34.8947 120.798 33.6609 124.168 33.635C134.365 33.5511 136.354 42.9911 132.638 51.031C120.47 77.4222 86.8639 93.9837 58.0983 94.9666C58.8971 92.6666 59.783 90.3603 60.8213 88.0427Z" fill="currentColor"></path>
+                    </svg>
+                </div>
+                <!-- end /. section header -->
             </div>
-            <!-- End of Tab -->
-            <div class="tab-content product-wrapper appear-animate">
-                <?php
-                $loop_count = 1;
-                ?>
-                @foreach($home_categories as $eachCat)
-                    <?php
-                    $cat_class = "";
-                    if($loop_count == 1){
-                        $cat_class = "active";
-                        $loop_count++;
-                    }
-                    ?>
-                    <div class="tab-pane {{$cat_class}} pt-4" id="cat{{$eachCat->id}}">
-                        @if(isset($home_categories_products[$eachCat->id][0]))
-                            <div class="row cols-xl-5 cols-md-4 cols-sm-3 cols-2 ">
-                                @foreach($home_categories_products[$eachCat->id] as $product)
-                                    <div class="compare-col compare-product">
-                                        <div class="product text-center">
-                                            <figure class="product-media">
-                                                <a href="{{route('product.details',encrypt($product->id))}}">
-                                                    <img class="product-image" src="{{asset('images/products/'.$product->product_thumbnail_image)}}" alt="Product"
-                                                         width="300" height="338" style="height: 300px;" />
-                                                </a>
-                                                <div class="product-action-horizontal">
-                                                    <input type="hidden" value="{{ $product->id }}" name="pro_id">
-                                                    <input type="hidden" value="{{ $product->brand_id }}" name="brand_id">
-                                                    <input type="hidden" value="{{ $product->category_id }}" name="category_id">
-                                                    <input type="hidden" value="{{ $product->product_name }}" name="pro_name">
-                                                    <input type="hidden" value="{{ $product->product_code }}" name="pro_code">
-                                                    <input type="hidden" id="price" value="{{ number_format($product->product_regular_price,2) }}" name="pro_price">
-                                                    <?php $attributes = \App\Model\Attributes::where('product_id', $product->id)->count(); ?>
-
-                                                    @php($countWishlist = 0)
-                                                    @if(\Illuminate\Support\Facades\Auth::check())
-                                                        @php($countWishlist = \App\Model\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $product->id])->count())
-                                                        <button type="button" class="updateWishlist btn-product-icon btn-sm" data-pro_id="{{ $product->id }}">
-                                                            <i class=" @if($countWishlist > 0) w-icon-heart-full @else w-icon-heart @endif "></i>
-                                                        </button>
-                                                    @else
-                                                        <button type="button" class="userLogin btn-product-icon btn-sm"><i class="w-icon-heart"></i></button>
-                                                    @endif
-
-                                                    @php($countComparelist = 0)
-                                                    @php($countComparelist = \App\Model\Compare::where(['product_id' => $product->id, 'session_id' => \Illuminate\Support\Facades\Session::get('session_id')])->count())
-                                                    <button type="button" class="btn-product-icon btn-md btn-icon-left updateCompare" data-product_id="{{ $product->id }}">
-                                                        <i class="@if($countComparelist > 0) w-icon-check-solid @else w-icon-compare @endif"></i>
-                                                    </button>
-                                                </div>
-                                                <div class="product-label-group">
-                                                    @if($product->product_discount_percent > 0)
-                                                        <label class="product-label label-discount">{{ $product->product_discount_percent }}% @lang('public.discount_off')</label>
-                                                    @elseif($product->product_discount_amount > 0)
-                                                        <label class="product-label label-discount" style="background-color: blueviolet">{{ $product->product_discount_amount }} Taka Off</label>
-                                                    @endif
-                                                    <?php $attr_products = \App\Model\Attributes::where('product_id', $product->id)->count(); ?>
-                                                    @if($attr_products > 0)
-                                                    @elseif($product->product_quantity < 1)
-                                                        <label class="product-label label-discount" style="color: white; background-color: red">Stock Out</label>
-                                                    @endif
-                                                </div>
-                                            </figure>
-                                            <div class="product-details">
-                                                @if (app()->getLocale() == 'gr')
-                                                    <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name_german }}</a></h4>
-                                                @elseif (app()->getLocale() == 'it')
-                                                    <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name_italian }}</a></h4>
-                                                @elseif (app()->getLocale() == 'fr')
-                                                    <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name_french }}</a></h4>
-                                                @elseif (app()->getLocale() == 'sp')
-                                                    <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name_spanish }}</a></h4>
-                                                @else
-                                                    <h4 class="product-name"><a href="{{ route('product.details', encrypt($product->id)) }}">{{ $product->product_name }}</a></h4>
-                                                @endif
-                                                <div class="ratings-container">
-                                                    @if(App\Model\Rating::where('rating_approval', 'Approved')->where('product_id', $product->id)->sum('rating'))
-                                                        <?php
-                                                        $relatedRatingSum = App\Model\Rating::where('rating_approval', 'Approved')->where('product_id', $product->id)->sum('rating');
-                                                        $relatedRatingCount = App\Model\Rating::where('rating_approval', 'Approved')->where('product_id', $product->id)->count();
-                                                        if ($relatedRatingCount > 0) {
-                                                            $relatedAvarageRating = round($relatedRatingSum / $relatedRatingCount, 2);
-                                                            $relatedAvarageStarRating = round($relatedRatingSum / $relatedRatingCount);
-                                                        } else {
-                                                            $relatedAvarageStarRating = 0;
-                                                            $relatedAvarageRating = 0;
-                                                        }
-                                                        ?>
-                                                        <div class="ratings-container">
-                                                            @for($star = 1; $star <= $relatedAvarageStarRating; $star++)
-                                                                <i class="fas fa-star" style="color: darkorange"></i>
-                                                            @endfor
-                                                            @for ($j = $relatedAvarageStarRating + 1; $j <= 5; $j++)
-                                                                <i class="fas fa-star" style="color: lightgrey"></i>
-                                                            @endfor
-                                                            <a href="{{ route('product.details', encrypt($product->id)) }}" >({{ $relatedRatingCount }} reviews)</a>
-                                                        </div>
-                                                    @else
-                                                        <span href="{{ route('product.details', encrypt($product->id)) }}" >@lang('public.no_review')</span>
-                                                    @endif
-                                                </div>
-                                                @if(\Illuminate\Support\Facades\Auth::check())
-                                                    <div class="product-price">
-                                                        @if($product->product_discount_price == null)
-                                                            <ins class="new-price">€ {{ number_format($product->product_regular_price,2) }}</ins>
-                                                        @else
-                                                            <ins class="new-price">€ {{ number_format($product->product_discount_price,2) }}</ins>
-                                                            {{-- <del class="old-price">€ {{ number_format($product->product_regular_price,2) }}</del> --}}
-                                                        @endif
-                                                    </div>
-                                                @endif
-                                            </div>
-                                            <div class="product-cat">
-                                                <a href="shop-banner-sidebar.html">Mindestbestellmenge 20 kg</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                @endforeach
-                            </div>
-                        @else
-                            <div class="text-center font-size-lg">
-                                <p style="color: red"> No Product Found</p>
-                            </div>
-                        @endif
+            <div class="col-xl-8 content ps-xxl-5">
+                <!-- start blog list card -->
+                <div class="blog-list-card border-0 card d-md-flex flex-md-row mb-3 p-4 rounded-4 z-2">
+                    <div class="flex-grow-1 p-post me-md-5">
+                        <!-- start meta info -->
+                        <div class="hstack gap-3 mb-3">
+                            <span class="fs-sm small text-muted">9 hours ago</span>
+                            <span class="opacity-25">|</span>
+                            <a class="badge border fw-semibold text-primary bg-white" href="#">Events</a>
+                        </div>
+                        <!-- end /. meta info -->
+                        <!-- start title -->
+                        <h2 class="fw-semibold news-title overflow-hidden text-capitalize"><a href="blog-details.html">Etiam dapibus metus aliquam orci venenatis, suscipit efficitur cursus.</a></h2>
+                        <!-- end /. title -->
+                        <p class="mb-0">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure.</p>
                     </div>
-                @endforeach
+                    <div class="flex-shrink-0 img-wrapper mt-4 mt-md-0">
+                        <!-- start image thumb -->
+                        <a href="blog-details.html" class="thumb position-relative d-block overflow-hidden position-relative rounded-4"><img src="assets/images/blog/01.jpg" alt="" height="300" width="300" class="image-zoom-hover object-fit-cover w-100"></a>
+                        <!-- end /. image thumb -->
+                    </div>
+                </div>
+                <!-- end /. blog list card -->
+                <!-- start blog list card -->
+                <div class="blog-list-card border-0 card d-md-flex flex-md-row mb-3 p-4 rounded-4 z-2">
+                    <div class="flex-grow-1 p-post me-md-5">
+                        <!-- start meta info -->
+                        <div class="hstack gap-3 mb-3">
+                            <span class="fs-sm small text-muted">9 hours ago</span>
+                            <span class="opacity-25">|</span>
+                            <a class="badge border fw-semibold text-primary bg-white" href="#">Events</a>
+                        </div>
+                        <!-- end /. meta info -->
+                        <!-- start title -->
+                        <h2 class="fw-semibold news-title overflow-hidden text-capitalize"><a href="blog-details.html">Nunc sagittis est eu sapien condimentum, sit amet ultrices tellus.</a></h2>
+                        <!-- end /. title -->
+                        <p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use.</p>
+                    </div>
+                    <div class="flex-shrink-0 img-wrapper mt-4 mt-md-0">
+                        <!-- start image thumb -->
+                        <a href="blog-details.html" class="thumb position-relative d-block overflow-hidden position-relative rounded-4"><img src="assets/images/blog/02.jpg" alt="" height="300" width="300" class="image-zoom-hover object-fit-cover w-100"></a>
+                        <!-- end /. image thumb -->
+                    </div>
+                </div>
+                <!-- end /. blog list card -->
+                <!-- start blog list card -->
+                <div class="blog-list-card border-0 card d-md-flex flex-md-row mb-3 p-4 rounded-4 z-2">
+                    <div class="flex-grow-1 p-post me-md-5">
+                        <!-- start meta info -->
+                        <div class="hstack gap-3 mb-3">
+                            <span class="fs-sm small text-muted">9 hours ago</span>
+                            <span class="opacity-25">|</span>
+                            <a class="badge border fw-semibold text-primary bg-white" href="#">Events</a>
+                        </div>
+                        <!-- end /. meta info -->
+                        <!-- start title -->
+                        <h2 class="fw-semibold news-title overflow-hidden text-capitalize"><a href="blog-details.html">Donec tincidunt nunc ac diam mattis, nec luctus eros sodales.</a></h2>
+                        <!-- end /. title -->
+                        <p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text.</p>
+                    </div>
+                    <div class="flex-shrink-0 img-wrapper mt-4 mt-md-0">
+                        <!-- start image thumb -->
+                        <a href="blog-details.html" class="thumb position-relative d-block overflow-hidden position-relative rounded-4"><img src="assets/images/blog/03.jpg" alt="" height="300" width="300" class="image-zoom-hover object-fit-cover w-100"></a>
+                        <!-- end /. image thumb -->
+                    </div>
+                </div>
+                <!-- end /. blog list card -->
+                <!-- start blog list card -->
+                <div class="blog-list-card border-0 card d-md-flex flex-md-row mb-3 p-4 rounded-4 z-2">
+                    <div class="flex-grow-1 p-post me-md-5">
+                        <!-- start meta info -->
+                        <div class="hstack gap-3 mb-3">
+                            <span class="fs-sm small text-muted">9 hours ago</span>
+                            <span class="opacity-25">|</span>
+                            <a class="badge border fw-semibold text-primary bg-white" href="#">Events</a>
+                        </div>
+                        <!-- end /. meta info -->
+                        <!-- start title -->
+                        <h2 class="fw-semibold news-title overflow-hidden text-capitalize"><a href="blog-details.html">Nam sit amet orci tristique, cursus tortor a, viverra lacus.</a></h2>
+                        <!-- end /. title -->
+                        <p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text.</p>
+                    </div>
+                    <div class="flex-shrink-0 img-wrapper mt-4 mt-md-0">
+                        <!-- start image thumb -->
+                        <a href="blog-details.html" class="thumb position-relative d-block overflow-hidden position-relative rounded-4"><img src="assets/images/blog/04.jpg" alt="" height="300" width="300" class="image-zoom-hover object-fit-cover w-100"></a>
+                        <!-- end /. image thumb -->
+                    </div>
+                </div>
+                <!-- end /. blog list card -->
             </div>
-            <!-- End of Tab Content -->
         </div>
-        <!--End of Catainer -->
-
-        <br>
-            <div class="title-link-wrapper appear-animate mb-4 fadeIn appear-animation-visible" style="animation-duration: 1.2s;">
-                    <h2 class="title title-link title-blog">@lang('public.success_stories')</h2>
+    </div>
+</div>
+<!-- end /. news section -->
+<!-- start testimonial -->
+<div class="py-5 dark-overlay position-relative overflow-hidden mx-3 mb-3 rounded-4 text-white">
+    <img src="assets/images/testimonial-bg-4.jpg" class="bg-image js-image-parallax" alt="">
+    <div class="container py-4 overlay-content">
+        <div class="row justify-content-center">
+            <div class="col-sm-10 col-md-10 col-lg-8 col-xl-7">
+                <!-- start section header -->
+                <div class="section-header text-center mb-5" data-aos="fade-down">
+                    <!-- start subtitle -->
+                    <div class="d-inline-block font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-primary">Testimonial</div>
+                    <!-- end /. subtitle -->
+                    <!-- start title -->
+                    <h2 class="display-6 fw-semibold mb-3 section-header__title text-capitalize">See What Our Clients Say About Us</h2>
+                    <!-- end /. title -->
+                    <!-- start description -->
+                    <div class="sub-title fs-16">Discover exciting categories. <span class="text-primary fw-semibold">Find what you’re looking for.</span></div>
+                    <!-- end /. description -->
                 </div>
-
-                <div class="swiper-container customContainer swiper-theme post-wrapper appear-animate mb-3"
-                    data-swiper-options="{
-                        'slidesPerView': 4,
-                        'spaceBetween': 20,
-                        'breakpoints': {
-                            '320': {
-                                'slidesPerView': 1,
-                                'spaceBetween': 10
-                            },
-                            '576': {
-                                'slidesPerView': 2,
-                                'spaceBetween': 15
-                            },
-                            '768': {
-                                'slidesPerView': 3,
-                                'spaceBetween': 20
-                            },
-                            '992': {
-                                'slidesPerView': 3,
-                                'spaceBetween': 20
-                            }
-                        }
-                    }" style="animation-duration: 1.2s;">
-
-                    <div class="swiper-wrapper">
-                        <div class="swiper-slide customswiper-slide post text-center overlay-zoom">
-                            <figure class="post-media br-sm">
-                                <a href="javascript:void(0)">
-                                    <img src="{{ asset('front/assets/images/reference/1.jpg') }}" alt="Post" class="swiper-img">
-                                </a>
-                            </figure>
+                <!-- end /. section header -->
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-sm-10 col-md-10 col-lg-10">
+                <div class="testimonial-carousel owl-carousel owl-theme">
+                    <div class="testimonial-item">
+                        <div class="text-center mb-3">
+                            <img src="assets/images/quote-white.svg" alt="" class="m-auto w-auto">
                         </div>
-                        <div class="swiper-slide customswiper-slide post text-center overlay-zoom">
-                            <figure class="post-media br-sm">
-                                <a href="javascript:void(0)">
-                                    <img src="{{ asset('front/assets/images/reference/2.jpg') }}" alt="Post" class="swiper-img">
-                                </a>
-                            </figure>
+                        <div class="fs-3 text-center">It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. </div>
+                        <div class="text-center mt-4 fw-semibold">MARK, SOUTH EVERETT</div>
+                    </div>
+                    <div class="testimonial-item">
+                        <div class="text-center mb-3">
+                            <img src="assets/images/quote-white.svg" alt="" class="m-auto w-auto">
                         </div>
-                        <div class="swiper-slide customswiper-slide post text-center overlay-zoom">
-                            <figure class="post-media br-sm">
-                                <a href="javascript:void(0)">
-                                    <img src="{{ asset('front/assets/images/reference/3.jpg') }}" alt="Post" class="swiper-img">
-                                </a>
-                            </figure>
-                        </div>
-                        <!-- Add more swiper slides here if necessary -->
+                        <div class="fs-3 text-center">It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. </div>
+                        <div class="text-center mt-4 fw-semibold">MARK, SOUTH EVERETT</div>
                     </div>
                 </div>
-
-                <style>
-                    .swiper-img {
-                        width: 100%;
-                        height: 300px; /* Set a fixed height */
-                        object-fit: cover; /* Ensure the images maintain aspect ratio */
-                        background-color: #f1f1f1; /* Adjust background color for uniformity */
-                    }
-
-                    /* Swiper container width */
-                    .customContainer {
-                        width: 100%;
-                    }
-
-                    .customswiper-slide {
-                        margin-right: 20px; /* Adjust margin between slides */
-                    }
-
-                    /* Responsive styles */
-                    @media (max-width: 576px) {
-                        .customswiper-slide {
-                            width: 100%; /* Full width slide for small mobile */
-                            height: auto; /* Let it auto-adjust */
-                            margin-right: 10px; /* Smaller margin */
-                        }
-                        .swiper-img {
-                            height: 150px; /* Slightly smaller height for mobile */
-                        }
-                    }
-
-                    @media (max-width: 768px) {
-                        .customswiper-slide {
-                            width: calc(50% - 10px); /* Half-width slides for tablet */
-                        }
-                        .swiper-img {
-                            height: 300px; /* Medium height */
-                        }
-                    }
-
-                    @media (min-width: 768px) {
-                        .customswiper-slide {
-                            width: calc(33.33% - 20px); /* One-third width slides */
-                        }
-                    }
-
-                    @media (min-width: 992px) {
-                        .customswiper-slide {
-                            width: calc(25% - 20px); /* One-fourth width slides */
-                        }
-                    }
-                </style>
-
-        <!-- Success Stories Section -->
-        <!-- <div class="container">
-            <h4 class="title title-center mb-3"></h4>
-            <p class="text-center mb-8">
-                @lang('public.aprea_landgasthof')<br>
-                @lang('public.due_ingolstadt')<br>
-                @lang('public.our_reference')<br>
-                @lang('public.neubauer_wien')
-            </p>
+            </div>
         </div>
-        <br> -->
-    </main>
-    <!-- End of Main -->
+    </div>
+</div>
+<!-- end /. testimonial -->
+
 @endsection
 

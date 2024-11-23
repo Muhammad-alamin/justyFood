@@ -37,6 +37,22 @@ class ParentSubcategoryController extends Controller
          $category->sub_cat_name_italian = $request->sub_cat_name_italian;
          $category->sub_cat_name_french = $request->sub_cat_name_french;
          $category->sub_cat_name_spanish = $request->sub_cat_name_spanish;
+
+         if ($request->hasFile('image')){
+
+            $path = 'images/parentSubCategory';
+            $img = $request->file('image');
+            $file_name = rand(0000,9999).'-'.$img->getFilename().'.'.$img->getClientOriginalExtension();
+            $img->move($path,$file_name);
+
+            if ($category->sub_cat_image != null && file_exists($category->sub_cat_image)){
+                unlink($category->sub_cat_image);
+            }
+
+            $category->sub_cat_image = $path .'/'. $file_name;
+
+        }
+
          $category->save();
          session()->flash('success', 'Sub Category Created Successfully');
          return redirect()->route('admin.parent-sub-category.list');
@@ -63,7 +79,21 @@ class ParentSubcategoryController extends Controller
         $category->sub_cat_name_french = $request->sub_cat_name_french;
         $category->sub_cat_name_spanish = $request->sub_cat_name_spanish;
 
+        if ($request->hasFile('image')){
 
+            $path = 'images/parentSubCategory';
+            $img = $request->file('image');
+            $file_name = rand(0000,9999).'-'.$img->getFilename().'.'.$img->getClientOriginalExtension();
+            $img->move($path,$file_name);
+
+            if ($category->sub_cat_image != null && file_exists($category->sub_cat_image)){
+                unlink($category->sub_cat_image);
+            }
+
+            $category->sub_cat_image = $path .'/'. $file_name;
+
+        }
+        
         $category->save();
         session()->flash('success', 'Sub Category Updated Successfully');
          return redirect()->route('admin.parent-sub-category.list');
