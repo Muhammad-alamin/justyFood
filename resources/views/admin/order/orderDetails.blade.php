@@ -8,7 +8,7 @@
             <div class="nk-content-inner">
                 <div class="nk-content-body">
                     <div class="nk-block-head nk-block-head-sm">
-                        <div class="nk-block-between">
+                        {{-- <div class="nk-block-between">
                             <div class="nk-block-head-content">
                                 <h3 class="nk-block-title page-title">Order Details</h3>
                                 <div class="nk-block-des text-soft">
@@ -25,7 +25,7 @@
                                     </div>
                                 </div>
                             </div><!-- .nk-block-head-content -->
-                        </div><!-- .nk-block-between -->
+                        </div><!-- .nk-block-between --> --}}
                     </div><!-- .nk-block-head -->
                 </div>
             </div>
@@ -77,8 +77,8 @@
                                                 </div>
                                                 <div class="profile-ud-item">
                                                     <div class="profile-ud wider">
-                                                        <span class="profile-ud-label">Total amount</span>
-                                                        <span class="profile-ud-value">{{ number_format($order->grand_total,2) }}</span>
+                                                        <span class="profile-ud-label">Product Price</span>
+                                                        <span class="profile-ud-value">{{ number_format($order->product_price,2) }}</span>
                                                     </div>
                                                 </div>
                                                 <div class="profile-ud-item">
@@ -141,101 +141,74 @@
                                 </div><!-- .card-aside-wrap -->
                             </div><!-- .card -->
                         </div><!-- .nk-block -->
-                        <div class="nk-block">
-                            <div class="card card-bordered">
-                                <div class="card-aside-wrap">
-                                    <div class="card-content">
-                                        <ul class="nav nav-tabs nav-tabs-mb-icon nav-tabs-card">
-                                            <li class="nav-item">
-                                                <a class="nav-link active"><em class="icon ni ni-product-circle"></em><span>Change order status</span></a>
-                                            </li>
-                                        </ul><!-- .nav-tabs -->
-                                        <div class="card">
-                                            <div class="card-body">
-                                                <form action="" method="">
-                                                    <div class="row">
-                                                        <div class="col-md-1.5 mb-2">
-                                                            <form action="{{route('admin.order.change.status',[$order->id, \App\Models\Order::STATUS_PROCESSING])}}" method="post">
-                                                                @csrf
-                                                                @method('put')
-                                                                <button type="submit" class="btn btn-warning" onclick="return confirm('Are you confirm to Processing this order')" >Processing</button>
-                                                            </form>
-                                                        </div>
-                                                        <!-- <div class="col-md-1.5 mb-2">
-                                                            <form action="{{route('admin.order.change.status',[$order->id, \App\Models\Order::STATUS_SHIPPED])}}" method="post">
-                                                                @csrf
-                                                                @method('put')
-                                                                <button type="submit" class="btn btn-info" onclick="return confirm('Are you confirm to Shipped this order')">Shipped</button>
-                                                            </form>
-                                                        </div> -->
-                                                        <div class="col-md-1.5 mb-2">
-                                                            <form action="{{route('admin.order.change.status',[$order->id,\App\Models\Order::STATUS_SHIPPED])}}"method="post">
-                                                                @csrf
-                                                                @method('put')
-                                                                <button type="submit" class="btn btn-success" onclick="return confirm('Are you confirm to Shipped this order')" >Shipped</button>
-                                                            </form>
-                                                        </div>
-                                                        <div class="col-md-1.5 mb-2">
-                                                            <form action="{{route('admin.order.change.status',[$order->id, \App\Models\Order::STATUS_CANCELED])}}"method="post">
-                                                                @csrf
-                                                                @method('put')
-                                                                <button type="submit" class="btn btn-danger" onclick="return confirm('Are you confirm to Canceled this order')" >Canceled</button>
-                                                            </form>
-                                                        </div>
-                                                    </div>
-                                                </form>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    </div><!-- .card-content -->
-                                </div><!-- .card-aside-wrap -->
-                            </div><!-- .card -->
-                </div><!-- .nk-block -->
+
             </div>
         </div>
     </div>
     <!-- content @e -->
     <br>
-    <div class="content-header" >
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-12">
-                    <div class="card">
-                        <div class="card-body table-responsive p-15">
-                            <table class="table table-hover text-nowrap">
-                                <thead>
-                                <tr>
-                                    <th>Product name</th>
-                                    <th>Price</th>
-                                    <th>Quantity</th>
-                                    <th>Sub total</th>
-                                    <th>Profit</th>
-
-                                </tr>
-                                </thead>
-                                <tbody>
-                                @foreach($order->order_details as $key=>$order_deatail)
-                                    <?php $totalProPrice = $order_deatail->product_price * $order_deatail->product_qty ?>
-                                    <tr>
-                                        <td>{{$order_deatail->product_name}}</td>
-                                        <td>€ {{ number_format( $order_deatail->product_price)}}</td>
-                                        <td>{{$order_deatail->product_qty}}</td>
-                                        <td>€ {{ number_format( $order_deatail->product_price * $order_deatail->product_qty)}}</td>
-                                        @if(isset($order_deatail->brandCommission->percentage))
-                                            <td>€ {{ number_format($totalProPrice * $order_deatail->brandCommission->percentage/100)}}</td>
-                                        @else
-                                            <td class="text-danger">Commission not set</td>
-                                        @endif
-                                    </tr>
-                                @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
+    <div class="invoice-wrap" style="border-radius: 15px !important;">
+        <div class="invoice-bills">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th class="w-150px">Item ID</th>
+                            <th class="w-60">Product Name</th>
+                            <th>Price</th>
+                            <th>Qty</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($order->order_details as $key => $order_detail)
+                            <?php
+                                $totalProPrice = $order_detail->product_price * $order_detail->product_qty;
+                            ?>
+                            <tr>
+                                <td>{{ $order_detail->id }}</td>
+                                <td>{{ $order_detail->product_name }}</td>
+                                <td>€ {{ number_format($order_detail->product_price, 2) }}</td>
+                                <td>{{ $order_detail->product_qty }}</td>
+                                <td>€ {{ number_format($totalProPrice, 2) }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                    <tfoot>
+                        <?php
+                            $subtotal = $order->order_details->sum(function ($detail) {
+                                return $detail->product_price * $detail->product_qty;
+                            });
+                            $processingFee = 10; // Example static value
+                            $taxRate = 0.1; // 10% tax
+                            $tax = $subtotal * $taxRate;
+                            $grandTotal = $subtotal + $processingFee + $tax;
+                        ?>
+                        <tr>
+                            <td colspan="2"></td>
+                            <td colspan="2">Subtotal</td>
+                            <td>€ {{ number_format($subtotal, 2) }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"></td>
+                            <td colspan="2">Processing Fee</td>
+                            <td>€ {{ number_format($processingFee, 2) }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"></td>
+                            <td colspan="2">TAX</td>
+                            <td>€ {{ number_format($tax, 2) }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"></td>
+                            <td colspan="2">Grand Total</td>
+                            <td>€ {{ number_format($grandTotal, 2) }}</td>
+                        </tr>
+                    </tfoot>
+                </table>
             </div>
-            <!-- /.row -->
-        </div><!-- /.container-fluid -->
+        </div>
     </div>
+    <br>
 
 @endsection
