@@ -11,7 +11,7 @@
     <!-- Fav Icon  -->
     <link rel="shortcut icon" href="{{asset('assets/favicon.png')}}">
     <!-- Page Title  -->
-    <title>E-commerce | Admin Panel</title>
+    <title>Justy Food | Admin Panel</title>
     <!-- StyleSheets  -->
     <link rel="stylesheet" href="{{asset('assets/css/dashlite.css')}}">
     <link id="skin-default" rel="stylesheet" href="{{asset('assets/css/theme.css')}}">

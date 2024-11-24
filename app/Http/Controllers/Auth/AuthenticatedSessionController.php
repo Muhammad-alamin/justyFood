@@ -43,7 +43,7 @@ class AuthenticatedSessionController extends Controller
 
             elseif (Auth::user()->role_as == 'vendor'){
 
-                return redirect()->route('seller.dashboard');
+                return redirect()->route('vendor.dashboard');
             }
             else{
                 return redirect()->route('home');

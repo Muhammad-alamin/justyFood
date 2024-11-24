@@ -95,7 +95,7 @@ background: linear-gradient(to right, #FAFFD1, #A1FFCE); /* W3C, IE 10+/ Edge, F
                                         <div class="card-inner">
                                             <div class="card-title-group">
                                                 <div class="card-title">
-                                                    <h6 class="title">Today Subscription</h6>
+                                                    <h6 class="title">Today Listings</h6>
                                                 </div>
                                             </div>
                                             <div class="data">

@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\WithdrawController;
 use App\Http\Controllers\Front\CuponsController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Front\CustomerController;
+use App\Http\Controllers\Vendor\ProductController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Front\HomeController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -40,7 +41,6 @@ Route::get('/', [HomeController::class,'index'])->name('home');
 
 //admin route
 Route::middleware(['auth', 'admin','prevent-back-history'])->group(function (){
-
 
     //main page seo
     Route::get('admin/mainPage_seo/create', [MainPageSeoController::class,'create'])->name('admin.mainPage_seo.create');
@@ -272,6 +272,87 @@ Route::middleware(['auth', 'admin','prevent-back-history'])->group(function (){
 
 });
 
+
+//vendor route
+Route::middleware(['auth', 'vendor','prevent-back-history'])->group(function (){
+
+    //Seller Message
+    Route::get('customer-message','Vendor\CustomerMessageController@index')->name('vendor.customerMessage');
+    Route::get('send-message/customer/{id}','Vendor\CustomerMessageController@show')->name('sendMessage.customer');
+    Route::get('message/details/{id}', 'Vendor\CustomerMessageController@details')->name('customerMessage.details');
+//    Route::get('customer/delete/{id}','Admin\CustomerMessageController@delete')->name('delete.customer.message');
+    Route::post( 'customer-send-email','Vendor\CustomerMessageController@sendEmail')->name('customer.send.message');
+
+    //Cache clear
+    Route::post('vendor/cache-clear','Vendor\CacheController@cacheclear')->name('vendor.cacheClear');
+
+
+    Route::resource('vendor/information', 'Vendor\InformationController');
+    Route::get('vendor/dashboard', [\App\Http\Controllers\Vendor\DashboardController::class,'index'])->name('vendor.dashboard');
+
+    //admin Profile Information
+    Route::get('vendor/view-profile','Vendor\DashboardController@viewProfile')->name('vendor.view.profile');
+    Route::get('vendor/view-profile-image','Vendor\DashboardController@viewProfileImage')->name('vendor.profile.image.upload');
+    Route::get('vendor/profile-info/edit/{id}','Vendor\DashboardController@editProInfo')->name('vendor.profile.information.edit');
+    Route::put('vendor/profile-info/update/{id}','Vendor\DashboardController@updateProInfo')->name('vendor.profile.information.update');
+    Route::put('vendor/profile-image/store','Vendor\DashboardController@proImageStore')->name('vendor.profile.image.store');
+
+    //brands
+    Route::resource('brand','Vendor\BrandController');
+    Route::get('vendor/brand/delete/{id}','Vendor\BrandController@delete')->name('vendor.brand.delete');
+
+
+    //Campaign
+    Route::get('vendor-campaign-list','Vendor\CampaignController@list')->name('vendor.campaign.list');
+    Route::get('all-products','Vendor\CampaignController@allProducts')->name('vendor.campaign.allProduct');
+    Route::get('add/campaign/{id}','Vendor\CampaignController@addcampaign')->name('vendor.add.campaign');
+    Route::post('add/product/campaign/store','Vendor\CampaignController@addProductcampaign')->name('addProduct.campaign');
+    Route::get('campaign/product/list','Vendor\CampaignController@campaignProList')->name('campaign.product.list');
+
+    //products
+    Route::resource('vendor/products', ProductController::class);
+    Route::get('vendor/products/delete/{id}', [ProductController::class,'delete'])->name('products.delete');
+    Route::get('vendor/products/details/{id}', [ProductController::class,'details'])->name('vendor.product.details');
+
+    //attributes
+    Route::match(['get','post'], '/add/attributes/{id}','Vendor\AttributesController@addAttributes')->name('add.attributes');
+    Route::get('/delete/attributes/{id}','Vendor\AttributesController@deleteAttribute')->name('delete.attributes');
+    Route::get('/edit/attributes/{id}','Vendor\AttributesController@editAttribute')->name('edit.attributes');
+    Route::put('/update/attributes/{id}','Vendor\AttributesController@update')->name('update.attribute');
+
+//    //Gallery Image
+//    Route::match(['get','post'], '/add/gallery-image/{id}','Vendor\GalleryImageController@addimage')->name('add.image');
+//    Route::get('/delete/gallery-image/{id}','Vendor\GalleryImageController@deleteimage')->name('delete.image');
+//    Route::get('/edit/gallery-image/{id}','Vendor\GalleryImageController@editimage')->name('edit.image');
+//    Route::put('/update/gallery-image/{id}','Vendor\GalleryImageController@update')->name('update.image');
+
+    //stock Update
+    Route::get('stock/product/',[ProductController::class,'productList'])->name('stock.product');
+    Route::get('stock/edit/{id}',[ProductController::class,'stockEdit'])->name('stock.edit');
+    Route::put('stock/update/{id}',[ProductController::class,'stockUpdate'])->name('stock.update');
+
+    //order
+    Route::get('vendor/order-list',[\App\Http\Controllers\Vendor\OrderController::class,'index'])->name('vendor.order.index');
+    Route::get('vendor/order/details/{id}',[\App\Http\Controllers\Vendor\OrderController::class,'show'])->name('vendor.order.show');
+
+    // Sales Report
+    Route::get('vendor/daily/report',[\App\Http\Controllers\Vendor\OrderController::class,'dailyReport'])->name('vendor.daily.report');
+    Route::get('vendor/monthly/report',[\App\Http\Controllers\Vendor\OrderController::class,'monthlyReport'])->name('vendor.monthly.report');
+    Route::get('vendor/yearly/report',[\App\Http\Controllers\Vendor\OrderController::class,'yearlyReport'])->name('vendor.yearly.report');
+
+    //withdraw
+    Route::get('pay-out/info',[\App\Http\Controllers\Vendor\WithdrawController::class,'info'])->name('vendor.payout.info');
+    Route::post('bank_info/store',[\App\Http\Controllers\Vendor\WithdrawController::class,'store'])->name('bank_info.store');
+    Route::get('bank_info/edit/{id}',[\App\Http\Controllers\Vendor\WithdrawController::class,'edit'])->name('bank_info.edit');
+    Route::post('bank_info/update/{id}',[\App\Http\Controllers\Vendor\WithdrawController::class,'update'])->name('bank_info.update');
+    Route::get('withdraw/create',[\App\Http\Controllers\Vendor\WithdrawController::class,'withdrawCreate'])->name('vendor.withdrawl.create');
+    Route::post('withdraw/store',[\App\Http\Controllers\Vendor\WithdrawController::class,'withdrawRequestStore'])->name('withdraw.request.store');
+    Route::get('withdraw',[\App\Http\Controllers\Vendor\WithdrawController::class,'withdrawIndex'])->name('vendor.withdrawl.index');
+    Route::get('withdraw/edit/{id}',[\App\Http\Controllers\Vendor\WithdrawController::class,'withdrawEdit'])->name('vendor.withdrawl.edit');
+    Route::post('withdraw/update/{id}',[\App\Http\Controllers\Vendor\WithdrawController::class,'withdrawUpdate'])->name('vendor.withdrawl.update');
+    Route::get('withdraw/details/{id}',[\App\Http\Controllers\Vendor\WithdrawController::class,'withdrawDetails'])->name('vendor.withdrawl.details');
+
+});
 
 //front route
 
