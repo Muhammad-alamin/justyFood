@@ -6,8 +6,8 @@
                 </div>
                 <div class="nk-header-brand d-xl-none">
                     <a href="javascript:void(0)" class="logo-link">
-                        <img class="logo-light logo-img" src="{{asset('assets/vendor_logo.png')}}" srcset="{{asset('assets/vendor_logo.png')}} 2x" alt="logo">
-                        <img class="logo-dark logo-img" src="{{asset('assets/vendor_logo.png')}}" srcset="{{asset('assets/vendor_logo.png')}} 2x" alt="logo-dark">
+                        {{-- <img class="logo-light logo-img" src="{{asset('assets/vendor_logo.png')}}" srcset="{{asset('assets/vendor_logo.png')}} 2x" alt="logo">
+                        <img class="logo-dark logo-img" src="{{asset('assets/vendor_logo.png')}}" srcset="{{asset('assets/vendor_logo.png')}} 2x" alt="logo-dark"> --}}
                     </a>
                 </div><!-- .nk-header-brand -->
                 <div class="nk-header-tools">

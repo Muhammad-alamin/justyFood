@@ -4,7 +4,7 @@
         <br>
         <div class="nk-sidebar-brand">
             <a href="javascript:void(0)" class="logo-link nk-sidebar-logo">
-                <img class="text-center" src="{{asset('assets/vendor_logo.png')}}" style="width: 180px">
+                {{-- <img class="text-center" src="{{asset('assets/vendor_logo.png')}}" style="width: 180px"> --}}
             </a>
         </div>
         <div class="nk-menu-trigger mr-n2">
@@ -46,19 +46,19 @@
                     <li class="nk-menu-item has-sub">
                         <a href="#" class="nk-menu-link nk-menu-toggle">
                             <span class="nk-menu-icon"><em class="icon ni ni-package-fill"></em></span>
-                            <span class="nk-menu-text">Product</span>
+                            <span class="nk-menu-text">Food Listing</span>
                         </a>
                         <ul class="nk-menu-sub">
                             <li class="nk-menu-item">
                                 <a href="{{route('products.create')}}" class="nk-menu-link">
                                     <span class="nk-menu-icon"></span>
-                                    <span class="nk-menu-text">Create Product</span>
+                                    <span class="nk-menu-text">Add Food</span>
                                 </a>
                             </li>
                             <li class="nk-menu-item">
                                 <a href="{{route('products.index')}}" class="nk-menu-link">
                                     <span class="nk-menu-icon"></span>
-                                    <span class="nk-menu-text">Product List</span>
+                                    <span class="nk-menu-text">Food List</span>
                                 </a>
                             </li>
                         </ul><!-- .nk-menu-sub -->

@@ -276,6 +276,7 @@ Route::middleware(['auth', 'admin','prevent-back-history'])->group(function (){
 //vendor route
 Route::middleware(['auth', 'vendor','prevent-back-history'])->group(function (){
 
+
     //Seller Message
     Route::get('customer-message','Vendor\CustomerMessageController@index')->name('vendor.customerMessage');
     Route::get('send-message/customer/{id}','Vendor\CustomerMessageController@show')->name('sendMessage.customer');
@@ -313,6 +314,12 @@ Route::middleware(['auth', 'vendor','prevent-back-history'])->group(function (){
     Route::resource('vendor/products', ProductController::class);
     Route::get('vendor/products/delete/{id}', [ProductController::class,'delete'])->name('products.delete');
     Route::get('vendor/products/details/{id}', [ProductController::class,'details'])->name('vendor.product.details');
+
+    //ajax parent category data fetch
+                Route::get('/get/parent_sub_cat-list/{id}',[\App\Http\Controllers\Vendor\ChildSubcategoryController::class,'getSubCat']);
+
+                //ajax child category data fetch
+                Route::get('/get/child_sub_cat-list/{id}',[\App\Http\Controllers\Vendor\ChildSubcategoryController::class,'getChildSubCat']);
 
     //attributes
     Route::match(['get','post'], '/add/attributes/{id}','Vendor\AttributesController@addAttributes')->name('add.attributes');

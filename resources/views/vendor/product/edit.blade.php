@@ -34,21 +34,40 @@
                                                             @error('category_id')<i class="text-danger">{{$message}}</i>@enderror
                                                         </div>
                                                     </div>
-
-                                                    <div class="form-group">
-                                                        <label class="form-label">Shop Name</label>
-                                                        <div class="form-control-wrap">
-                                                            <select class="form-select form-control form-control-lg" name="brand_id" id="brand_id" data-search="on">
-                                                                <option selected="" value="" name="brand_id">Select Shop Name</option>
-                                                                @foreach($brands as $key=>$brand)
-                                                                    @if($brand->user_id == auth()->user()->id)
-                                                                        <option  @if(old('brand_id',isset($product)?$product->brand_id:null)  == $brand->id) selected @endif value="{{$brand->id}}">{{$brand->brand_name}}</option>
-                                                                    @endif
-                                                                @endforeach
-                                                            </select>
-                                                            @error('brand_name')<i class="text-danger">{{$message}}</i>@enderror
+                                                    @if (isset($product->ParentSubcategory->id))
+                                                    <div class="col-lg-6">
+                                                        <div class="form-group">
+                                                            <label class="form-label" for="default-06">Parent Sub category Name</label>
+                                                            <div class="form-control-wrap ">
+                                                                <div class="form-control-select">
+                                                                    <select class="form-control" name="parent_sub_cat" id="parent_sub_cat">
+                                                                        @foreach($parent_cat as $key=>$parent_cat)
+                                                                        <option  @if(old('parent_sub_cat_id',isset($product)?$product->parent_sub_cat_id:null)  == $parent_cat->id) selected @endif value="{{$parent_cat->id}}">{{$parent_cat->sub_cat_name}}</option>
+                                                                        @endforeach
+                                                                    </select>
+                                                                    @error('parent_sub_cat')<i class="text-danger">{{$message}}</i>@enderror
+                                                                </div>
+                                                            </div>
                                                         </div>
                                                     </div>
+                                                    @endif
+                                                    @if (isset($product->childSubcategory->id))
+                                                    <div class="col-lg-6">
+                                                        <div class="form-group">
+                                                            <label class="form-label" for="default-06">Child Sub category Name</label>
+                                                            <div class="form-control-wrap ">
+                                                                <div class="form-control-select">
+                                                                    <select class="form-control" name="child_sub_cat" id="child_sub_cat">
+                                                                        @foreach($child_cat as $key=>$child_cat)
+                                                                        <option  @if(old('parent_sub_cat_id',isset($product)?$product->child_sub_cat_id:null)  == $child_cat->id) selected @endif value="{{$child_cat->id}}">{{$child_cat->child_sub_cat_name}}</option>
+                                                                        @endforeach
+                                                                    </select>
+                                                                    @error('child_sub_cat')<i class="text-danger">{{$message}}</i>@enderror
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    @endif
                                                 </div>
                                             </div>
 

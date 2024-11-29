@@ -33,8 +33,8 @@ class OrderController extends Controller
     public function dailyReport(Request $request){
         $data['title'] = 'Daily Report';
 
-        $orders = Order::with('brand')->first();
-            if ($orders->brand->user_id == \auth()->user()->id){
+        $orders = Order::first();
+            if ($orders->vendor_id == \auth()->user()->id){
                 if ($request->daily_report != null){
                     $order = new Order();
                     $append =[];
@@ -52,7 +52,6 @@ class OrderController extends Controller
                     $data['orders'] = Order::where('order_date',$date)->orderBy('id','desc')->paginate(10);
                 }
             }
-
         return view('vendor.sales_report.daily',$data);
     }
     public function monthlyReport(Request $request){

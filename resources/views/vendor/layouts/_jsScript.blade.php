@@ -24,6 +24,69 @@
         $('#payout-payment-' + $(this).val()).removeClass('d-none');
         });
     });
+
+    $(document).ready(function () {
+        $('select[name="vendor_id"]').on('change',function () {
+            var vendor_id = $(this).val();
+            if(vendor_id){
+                $.ajax({
+                    url: "{{url('/get/user-list/')}}/" + vendor_id,
+                    type: "get",
+                    dataType: "json",
+                    success:function (data) {
+                        $("#brand_id").empty();
+                        $.each(data,function (key,value) {
+                            $("#brand_id").append('<option value="'+value.id+'">'+value.brand_name+'</option>')
+                        });
+                    },
+                });
+            }else {
+                alert('danger');
+            }
+        });
+    });
+
+    $(document).ready(function () {
+        $('select[name="category_id"]').on('change',function () {
+            var category_id = $(this).val();
+            if(category_id){
+                $.ajax({
+                    url: "{{url('/get/parent_sub_cat-list/')}}/" + category_id,
+                    type: "get",
+                    dataType: "json",
+                    success:function (data) {
+                        $("#parent_sub_cat").empty();
+                        $.each(data,function (key,value) {
+                            $("#parent_sub_cat").append('<option value="'+value.id+'">'+value.sub_cat_name+'</option>')
+                        });
+                    },
+                });
+            }else {
+                alert('danger');
+            }
+        });
+    });
+
+    $(document).ready(function () {
+        $('select[name="parent_sub_cat"]').on('change',function () {
+            var parent_sub_cat_id = $(this).val();
+            if(parent_sub_cat_id){
+                $.ajax({
+                    url: "{{url('/get/child_sub_cat-list/')}}/" + parent_sub_cat_id,
+                    type: "get",
+                    dataType: "json",
+                    success:function (data) {
+                        $("#child_sub_cat").empty();
+                        $.each(data,function (key,value) {
+                            $("#child_sub_cat").append('<option value="'+value.id+'">'+value.child_sub_cat_name+'</option>')
+                        });
+                    },
+                });
+            }else {
+                alert('danger');
+            }
+        });
+    });
 </script>
 
 

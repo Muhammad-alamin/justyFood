@@ -9,9 +9,9 @@
     <meta name="csrf-token" content="{{csrf_token()}}">
     <meta name="description" content="A powerful and conceptual apps base dashboard template that especially build for developers and programmers.">
     <!-- Fav Icon  -->
-    <link rel="shortcut icon" href="{{asset('assets/favicon.png')}}">
+    {{-- <link rel="shortcut icon" href="{{asset('assets/favicon.png')}}"> --}}
     <!-- Page Title  -->
-    <title>Multi vendor e-Commerce | Vendor Panel</title>
+    <title>JustyFood | Vendor Panel</title>
     <!-- StyleSheets  -->
     <link rel="stylesheet" href="{{asset('seller/assets/css/dashlite.css')}}">
     <link id="skin-default" rel="stylesheet" href="{{asset('seller/assets/css/theme.css')}}">

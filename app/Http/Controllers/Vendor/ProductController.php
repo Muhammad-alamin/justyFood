@@ -89,8 +89,7 @@ class ProductController extends Controller
             $data = array();
 
             $data['category_id'] = $request->category_id;
-            $data['user_id'] = auth()->user()->id;
-            $data['brand_id'] = $request->brand_id;
+            $data['vendor_id'] = auth()->user()->id;
             $data['product_name'] = $request->product_name;
             $data['product_description'] = $request->product_description;
             $data['product_sku'] = $request->product_sku;
