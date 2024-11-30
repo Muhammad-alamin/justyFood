@@ -14,7 +14,7 @@
                                     <div class="card">
                                         <div class="card-inner">
                                             <div class="card-head">
-                                                <h5 class="card-title">Create Product</h5>
+                                                <h5 class="card-title">Create Food</h5>
                                             </div>
                                                 <form action="{{ route('products.store') }}" method="post" class="gy-3"
                                                     enctype="multipart/form-data">
@@ -23,19 +23,16 @@
                                                         <div class="col-lg-6">
                                                             <div class="form-group">
                                                                 <label class="form-label">Category Name</label>
-                                                                <div class="form-control-wrap">
-                                                                    <select class="form-select form-control form-control-lg"
-                                                                        name="category_id" id="category" data-search="on">
-                                                                        <option selected="" disabled="">Select Category
-                                                                        </option>
-                                                                        @foreach ($categories as $key => $category)
-                                                                            <option value="{{ $category->id }}">
-                                                                                {{ $category->category_name }}</option>
-                                                                        @endforeach
-                                                                    </select>
-                                                                    @error('category_id')
-                                                                        <i class="text-danger">{{ $message }}</i>
-                                                                    @enderror
+                                                                <div class="form-control-wrap ">
+                                                                    <div class="form-control-select">
+                                                                        <select class="form-control" id="default-06" name="category_id" id="category_id">
+                                                                            <option selected="" disabled="" >Select category</option>
+                                                                            @foreach($categories as $key=>$category)
+                                                                                <option  value="{{$category->id}}">{{$category->category_name}}</option>
+                                                                            @endforeach
+                                                                        </select>
+                                                                        @error('category_id')<i class="text-danger">{{$message}}</i>@enderror
+                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -68,51 +65,33 @@
                                                         <div class="col-lg-6">
                                                             <div class="form-group">
                                                                 <div class="form-control-wrap">
-                                                                    <label for="product_name" class="form-label">Product
+                                                                    <label for="product_name" class="form-label">Food
                                                                         Name</label>
                                                                     <input type="text" class="form-control" name="product_name"
                                                                         id="product_name" value=""
-                                                                        placeholder="Enter Product name">
+                                                                        placeholder="Enter Food name">
                                                                     @error('product_name')
                                                                         <i class="text-danger">{{ $message }}</i>
                                                                     @enderror
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <div class="col-lg-6">
+                                                        <div class="col-lg-12">
                                                             <div class="form-group">
                                                                 <div class="form-control-wrap">
-                                                                    <label for="product_sku" class="form-label">Product SKU </label>
-                                                                    <input type="text" class="form-control" name="product_sku"
-                                                                        id="product_sku" value=""
-                                                                        placeholder="Enter Product SKU">
-                                                                    @error('product_sku')
-                                                                        <i class="text-danger">{{ $message }}</i>
-                                                                    @enderror
+                                                                    <label for="product_description" class="form-label">Food Description</label>
+                                                                    <textarea class="form-control no-resize summernote-basic" name="product_description" id="" placeholder="Enter Product Description"> </textarea>
+                                                                    @error('product_description')<i class="text-danger">{{$message}}</i>@enderror
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                            <div class="col-lg-12">
-                                                                <div class="form-group">
-                                                                    <div class="form-control-wrap">
-                                                                        <label for="product_description" class="form-label">Product
-                                                                            Description</label>
-                                                                        <textarea class="form-control no-resize" name="product_description" id="product_description"
-                                                                            placeholder="Enter product Description"> </textarea>
-                                                                        @error('product_description')
-                                                                            <i class="text-danger">{{ $message }}</i>
-                                                                        @enderror
-                                                                    </div>
-                                                                </div>
-                                                            </div>
                                                             <div class="col-lg-6">
                                                                 <div class="form-group">
                                                                     <div class="form-control-wrap">
-                                                                        <label for="product_code" class="form-label">Product
-                                                                            Code</label>
+                                                                        <label for="product_code" class="form-label">Food Code</label>
                                                                         <input type="text" class="form-control"
                                                                             name="product_code" id="product_code" value=""
-                                                                            placeholder="Enter product Code">
+                                                                            placeholder="Enter Food Code">
                                                                         @error('product_code')
                                                                             <i class="text-danger">{{ $message }}</i>
                                                                         @enderror
@@ -121,27 +100,13 @@
                                                             </div>
                                                             <div class="col-lg-6">
                                                                 <div class="form-group">
-                                                                    <label class="form-label">Buying Date</label>
-                                                                    <div class="form-control-wrap">
-                                                                        <div class="form-icon form-icon-left">
-                                                                            <em class="icon ni ni-calendar"></em>
-                                                                        </div>
-                                                                        <input type="text" class="form-control date-picker"
-                                                                            name="product_buying_date"
-                                                                            data-date-format="dd-mm-yyyy">
-                                                                    </div>
-                                                                    <div class="form-note">Date format <code>dd-mm-yyyy</code></div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-lg-6">
-                                                                <div class="form-group">
                                                                     <div class="form-control-wrap">
                                                                         <label for="product_regular_price"
-                                                                            class="form-label">Product Regular Price</label>
+                                                                            class="form-label">Food Regular Price</label>
                                                                         <input type="text" class="form-control"
                                                                             name="product_regular_price" id="product_regular_price"
                                                                             value=""
-                                                                            placeholder="Enter Product Regular price">
+                                                                            placeholder="Enter Food Regular price">
                                                                         @error('product_regular_price')
                                                                             <i class="text-danger">{{ $message }}</i>
                                                                         @enderror
@@ -152,11 +117,11 @@
                                                                 <div class="form-group">
                                                                     <div class="form-control-wrap">
                                                                         <label for="product_discount_price"
-                                                                            class="form-label">Product Discount Price</label>
+                                                                            class="form-label">Food Discount Price</label>
                                                                         <input type="text" class="form-control"
                                                                             name="product_discount_price"
                                                                             id="product_discount_price" value=""
-                                                                            placeholder="Enter Product Discount price">
+                                                                            placeholder="Enter Food Discount price">
                                                                         @error('product_discount_price')
                                                                             <i class="text-danger">{{ $message }}</i>
                                                                         @enderror
@@ -166,11 +131,11 @@
                                                             <div class="col-lg-6">
                                                                 <div class="form-group">
                                                                     <div class="form-control-wrap">
-                                                                        <label for="product_quantity" class="form-label">Product
+                                                                        <label for="product_quantity" class="form-label">Food
                                                                             Quantity</label>
                                                                         <input type="text" class="form-control"
                                                                             name="product_quantity" id="product_quantity"
-                                                                            value="" placeholder="Enter Product quantity">
+                                                                            value="" placeholder="Enter Food quantity">
                                                                         @error('product_quantity')
                                                                             <i class="text-danger">{{ $message }}</i>
                                                                         @enderror
@@ -179,40 +144,8 @@
                                                             </div>
                                                             <div class="col-lg-6">
                                                                 <div class="form-group">
-                                                                    <div class="form-control-wrap">
-                                                                        <label for="product_discount_percent"
-                                                                            class="form-label">Product Discount Percent ( Example-
-                                                                            10, 30, 50)</label>
-                                                                        <input type="text" class="form-control"
-                                                                            name="product_discount_percent"
-                                                                            id="product_discount_percent" value=""
-                                                                            placeholder="Enter Product discount percent">
-                                                                        @error('product_discount_percent')
-                                                                            <i class="text-danger">{{ $message }}</i>
-                                                                        @enderror
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-lg-6">
-                                                                <div class="form-group">
-                                                                    <div class="form-control-wrap">
-                                                                        <label for="product_discount_amount"
-                                                                            class="form-label">Product Discount Amount ( Example-
-                                                                            100, 250, 500)</label>
-                                                                        <input type="text" class="form-control"
-                                                                            name="product_discount_amount"
-                                                                            id="product_discount_amount" value=""
-                                                                            placeholder="Enter Product discount amount">
-                                                                        @error('product_discount_amount')
-                                                                            <i class="text-danger">{{ $message }}</i>
-                                                                        @enderror
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-lg-6">
-                                                                <div class="form-group">
                                                                     <div class="form-group">
-                                                                        <label for="product_status" class="form-label">Product
+                                                                        <label for="product_status" class="form-label">Food
                                                                             Status</label>
                                                                         <div class="form-check">
                                                                             <input type="radio" name="product_status"
@@ -239,10 +172,8 @@
                                                                         Image</label>
                                                                     <div class="form-control-wrap">
                                                                         <div class="custom-file">
-                                                                            <input type="file" name="thumbnail_image"
-                                                                                id="images" multiple class="custom-file-input">
-                                                                            <label class="custom-file-label"
-                                                                                for="customFile">Choose file</label>
+                                                                            <input type="file" name="thumbnail_image" id="images" multiple class="custom-file-input">
+                                                                            <label class="custom-file-label" for="customFile"></label>
                                                                             @error('thumbnail_image')
                                                                                 <i class="text-danger">{{ $message }}</i>
                                                                             @enderror
@@ -250,36 +181,81 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-lg-6">
-                                                                <div class="form-group">
-                                                                    <label class="form-label" for="default-06">Upload Multiple
-                                                                        Product Image</label>
-                                                                    <div class="form-control-wrap">
-                                                                        <div class="custom-file">
-                                                                            <input type="file" name="images[]" id="images"
-                                                                                multiple class="custom-file-input">
-                                                                            <label class="custom-file-label"
-                                                                                for="customFile">Choose file</label>
-                                                                            @error('images')
-                                                                                <i class="text-danger">{{ $message }}</i>
-                                                                            @enderror
+                                                            <br>
+                                                            <br>
+                                                            <div class="col-lg-12">
+                                                                <div class="nk-block-head nk-block-head-sm">
+                                                                    <div class="nk-block-between g-3">
+                                                                        <div class="nk-block-head-content">
+                                                                            <h3 class="nk-block-title page-title">Location</h3>
                                                                         </div>
                                                                     </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-lg-6">
-                                                                <div class="form-group">
-                                                                    <label class="form-label" for="default-06">Upload Product
-                                                                        Vedio</label>
-                                                                    <div class="form-control-wrap">
-                                                                        <div class="custom-file">
-                                                                            <input type="file" name="video" id="images"
-                                                                                multiple class="custom-file-input">
-                                                                            <label class="custom-file-label"
-                                                                                for="customFile">Choose file</label>
-                                                                            @error('video')
-                                                                                <i class="text-danger">{{ $message }}</i>
-                                                                            @enderror
+                                                                    <br>
+                                                                    @if(session('error'))
+                                                                        <div class=" alert alert-danger">
+                                                                            {{session()->get('error')}}
+                                                                        </div>
+                                                                    @endif
+
+                                                                    @if(session('success'))
+                                                                        <div class=" alert alert-success">
+                                                                            {{session()->get('success')}}
+                                                                        </div>
+                                                                    @endif
+                                                                </div><!-- .nk-block-head -->
+                                                                <div class="row g-4">
+                                                                    <div class="col-lg-3">
+                                                                        <div class="form-group">
+                                                                            <div class="form-control-wrap">
+                                                                                <label for="zipcode" class="form-label">Zip Code</label>
+                                                                                <input type="text" class="form-control" name="zipcode" id="zipcode" value="" placeholder="Enter Zipcode">
+                                                                                @error('zipcode')<i class="text-danger">{{$message}}</i>@enderror
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-lg-9">
+                                                                        <div class="form-group">
+                                                                            <div class="form-control-wrap">
+                                                                                <label for="location_name" class="form-label">Location Name</label>
+
+                                                                                <!-- Input field (visible for single location or initial state) -->
+                                                                                <input type="text" class="form-control" name="location_name" id="location_name" value="" placeholder="Location name" readonly>
+
+                                                                                <!-- Custom styled select box (hidden initially) -->
+                                                                                <div class="form-control-wrap d-none" id="location_select_wrapper">
+                                                                                    <div class="form-control-select">
+                                                                                        <select class="form-control" id="location_select" name="location_name">
+                                                                                            <!-- Options will be dynamically added here -->
+                                                                                        </select>
+                                                                                    </div>
+                                                                                </div>
+
+                                                                                @error('location_name')<i class="text-danger">{{$message}}</i>@enderror
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-lg-12">
+                                                                        <div class="form-group">
+                                                                            <div class="form-control-wrap">
+                                                                                <label for="custom_address" class="form-label">Street, No. (optional)</label>
+                                                                                <input
+                                                                                    type="text"
+                                                                                    class="form-control"
+                                                                                    name="custom_address"
+                                                                                    id="custom_address"
+                                                                                    value=""
+                                                                                    placeholder="Enter Street, No."
+                                                                                    disabled>
+                                                                                @error('custom_address')<i class="text-danger">{{$message}}</i>@enderror
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="custom-control custom-checkbox">
+                                                                            <input
+                                                                                type="checkbox"
+                                                                                class="custom-control-input"
+                                                                                name="customCheckforadress"
+                                                                                id="customCheckforadress">
+                                                                            <label class="custom-control-label" for="customCheckforadress">Show full address</label>
                                                                         </div>
                                                                     </div>
                                                                 </div>

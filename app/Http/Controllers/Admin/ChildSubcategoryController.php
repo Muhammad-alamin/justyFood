@@ -18,6 +18,7 @@ class ChildSubcategoryController extends Controller
 
     public function getSubCat($id){
         $parent_sub_cat = ParentSubCategory::where('parent_category_id',$id)->get();
+
         return response()->json($parent_sub_cat);
     }
 

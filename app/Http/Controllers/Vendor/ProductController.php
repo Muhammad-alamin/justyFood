@@ -26,9 +26,8 @@ class ProductController extends Controller
     {
         $data ['products'] = DB::table('products')
             ->join('categories','products.category_id', 'categories.id')
-            ->join('users','products.user_id', 'users.id')
-            ->join('brands','products.brand_id', 'brands.id')
-            ->select('categories.category_name','users.name','brands.brand_name','products.*')
+            ->join('users','products.vendor_id', 'users.id')
+            ->select('categories.category_name','users.name','products.*')
             ->orderBy('products.id','DESC')
             ->get();
 
@@ -70,88 +69,81 @@ class ProductController extends Controller
     public function store(Request $request)
     {
         if (auth()->user()->demo_id == 1) {
-            session()->flash('error', 'Demo account are not change anything! thanks');
+            session()->flash('error', 'Demo account cannot change anything! Thanks.');
             return redirect()->route('products.index');
-        }
-        else
-        {
+        } else {
             $request->validate([
                 'category_id' => 'required',
                 'product_name' => 'required',
-                'product_image' => 'mimes:jpeg,png',
-                'thumbnail_image' => 'mimes:jpeg,png',
+                'thumbnail_image' => 'mimes:jpeg,png,webp',
                 'product_regular_price' => 'required',
                 'product_quantity' => 'required',
                 'product_status' => 'required',
-//            'video' => 'mimes:mp4,ogx,oga,ogv,ogg,webm',
+                'location_name' => 'required',
+                'zipcode' => 'required',
             ]);
 
-            $data = array();
+            $data = [];
 
             $data['category_id'] = $request->category_id;
+            $data['sub_cat_id'] = $request->parent_sub_cat;
+            $data['child_sub_cat_id'] = $request->child_sub_cat;
             $data['vendor_id'] = auth()->user()->id;
             $data['product_name'] = $request->product_name;
             $data['product_description'] = $request->product_description;
-            $data['product_sku'] = $request->product_sku;
             $data['product_code'] = $request->product_code;
-            $data['product_colour'] = json_encode($request->product_colour);
-            $data['product_buying_date'] = $request->product_buying_date;
             $data['product_regular_price'] = $request->product_regular_price;
             $data['product_discount_price'] = $request->product_discount_price;
             $data['product_quantity'] = $request->product_quantity;
-            $data['product_stock'] = $request->product_stock;
-            $data['product_discount_percent'] = $request->product_discount_percent;
-            $data['product_discount_amount'] = $request->product_discount_amount;
-            $data['product_size'] = json_encode($request->product_size);
+            $data['custom_address'] = $request->custom_address;
             $data['product_status'] = $request->product_status;
             $data['product_approval'] = 'Approved';
             $data['created_at'] = \Carbon\Carbon::now()->toDateTimeString();
 
-            $getProduct=[];
-            if($request->hasFile('images'))
-            {
-                $products = $request->file('images');
+            // Find location details from zip_coordinates table
+            $zipDetails = DB::table('zip_coordinates')->where('zipcode', $request->zipcode)->get();
 
-                foreach ( $products as $eachProduct) {
-                    $path = 'images/products/';
-                    $file_name = rand(0000,9999).'-'.$eachProduct->getClientOriginalName();
-                    $eachProduct->move($path,$file_name);
+            // Check if multiple locations are available for the entered zipcode
+            if ($zipDetails->isNotEmpty()) {
+                // Determine the selected location (either from the input or select dropdown)
+                $selectedLocation = $request->location_name;
 
-                    $getProduct[] = $file_name;
+                // Get the selected location data
+                $location = $zipDetails->firstWhere('name', $selectedLocation);
 
+                if ($location) {
+                    // Store the selected location's details
+                    $data['pro_zipcode'] = $request->zipcode;
+                    $data['zip_coordinate_id'] = $location->id;
+                    $data['pro_location_name'] = $location->name;
+                    $data['pro_lat'] = $location->lat;
+                    $data['pro_lon'] = $location->lon;
+                } else {
+                    // If no valid location was selected, show an error
+                    session()->flash('error', 'Selected location is not valid.');
+                    return redirect()->back()->withInput();
                 }
-
-                $singleProduct = json_encode($getProduct);
-
-                $data['product_image'] = $singleProduct;
-
+            } else {
+                session()->flash('error', 'No locations found for the given zipcode.');
+                return redirect()->back()->withInput();
             }
-            if ($request->hasFile('thumbnail_image')){
 
+            // Handle file upload for thumbnail image
+            if ($request->hasFile('thumbnail_image')) {
                 $path = 'images/products/';
                 $img = $request->file('thumbnail_image');
-                $file_name = rand(0000,9999).'-'.$img->getFilename().'.'.$img->getClientOriginalExtension();
-                $img->move($path,$file_name);
-
+                $file_name = rand(0000, 9999) . '-' . $img->getClientOriginalName();
+                $img->move($path, $file_name);
                 $data['product_thumbnail_image'] = $file_name;
-
             }
-            if ($request->hasFile('video')){
-
-                $path = 'images/products/video/';
-                $img = $request->file('video');
-                $file_name = $img->getClientOriginalName();
-                $img->move($path,$file_name);
-
-
-                $data['video'] = $file_name;
-
-            }
+            
+            // Insert product data into the database
             DB::table('products')->insert($data);
             session()->flash('success', 'Product Created Successfully');
             return redirect()->route('products.index');
         }
     }
+
 
     /**
      * Display the specified resource.

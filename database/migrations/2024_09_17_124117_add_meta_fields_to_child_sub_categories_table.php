@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddColumnInCartsTable extends Migration
+class AddMetaFieldsToChildSubCategoriesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,8 +13,9 @@ class AddColumnInCartsTable extends Migration
      */
     public function up()
     {
-        Schema::table('carts', function (Blueprint $table) {
-            $table->string('bran_commission_percentage')->after('category_id')->nullable();
+        Schema::table('child_sub_categories', function (Blueprint $table) {
+            $table->longText('meta_title')->nullable()->after('child_sub_cat_name_spanish');
+            $table->longText('meta_description')->nullable()->after('meta_title');
         });
     }
 
@@ -25,7 +26,7 @@ class AddColumnInCartsTable extends Migration
      */
     public function down()
     {
-        Schema::table('carts', function (Blueprint $table) {
+        Schema::table('child_sub_categories', function (Blueprint $table) {
             //
         });
     }

@@ -15,6 +15,8 @@ use App\Http\Controllers\Vendor\ProductController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Front\HomeController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Vendor\ZipCoordinateController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -315,11 +317,14 @@ Route::middleware(['auth', 'vendor','prevent-back-history'])->group(function (){
     Route::get('vendor/products/delete/{id}', [ProductController::class,'delete'])->name('products.delete');
     Route::get('vendor/products/details/{id}', [ProductController::class,'details'])->name('vendor.product.details');
 
+    //fetch zip code for a vendor
+    Route::post('/get-locations', [ZipCoordinateController::class, 'getLocations'])->name('get.locations');
+
     //ajax parent category data fetch
-                Route::get('/get/parent_sub_cat-list/{id}',[\App\Http\Controllers\Vendor\ChildSubcategoryController::class,'getSubCat']);
+                Route::get('/vendor/get/parent_sub_cat-list/{id}',[\App\Http\Controllers\Vendor\ChildSubcategoryController::class,'getSubCat']);
 
                 //ajax child category data fetch
-                Route::get('/get/child_sub_cat-list/{id}',[\App\Http\Controllers\Vendor\ChildSubcategoryController::class,'getChildSubCat']);
+                Route::get('/vendor/get/child_sub_cat-list/{id}',[\App\Http\Controllers\Vendor\ChildSubcategoryController::class,'getChildSubCat']);
 
     //attributes
     Route::match(['get','post'], '/add/attributes/{id}','Vendor\AttributesController@addAttributes')->name('add.attributes');

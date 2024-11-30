@@ -44,7 +44,6 @@
                                         <tr class="nk-tb-item nk-tb-head">
                                             <th class="nk-tb-col"><span class="sub-text">Product name</span></th>
                                             <th class="nk-tb-col tb-col-mb"><span class="sub-text">Category name</span></th>
-                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">Shop name</span></th>
                                             <th class="nk-tb-col tb-col-lg"><span class="sub-text">Price</span></th>
                                             <th class="nk-tb-col tb-col-lg"><span class="sub-text">Stock</span></th>
                                             <th class="nk-tb-col tb-col-lg"><span class="sub-text">Image</span></th>
@@ -55,7 +54,7 @@
                                         </thead>
                                         <tbody>
                                         @foreach($products as $key=>$product )
-                                            @if($product->user_id == auth()->user()->id)
+                                            @if($product->vendor_id == auth()->user()->id)
                                         <tr class="nk-tb-item">
                                             <td class="nk-tb-col">
                                                 <div class="user-card">
@@ -67,14 +66,11 @@
                                             <td class="nk-tb-col tb-col-mb" data-order="35040.34">
                                                 <span>{{$product->category_name}}</span>
                                             </td>
-                                            <td class="nk-tb-col tb-col-md">
-                                                <span>{{$product->brand_name}}</span>
-                                            </td>
                                             <td class="nk-tb-col tb-col-lg" data-order="Email Verified - Kyc Unverified">
                                                 <span>{{$product->product_regular_price}}</span>
                                             </td>
                                             <td class="nk-tb-col tb-col-lg">
-                                                <span>{{$product->product_stock}}</span>
+                                                <span>{{$product->product_quantity}}</span>
                                             </td>
                                             <td class="nk-tb-col tb-col-lg">
                                                     <img src="{{asset('images/products/' . $product->product_thumbnail_image)}}" class="img-fluid" alt="" style="height: 20px; width: 20px;">

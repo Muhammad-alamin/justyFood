@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddColumnInOrderDetailsTable extends Migration
+class AddMetaFieldsToCategoriesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,9 @@ class AddColumnInOrderDetailsTable extends Migration
      */
     public function up()
     {
-        Schema::table('order_details', function (Blueprint $table) {
-            $table->string('bran_commission_percentage')->after('product_id')->nullable();
-            $table->string('vendor_profit')->after('product_qty')->nullable();
-
+        Schema::table('categories', function (Blueprint $table) {
+            $table->text('meta_title')->nullable();
+            $table->longText('meta_description')->nullable();
         });
     }
 
@@ -27,7 +26,7 @@ class AddColumnInOrderDetailsTable extends Migration
      */
     public function down()
     {
-        Schema::table('order_details', function (Blueprint $table) {
+        Schema::table('categories', function (Blueprint $table) {
             //
         });
     }

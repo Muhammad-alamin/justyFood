@@ -74,7 +74,7 @@ class DashboardController extends Controller
     //stock out product list
     $products = DB::table('products')
         ->join('categories', 'products.category_id', 'categories.id')
-        ->join('users', 'products.user_id', 'users.id')
+        ->join('users', 'products.vendor_id', 'users.id')
         ->join('brands', 'products.brand_id', 'brands.id')
         ->where('products.product_quantity', '<', '1')
         ->select('categories.category_name', 'users.name', 'brands.brand_name', 'products.*')

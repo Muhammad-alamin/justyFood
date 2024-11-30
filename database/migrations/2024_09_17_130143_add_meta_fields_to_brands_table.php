@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddCloumnCategoriesColumn extends Migration
+class AddMetaFieldsToBrandsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,8 +13,9 @@ class AddCloumnCategoriesColumn extends Migration
      */
     public function up()
     {
-        Schema::table('categories', function (Blueprint $table) {
-            $table->string('types')->after('display_homepage')->nullable();
+        Schema::table('brands', function (Blueprint $table) {
+            $table->longText('meta_title')->nullable()->after('brand_address');
+            $table->longText('meta_description')->nullable()->after('meta_title');
         });
     }
 
@@ -25,7 +26,7 @@ class AddCloumnCategoriesColumn extends Migration
      */
     public function down()
     {
-        Schema::table('categories', function (Blueprint $table) {
+        Schema::table('brands', function (Blueprint $table) {
             //
         });
     }

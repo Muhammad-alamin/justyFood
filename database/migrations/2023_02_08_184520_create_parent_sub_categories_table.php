@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateZipCoordinatesTable extends Migration
+class CreateParentSubCategoriesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,13 +13,11 @@ class CreateZipCoordinatesTable extends Migration
      */
     public function up()
     {
-        Schema::create('zip_coordinates', function (Blueprint $table) {
+        Schema::create('parent_sub_categories', function (Blueprint $table) {
             $table->id();
-            $table->integer('loc_id');
-            $table->string('zipcode');
-            $table->string('name');
-            $table->decimal('lat', 10, 6);
-            $table->decimal('lon', 10, 6);
+            $table->unsignedBigInteger('parent_category_id')->nullable();
+            $table->foreign('parent_category_id')->references('id')->on('categories')->nullable();
+            $table->string('sub_cat_name')->nullable();
             $table->timestamps();
         });
     }
@@ -31,6 +29,6 @@ class CreateZipCoordinatesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('zip_coordinates');
+        Schema::dropIfExists('parent_sub_categories');
     }
 }
