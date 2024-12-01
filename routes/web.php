@@ -294,11 +294,11 @@ Route::middleware(['auth', 'vendor','prevent-back-history'])->group(function (){
     Route::get('vendor/dashboard', [\App\Http\Controllers\Vendor\DashboardController::class,'index'])->name('vendor.dashboard');
 
     //admin Profile Information
-    Route::get('vendor/view-profile','Vendor\DashboardController@viewProfile')->name('vendor.view.profile');
-    Route::get('vendor/view-profile-image','Vendor\DashboardController@viewProfileImage')->name('vendor.profile.image.upload');
-    Route::get('vendor/profile-info/edit/{id}','Vendor\DashboardController@editProInfo')->name('vendor.profile.information.edit');
-    Route::put('vendor/profile-info/update/{id}','Vendor\DashboardController@updateProInfo')->name('vendor.profile.information.update');
-    Route::put('vendor/profile-image/store','Vendor\DashboardController@proImageStore')->name('vendor.profile.image.store');
+    Route::get('vendor/view-profile',[\App\Http\Controllers\Vendor\DashboardController::class,'viewProfile'])->name('vendor.view.profile');
+    Route::get('vendor/view-profile-image',[\App\Http\Controllers\Vendor\DashboardController::class,'viewProfileImage'])->name('vendor.profile.image.upload');
+    Route::get('vendor/profile-info/edit/{id}',[\App\Http\Controllers\Vendor\DashboardController::class,'editProInfo'])->name('vendor.profile.information.edit');
+    Route::put('vendor/profile-info/update/{id}',[\App\Http\Controllers\Vendor\DashboardController::class,'updateProInfo'])->name('vendor.profile.information.update');
+    Route::put('vendor/profile-image/store',[\App\Http\Controllers\Vendor\DashboardController::class,'proImageStore'])->name('vendor.profile.image.store');
 
     //brands
     Route::resource('brand','Vendor\BrandController');
@@ -319,6 +319,7 @@ Route::middleware(['auth', 'vendor','prevent-back-history'])->group(function (){
 
     //fetch zip code for a vendor
     Route::post('/get-locations', [ZipCoordinateController::class, 'getLocations'])->name('get.locations');
+
 
     //ajax parent category data fetch
                 Route::get('/vendor/get/parent_sub_cat-list/{id}',[\App\Http\Controllers\Vendor\ChildSubcategoryController::class,'getSubCat']);

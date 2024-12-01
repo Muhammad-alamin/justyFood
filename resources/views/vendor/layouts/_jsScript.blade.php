@@ -96,67 +96,134 @@
 
 
 <script>
-    $(document).ready(function () {
-        $('#zipcode').on('change', function () {
-            var zipcode = $(this).val();
+$(document).ready(function () {
+    // Check if there's an old value for zipcode
+    var oldZipcode = "{{ old('zipcode', $product->zipcode ?? '') }}";
+    var oldLocationName = "{{ old('location_name', $product->location_name ?? '') }}";
+    var oldCustomAddress = "{{ old('custom_address', $product->custom_address ?? '') }}";
+    var customCheckboxChecked = "{{ old('customCheckforadress') ? 'true' : 'false' }}";
 
-            // Reset fields
-            $('#location_name').val('').removeClass('d-none');
-            $('#location_select_wrapper').addClass('d-none');
-            $('#location_select').html('');
+    // Pre-fill zipcode
+    if (oldZipcode) {
+        $('#zipcode').val(oldZipcode).trigger('input');  // Change to 'input' event
+    }
 
-            if (zipcode) {
-                $.ajax({
-                    url: "{{ route('get.locations') }}",
-                    method: "POST",
-                    data: {
-                        _token: "{{ csrf_token() }}",
-                        zipcode: zipcode
-                    },
-                    success: function (response) {
-                        if (response.status === 'single') {
-                            // Show single location in input field
-                            $('#location_name').val(response.location).removeClass('d-none');
-                            $('#location_select_wrapper').addClass('d-none');
-                        } else if (response.status === 'multiple') {
-                            // Hide input field and show select box
-                            $('#location_name').addClass('d-none');
-                            $('#location_select_wrapper').removeClass('d-none');
+    // Pre-fill custom address if available
+    if (oldCustomAddress) {
+        $('#custom_address').val(oldCustomAddress).prop('disabled', customCheckboxChecked !== 'true');
+    }
 
-                            // Populate select box with multiple locations
-                            $('#location_select').append('<option selected disabled>Select a location</option>');
-                            $.each(response.locations, function (index, location) {
-                                $('#location_select').append(`<option value="${location.name}">${location.name}</option>`);
-                            });
-                        } else {
-                            alert(response.message);
+    // Pre-fill location name or handle multiple select options
+    if (oldLocationName) {
+        $('#location_name').addClass('d-none'); // Hide input
+        $('#location_select_wrapper').removeClass('d-none'); // Show select
+
+        // Populate the select box
+        $.ajax({
+            url: "{{ route('get.locations') }}",
+            method: "POST",
+            data: {
+                _token: "{{ csrf_token() }}",
+                zipcode: oldZipcode, // Use old zipcode to fetch locations
+            },
+            success: function (response) {
+                if (response.status === 'multiple') {
+                    // Populate select box with multiple locations
+                    $('#location_select').html('<option selected disabled>Select a location</option>');
+                    $.each(response.locations, function (index, location) {
+                        $('#location_select').append(`<option value="${location.name}">${location.name}</option>`);
+                    });
+
+                    // Pre-select the old value
+                    $('#location_select').val(oldLocationName);
+                } else if (response.status === 'single') {
+                    // If only one location, revert to input
+                    $('#location_name').val(response.location).removeClass('d-none');
+                    $('#location_select_wrapper').addClass('d-none');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error(error);
+            },
+        });
+    } else {
+        // Default case: Hide select box, show input field
+        $('#location_name').removeClass('d-none');
+        $('#location_select_wrapper').addClass('d-none');
+    }
+
+    // Checkbox logic
+    if (customCheckboxChecked === 'true') {
+        $('#customCheckforadress').prop('checked', true);
+        $('#custom_address').prop('disabled', false);
+    }
+
+    // Zipcode input event (instantly triggers as the user types)
+    $('#zipcode').on('input', function () {  // Changed 'change' to 'input'
+        var zipcode = $(this).val();
+
+        // Reset fields
+        $('#location_name').val('').removeClass('d-none');
+        $('#location_select_wrapper').addClass('d-none');
+        $('#location_select').html('');
+
+        if (zipcode) {
+            $.ajax({
+                url: "{{ route('get.locations') }}",
+                method: "POST",
+                data: {
+                    _token: "{{ csrf_token() }}",
+                    zipcode: zipcode
+                },
+                success: function (response) {
+                    if (response.status === 'single') {
+                        // Show single location in input field
+                        $('#location_name').val(response.location).removeClass('d-none');
+                        $('#location_select_wrapper').addClass('d-none');
+                        $('#error-message').remove();  // Remove error message if locations are found
+                    } else if (response.status === 'multiple') {
+                        // Hide input field and show select box
+                        $('#location_name').addClass('d-none');
+                        $('#location_select_wrapper').removeClass('d-none');
+
+                        // Populate select box with multiple locations
+                        $('#location_select').append('<option selected disabled>Select a location</option>');
+                        $.each(response.locations, function (index, location) {
+                            $('#location_select').append(`<option value="${location.name}">${location.name}</option>`);
+                        });
+
+                        // Set the old value in the select box, if available
+                        var oldLocationName = "{{ old('location_name', $product->location_name ?? '') }}";
+                        if (oldLocationName) {
+                            $('#location_select').val(oldLocationName);
                         }
-                    },
-                    error: function (xhr, status, error) {
-                        console.error(error);
+                        $('#error-message').remove();  // Remove error message if locations are found
+                    } else {
+                        // Show error message under location select box
+                        if ($('#error-message').length === 0) {  // Only show if message doesn't exist
+                            $('#location_select_wrapper').after(`<div id="error-message" class="text-danger">${response.message}</div>`);
+                        }
                     }
-                });
-            }
-        });
+                },
+                error: function (xhr, status, error) {
+                    console.error(error);
+                }
+            });
+        }
     });
-</script>
 
+    // Checkbox for enabling/disabling custom address
+    const customCheckbox = document.getElementById('customCheckforadress');
+    const customAddressField = document.getElementById('custom_address');
 
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const customCheckbox = document.getElementById('customCheckforadress');
-        const customAddressField = document.getElementById('custom_address');
-
-        customCheckbox.addEventListener('change', function () {
-            if (customCheckbox.checked) {
-                // Enable the field when checkbox is checked
-                customAddressField.disabled = false;
-            } else {
-                // Disable the field when checkbox is unchecked
-                customAddressField.disabled = true;
-            }
-        });
+    customCheckbox.addEventListener('change', function () {
+        if (customCheckbox.checked) {
+            customAddressField.disabled = false;
+        } else {
+            customAddressField.disabled = true;
+        }
     });
+});
 </script>
 
 

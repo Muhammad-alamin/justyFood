@@ -12,7 +12,7 @@
                 </div><!-- .nk-header-brand -->
                 <div class="nk-header-tools">
                     <ul class="nk-quick-nav">
-                        <form method="post" action="{{route('vendor.cacheClear')}}">
+                        {{-- <form method="post" action="{{route('vendor.cacheClear')}}">
                             @csrf
                             <div class="nk-header-search ms-3 ms-xl-0 d-mb-flex hide-mb-xs">
                                 <button type="submit" class="btn btn-outline-info">Clear Cache</button>
@@ -151,7 +151,7 @@
                                     <a href="html/apps-chats.html">View All</a>
                                 </div>
                             </div>
-                        </li>
+                        </li> --}}
                         <li class="">
                             <a href="{{route('home')}}" class=" nk-quick-nav-icon" >
                                 <div class="icon-status icon-status-na"><em class="icon ni ni-globe"></em></div>
@@ -192,7 +192,7 @@
                                 <div class="dropdown-inner">
                                     <ul class="link-list">
                                         <li><a href="{{route('vendor.view.profile')}}"><em class="icon ni ni-user-alt"></em><span>View Profile</span></a></li>
-                                        <li><a class="dark-switch" href="#"><em class="icon ni ni-moon"></em><span>Dark Mode</span></a></li>
+                                        {{-- <li><a class="dark-switch" href="#"><em class="icon ni ni-moon"></em><span>Dark Mode</span></a></li> --}}
                                     </ul>
                                 </div>
                                 <div class="dropdown-inner">

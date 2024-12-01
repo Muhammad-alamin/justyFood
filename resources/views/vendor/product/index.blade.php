@@ -67,7 +67,7 @@
                                                 <span>{{$product->category_name}}</span>
                                             </td>
                                             <td class="nk-tb-col tb-col-lg" data-order="Email Verified - Kyc Unverified">
-                                                <span>{{$product->product_regular_price}}</span>
+                                                <span>€ {{$product->product_regular_price}}</span>
                                             </td>
                                             <td class="nk-tb-col tb-col-lg">
                                                 <span>{{$product->product_quantity}}</span>
@@ -91,8 +91,8 @@
                                                             <div class="dropdown-menu dropdown-menu-right">
                                                                 <ul class="link-list-opt no-bdr">
                                                                     <li><a href="#" class="disabled"><em class="icon ni ni-eye"></em><span>View Product</span></a></li>
-                                                                    <li><a href="{{route('products.edit',$product->id)}}" class="disabled"><em class="icon ni ni-edit"></em><span>Edit Product</span></a></li>
-                                                                    <li><a href="{{route('products.destroy',$product->id)}}" class="disabled"><em class="icon ni ni-trash"></em><span>Remove Product</span></a></li>
+                                                                    <li><a href="{{route('products.edit',encrypt($product->id))}}" class="disabled"><em class="icon ni ni-edit"></em><span>Edit Product</span></a></li>
+                                                                    <li><a href="{{route('products.destroy',encrypt($product->id))}}" class="disabled"><em class="icon ni ni-trash"></em><span>Remove Product</span></a></li>
                                                                 </ul>
                                                             </div>
                                                         </div>
@@ -107,10 +107,10 @@
                                                                 <a href="#" class="dropdown-toggle btn btn-icon btn-trigger" data-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
                                                                 <div class="dropdown-menu dropdown-menu-right">
                                                                     <ul class="link-list-opt no-bdr">
-                                                                        <li><a href="{{route('add.attributes',$product->id)}}"><em class="icon ni ni-eye"></em><span>Add Attributes</span></a></li>
-                                                                        <li><a href="{{route('vendor.product.details',$product->id)}}"><em class="icon ni ni-eye"></em><span>View Product</span></a></li>
-                                                                        <li><a href="{{route('products.edit',$product->id)}}"><em class="icon ni ni-edit"></em><span>Edit Product</span></a></li>
-                                                                        <li><a href="{{route('products.delete', $product->id)}}"  onclick="return confirm('Are You Confirm to Delete?')"><em class="icon ni ni-eye"></em><span>Delete Product</span></a></li>
+                                                                        {{-- <li><a href="{{route('add.attributes',encrypt($product->id))}}"><em class="icon ni ni-eye"></em><span>Add Attributes</span></a></li> --}}
+                                                                        <li><a href="{{route('vendor.product.details',encrypt($product->id))}}"><em class="icon ni ni-eye"></em><span>View Food</span></a></li>
+                                                                        <li><a href="{{route('products.edit',encrypt($product->id))}}"><em class="icon ni ni-edit"></em><span>Edit Food</span></a></li>
+                                                                        <li><a href="{{route('products.delete', encrypt($product->id))}}"  onclick="return confirm('Are You Confirm to Delete?')"><em class="icon ni ni-eye"></em><span>Delete Food</span></a></li>
                                                                     </ul>
                                                                 </div>
                                                             </div>

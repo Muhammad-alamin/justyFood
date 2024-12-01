@@ -11,7 +11,7 @@
     <!-- Fav Icon  -->
     <link rel="shortcut icon" href="{{ asset('images/favicon-96x96.png') }}">
     <!-- Page Title  -->
-    <title>Arabe Made Ecom Marketplace | Vendor Panel</title>
+    <title>JustyFood | Seller Panel</title>
     <!-- StyleSheets  -->
     <link rel="stylesheet" href="{{asset('seller/assets/css/dashlite.css')}}">
 

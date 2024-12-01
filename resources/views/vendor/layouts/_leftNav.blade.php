@@ -4,7 +4,23 @@
         <br>
         <div class="nk-sidebar-brand">
             <a href="javascript:void(0)" class="logo-link nk-sidebar-logo">
-                {{-- <img class="text-center" src="{{asset('assets/vendor_logo.png')}}" style="width: 180px"> --}}
+                <a href="{{route('admin.dashboard')}}"><img src="{{asset('assets/admin_logo1.png')}}" class="logo"></a>
+                <style>
+                    .logo-container {
+                        position: relative;
+                        height: 100px;
+                    }
+
+                    .logo {
+                        width: 150px;
+                        margin-top: 100px;
+                        height: auto;
+                        position: relative;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                    }
+                </style>
             </a>
         </div>
         <div class="nk-menu-trigger mr-n2">

@@ -113,12 +113,12 @@
                                                         <span class="profile-ud-value">{{$profileInformation->zip}}</span>
                                                     </div>
                                                 </div>
-                                                <div class="profile-ud-item">
+                                                {{-- <div class="profile-ud-item">
                                                     <div class="profile-ud wider">
                                                         <span class="profile-ud-label">NID number</span>
                                                         <span class="profile-ud-value">{{$profileInformation->nid}}</span>
                                                     </div>
-                                                </div>
+                                                </div> --}}
                                             </div><!-- .profile-ud-list -->
                                         </div><!-- .nk-block -->
                                         <div class="nk-divider divider md"></div>

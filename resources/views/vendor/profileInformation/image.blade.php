@@ -21,11 +21,17 @@
             <form action="{{route('vendor.profile.image.store')}}" method="post" enctype="multipart/form-data">
                 @csrf
                 @method('put')
-                <div class="input-group mb-3 px-2 py-2 rounded-pill bg-white shadow-sm">
-                    <input id="upload" type="file" onchange="readURL(this);" name="image" class="form-control border-0">
-                    <div class="input-group-append">
-                        <label for="upload" class="btn btn-light m-0 rounded-pill px-4"> <i class="far fa-file-upload mr-2 text-muted"></i><small class="text-uppercase font-weight-bold text-muted">Choose file</small></label>
-                    </div>
+                <div class="d-flex align-items-center justify-content-between mb-3 px-2 py-2 rounded-pill bg-white shadow-sm">
+                    <!-- Hidden File Input -->
+                    <input id="upload" type="file" onchange="readURL(this);" name="image" class="form-control border-0" style="display: none;">
+
+                    <!-- Placeholder for File Name -->
+                    <span id="file-chosen" class="text-muted">No file chosen</span>
+
+                    <!-- Label (Custom Button) -->
+                    <label for="upload" class="btn btn-light m-0 rounded-pill px-4">
+                        <small class="text-uppercase font-weight-bold text-muted">Choose file</small>
+                    </label>
                 </div>
 
                 <!-- Uploaded image area-->
