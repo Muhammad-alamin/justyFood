@@ -144,6 +144,42 @@
                                                             </div>
                                                             <div class="col-lg-6">
                                                                 <div class="form-group">
+                                                                    <label for="pickup_start_time">Pickup Start Time</label>
+                                                                    <input
+                                                                        type="time"
+                                                                        name="pickup_start_time"
+                                                                        id="pickup_start_time"
+                                                                        class="form-control @error('pickup_start_time') is-invalid @enderror"
+                                                                        value="{{ old('pickup_start_time') }}"
+                                                                        required>
+
+                                                                    @error('pickup_start_time')
+                                                                        <span class="invalid-feedback" role="alert">
+                                                                            <strong>{{ $message }}</strong>
+                                                                        </span>
+                                                                    @enderror
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group">
+                                                                    <label for="pickup_end_time">Pickup End Time</label>
+                                                                    <input
+                                                                        type="time"
+                                                                        name="pickup_end_time"
+                                                                        id="pickup_end_time"
+                                                                        class="form-control @error('pickup_end_time') is-invalid @enderror"
+                                                                        value="{{ old('pickup_end_time') }}"
+                                                                        required>
+
+                                                                    @error('pickup_end_time')
+                                                                        <span class="invalid-feedback" role="alert">
+                                                                            <strong>{{ $message }}</strong>
+                                                                        </span>
+                                                                    @enderror
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group">
                                                                     <div class="form-group">
                                                                         <label for="product_status" class="form-label">Food
                                                                             Status</label>

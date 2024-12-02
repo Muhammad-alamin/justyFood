@@ -83,6 +83,8 @@ class ProductController extends Controller
                 'product_status' => 'required',
                 'location_name' => 'required',
                 'zipcode' => 'required',
+                'pickup_start_time' => 'required|date_format:H:i',
+                'pickup_end_time' => 'required|date_format:H:i|after:pickup_start_time',
             ]);
 
             $data = [];
@@ -99,6 +101,8 @@ class ProductController extends Controller
             $data['product_quantity'] = $request->product_quantity;
             $data['custom_address'] = $request->custom_address;
             $data['product_status'] = $request->product_status;
+            $data['pickup_start_time'] = $request->pickup_start_time;
+            $data['pickup_end_time'] = $request->pickup_end_time;
             $data['product_approval'] = 'Approved';
             $data['created_at'] = \Carbon\Carbon::now()->toDateTimeString();
 
@@ -199,6 +203,8 @@ class ProductController extends Controller
                 'product_status' => 'required',
                 'location_name' => 'required',
                 'zipcode' => 'required',
+                'pickup_start_time' => 'required|date_format:H:i',
+                'pickup_end_time' => 'required|date_format:H:i|after:pickup_start_time',
             ]);
 
             $d_id = decrypt($id);
@@ -217,6 +223,8 @@ class ProductController extends Controller
             $product->product_quantity = $request->product_quantity;
             $product->custom_address = $request->custom_address;
             $product->product_status = $request->product_status;
+            $product->pickup_start_time = $request->pickup_start_time;
+            $product->pickup_end_time = $request->pickup_end_time;
             $product->product_approval = 'Approved';
             $product->updated_at = \Carbon\Carbon::now()->toDateTimeString();
 

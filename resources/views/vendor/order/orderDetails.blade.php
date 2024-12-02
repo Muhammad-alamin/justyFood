@@ -12,6 +12,26 @@
                     @endif
                     <br>
                     <div class="nk-block-head nk-block-head-sm">
+                        <div class="nk-block-between">
+                            <div class="nk-block-head-content">
+                                <h3 class="nk-block-title page-title"></h3>
+                                <div class="nk-block-des text-soft">
+                                </div>
+                            </div><!-- .nk-block-head-content -->
+                            <div class="nk-block-head-content">
+                                <div class="toggle-wrap nk-block-tools-toggle">
+                                    <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                    <div class="toggle-expand-content" data-content="pageMenu">
+                                        <ul class="nk-block-tools g-3">
+                                            {{-- <li class="nk-block-tools-opt"><a href="#" class="btn btn-primary"><em class="icon ni ni-reports"></em><span>Export File</span></a></li> --}}
+                                            <li class="nk-block-tools-opt"><a href="{{route('vendor.invoice',\Illuminate\Support\Facades\Crypt::encryptString($order->id))}}" class="btn btn-primary"><em class="icon ni ni-reports"></em><span>Generate Invoice</span></a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div><!-- .nk-block-head-content -->
+                        </div><!-- .nk-block-between -->
+                        <br>
+                        <br>
                         <div class="nk-block-between g-3">
                             <div class="nk-block-head-content">
                                 <h3 class="nk-block-title page-title">Order / <strong class="text-primary small">Details</strong></h3>

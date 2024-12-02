@@ -110,6 +110,15 @@
                                                         <span class="profile-ud-value">{{ $product->product_quantity }}</span>
                                                     </div>
                                                 </div>
+                                                <div class="profile-ud-item">
+                                                    <div class="profile-ud wider">
+                                                        <span class="profile-ud-label">Pickup Time</span>
+                                                        <span class="profile-ud-value">
+                                                            {{ \Carbon\Carbon::parse($product->pickup_start_time)->format('h:i A') }} -
+                                                            {{ \Carbon\Carbon::parse($product->pickup_end_time)->format('h:i A') }}
+                                                        </span>
+                                                    </div>
+                                                </div>
                                                 <!-- Product Thumbnail Image -->
                                                 <div class="profile-ud-item">
                                                     <div class="profile-ud wider">

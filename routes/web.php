@@ -348,6 +348,12 @@ Route::middleware(['auth', 'vendor','prevent-back-history'])->group(function (){
     Route::get('vendor/order-list',[\App\Http\Controllers\Vendor\OrderController::class,'index'])->name('vendor.order.index');
     Route::get('vendor/order/details/{id}',[\App\Http\Controllers\Vendor\OrderController::class,'show'])->name('vendor.order.show');
 
+    //Invoice
+    Route::get('vendor/invoice/{id}', [\App\Http\Controllers\Vendor\OrderController::class,'invoice'])->name('vendor.invoice');
+
+    //Invoice print
+    Route::get('vendor/invoice/print/{id}',[\App\Http\Controllers\Vendor\OrderController::class,'invoicePrint'])->name('vendor.invoice-print');
+
     // Sales Report
     Route::get('vendor/daily/report',[\App\Http\Controllers\Vendor\OrderController::class,'dailyReport'])->name('vendor.daily.report');
     Route::get('vendor/monthly/report',[\App\Http\Controllers\Vendor\OrderController::class,'monthlyReport'])->name('vendor.monthly.report');

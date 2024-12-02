@@ -142,4 +142,16 @@ class OrderController extends Controller
         return view('vendor.sales_report.yearly', $data);
     }
 
+    public function invoice($id){
+        $order_id = Crypt::decryptString($id);
+        $data['invoices'] = Order::with('order_details')->find($order_id);
+        return view('vendor.order.invoice',$data);
+    }
+
+    public function invoicePrint($id){
+        $order_id = Crypt::decryptString($id);
+        $data['invoices'] = Order::with('order_details')->find($order_id);
+        return view('vendor.order.invoicePrint',$data);
+    }
+    
 }
