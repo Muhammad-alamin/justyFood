@@ -22,6 +22,7 @@ use App\Models\Slider;
 use App\Models\User;
 use App\Models\VendoRating;
 use App\Models\VendorProfit;
+use App\Models\ZipCoordinate;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -29,6 +30,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Stripe\Stripe;
 use Illuminate\Support\Facades\Session;
+
 
 
 class HomeController extends Controller
@@ -44,9 +46,41 @@ class HomeController extends Controller
     //    $data['popular_products'] = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->where('popular_products',1)->limit(4)->get();
     //     $products = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->get();
     //     return view("front.home",$data , compact('products'));
-        return view("front.home");
+        $categories = Category::with(['parentSubcategories.childSubcategories'])->get();
+        return view("front.home", compact('categories'));
     }
 
+    // Controller function
+    public function searchProductNames(Request $request)
+    {
+        $searchTerm = $request->get('term');
+
+        $products = Product::where('product_name', 'LIKE', '%' . $searchTerm . '%')
+            ->take(10) // Limit results
+            ->pluck('product_name'); // Retrieve only product names
+
+        return response()->json($products);
+    }
+
+    public function searchZipcodeNames(Request $request)
+{
+    $searchTerm = $request->get('term');
+
+    $locations = ZipCoordinate::where('zipcode', 'LIKE', '%' . $searchTerm . '%')
+        ->orWhere('name', 'LIKE', '%' . $searchTerm . '%')
+        ->take(10) // Limit the results
+        ->get(['zipcode', 'name']); // Fetch only the necessary fields
+
+    // Format the response as an array of objects
+    $formattedLocations = $locations->map(function ($location) {
+        return [
+            'zipcode' => $location->zipcode,
+            'name' => $location->name
+        ];
+    });
+
+    return response()->json($formattedLocations);
+}
     public function vendorDetails($id)
     {
         $d_id = decrypt($id);

@@ -4,7 +4,7 @@
 * Author URL: https://themeforest.net/user/easital_tech
 * Version: 2.5
 */
-/* Table of contents 
+/* Table of contents
 -------------------------------------------
     - Google fonts
     - General Styles
@@ -2021,7 +2021,7 @@ hr {
 }
 
 .search-wrapper {
-    grid-column-gap: 24px;
+    grid-column-gap: 5px;
     padding: 24px 24px 24px 24px;
     -webkit-box-shadow: 0 3px 20px rgba(192, 192, 192, .21);
     box-shadow: 0 3px 20px rgba(192, 192, 192, .21);

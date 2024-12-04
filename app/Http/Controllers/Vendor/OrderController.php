@@ -52,7 +52,7 @@ class OrderController extends Controller
                 $order = $order->orderBy('id', 'desc')->paginate(10);
                 $data['orders'] = $order->appends($append);
             } else {
-                $date = date('d/m/y');
+                $date = date('d/m/Y');
                 $data['orders'] = Order::where('order_date', $date)
                     ->orderBy('id', 'desc')
                     ->paginate(10);
@@ -153,5 +153,5 @@ class OrderController extends Controller
         $data['invoices'] = Order::with('order_details')->find($order_id);
         return view('vendor.order.invoicePrint',$data);
     }
-    
+
 }

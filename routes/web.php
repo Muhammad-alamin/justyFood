@@ -375,6 +375,10 @@ Route::middleware(['auth', 'vendor','prevent-back-history'])->group(function (){
 
 //front route
 
+Route::get('/search-products', [HomeController::class, 'searchProductNames'])->name('search.product-names');
+Route::get('/search-locations', [HomeController::class, 'searchZipcodeNames'])->name('search.locations');
+
+
 //coupon apply in ajax
 Route::post('/cart/apply-coupon',[CuponsController::class,'applyCoupon']);
 
