@@ -60,4 +60,10 @@ class Product extends Model
     {
         return $this->hasMany(Rating::class, 'product_id');
     }
+
+    // Define the relationship with ZipCoordinate
+    public function zipCoordinate()
+    {
+        return $this->belongsTo(ZipCoordinate::class, 'zip_coordinate_id'); // Adjust foreign key as needed
+    }
 }
