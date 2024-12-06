@@ -2,6 +2,7 @@
     <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="shortcut icon" href="{{asset('front/assets/images/favicon.png')}}">
     <title>ListOn - Directory & Listing HTML Template</title>
     <link href="{{asset('front/assets/plugins/aos/aos.min.css')}}" rel="stylesheet">
@@ -14,6 +15,8 @@
     <link href="{{asset('front/assets/plugins/magnific-popup/magnific-popup.css')}}" rel="stylesheet">
     <link href="{{asset('front/assets/plugins/select2/select2.min.css')}}" rel="stylesheet">
     <link href="{{asset('front/assets/plugins/select2-bootstrap-5/select2-bootstrap-5-theme.min.css')}}" rel="stylesheet">
+
+
 
     <!-- Custom style for this template -->
     <link href="{{asset('front/assets/css/style.css')}}" rel="stylesheet">

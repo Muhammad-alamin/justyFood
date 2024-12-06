@@ -19,7 +19,7 @@
                 <div class="row justify-content-center">
                     <div class="col-lg-10">
                         <!-- start search content -->
-                        <form action="{{ route('product.search') }}" method="POST" id="searchForm">
+                        <form action="{{ route('product.search') }}" method="POST" id="search-form">
                             @csrf
                             <div class="border-0 card d-flex flex-md-row position-relative search-wrapper">
                                 <!-- Search Input -->
@@ -31,7 +31,7 @@
                                                 d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
                                         </svg>
                                     </div>
-                                    <input type="text" id="search-input" class="form-control search-input"
+                                    <input type="text" id="search-input" class="form-control search-input filter"
                                         placeholder="What are you looking for?" name="search_input" autocomplete="off">
                                     <ul id="suggestions-list" class="dropdown-menu w-100"></ul>
                                 </div>
@@ -116,41 +116,41 @@
                                 <div class="vertical-divider"></div>
 
                                 <!-- Categories Dropdown -->
-    <div class="dropdown align-items-center d-flex search-field w-100">
-        <button class="btn btn-light dropdown-toggle w-100" type="button" id="categoryDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-            All Categories
-        </button>
-        <ul class="dropdown-menu w-100" aria-labelledby="categoryDropdown">
-            @foreach ($categories as $category)
-                <li class="dropdown-item dropdown">
-                    <a class="dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" data-category-id="{{ $category->id }}">{{ $category->category_name }}</a>
-                    @if ($category->parentSubcategories->count())
-                        <ul class="dropdown-menu">
-                            @foreach ($category->parentSubcategories as $subCategory)
-                                <li class="dropdown-item dropdown">
-                                    <a class="dropdown-toggle" href="#" role="button" data-subcategory-id="{{ $subCategory->id }}">{{ $subCategory->sub_cat_name }}</a>
-                                    @if ($subCategory->childSubcategories->count())
-                                        <ul class="dropdown-menu">
-                                            @foreach ($subCategory->childSubcategories as $childSubCategory)
-                                                <li>
-                                                    <a class="dropdown-item" href="#" data-child-subcategory-id="{{ $childSubCategory->id }}">{{ $childSubCategory->child_sub_cat_name }}</a>
-                                                </li>
-                                            @endforeach
-                                        </ul>
-                                    @endif
-                                </li>
-                            @endforeach
-                        </ul>
-                    @endif
-                </li>
-            @endforeach
-        </ul>
-    </div>
+                                <div class="dropdown align-items-center d-flex search-field w-100">
+                                    <button class="btn btn-light dropdown-toggle w-100" type="button" id="categoryDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                        All Categories
+                                    </button>
+                                    <ul class="dropdown-menu w-100" aria-labelledby="categoryDropdown">
+                                        @foreach ($categories as $category)
+                                            <li class="dropdown-item dropdown">
+                                                <a class="dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" data-category-id="{{ $category->id }}">{{ $category->category_name }}</a>
+                                                @if ($category->parentSubcategories->count())
+                                                    <ul class="dropdown-menu">
+                                                        @foreach ($category->parentSubcategories as $subCategory)
+                                                            <li class="dropdown-item dropdown">
+                                                                <a class="dropdown-toggle" href="#" role="button" data-subcategory-id="{{ $subCategory->id }}">{{ $subCategory->sub_cat_name }}</a>
+                                                                @if ($subCategory->childSubcategories->count())
+                                                                    <ul class="dropdown-menu">
+                                                                        @foreach ($subCategory->childSubcategories as $childSubCategory)
+                                                                            <li>
+                                                                                <a class="dropdown-item" href="#" data-child-subcategory-id="{{ $childSubCategory->id }}">{{ $childSubCategory->child_sub_cat_name }}</a>
+                                                                            </li>
+                                                                        @endforeach
+                                                                    </ul>
+                                                                @endif
+                                                            </li>
+                                                        @endforeach
+                                                    </ul>
+                                                @endif
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
 
-    <!-- Hidden Inputs to Store Selected IDs -->
-    <input type="hidden" name="category_id" id="category_id" value="">
-    <input type="hidden" name="subcategory_id" id="subcategory_id" value="">
-    <input type="hidden" name="child_subcategory_id" id="child_subcategory_id" value="">
+                                <!-- Hidden Inputs to Store Selected IDs -->
+                                <input type="hidden" name="category_id" id="category_id" value="">
+                                <input type="hidden" name="subcategory_id" id="subcategory_id" value="">
+                                <input type="hidden" name="child_subcategory_id" id="child_subcategory_id" value="">
                                 <!-- category bar style css & js -->
 
                                 <style>
@@ -326,7 +326,7 @@
                                             <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
                                         </svg>
                                     </div>
-                                    <input type="text" id="location-input" class="form-control search-input" placeholder="Zip code or city"
+                                    <input type="text" id="location-input" class="form-control search-input filter" placeholder="Zip code or city"
                                         autocomplete="off">
                                     <ul id="location-suggestions" class="dropdown-menu w-100"></ul>
                                 </div>
@@ -388,49 +388,49 @@
 
                                 <script>
                                     document.getElementById('location-input').addEventListener('input', function () {
-    const searchTerm = this.value.trim();
+                                    const searchTerm = this.value.trim();
 
-    if (searchTerm.length > 1) {
-        fetch(`/search-locations?term=${encodeURIComponent(searchTerm)}`)
-            .then(response => response.json())
-            .then(data => {
-                const suggestionsList = document.getElementById('location-suggestions');
-                suggestionsList.innerHTML = '';
+                                    if (searchTerm.length > 1) {
+                                        fetch(`/search-locations?term=${encodeURIComponent(searchTerm)}`)
+                                            .then(response => response.json())
+                                            .then(data => {
+                                                const suggestionsList = document.getElementById('location-suggestions');
+                                                suggestionsList.innerHTML = '';
 
-                if (data.length > 0) {
-                    data.forEach(location => {
-                        const listItem = document.createElement('li');
-                        listItem.innerHTML = `<span>${location.zipcode}</span> <span>${location.name}</span>`;
-                        listItem.addEventListener('click', function () {
-                            // Update input field
-                            document.getElementById('location-input').value = `${location.name} (${location.zipcode})`;
+                                                if (data.length > 0) {
+                                                    data.forEach(location => {
+                                                        const listItem = document.createElement('li');
+                                                        listItem.innerHTML = `<span>${location.zipcode}</span> <span>${location.name}</span>`;
+                                                        listItem.addEventListener('click', function () {
+                                                            // Update input field
+                                                            document.getElementById('location-input').value = `${location.name} (${location.zipcode})`;
 
-                            // Update hidden fields
-                            document.getElementById('location_name').value = location.name;
-                            document.getElementById('location_zipcode').value = location.zipcode;
+                                                            // Update hidden fields
+                                                            document.getElementById('location_name').value = location.name;
+                                                            document.getElementById('location_zipcode').value = location.zipcode;
 
-                            // Hide suggestions
-                            suggestionsList.style.display = 'none';
-                        });
-                        suggestionsList.appendChild(listItem);
-                    });
-                    suggestionsList.style.display = 'block';
-                } else {
-                    suggestionsList.style.display = 'none';
-                }
-            });
-    } else {
-        document.getElementById('location-suggestions').style.display = 'none';
-    }
-});
+                                                            // Hide suggestions
+                                                            suggestionsList.style.display = 'none';
+                                                        });
+                                                        suggestionsList.appendChild(listItem);
+                                                    });
+                                                    suggestionsList.style.display = 'block';
+                                                } else {
+                                                    suggestionsList.style.display = 'none';
+                                                }
+                                            });
+                                    } else {
+                                        document.getElementById('location-suggestions').style.display = 'none';
+                                    }
+                                });
 
-// Hide suggestions when clicking outside
-document.addEventListener('click', function (e) {
-    const suggestionsList = document.getElementById('location-suggestions');
-    if (!document.getElementById('location-input').contains(e.target)) {
-        suggestionsList.style.display = 'none';
-    }
-});
+                                // Hide suggestions when clicking outside
+                                document.addEventListener('click', function (e) {
+                                    const suggestionsList = document.getElementById('location-suggestions');
+                                    if (!document.getElementById('location-input').contains(e.target)) {
+                                        suggestionsList.style.display = 'none';
+                                    }
+                                });
 
                                 </script>
 
@@ -534,41 +534,222 @@ document.addEventListener('click', function (e) {
                                         /* Change underline color on hover */
                                         transition: border-bottom-color 0.3s ease-in-out;
                                     }
+                                    .custom-dropdown .btn:disabled {
+                                        cursor: not-allowed;
+                                        background-color: #f8f9fa;
+                                        color: #888;
+                                    }
                                 </style>
 
                                 <script>
-                                    document.addEventListener("DOMContentLoaded", function() {
-                                        const dropdownItems = document.querySelectorAll(".custom-dropdown .dropdown-item");
-                                        const dropdownButton = document.querySelector(".custom-dropdown .btn");
-                                        const hiddenInput = document.querySelector(".custom-dropdown input[type='hidden']");
+                                    document.addEventListener("DOMContentLoaded", function () {
+                                    const locationInput = document.getElementById("location-input");
+                                    const locationZipcode = document.getElementById("location_zipcode");
+                                    const distanceDropdown = document.querySelector(".custom-dropdown .btn");
+                                    const distanceDropdownItems = document.querySelectorAll(".custom-dropdown .dropdown-item");
+                                    const hiddenDistanceInput = document.querySelector(".custom-dropdown input[type='hidden']");
 
-                                        dropdownItems.forEach((item) => {
-                                            item.addEventListener("click", function() {
+                                    // Disable distance dropdown initially
+                                    function toggleDistanceDropdown(enable) {
+                                        if (enable) {
+                                            distanceDropdown.disabled = false;
+                                            distanceDropdown.style.pointerEvents = "auto";
+                                            distanceDropdown.style.opacity = "1";
+                                        } else {
+                                            distanceDropdown.disabled = true;
+                                            distanceDropdown.style.pointerEvents = "none";
+                                            distanceDropdown.style.opacity = "0.5";
+                                        }
+                                    }
+                                    toggleDistanceDropdown(false);
+
+                                    // Handle zip code selection logic
+                                    const suggestionsList = document.getElementById("location-suggestions");
+                                    suggestionsList.addEventListener("click", function (event) {
+                                        const clickedElement = event.target.closest("li");
+                                        if (clickedElement) {
+                                            const zipCode = clickedElement.querySelector("span:first-child").textContent.trim();
+                                            const locationName = clickedElement.querySelector("span:last-child").textContent.trim();
+
+                                            // Update input and hidden fields
+                                            locationInput.value = `${locationName} (${zipCode})`;
+                                            locationZipcode.value = zipCode;
+
+                                            // Enable the distance dropdown
+                                            toggleDistanceDropdown(true);
+
+                                            console.log("Selected Zip Code:", zipCode); // Debugging: Verify zip code on first click
+
+                                            // Hide suggestions
+                                            suggestionsList.style.display = "none";
+                                        }
+                                    });
+
+                                    // Handle dropdown item selection
+                                    distanceDropdownItems.forEach((item) => {
+                                        item.addEventListener("click", function () {
+                                            if (!distanceDropdown.disabled) {
                                                 const selectedValue = item.dataset.value;
                                                 const selectedText = item.textContent;
 
                                                 // Update the button text
-                                                dropdownButton.textContent = selectedText;
+                                                distanceDropdown.textContent = selectedText;
 
                                                 // Update the hidden input value
-                                                hiddenInput.value = selectedValue;
-                                            });
+                                                hiddenDistanceInput.value = selectedValue;
+
+                                                console.log("Selected Distance:", selectedValue); // Debugging: Verify selected distance
+                                            }
                                         });
                                     });
+
+                                    // Debugging: Log changes to hidden zip code field
+                                    locationZipcode.addEventListener("change", function () {
+                                        console.log("Hidden Zip Code Changed:", locationZipcode.value);
+                                    });
+                                });
+
                                 </script>
 
                                 <div class="vertical-divider"></div>
 
                                 <!-- Search Button -->
-                                <button type="submit" value="Find" class="btn btn-success rounded-5">
+                                <button type="submit" class="btn btn-primary btn-sm">Search</button>
                             </div>
                         </form>
                         <!-- end /. search content -->
-
                     </div>
                 </div>
             </div>
         </div>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+            const categoryDropdownItems = document.querySelectorAll("[data-category-id]");
+            const subCategoryDropdownItems = document.querySelectorAll("[data-subcategory-id]");
+            const childSubCategoryDropdownItems = document.querySelectorAll("[data-child-subcategory-id]");
+            const distanceDropdownItems = document.querySelectorAll("[data-value]");
+            const searchInput = document.getElementById("search-input");
+            const locationInput = document.getElementById("location-input");
+
+            const categoryInput = document.getElementById("category_id");
+            const subCategoryInput = document.getElementById("subcategory_id");
+            const childSubCategoryInput = document.getElementById("child_subcategory_id");
+            const distanceInput = document.querySelector("input[name='distance']");
+            const locationNameInput = document.getElementById("location_name");
+            const locationZipcodeInput = document.getElementById("location_zipcode");
+            const resultsContainer = document.getElementById("results-container");
+
+            // Function to handle AJAX submission
+            function submitFilters() {
+                const formData = new FormData(document.getElementById("search-form"));
+
+                fetch("/product/search", {
+                    method: "POST",
+                    headers: {
+                        "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content,
+                    },
+                    body: formData,
+                })
+                    .then((response) => response.json())
+                    .then((data) => {
+                        resultsContainer.innerHTML = data.html;
+                    })
+                    .catch((error) => console.error("Error:", error));
+            }
+
+            // Handle category selection
+            categoryDropdownItems.forEach((item) => {
+                item.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    categoryInput.value = this.getAttribute("data-category-id");
+                    subCategoryInput.value = ""; // Reset subcategory
+                    childSubCategoryInput.value = ""; // Reset child subcategory
+                    submitFilters();
+                });
+            });
+
+            // Handle subcategory selection
+            subCategoryDropdownItems.forEach((item) => {
+                item.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    subCategoryInput.value = this.getAttribute("data-subcategory-id");
+                    childSubCategoryInput.value = ""; // Reset child subcategory
+                    submitFilters();
+                });
+            });
+
+            // Handle child subcategory selection
+            childSubCategoryDropdownItems.forEach((item) => {
+                item.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    childSubCategoryInput.value = this.getAttribute("data-child-subcategory-id");
+                    submitFilters();
+                });
+            });
+
+            // Handle distance selection
+            distanceDropdownItems.forEach((item) => {
+                item.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    distanceInput.value = this.getAttribute("data-value");
+                    document.getElementById("distanceDropdown").innerText = `+ ${this.getAttribute("data-value")} km`;
+                    submitFilters();
+                });
+            });
+
+            // Handle search input
+            searchInput.addEventListener("input", function () {
+                const searchTerm = this.value.trim();
+                if (searchTerm.length > 1) {
+                    // Only submit filters if input has significant value
+                    submitFilters();
+                }
+            });
+
+            // Handle location input
+            locationInput.addEventListener("input", function () {
+                const searchTerm = this.value.trim();
+                if (searchTerm.length > 1) {
+                    fetch(`/search-locations?term=${encodeURIComponent(searchTerm)}`)
+                        .then((response) => response.json())
+                        .then((data) => {
+                            const suggestionsList = document.getElementById("location-suggestions");
+                            suggestionsList.innerHTML = '';
+
+                            if (data.length > 0) {
+                                data.forEach((location) => {
+                                    const listItem = document.createElement("li");
+                                    listItem.innerHTML = `<span>${location.zipcode}</span> <span>${location.name}</span>`;
+                                    listItem.addEventListener("click", function () {
+                                        locationInput.value = `${location.name} (${location.zipcode})`;
+                                        locationNameInput.value = location.name;
+                                        locationZipcodeInput.value = location.zipcode;
+                                        suggestionsList.style.display = "none";
+                                        submitFilters(); // Trigger filter submission on location select
+                                    });
+                                    suggestionsList.appendChild(listItem);
+                                });
+                                suggestionsList.style.display = "block";
+                            } else {
+                                suggestionsList.style.display = "none";
+                            }
+                        });
+                } else {
+                    document.getElementById("location-suggestions").style.display = "none";
+                }
+            });
+
+            // Hide suggestions when clicking outside
+            document.addEventListener("click", function (e) {
+                const suggestionsList = document.getElementById("location-suggestions");
+                if (!locationInput.contains(e.target)) {
+                    suggestionsList.style.display = "none";
+                }
+            });
+        });
+        
+        </script>
 
         <!-- waves container -->
         <div class="position-relative z-2">

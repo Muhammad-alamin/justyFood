@@ -21,65 +21,66 @@ use App\Models\ParentSubCategory;
 class ProductController extends Controller
 {
     public function search(Request $request)
-    {
-        // dd($request);
-        // Initialize the query
-        $query = Product::query();
+{
+    // Initialize the query
+    $query = Product::query();
 
-        // Filter by category
-        if ($request->filled('category_id')) {
-            $query->where('category_id', $request->category_id);
-        }
-
-        // Filter by sub-category
-        if ($request->filled('subcategory_id')) {
-            $query->where('sub_cat_id', $request->subcategory_id);
-        }
-
-        // Filter by child sub-category
-        if ($request->filled('child_subcategory_id')) {
-            $query->where('child_sub_cat_id', $request->child_subcategory_id);
-        }
-
-        // Filter by location (zipcode or name)
-        if ($request->filled('location_zipcode') || $request->filled('location_name')) {
-            $query->whereHas('zipCoordinate', function ($q) use ($request) {
-                if ($request->filled('location_zipcode')) {
-                    $q->where('zipcode', $request->location_zipcode);
-                }
-                if ($request->filled('location_name')) {
-                    $q->orWhere('name', 'LIKE', '%' . $request->location_name . '%');
-                }
-            });
-        }
-
-        // Filter by distance
-        if ($request->filled('distance') && $request->filled('location_zipcode')) {
-            $distance = $request->distance;
-
-            // Get the latitude and longitude of the entered zip code
-            $location = ZipCoordinate::where('zipcode', $request->location_zipcode)->first();
-            if ($location) {
-                $query->whereHas('zipCoordinate', function ($q) use ($location, $distance) {
-                    $q->selectRaw("(6371 * acos(cos(radians(?)) * cos(radians(lat)) * cos(radians(lon) - radians(?)) + sin(radians(?)) * sin(radians(lat)))) AS distance", [
-                        $location->lat, $location->lon, $location->lat
-                    ])->having('distance', '<=', $distance);
-                });
-            }
-        }
-
-        // Execute the query
-        $products = $query->get();
-
-        dd($products);
-        // Return results to the view
-        return view('product.index', [
-            'products' => $products,
-            'categories' => Category::all(),
-            'subCategories' => ParentSubCategory::all(),
-            'childSubCategories' => ChildSubCategory::all(),
-        ]);
+    // Filter by category
+    if ($request->filled('category_id')) {
+        $query->where('category_id', $request->category_id);
     }
+
+    // Filter by sub-category
+    if ($request->filled('subcategory_id')) {
+        $query->where('sub_cat_id', $request->subcategory_id);
+    }
+
+    // Filter by child sub-category
+    if ($request->filled('child_subcategory_id')) {
+        $query->where('child_sub_cat_id', $request->child_subcategory_id);
+    }
+
+    // Filter by search input (product name, description, etc.)
+    if ($request->filled('search_input')) {
+        $searchInput = $request->search_input;
+        $query->where(function ($q) use ($searchInput) {
+            $q->where('product_name', 'LIKE', "%$searchInput%")
+              ->orWhere('product_description', 'LIKE', "%$searchInput%");
+        });
+    }
+
+    // Filter by location (zipcode or name)
+    if ($request->filled('distance') && $request->filled('location_zipcode')) {
+        $distance = $request->distance;
+
+        // Get the latitude and longitude of the entered zip code
+        $location = ZipCoordinate::where('zipcode', $request->location_zipcode)->first();
+
+        if ($location) {
+            // Using Haversine Formula for distance calculation
+            $query->selectRaw("products.*,
+                (6371 * acos(
+                    cos(radians(?)) * cos(radians(zip_coordinates.lat)) *
+                    cos(radians(zip_coordinates.lon) - radians(?)) +
+                    sin(radians(?)) * sin(radians(zip_coordinates.lat))
+                )) AS distance", [$location->lat, $location->lon, $location->lat])
+                ->join('zip_coordinates', 'products.zip_coordinate_id', '=', 'zip_coordinates.id')
+                ->having('distance', '<=', $distance);
+        }
+    }
+
+    // Execute the query to get the products
+    $products = $query->paginate(10); // Using pagination for better UX
+    dd($products);
+    // Redirect to the product listing page with the results
+    return view('product.index', [
+        'products' => $products,
+        'categories' => Category::all(),
+        'subCategories' => ParentSubCategory::all(),
+        'childSubCategories' => ChildSubCategory::all(),
+    ]);
+}
+
 
 
     /**
