@@ -11,66 +11,440 @@
                     <h2 class="fw-semibold text-center search-bar-title mb-0">Find what<br> you <span class="font-caveat text-primary">want</span></h2>
                 </div>
             </div>
-            <div class="col-md-8 col-lg-5 col-xl-6">
+            <div class="col-md-8 col-lg-5 col-xl-5">
+                <!-- Product Search Bar -->
                 <div class="search-select-input has-icon has-icon-y position-relative">
-                    <!-- input -->
-                    <input class="form-control" type="text" placeholder="What are you looking for?">
-                    <!-- icon -->
+                    <!-- Input -->
+                    <input
+                        class="form-control"
+                        type="text"
+                        id="product-search-input"
+                        name="search_input"
+                        placeholder="What are you looking for?"
+                        value="{{ request('search_input') }}"
+                        autocomplete="off">
+
+                    <!-- Icon -->
                     <svg class="form-icon-start position-absolute top-50 bi bi-pin-map-fill" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
-                        <path fill-rule="evenodd" d="M3.1 11.2a.5.5 0 0 1 .4-.2H6a.5.5 0 0 1 0 1H3.75L1.5 15h13l-2.25-3H10a.5.5 0 0 1 0-1h2.5a.5.5 0 0 1 .4.2l3 4a.5.5 0 0 1-.4.8H.5a.5.5 0 0 1-.4-.8l3-4z" />
+                        <path fill-rule="evenodd" d="M3.1 11.2a.5.5 0 0 1 .4-.2H6a.5.5 0 1 1 0 1H3.75L1.5 15h13l-2.25-3H10a.5.5 0 0 1 0-1h2.5a.5.5 0 0 1 .4.2l3 4a.5.5 0 0 1-.4.8H.5a.5.5 0 0 1-.4-.8l3-4z" />
                         <path fill-rule="evenodd" d="M4 4a4 4 0 1 1 4.5 3.969V13.5a.5.5 0 0 1-1 0V7.97A4 4 0 0 1 4 3.999z" />
                     </svg>
+
                     <!-- icon -->
                     <svg class="form-icon-end position-absolute top-50 bi bi-crosshair" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#9b9b9b" viewBox="0 0 16 16">
                         <path d="M8.5.5a.5.5 0 0 0-1 0v.518A7.001 7.001 0 0 0 1.018 7.5H.5a.5.5 0 0 0 0 1h.518A7.001 7.001 0 0 0 7.5 14.982v.518a.5.5 0 0 0 1 0v-.518A7.001 7.001 0 0 0 14.982 8.5h.518a.5.5 0 0 0 0-1h-.518A7.001 7.001 0 0 0 8.5 1.018V.5Zm-6.48 7A6.001 6.001 0 0 1 7.5 2.02v.48a.5.5 0 0 0 1 0v-.48a6.001 6.001 0 0 1 5.48 5.48h-.48a.5.5 0 0 0 0 1h.48a6.002 6.002 0 0 1-5.48 5.48v-.48a.5.5 0 0 0-1 0v.48A6.001 6.001 0 0 1 2.02 8.5h.48a.5.5 0 0 0 0-1h-.48ZM8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
                     </svg>
                     <!-- select -->
-                    <select class="input-select position-absolute top-50">
-                        <option selected>0.5 km</option>
-                        <option value="1">1 km</option>
-                        <option value="2">5 km</option>
-                        <option value="3">10 km</option>
+                    <select class="input-select position-absolute top-50" name="distance">
+                        <option value="1" {{ old('distance') == '1' ? 'selected' : '' }}>+1 km</option>
+                        <option value="5" {{ old('distance') == '5' ? 'selected' : '' }}>+5 km</option>
+                        <option value="10" {{ old('distance') == '10' ? 'selected' : '' }}>+10 km</option>
+                        <option value="20" {{ old('distance') == '20' ? 'selected' : '' }}>+20 km</option>
+                        <option value="50" {{ old('distance') == '50' ? 'selected' : '' }}>+50 km</option>
+                        <option value="100" {{ old('distance') == '100' ? 'selected' : '' }}>+100 km</option>
+                        <option value="200" {{ old('distance') == '200' ? 'selected' : '' }}>+200 km</option>
                     </select>
+                    <script>
+                        document.addEventListener("DOMContentLoaded", function () {
+                            const distanceDropdown = document.getElementById("distance-dropdown");
+                            const hiddenDistanceInput = document.getElementById("hidden-distance-input");
+
+                            // Handle distance dropdown changes
+                            distanceDropdown.addEventListener("change", function () {
+                                const selectedValue = distanceDropdown.value;
+                                const selectedText = distanceDropdown.options[distanceDropdown.selectedIndex].text;
+
+                                // Update the hidden input value
+                                hiddenDistanceInput.value = selectedValue;
+
+                                console.log("Selected Distance:", selectedValue); // Debugging: Verify selected distance
+                                console.log("Selected Distance Text:", selectedText); // Debugging: Verify selected distance text
+                            });
+
+                            // Debugging: Log initial value of hidden input
+                            console.log("Initial Hidden Distance Value:", hiddenDistanceInput.value);
+                        });
+                    </script>
+
+                    <!-- Suggestions Dropdown -->
+                    <ul id="product-suggestions-list" class="dropdown-menu w-100"></ul>
                 </div>
+
+                <!-- Include CSS for Suggestions Dropdown -->
+                <style>
+                    #product-suggestions-list {
+                        max-height: 200px;
+                        overflow-y: auto;
+                        position: absolute;
+                        top: 100%;
+                        left: 0;
+                        z-index: 1000;
+                        background: #fff;
+                        color: #000;
+                        list-style: none;
+                        padding: 0;
+                        margin: 0;
+                        display: none;
+                        border: 1px solid #d3d3d3;
+                    }
+                    #product-suggestions-list li {
+                        padding: 10px;
+                        cursor: pointer;
+                    }
+                    #product-suggestions-list li:hover {
+                        background-color: #f0f0f0;
+                    }
+                </style>
+                <script>
+                    const productSearchInput = document.getElementById('product-search-input');
+                    const productSuggestionsList = document.getElementById('product-suggestions-list');
+
+                    // Fetch suggestions based on user input
+                    productSearchInput.addEventListener('input', function () {
+                        const searchTerm = this.value.trim();
+
+                        if (searchTerm.length > 1) {
+                            fetch(`/search-products?term=${encodeURIComponent(searchTerm)}`)
+                                .then(response => response.json())
+                                .then(data => {
+                                    productSuggestionsList.innerHTML = '';
+                                    if (data.length > 0) {
+                                        data.forEach(productName => {
+                                            const listItem = document.createElement('li');
+                                            listItem.textContent = productName;
+                                            listItem.addEventListener('click', function () {
+                                                productSearchInput.value = productName; // Update the input
+                                                productSuggestionsList.style.display = 'none'; // Hide suggestions
+                                            });
+                                            productSuggestionsList.appendChild(listItem);
+                                        });
+                                        productSuggestionsList.style.display = 'block'; // Show suggestions
+                                    } else {
+                                        productSuggestionsList.style.display = 'none'; // Hide if no suggestions
+                                    }
+                                });
+                        } else {
+                            productSuggestionsList.style.display = 'none'; // Hide suggestions if input is empty
+                        }
+                    });
+
+                    // Hide suggestions when clicking outside
+                    document.addEventListener('click', function (e) {
+                        if (!productSearchInput.contains(e.target) && !productSuggestionsList.contains(e.target)) {
+                            productSuggestionsList.style.display = 'none';
+                        }
+                    });
+                </script>
             </div>
-            <div class="col-md-2 col-lg-2 col-xl-3 d-none d-lg-block">
-                <!-- Start Search Select -->
-                <div class="search-select has-icon position-relative">
-                    <select class="select2 form-select" aria-label="Default select example">
-                        <option selected>Select Location</option>
-                        <option value="1">It & Development</option>
-                        <option value="2">Web & Mobile Dev</option>
-                        <option value="3">Writing</option>
-                        <option value="4">Sales & Marketing</option>
-                        <option value="5">Music & Audio</option>
-                    </select>
+            <div class="col-md-2 col-lg-2 col-xl-2 d-none d-lg-block">
+                <!-- Categories Dropdown -->
+                <div class="dropdown align-items-center d-flex search-field w-100">
+                    <button class="btn btn-light dropdown-toggle w-100" type="button" id="categoryDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        All Categories
+                    </button>
+                    <ul class="dropdown-menu w-100" aria-labelledby="categoryDropdown">
+                        @foreach ($categories as $category)
+                            <li class="dropdown-item dropdown">
+                                <a class="dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" data-category-id="{{ $category->id }}">{{ $category->category_name }}</a>
+                                @if ($category->parentSubcategories->count())
+                                    <ul class="dropdown-menu">
+                                        @foreach ($category->parentSubcategories as $subCategory)
+                                            <li class="dropdown-item dropdown">
+                                                <a class="dropdown-toggle" href="#" role="button" data-subcategory-id="{{ $subCategory->id }}">{{ $subCategory->sub_cat_name }}</a>
+                                                @if ($subCategory->childSubcategories->count())
+                                                    <ul class="dropdown-menu">
+                                                        @foreach ($subCategory->childSubcategories as $childSubCategory)
+                                                            <li>
+                                                                <a class="dropdown-item" href="#" data-child-subcategory-id="{{ $childSubCategory->id }}">{{ $childSubCategory->child_sub_cat_name }}</a>
+                                                            </li>
+                                                        @endforeach
+                                                    </ul>
+                                                @endif
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                @endif
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+
+                <!-- Hidden Inputs to Store Selected IDs -->
+                <input type="hidden" name="category_id" id="category_id" value="">
+                <input type="hidden" name="subcategory_id" id="subcategory_id" value="">
+                <input type="hidden" name="child_subcategory_id" id="child_subcategory_id" value="">
+                <!-- category bar style css & js -->
+
+                <style>
+                    .btn-light {
+                        background-color: transparent !important;
+                        /* Makes the background transparent */
+                        border: none;
+                        /* Removes any border */
+                        box-shadow: none;
+                        /* Removes box shadow */
+
+                        font-weight: normal;
+                        /* Keeps the font bold if needed */
+                        text-transform: capitalize;
+                    }
+
+                    .btn-light:hover,
+                    .btn-light:focus,
+                    .btn-light:active {
+                        background-color: transparent !important;
+                        /* Ensures hover styles remain transparent */
+                        border: none;
+                        box-shadow: none;
+
+                    }
+
+                    /* Dropdown Menu Styling */
+                    .dropdown-menu {
+                        border: none;
+                        /* Remove the background and border */
+                        box-shadow: none;
+                        /* Remove the shadow */
+                        padding: 0;
+                        /* Remove extra padding */
+                        min-width: 250px;
+                    }
+
+                    /* Individual Dropdown Items */
+                    .dropdown-item {
+                        display: flex;
+                        justify-content: space-between;
+                        /* Align the arrow to the right */
+                        align-items: center;
+                        padding: 10px 15px;
+                        font-size: 14px;
+
+                    }
+
+                    .dropdown-item:last-child {
+                        border-bottom: none;
+                        /* Remove the last item's border */
+                    }
+
+                    /* Submenu Styling */
+                    .dropdown-item.dropdown:hover>.dropdown-menu {
+                        display: block;
+                        position: absolute;
+                        top: 0;
+                        left: 100%;
+                        /* Position submenus to the right */
+                        margin-top: -10px;
+                    }
+
+                    .dropdown-item.dropdown>.dropdown-toggle::after {
+                        float: right;
+                        /* Aligns the arrow to the right */
+                    }
+
+                    .dropdown-item.dropdown:hover>.dropdown-toggle::after {
+                        transform: rotate(90deg);
+                        /* Optional: Rotates the arrow for a hover effect */
+                    }
+
+
+                    #categoryDropdown {
+                        /* border-bottom: 1px solid #dee2e6; */
+                        /* Light gray underline */
+                        border-radius: 0;
+                        /* Ensure no rounding at the bottom */
+                    }
+
+                    /* Responsive adjustments */
+                    @media (max-width: 768px) {
+                        .dropdown-menu {
+                            position: static;
+                            width: 100%;
+                        }
+
+                        .dropdown-item.dropdown:hover>.dropdown-menu {
+                            position: static;
+                            margin-top: 0;
+                        }
+
+                        .dropdown-item {
+                            justify-content: space-between;
+                            padding: 12px;
+                            font-size: 16px;
+                        }
+
+                        #categoryDropdown {
+                            padding: 12px 20px;
+                            font-size: 16px;
+                        }
+                    }
+                </style>
+
+                <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                    const categoryDropdown = document.getElementById('categoryDropdown');
+
+                    // Handle category selection
+                    document.querySelectorAll('[data-category-id]').forEach(item => {
+                        item.addEventListener('click', function (event) {
+                            event.preventDefault();
+                            const categoryId = this.getAttribute('data-category-id');
+                            const categoryName = this.textContent;
+
+                            // Update dropdown button text
+                            categoryDropdown.textContent = categoryName;
+
+                            // Update hidden input value
+                            document.getElementById('category_id').value = categoryId;
+
+                            // Reset subcategory and child subcategory
+                            document.getElementById('subcategory_id').value = '';
+                            document.getElementById('child_subcategory_id').value = '';
+                        });
+                    });
+
+                    // Handle subcategory selection
+                    document.querySelectorAll('[data-subcategory-id]').forEach(item => {
+                        item.addEventListener('click', function (event) {
+                            event.preventDefault();
+                            const subcategoryId = this.getAttribute('data-subcategory-id');
+                            const subcategoryName = this.textContent;
+
+                            // Update dropdown button text
+                            categoryDropdown.textContent = subcategoryName;
+
+                            // Update hidden input value
+                            document.getElementById('subcategory_id').value = subcategoryId;
+
+                            // Reset child subcategory
+                            document.getElementById('child_subcategory_id').value = '';
+                        });
+                    });
+
+                    // Handle child subcategory selection
+                    document.querySelectorAll('[data-child-subcategory-id]').forEach(item => {
+                        item.addEventListener('click', function (event) {
+                            event.preventDefault();
+                            const childSubcategoryId = this.getAttribute('data-child-subcategory-id');
+                            const childSubcategoryName = this.textContent;
+
+                            // Update dropdown button text
+                            categoryDropdown.textContent = childSubcategoryName;
+
+                            // Update hidden input value
+                            document.getElementById('child_subcategory_id').value = childSubcategoryId;
+                        });
+                    });
+                });
+                </script>
+            </div>
+            <div class="col-md-2 col-lg-2 col-xl-5 d-none d-lg-block">
+                <div class="search-select-input has-icon has-icon-y position-relative">
+                    <!-- input -->
+                    <input type="text" id="location-input-product" class="form-control search-input filter" placeholder="Zip code or city" autocomplete="off">
+                    <!-- icon -->
                     <svg class="form-icon-start position-absolute top-50 search-icon z-1 bi bi-geo-alt" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
                         <path d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A31.493 31.493 0 0 1 8 14.58a31.481 31.481 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94zM8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10z" />
                         <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
                     </svg>
+                    <ul id="location-suggestions-product" class="dropdown-menu w-100"></ul>
+
                 </div>
-                <!-- /.End Search Select -->
             </div>
-            <div class="col-md-2 col-lg-2 col-xl-3 d-none d-lg-block">
-                <!-- Start Search Select -->
-                <div class="search-select has-icon position-relative">
-                    <select class="select2 form-select" aria-label="Default select example">
-                        <option selected>All Categories</option>
-                        <option value="1">It & Development</option>
-                        <option value="2">Web & Mobile Dev</option>
-                        <option value="3">Writing</option>
-                        <option value="4">Sales & Marketing</option>
-                        <option value="5">Music & Audio</option>
-                    </select>
-                    <!-- <i class="fa-solid fa-sack-dollar fs-18 search-icon"></i> -->
-                    <svg class="form-icon-start position-absolute top-50 search-icon z-1 bi bi-app-indicator" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M5.5 2A3.5 3.5 0 0 0 2 5.5v5A3.5 3.5 0 0 0 5.5 14h5a3.5 3.5 0 0 0 3.5-3.5V8a.5.5 0 0 1 1 0v2.5a4.5 4.5 0 0 1-4.5 4.5h-5A4.5 4.5 0 0 1 1 10.5v-5A4.5 4.5 0 0 1 5.5 1H8a.5.5 0 0 1 0 1H5.5z" />
-                        <path d="M16 3a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
-                    </svg>
-                </div>
-                <!-- /.End Search Select -->
-            </div>
-            <div class="col-lg-3 col-md-4 col-mg-3 d-xl-none gap-3 gap-md-2 hstack justify-content-center">
+
+            <!-- Hidden Inputs for Form Submission -->
+            <input type="hidden" name="location_name" id="location_name_product">
+            <input type="hidden" name="location_zipcode" id="location_zipcode_product">
+
+            <style>
+
+                #location-suggestions-product {
+                    max-height: 200px;
+                    overflow-y: auto;
+                    position: absolute;
+                    top: 100%;
+                    left: 0;
+                    z-index: 1000;
+                    border: 1px solid #d3d3d3;
+                    background: #fff;
+                    list-style: none;
+                    padding: 0;
+                    margin: 0;
+                    display: none;
+                    width: 100%;
+                }
+
+                #location-suggestions-product li {
+                    padding: 10px;
+                    cursor: pointer;
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 12px;
+                    white-space: normal;
+                    word-wrap: break-word;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+
+                #location-suggestions-product li:hover {
+                    background-color: #f0f0f0;
+                }
+
+                #location-suggestions-product li span {
+                    display: block;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+
+            </style>
+            <script>
+                document.getElementById('location-input-product').addEventListener('input', function () {
+                const searchTerm = this.value.trim();
+
+                if (searchTerm.length > 1) {
+                    fetch(`/search-locations?term=${encodeURIComponent(searchTerm)}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            const suggestionsList = document.getElementById('location-suggestions-product');
+                            suggestionsList.innerHTML = '';
+
+                            if (data.length > 0) {
+                                data.forEach(location => {
+                                    const listItem = document.createElement('li');
+                                    listItem.innerHTML = `<span>${location.zipcode}</span> <span>${location.name}</span>`;
+                                    listItem.addEventListener('click', function () {
+                                        // Update input field
+                                        document.getElementById('location-input-product').value = `${location.name} (${location.zipcode})`;
+
+                                        // Update hidden fields
+                                        document.getElementById('location_name_product').value = location.name;
+                                        document.getElementById('location_zipcode_product').value = location.zipcode;
+
+                                        // Hide suggestions
+                                        suggestionsList.style.display = 'none';
+                                    });
+                                    suggestionsList.appendChild(listItem);
+                                });
+                                suggestionsList.style.display = 'block';
+                            } else {
+                                suggestionsList.style.display = 'none';
+                            }
+                        });
+                } else {
+                    document.getElementById('location-suggestions-product').style.display = 'none';
+                }
+            });
+
+            // Hide suggestions when clicking outside
+            document.addEventListener('click', function (e) {
+                const suggestionsList = document.getElementById('location-suggestions-product');
+                if (!document.getElementById('location-input-product').contains(e.target)) {
+                    suggestionsList.style.display = 'none';
+                }
+            });
+
+            </script>
+            {{-- <div class="col-lg-3 col-md-4 col-mg-3 d-xl-none gap-3 gap-md-2 hstack justify-content-center">
                 <a href="#" class="sidebarCollapse align-items-center d-flex justify-content-center filters-text fw-semibold gap-2">
                     <i class="fa-solid fa-arrow-up-short-wide fs-18"></i>
                     <span>All filters</span>
@@ -80,7 +454,7 @@
                     <i class="fa-solid fa-map-location-dot fs-18"></i>
                     <span>Map</span>
                 </a>
-            </div>
+            </div> --}}
         </div>
     </div>
     <!-- end /. header search bar  -->

@@ -81,7 +81,7 @@ class ProductController extends Controller
 
         // Execute the query to get the products
         $products = $query->paginate(10); // Using pagination for better UX
-        dd($products);
+
         // For AJAX request, return the results
         if ($request->ajax()) {
             $queryParams = http_build_query($request->except(['_token']));

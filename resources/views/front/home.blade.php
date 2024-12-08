@@ -22,116 +22,115 @@
                         <form action="{{ route('product.search') }}" method="get" id="search-form">
                             @csrf
                             <div class="border-0 card d-flex flex-md-row position-relative search-wrapper">
-                               <!-- Search Input -->
-<!-- Search Input -->
-<div class="align-items-center d-flex search-field w-100 position-relative">
-    <div class="svg-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-            fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
-            <path
-                d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
-        </svg>
-    </div>
-    <input type="text" id="search-input" class="form-control search-input filter"
-        placeholder="What are you looking for?" name="search_input" autocomplete="off">
-    <ul id="suggestions-list" class="dropdown-menu w-100"></ul>
-</div>
+                                <!-- Search Input -->
+                                <div class="align-items-center d-flex search-field w-100 position-relative">
+                                    <div class="svg-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                                            <path
+                                                d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
+                                        </svg>
+                                    </div>
+                                    <input type="text" id="search-input" class="form-control search-input filter"
+                                        placeholder="What are you looking for?" name="search_input" autocomplete="off">
+                                    <ul id="suggestions-list" class="dropdown-menu w-100"></ul>
+                                </div>
 
-<!-- search bar style css & js -->
-<style>
-    :root {
-        --dropdown-bg: #fff; /* Light mode background */
-        --dropdown-text: #000; /* Light mode text */
-    }
+                                <!-- search bar style css & js -->
+                                <style>
+                                    :root {
+                                        --dropdown-bg: #fff; /* Light mode background */
+                                        --dropdown-text: #000; /* Light mode text */
+                                    }
 
-    [data-theme="dark"] {
-        --dropdown-bg: rgba(0, 0, 0, 0.8); /* Dark mode background (transparent) */
-        --dropdown-text: #fff; /* Dark mode text */
-    }
+                                    [data-theme="dark"] {
+                                        --dropdown-bg: rgba(0, 0, 0, 0.8); /* Dark mode background (transparent) */
+                                        --dropdown-text: #fff; /* Dark mode text */
+                                    }
 
-    #suggestions-list {
-        max-height: 200px;
-        overflow-y: auto;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        z-index: 1000;
-        background: var(--dropdown-bg); /* Dynamic background */
-        color: var(--dropdown-text); /* Dynamic text color */
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: none;
-        border: 1px solid #d3d3d3;
-    }
+                                    #suggestions-list {
+                                        max-height: 200px;
+                                        overflow-y: auto;
+                                        position: absolute;
+                                        top: 100%;
+                                        left: 0;
+                                        z-index: 1000;
+                                        background: var(--dropdown-bg); /* Dynamic background */
+                                        color: var(--dropdown-text); /* Dynamic text color */
+                                        list-style: none;
+                                        padding: 0;
+                                        margin: 0;
+                                        display: none;
+                                        border: 1px solid #d3d3d3;
+                                    }
 
-    #suggestions-list li {
-        padding: 10px;
-        cursor: pointer;
-    }
+                                    #suggestions-list li {
+                                        padding: 10px;
+                                        cursor: pointer;
+                                    }
 
-    #suggestions-list li:hover {
-        background-color: rgba(255, 255, 255, 0.2); /* Slight hover effect */
-    }
+                                    #suggestions-list li:hover {
+                                        background-color: rgba(255, 255, 255, 0.2); /* Slight hover effect */
+                                    }
 
-</style>
+                                </style>
 
-<script>
-    let selectedProduct = null;  // To track the selected product name
-    const searchInput = document.getElementById('search-input');
-    const suggestionsList = document.getElementById('suggestions-list');
+                                <script>
+                                    let selectedProduct = null;  // To track the selected product name
+                                    const searchInput = document.getElementById('search-input');
+                                    const suggestionsList = document.getElementById('suggestions-list');
 
-    // Handle input change for search (No automatic search)
-    searchInput.addEventListener('input', function () {
-        const searchTerm = this.value.trim();
+                                    // Handle input change for search (No automatic search)
+                                    searchInput.addEventListener('input', function () {
+                                        const searchTerm = this.value.trim();
 
-        // Only show suggestions when user types, but do not trigger search
-        if (searchTerm.length > 1) {
-            fetch(`/search-products?term=${encodeURIComponent(searchTerm)}`)
-                .then(response => response.json())
-                .then(data => {
-                    suggestionsList.innerHTML = '';
-                    if (data.length > 0) {
-                        data.forEach(productName => {
-                            const listItem = document.createElement('li');
-                            listItem.textContent = productName;
-                            listItem.addEventListener('click', function () {
-                                selectedProduct = productName;  // Track the selected product
-                                searchInput.value = productName;  // Update the input with the selected product name
-                                suggestionsList.style.display = 'none';  // Hide the suggestions list
-                                triggerSearch(selectedProduct);  // Trigger search based on the selected product
-                            });
-                            suggestionsList.appendChild(listItem);
-                        });
-                        suggestionsList.style.display = 'block';  // Show suggestions list
-                    } else {
-                        suggestionsList.style.display = 'none';  // Hide if no suggestions
-                    }
-                });
-        } else {
-            suggestionsList.style.display = 'none';  // Hide suggestions if input is empty
-        }
-    });
+                                        // Only show suggestions when user types, but do not trigger search
+                                        if (searchTerm.length > 1) {
+                                            fetch(`/search-products?term=${encodeURIComponent(searchTerm)}`)
+                                                .then(response => response.json())
+                                                .then(data => {
+                                                    suggestionsList.innerHTML = '';
+                                                    if (data.length > 0) {
+                                                        data.forEach(productName => {
+                                                            const listItem = document.createElement('li');
+                                                            listItem.textContent = productName;
+                                                            listItem.addEventListener('click', function () {
+                                                                selectedProduct = productName;  // Track the selected product
+                                                                searchInput.value = productName;  // Update the input with the selected product name
+                                                                suggestionsList.style.display = 'none';  // Hide the suggestions list
+                                                                triggerSearch(selectedProduct);  // Trigger search based on the selected product
+                                                            });
+                                                            suggestionsList.appendChild(listItem);
+                                                        });
+                                                        suggestionsList.style.display = 'block';  // Show suggestions list
+                                                    } else {
+                                                        suggestionsList.style.display = 'none';  // Hide if no suggestions
+                                                    }
+                                                });
+                                        } else {
+                                            suggestionsList.style.display = 'none';  // Hide suggestions if input is empty
+                                        }
+                                    });
 
-    // Trigger the search based on the selected product
-    function triggerSearch(searchTerm) {
-        if (searchTerm) {
-            fetch(`/search-products?term=${encodeURIComponent(searchTerm)}`)
-                .then(response => response.json())
-                .then(data => {
-                    console.log('Search results:', data);
-                    // Handle the search results here
-                });
-        }
-    }
+                                    // Trigger the search based on the selected product
+                                    function triggerSearch(searchTerm) {
+                                        if (searchTerm) {
+                                            fetch(`/search-products?term=${encodeURIComponent(searchTerm)}`)
+                                                .then(response => response.json())
+                                                .then(data => {
+                                                    console.log('Search results:', data);
+                                                    // Handle the search results here
+                                                });
+                                        }
+                                    }
 
-    // Hide suggestions when clicking outside the input field
-    document.addEventListener('click', function (e) {
-        if (!searchInput.contains(e.target) && !suggestionsList.contains(e.target)) {
-            suggestionsList.style.display = 'none';
-        }
-    });
-</script>
+                                    // Hide suggestions when clicking outside the input field
+                                    document.addEventListener('click', function (e) {
+                                        if (!searchInput.contains(e.target) && !suggestionsList.contains(e.target)) {
+                                            suggestionsList.style.display = 'none';
+                                        }
+                                    });
+                                </script>
 
 
                                 <div class="vertical-divider"></div>
