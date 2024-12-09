@@ -22,6 +22,7 @@ class ProductController extends Controller
 {
     public function search(Request $request)
     {
+        
         // Initialize the query
         $query = Product::query();
 
@@ -81,6 +82,8 @@ class ProductController extends Controller
 
         // Execute the query to get the products
         $products = $query->paginate(10); // Using pagination for better UX
+        // dd($products);
+
 
         // For AJAX request, return the results
         if ($request->ajax()) {
@@ -89,6 +92,7 @@ class ProductController extends Controller
 
             return response()->json(['redirect' => $redirectUrl]);
         }
+
 
         // Non-AJAX request fallback
         return view('front.product', [

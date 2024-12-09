@@ -381,6 +381,7 @@ Route::get('/product/search', [ProductController::class, 'search'])->name('produ
 
 
 
+
 //coupon apply in ajax
 Route::post('/cart/apply-coupon',[CuponsController::class,'applyCoupon']);
 

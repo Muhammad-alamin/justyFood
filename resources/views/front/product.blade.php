@@ -32,48 +32,47 @@
                         </svg>
                         <!-- icon -->
                         <svg class="form-icon-end position-absolute top-50 bi bi-crosshair"
-                        xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#9b9b9b"
-                        viewBox="0 0 16 16">
-                        <path
-                            d="M8.5.5a.5.5 0 0 0-1 0v.518A7.001 7.001 0 0 0 1.018 7.5H.5a.5.5 0 0 0 0 1h.518A7.001 7.001 0 0 0 7.5 14.982v.518a.5.5 0 0 0 1 0v-.518A7.001 7.001 0 0 0 14.982 8.5h.518a.5.5 0 0 0 0-1h-.518A7.001 7.001 0 0 0 8.5 1.018V.5Zm-6.48 7A6.001 6.001 0 0 1 7.5 2.02v.48a.5.5 0 0 0 1 0v-.48a6.001 6.001 0 0 1 5.48 5.48h-.48a.5.5 0 0 0 0 1h.48a6.002 6.002 0 0 1-5.48 5.48v-.48a.5.5 0 0 0-1 0v.48A6.001 6.001 0 0 1 2.02 8.5h.48a.5.5 0 0 0 0-1h-.48ZM8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
+                            xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#9b9b9b"
+                            viewBox="0 0 16 16">
+                            <path
+                                d="M8.5.5a.5.5 0 0 0-1 0v.518A7.001 7.001 0 0 0 1.018 7.5H.5a.5.5 0 0 0 0 1h.518A7.001 7.001 0 0 0 7.5 14.982v.518a.5.5 0 0 0 1 0v-.518A7.001 7.001 0 0 0 14.982 8.5h.518a.5.5 0 0 0 0-1h-.518A7.001 7.001 0 0 0 8.5 1.018V.5Zm-6.48 7A6.001 6.001 0 0 1 7.5 2.02v.48a.5.5 0 0 0 1 0v-.48a6.001 6.001 0 0 1 5.48 5.48h-.48a.5.5 0 0 0 0 1h.48a6.002 6.002 0 0 1-5.48 5.48v-.48a.5.5 0 0 0-1 0v.48A6.001 6.001 0 0 1 2.02 8.5h.48a.5.5 0 0 0 0-1h-.48ZM8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
                         </svg>
                         <!-- Select Dropdown for Distance -->
                         <select class="input-select position-absolute top-50" name="distance" id="distanceDropdown">
-                            <option value="1" {{ request('distance', old('distance')) == '1' ? 'selected' : '' }}>+1 km</option>
-                            <option value="5" {{ request('distance', old('distance')) == '5' ? 'selected' : '' }}>+5 km</option>
-                            <option value="10" {{ request('distance', old('distance')) == '10' ? 'selected' : '' }}>+10 km</option>
-                            <option value="20" {{ request('distance', old('distance')) == '20' ? 'selected' : '' }}>+20 km</option>
-                            <option value="50" {{ request('distance', old('distance')) == '50' ? 'selected' : '' }}>+50 km</option>
-                            <option value="100" {{ request('distance', old('distance')) == '100' ? 'selected' : '' }}>+100 km</option>
-                            <option value="200" {{ request('distance', old('distance')) == '200' ? 'selected' : '' }}>+200 km</option>
+                            <option value="" {{ request('distance') == '' ? 'selected' : '' }}>Select Distance
+                            </option>
+                            <option value="1" {{ request('distance') == '1' ? 'selected' : '' }}>+1 km</option>
+                            <option value="5" {{ request('distance') == '5' ? 'selected' : '' }}>+5 km</option>
+                            <option value="10" {{ request('distance') == '10' ? 'selected' : '' }}>+10 km</option>
+                            <option value="20" {{ request('distance') == '20' ? 'selected' : '' }}>+20 km</option>
+                            <option value="50" {{ request('distance') == '50' ? 'selected' : '' }}>+50 km</option>
+                            <option value="100" {{ request('distance') == '100' ? 'selected' : '' }}>+100 km</option>
+                            <option value="200" {{ request('distance') == '200' ? 'selected' : '' }}>+200 km</option>
                         </select>
 
+
                         <script>
-                           document.addEventListener("DOMContentLoaded", function () {
-                            const distanceDropdown = document.getElementById("distanceDropdown");
-                            const searchForm = document.getElementById("searchForm");
+                            $(document).ready(function() {
+                                const $distanceDropdown = $("#distanceDropdown");
+                                const $searchForm = $("#searchForm");
 
-                            // Save distance value on change (just for the current session)
-                            distanceDropdown.addEventListener("change", function () {
-                                const selectedValue = distanceDropdown.value;
-                                if (selectedValue) {
-                                    distanceDropdown.setAttribute("data-selected", selectedValue); // Save selected value in attribute
-                                } else {
-                                    distanceDropdown.removeAttribute("data-selected"); // Remove attribute if no selection
-                                }
+                                // Update the data-selected attribute when the user changes the dropdown
+                                $distanceDropdown.on("change", function() {
+                                    const selectedValue = $(this).val();
+                                    if (selectedValue) {
+                                        $(this).attr("data-selected", selectedValue); // Store the selected value
+                                    } else {
+                                        $(this).removeAttr("data-selected"); // Clear attribute if no selection
+                                    }
+                                });
+
+                                // Remove `distance` if no explicit selection is made before form submission
+                                $searchForm.on("submit", function() {
+                                    if (!$distanceDropdown.attr("data-selected")) {
+                                        $distanceDropdown.removeAttr("name"); // Remove `name` attribute if no value is selected
+                                    }
+                                });
                             });
-
-                            // Remove `distance` from the URL if not explicitly selected before form submission
-                            searchForm.addEventListener("submit", function (event) {
-                                const distanceValue = distanceDropdown.value;
-                                if (!distanceValue) {
-                                    distanceDropdown.removeAttribute("name"); // Temporarily remove the name attribute if not selected
-                                } else {
-                                    distanceDropdown.setAttribute("name", "distance"); // Ensure name is set if a value is selected
-                                }
-                            });
-                        });
-
                         </script>
                         <!-- Suggestions Dropdown -->
                         <ul id="product-suggestions-list" class="dropdown-menu w-100"></ul>
@@ -107,49 +106,54 @@
                         }
                     </style>
                     <script>
-                        const productSearchInput = document.getElementById('product-search-input');
-                        const productSuggestionsList = document.getElementById('product-suggestions-list');
+                        $(document).ready(function() {
+                            const $productSearchInput = $('#product-search-input');
+                            const $productSuggestionsList = $('#product-suggestions-list');
 
-                        // Fetch suggestions based on user input
-                        productSearchInput.addEventListener('input', function() {
-                            const searchTerm = this.value.trim();
+                            // Fetch product suggestions based on user input
+                            $productSearchInput.on('input', function() {
+                                const searchTerm = $(this).val().trim();
 
-                            if (searchTerm.length > 1) {
-                                fetch(`/search-products?term=${encodeURIComponent(searchTerm)}`)
-                                    .then(response => response.json())
-                                    .then(data => {
-                                        productSuggestionsList.innerHTML = '';
-                                        if (data.length > 0) {
-                                            data.forEach(productName => {
-                                                const listItem = document.createElement('li');
-                                                listItem.textContent = productName;
-                                                listItem.addEventListener('click', function() {
-                                                    productSearchInput.value = productName; // Update the input
-                                                    productSuggestionsList.style.display =
-                                                    'none'; // Hide suggestions
+                                if (searchTerm.length > 1) {
+                                    $.ajax({
+                                        url: `/search-products?term=${encodeURIComponent(searchTerm)}`,
+                                        method: 'GET',
+                                        success: function(data) {
+                                            $productSuggestionsList.empty(); // Clear previous suggestions
+                                            if (data.length > 0) {
+                                                data.forEach(function(productName) {
+                                                    const $listItem = $('<li>').text(productName);
+                                                    $listItem.on('click', function() {
+                                                        $productSearchInput.val(
+                                                            productName
+                                                        ); // Update the input field
+                                                        $productSuggestionsList
+                                                            .hide(); // Hide suggestions
+                                                    });
+                                                    $productSuggestionsList.append($listItem);
                                                 });
-                                                productSuggestionsList.appendChild(listItem);
-                                            });
-                                            productSuggestionsList.style.display = 'block'; // Show suggestions
-                                        } else {
-                                            productSuggestionsList.style.display = 'none'; // Hide if no suggestions
+                                                $productSuggestionsList.show(); // Show suggestions
+                                            } else {
+                                                $productSuggestionsList.hide(); // Hide if no suggestions
+                                            }
                                         }
                                     });
-                            } else {
-                                productSuggestionsList.style.display = 'none'; // Hide suggestions if input is empty
-                            }
-                        });
+                                } else {
+                                    $productSuggestionsList.hide(); // Hide suggestions if input is empty
+                                }
+                            });
 
-                        // Hide suggestions when clicking outside
-                        document.addEventListener('click', function(e) {
-                            if (!productSearchInput.contains(e.target) && !productSuggestionsList.contains(e.target)) {
-                                productSuggestionsList.style.display = 'none';
-                            }
+                            // Hide product suggestions when clicking outside
+                            $(document).on('click', function(e) {
+                                if (!$(e.target).closest('#product-search-input, #product-suggestions-list').length) {
+                                    $productSuggestionsList.hide();
+                                }
+                            });
                         });
                     </script>
                 </div>
                 <div class="col-md-2 col-lg-2 col-xl-2 d-none d-lg-block">
-                    <!-- Categories Dropdown -->
+                    <!-- Custom Styled Dropdown -->
                     <div class="dropdown align-items-center d-flex search-field w-100">
                         <button class="btn btn-light dropdown-toggle w-100" type="button" id="categoryDropdown"
                             data-bs-toggle="dropdown" aria-expanded="false">
@@ -159,19 +163,25 @@
                             @foreach ($categories as $category)
                                 <li class="dropdown-item dropdown">
                                     <a class="dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                                        data-category-id="{{ $category->id }}">{{ $category->category_name }}</a>
+                                        data-category-id="{{ $category->id }}">
+                                        {{ $category->category_name }}
+                                    </a>
                                     @if ($category->parentSubcategories->count())
                                         <ul class="dropdown-menu">
                                             @foreach ($category->parentSubcategories as $subCategory)
                                                 <li class="dropdown-item dropdown">
                                                     <a class="dropdown-toggle" href="#" role="button"
-                                                        data-subcategory-id="{{ $subCategory->id }}">{{ $subCategory->sub_cat_name }}</a>
+                                                        data-subcategory-id="{{ $subCategory->id }}">
+                                                        {{ $subCategory->sub_cat_name }}
+                                                    </a>
                                                     @if ($subCategory->childSubcategories->count())
                                                         <ul class="dropdown-menu">
                                                             @foreach ($subCategory->childSubcategories as $childSubCategory)
                                                                 <li>
                                                                     <a class="dropdown-item" href="#"
-                                                                        data-child-subcategory-id="{{ $childSubCategory->id }}">{{ $childSubCategory->child_sub_cat_name }}</a>
+                                                                        data-child-subcategory-id="{{ $childSubCategory->id }}">
+                                                                        {{ $childSubCategory->child_sub_cat_name }}
+                                                                    </a>
                                                                 </li>
                                                             @endforeach
                                                         </ul>
@@ -185,92 +195,65 @@
                         </ul>
                     </div>
 
-                    <!-- Hidden Inputs to Store Selected IDs -->
+                    <!-- Hidden Inputs -->
                     <input type="hidden" name="category_id" id="category_id" value="">
                     <input type="hidden" name="subcategory_id" id="subcategory_id" value="">
                     <input type="hidden" name="child_subcategory_id" id="child_subcategory_id" value="">
-                    <!-- category bar style css & js -->
 
+
+                    <!-- Custom Dropdown Styling -->
                     <style>
                         .btn-light {
                             background-color: transparent !important;
-                            /* Makes the background transparent */
                             border: none;
-                            /* Removes any border */
-                            box-shadow: none;
-                            /* Removes box shadow */
-
+                            font-size: 14px;
                             font-weight: normal;
-                            /* Keeps the font bold if needed */
                             text-transform: capitalize;
+                            text-align: left;
                         }
 
                         .btn-light:hover,
-                        .btn-light:focus,
-                        .btn-light:active {
-                            background-color: transparent !important;
-                            /* Ensures hover styles remain transparent */
-                            border: none;
-                            box-shadow: none;
-
+                        .btn-light:focus {
+                            background-color: #f8f9fa;
                         }
 
-                        /* Dropdown Menu Styling */
                         .dropdown-menu {
                             border: none;
-                            /* Remove the background and border */
-                            box-shadow: none;
-                            /* Remove the shadow */
-                            padding: 0;
-                            /* Remove extra padding */
+                            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
                             min-width: 250px;
+                            padding: 0;
                         }
 
-                        /* Individual Dropdown Items */
                         .dropdown-item {
                             display: flex;
                             justify-content: space-between;
-                            /* Align the arrow to the right */
                             align-items: center;
                             padding: 10px 15px;
                             font-size: 14px;
-
+                            cursor: pointer;
                         }
 
-                        .dropdown-item:last-child {
-                            border-bottom: none;
-                            /* Remove the last item's border */
+                        .dropdown-item:hover {
+                            background-color: #f8f9fa;
                         }
 
-                        /* Submenu Styling */
                         .dropdown-item.dropdown:hover>.dropdown-menu {
                             display: block;
                             position: absolute;
                             top: 0;
                             left: 100%;
-                            /* Position submenus to the right */
                             margin-top: -10px;
+                            z-index: 1000;
                         }
 
                         .dropdown-item.dropdown>.dropdown-toggle::after {
                             float: right;
-                            /* Aligns the arrow to the right */
                         }
 
                         .dropdown-item.dropdown:hover>.dropdown-toggle::after {
                             transform: rotate(90deg);
-                            /* Optional: Rotates the arrow for a hover effect */
                         }
 
-
-                        #categoryDropdown {
-                            /* border-bottom: 1px solid #dee2e6; */
-                            /* Light gray underline */
-                            border-radius: 0;
-                            /* Ensure no rounding at the bottom */
-                        }
-
-                        /* Responsive adjustments */
                         @media (max-width: 768px) {
                             .dropdown-menu {
                                 position: static;
@@ -283,81 +266,82 @@
                             }
 
                             .dropdown-item {
-                                justify-content: space-between;
+                                font-size: 16px;
                                 padding: 12px;
-                                font-size: 16px;
-                            }
-
-                            #categoryDropdown {
-                                padding: 12px 20px;
-                                font-size: 16px;
                             }
                         }
                     </style>
 
+                    <!-- Custom Dropdown JavaScript -->
                     <script>
                         document.addEventListener('DOMContentLoaded', function() {
-                            const categoryDropdown = document.getElementById('categoryDropdown');
+                            const categoryBtn = document.getElementById('categoryDropdownBtn');
+                            const categoryInput = document.getElementById('category_id');
+                            const subcategoryInput = document.getElementById('subcategory_id');
+                            const childSubcategoryInput = document.getElementById('child_subcategory_id');
 
                             // Handle category selection
-                            document.querySelectorAll('[data-category-id]').forEach(item => {
-                                item.addEventListener('click', function(event) {
+                            document.querySelectorAll('[data-category-id]').forEach(function(element) {
+                                element.addEventListener('click', function(event) {
                                     event.preventDefault();
                                     const categoryId = this.getAttribute('data-category-id');
                                     const categoryName = this.textContent;
 
-                                    // Update dropdown button text
-                                    categoryDropdown.textContent = categoryName;
+                                    // Update button text
+                                    categoryBtn.textContent = categoryName;
 
-                                    // Update hidden input value
-                                    document.getElementById('category_id').value = categoryId;
+                                    // Update hidden input
+                                    categoryInput.value = categoryId;
 
-                                    // Reset subcategory and child subcategory
-                                    document.getElementById('subcategory_id').value = '';
-                                    document.getElementById('child_subcategory_id').value = '';
+                                    // Reset other hidden inputs
+                                    subcategoryInput.value = '';
+                                    childSubcategoryInput.value = '';
                                 });
                             });
 
                             // Handle subcategory selection
-                            document.querySelectorAll('[data-subcategory-id]').forEach(item => {
-                                item.addEventListener('click', function(event) {
+                            document.querySelectorAll('[data-subcategory-id]').forEach(function(element) {
+                                element.addEventListener('click', function(event) {
                                     event.preventDefault();
                                     const subcategoryId = this.getAttribute('data-subcategory-id');
                                     const subcategoryName = this.textContent;
 
-                                    // Update dropdown button text
-                                    categoryDropdown.textContent = subcategoryName;
+                                    // Update button text
+                                    categoryBtn.textContent = subcategoryName;
 
-                                    // Update hidden input value
-                                    document.getElementById('subcategory_id').value = subcategoryId;
+                                    // Update hidden input
+                                    subcategoryInput.value = subcategoryId;
 
-                                    // Reset child subcategory
-                                    document.getElementById('child_subcategory_id').value = '';
+                                    // Reset child subcategory input
+                                    childSubcategoryInput.value = '';
                                 });
                             });
 
                             // Handle child subcategory selection
-                            document.querySelectorAll('[data-child-subcategory-id]').forEach(item => {
-                                item.addEventListener('click', function(event) {
+                            document.querySelectorAll('[data-child-subcategory-id]').forEach(function(element) {
+                                element.addEventListener('click', function(event) {
                                     event.preventDefault();
                                     const childSubcategoryId = this.getAttribute('data-child-subcategory-id');
                                     const childSubcategoryName = this.textContent;
 
-                                    // Update dropdown button text
-                                    categoryDropdown.textContent = childSubcategoryName;
+                                    // Update button text
+                                    categoryBtn.textContent = childSubcategoryName;
 
-                                    // Update hidden input value
-                                    document.getElementById('child_subcategory_id').value = childSubcategoryId;
+                                    // Update hidden input
+                                    childSubcategoryInput.value = childSubcategoryId;
                                 });
                             });
                         });
                     </script>
                 </div>
+
+
                 <div class="col-md-2 col-lg-2 col-xl-5 d-none d-lg-block">
                     <div class="search-select-input has-icon has-icon-y position-relative">
                         <!-- input -->
                         <input type="text" id="location-input-product" class="form-control search-input filter"
-                            placeholder="Zip code or city" autocomplete="off">
+                            placeholder="Zip code or city" autocomplete="off"
+                            value="{{ request('location_name') ? request('location_name') . ' (' . request('location_zipcode') . ')' : '' }}">
                         <!-- icon -->
                         <svg class="form-icon-start position-absolute top-50 search-icon z-1 bi bi-geo-alt"
                             xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
@@ -372,8 +356,10 @@
                 </div>
 
                 <!-- Hidden Inputs for Form Submission -->
-                <input type="hidden" name="location_name" id="location_name_product">
-                <input type="hidden" name="location_zipcode" id="location_zipcode_product">
+                <input type="hidden" name="location_name" id="location_name_product"
+                    value="{{ old('pro_location_name') }}">
+                <input type="hidden" name="location_zipcode" id="location_zipcode_product"
+                    value="{{ old('pro_zipcode') }}">
 
                 <style>
                     #location-suggestions-product {
@@ -416,55 +402,73 @@
                     }
                 </style>
                 <script>
-                    document.getElementById('location-input-product').addEventListener('input', function() {
-                        const searchTerm = this.value.trim();
+                    $(document).ready(function() {
+                        const $locationInput = $('#location-input-product');
+                        const $suggestionsList = $('#location-suggestions-product');
+                        const $locationNameInput = $('#location_name_product');
+                        const $locationZipcodeInput = $('#location_zipcode_product');
 
-                        if (searchTerm.length > 1) {
-                            fetch(`/search-locations?term=${encodeURIComponent(searchTerm)}`)
-                                .then(response => response.json())
-                                .then(data => {
-                                    const suggestionsList = document.getElementById('location-suggestions-product');
-                                    suggestionsList.innerHTML = '';
+                        // Handle input for location search
+                        $locationInput.on('input', function() {
+                            const searchTerm = $(this).val().trim();
 
-                                    if (data.length > 0) {
-                                        data.forEach(location => {
-                                            const listItem = document.createElement('li');
-                                            listItem.innerHTML =
-                                                `<span>${location.zipcode}</span> <span>${location.name}</span>`;
-                                            listItem.addEventListener('click', function() {
-                                                // Update input field
-                                                document.getElementById('location-input-product').value =
-                                                    `${location.name} (${location.zipcode})`;
+                            if (searchTerm.length > 1) {
+                                $.ajax({
+                                    url: /search-locations?term=${encodeURIComponent(searchTerm)},
+                                    method: 'GET',
+                                    success: function(data) {
+                                        $suggestionsList.empty();
 
-                                                // Update hidden fields
-                                                document.getElementById('location_name_product').value =
-                                                    location.name;
-                                                document.getElementById('location_zipcode_product').value =
-                                                    location.zipcode;
+                                        if (Array.isArray(data) && data.length > 0) {
+                                            data.forEach(function(location) {
+                                                const listItem = $('<li>')
+                                                    .html( < span > $ {
+                                                        location.zipcode
+                                                    } < /span> <span>${location.name}</span > )
+                                                    .on('click', function() {
+                                                        // Update input field
+                                                        $locationInput.val($ {
+                                                            location.name
+                                                        }($ {
+                                                            location.zipcode
+                                                        }));
 
-                                                // Hide suggestions
-                                                suggestionsList.style.display = 'none';
+                                                        // Update hidden fields
+                                                        $locationNameInput.val(location.name);
+                                                        $locationZipcodeInput.val(location
+                                                            .zipcode);
+
+                                                        // Hide suggestions
+                                                        $suggestionsList.hide();
+                                                    });
+
+                                                $suggestionsList.append(listItem);
                                             });
-                                            suggestionsList.appendChild(listItem);
-                                        });
-                                        suggestionsList.style.display = 'block';
-                                    } else {
-                                        suggestionsList.style.display = 'none';
+
+                                            $suggestionsList.show();
+                                        } else {
+                                            $suggestionsList.hide();
+                                        }
+                                    },
+                                    error: function(error) {
+                                        console.error('Error fetching locations:', error);
                                     }
                                 });
-                        } else {
-                            document.getElementById('location-suggestions-product').style.display = 'none';
-                        }
-                    });
+                            } else {
+                                $suggestionsList.hide();
+                            }
+                        });
 
-                    // Hide suggestions when clicking outside
-                    document.addEventListener('click', function(e) {
-                        const suggestionsList = document.getElementById('location-suggestions-product');
-                        if (!document.getElementById('location-input-product').contains(e.target)) {
-                            suggestionsList.style.display = 'none';
-                        }
+                        // Hide location suggestions when clicking outside
+                        $(document).on('click', function(e) {
+                            if (!$locationInput.is(e.target) && !$suggestionsList.is(e.target)) {
+                                $suggestionsList.hide();
+                            }
+                        });
                     });
                 </script>
+
+
                 {{-- <div class="col-lg-3 col-md-4 col-mg-3 d-xl-none gap-3 gap-md-2 hstack justify-content-center">
                     <a href="#" class="sidebarCollapse align-items-center d-flex justify-content-center filters-text fw-semibold gap-2">
                         <i class="fa-solid fa-arrow-up-short-wide fs-18"></i>
@@ -482,177 +486,202 @@
     <!-- end /. header search bar  -->
 
     <script>
-        $(document).ready(function () {
-        const $categoryInput = $("#category_id");
-        const $subCategoryInput = $("#subcategory_id");
-        const $childSubCategoryInput = $("#child_subcategory_id");
-        const $distanceDropdown = $("#distanceDropdown");
-        const $locationNameInput = $("#location_name");
-        const $locationZipcodeInput = $("#location_zipcode");
-        const $resultsContainer = $("#results-container");
-        const $searchInput = $("#product-search-input");
-        const $suggestionsList = $("#product-suggestions-list");
-
-        // Function to handle AJAX submission
-        function submitFilters() {
-        const formData = $("#search-form").serializeArray();
-
-        // Remove 'distance' field if it is the default value (1 km)
-        const defaultDistance = "1"; // Define the default value for distance
-        const distanceFieldIndex = formData.findIndex(
-            (item) => item.name === "distance" && item.value === defaultDistance
-        );
-
-        if (distanceFieldIndex !== -1) {
-            formData.splice(distanceFieldIndex, 1); // Remove the default distance field
-        }
-
-        const queryString = $.param(formData); // Convert filtered data back to a query string
-
-        $.ajax({
-            url: "/product/search",
-            method: "GET",
-            data: queryString,
-            headers: {
-                "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
-            },
-            success: function (data) {
-                if (data.redirect) {
-                    window.location.href = data.redirect;
-                }
-                if (data.html) {
-                    $("#results-container").html(data.html);
-                }
-            },
-            error: function (error) {
-                console.error("Error:", error);
-            },
-        });
-    }
+        $(document).ready(function() {
+            const $categoryInput = $("#category_id");
+            const $subCategoryInput = $("#subcategory_id");
+            const $childSubCategoryInput = $("#child_subcategory_id");
+            const $distanceInput = $("#distanceDropdown");
+            const $locationNameInput = $("#location_name_product");
+            const $locationZipcodeInput = $("#location_zipcode_product");
+            const $resultsContainer = $("#results-container");
+            const $searchInput = $("#product-search-input");
+            const $locationSuggestionsList = $("#location-suggestions-product");
+            const $productSuggestionsList = $("#product-suggestions-list");
+            const $categoryDropdownBtn = $("#categoryDropdown");
 
 
-        // Handle category selection
-        $("[data-category-id]").click(function (e) {
-            e.preventDefault();
-            $categoryInput.val($(this).data("category-id"));
-            $subCategoryInput.val("");
-            $childSubCategoryInput.val("");
-            submitFilters();
-        });
+            // Function to handle AJAX submission
+            function submitFilters() {
+                const formData = $("#search-form").serialize(); // Serialize form data
+                const queryString = formData; // Use serialized data as query string
 
-        // Handle subcategory selection
-        $("[data-subcategory-id]").click(function (e) {
-            e.preventDefault();
-            $subCategoryInput.val($(this).data("subcategory-id"));
-            $childSubCategoryInput.val("");
-            submitFilters();
-        });
-
-        // Handle child subcategory selection
-        $("[data-child-subcategory-id]").click(function (e) {
-            e.preventDefault();
-            $childSubCategoryInput.val($(this).data("child-subcategory-id"));
-            submitFilters();
-        });
-
-        // Handle distance selection
-        $("[data-distance-value]").click(function (e) {
-            e.preventDefault();
-            const value = $(this).data("distance-value");
-            $distanceDropdown.val(value).trigger("change");
-        });
-
-        // Trigger submitFilters on distance dropdown change
-        $distanceDropdown.change(function () {
-            submitFilters();
-        });
-
-        // Handle search input with suggestions
-        $searchInput.on("input", function () {
-            const searchTerm = $(this).val().trim();
-            if (searchTerm.length > 1) {
                 $.ajax({
-                    url: `/search-products?term=${encodeURIComponent(searchTerm)}`,
+                    url: `/product/search?${queryString}`, // Append query string to URL
                     method: "GET",
-                    success: function (data) {
-                        $suggestionsList.empty();
-                        if (data.length > 0) {
-                            data.forEach((productName) => {
-                                $("<li>")
-                                    .append($("<span>").text(productName))
-                                    .click(function () {
-                                        $searchInput.val(productName);
-                                        $suggestionsList.hide();
-                                        submitFilters();
-                                    })
-                                    .appendTo($suggestionsList);
-                            });
-                            $suggestionsList.show();
-                        } else {
-                            $suggestionsList.hide();
+                    headers: {
+                        "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+                    },
+                    success: function(data) {
+                        if (data.redirect) {
+                            window.location.href = data.redirect; // Redirect to the URL
+                        } else if (data.html) {
+                            $("#results-container").html(data.html); // Update results dynamically
                         }
                     },
+                    error: function(error) {
+                        console.error("Error:", error);
+                    }
                 });
-            } else {
-                $suggestionsList.hide();
             }
-        });
 
-        // Hide suggestions on clicking outside
-        $(document).click(function (e) {
-            if (!$searchInput.is(e.target) && !$suggestionsList.is(e.target)) {
-                $suggestionsList.hide();
+            // Function to update the dropdown button text
+            function updateDropdownButtonText(text) {
+                $categoryDropdownBtn.text(text);
             }
-        });
 
-        // Handle location input with suggestions
-        $("#location-input").on("input", function () {
-            const searchTerm = $(this).val().trim();
-            if (searchTerm.length > 1) {
-                $.ajax({
-                    url: `/search-locations?term=${encodeURIComponent(searchTerm)}`,
-                    method: "GET",
-                    success: function (data) {
-                        $suggestionsList.empty();
-                        if (data.length > 0) {
-                            data.forEach((location) => {
-                                $("<li>")
-                                    .append($("<span>").text(location.zipcode))
-                                    .append($("<span>").text(location.name))
-                                    .click(function () {
+            // Prepopulate dropdown based on query params
+            function prepopulateSelection() {
+                const urlParams = new URLSearchParams(window.location.search);
+
+                const categoryId = urlParams.get("category_id");
+                const subCategoryId = urlParams.get("subcategory_id");
+                const childSubCategoryId = urlParams.get("child_subcategory_id");
+
+                if (childSubCategoryId) {
+                    $childSubCategoryInput.val(childSubCategoryId);
+                    updateDropdownButtonText($(`[data-child-subcategory-id="${childSubCategoryId}"]`).text()
+                        .trim());
+                } else if (subCategoryId) {
+                    $subCategoryInput.val(subCategoryId);
+                    updateDropdownButtonText($(`[data-subcategory-id="${subCategoryId}"]`).text().trim());
+                } else if (categoryId) {
+                    $categoryInput.val(categoryId);
+                    updateDropdownButtonText($(`[data-category-id="${categoryId}"]`).text().trim());
+                } else {
+                    updateDropdownButtonText("All Categories");
+                }
+            }
+
+            // Submit the form with the selected values
+            function submitForm() {
+                const form = $("#search-form");
+                form.submit();
+            }
+
+            // Handle category selection
+            $("[data-category-id]").on("click", function(e) {
+                e.preventDefault();
+                const categoryId = $(this).data("category-id");
+
+                $categoryInput.val(categoryId);
+                $subCategoryInput.val("");
+                $childSubCategoryInput.val("");
+
+                updateDropdownButtonText($(this).text().trim());
+                submitForm();
+            });
+
+            // Handle subcategory selection
+            $("[data-subcategory-id]").on("click", function(e) {
+                e.preventDefault();
+                const subCategoryId = $(this).data("subcategory-id");
+
+                $subCategoryInput.val(subCategoryId);
+                $childSubCategoryInput.val("");
+
+                updateDropdownButtonText($(this).text().trim());
+                submitForm();
+            });
+
+            // Handle child subcategory selection
+            $("[data-child-subcategory-id]").on("click", function(e) {
+                e.preventDefault();
+                const childSubCategoryId = $(this).data("child-subcategory-id");
+
+                $childSubCategoryInput.val(childSubCategoryId);
+
+                updateDropdownButtonText($(this).text().trim());
+                submitForm();
+            });
+
+            // Initialize selections on page load
+            prepopulateSelection();
+
+            // Handle distance selection
+            $("[data-distance]").on("click", function(e) {
+                e.preventDefault();
+                const value = $(this).data("distance");
+                $distanceInput.val(value);
+                $("#distanceDropdown").text(`+ ${value} km`);
+                submitFilters();
+            });
+
+            // Handle search input with suggestions
+            $searchInput.on("input", function() {
+                const searchTerm = $(this).val().trim();
+                if (searchTerm.length > 1) {
+                    $.ajax({
+                        url: `/search-products?term=${encodeURIComponent(searchTerm)}`,
+                        method: "GET",
+                        success: function(data) {
+                            const $productSuggestions = $("#product-suggestions-list");
+                            $productSuggestions.empty();
+                            if (data.length > 0) {
+                                data.forEach((productName) => {
+                                    const listItem = $(
+                                        `<li><span>${productName}</span></li>`);
+                                    listItem.on("click", function() {
+                                        $searchInput.val(productName);
+                                        $productSuggestions.hide();
+                                        submitFilters();
+                                    });
+                                    $productSuggestions.append(listItem);
+                                });
+                                $productSuggestions.show();
+                            } else {
+                                $productSuggestions.hide();
+                            }
+                        },
+                    });
+                }
+            });
+
+            // Handle location input with suggestions
+            $("#location-input-product").on("input", function() {
+                const searchTerm = $(this).val().trim();
+                if (searchTerm.length > 1) {
+                    $.ajax({
+                        url: `/search-locations?term=${encodeURIComponent(searchTerm)}`,
+                        method: "GET",
+                        success: function(data) {
+                            $locationSuggestionsList.empty();
+                            if (data.length > 0) {
+                                data.forEach((location) => {
+                                    const listItem = $(
+                                        `<li><span>${location.zipcode}</span> <span>${location.name}</span></li>`
+                                    );
+                                    listItem.on("click", function() {
                                         $("#location-input").val(
                                             `${location.name} (${location.zipcode})`
                                         );
                                         $locationNameInput.val(location.name);
-                                        $locationZipcodeInput.val(location.zipcode);
-                                        $suggestionsList.hide();
+                                        $locationZipcodeInput.val(location
+                                            .zipcode);
+                                        $locationSuggestionsList.hide();
                                         submitFilters();
-                                    })
-                                    .appendTo($suggestionsList);
-                            });
-                            $suggestionsList.show();
-                        } else {
-                            $suggestionsList.hide();
-                        }
-                    },
-                });
-            } else {
-                $suggestionsList.hide();
-            }
-        });
+                                    });
+                                    $locationSuggestionsList.append(listItem);
+                                });
+                                $locationSuggestionsList.show();
+                            } else {
+                                $locationSuggestionsList.hide();
+                            }
+                        },
+                    });
+                } else {
+                    $locationSuggestionsList.hide();
+                }
+            });
 
-        // Hide location suggestions on clicking outside
-        $(document).click(function (e) {
-            if (
-                !$("#location-input").is(e.target) &&
-                !$suggestionsList.is(e.target)
-            ) {
-                $suggestionsList.hide();
-            }
+            // Hide suggestions on clicking outside
+            $(document).on("click", function(e) {
+                if (!$("#location-input-product").is(e.target) && !$locationSuggestionsList.is(e.target)) {
+                    $locationSuggestionsList.hide();
+                }
+            });
         });
-    });
-
     </script>
+
 
     <div class="py-3 py-xl-5 bg-gradient">
         <div class="container">
@@ -788,14 +817,6 @@
                     <div class="d-flex flex-wrap align-items-center mb-3 gap-2">
                         <div class="col fs-18 text-nowrap">All <span class="fw-bold text-dark">9,069</span> listing found
                         </div>
-                        <!-- start button group -->
-                        <div class="border-0 card d-inline-flex flex-row flex-wrap gap-1 p-1 rounded-3 shadow-sm">
-                            <a href="listings-map-grid-1.html" class="btn btn-light btn-sm px-2 py-1"><i
-                                    class="fa-solid fa-border-all"></i></a>
-                            <a href="listings-map.html" class="btn btn-light btn-sm px-2 py-1"><i
-                                    class="fa-solid fa-list"></i></a>
-                        </div>
-                        <!-- end /. button group -->
                     </div>
                     <!-- end /. toolbox  -->
                     <!-- start card list -->
@@ -809,12 +830,6 @@
                                         <img src="assets/images/place/01.jpg" alt=""
                                             class="h-100 w-100 object-fit-cover">
                                         <!-- end /. image -->
-                                        <div
-                                            class="bg-blur card-badge d-inline-block position-absolute start-0 text-white z-2">
-                                            <i class="fa-solid fa-star me-1"></i>Featured</div>
-                                        <div
-                                            class="bg-blur card-badge d-inline-block position-absolute start-0 text-white z-2">
-                                            $100 off $399: eblwc</div>
                                     </div>
                                 </div>
                                 <div class="col-lg-7 col-md-7 col-xl-8 p-3 p-lg-4 p-md-3 p-sm-4">
@@ -838,13 +853,15 @@
                                             <i class="fa-solid fa-star"></i>
                                             <!-- end /. ratings -->
                                             <!-- start rating counter text -->
-                                            <span class="fw-medium text-primary"><span
-                                                    class="fs-6 fw-semibold me-1">(4.5)</span>2,391 reviews</span>
+                                            <span class="fw-medium text-primary"><span class="fs-6 fw-semibold me-1">(if
+                                                    the customer search by distace then its showing the calculation km based
+                                                    on customer search & product lon & lat)</span>zipcode & location
+                                                name</span>
                                             <!-- end /. rating counter text -->
                                         </div>
                                         <!-- start card title -->
                                         <h4 class="fs-18 fw-semibold mb-0">
-                                            Green Mart Apartment
+                                            Product name
                                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                                                 fill="currentColor" class="bi bi-patch-check-fill text-success"
                                                 viewBox="0 0 16 16">
@@ -855,471 +872,14 @@
                                         </h4>
                                         <!-- end /. card title -->
                                         <!-- start card description -->
-                                        <p class="mt-3 fs-15">It is a long established fact that a reader will be
-                                            distracted by the readable content of a page when looking at its layout. </p>
+                                        <p class="mt-3 fs-15">product desctription </p>
                                         <!-- end /. card description -->
                                         <!-- start contact content -->
                                         <div class="d-flex flex-wrap gap-3 mt-auto z-1">
-                                            <a href="tel:+4733378901"
-                                                class="d-flex gap-2 align-items-center fs-13 fw-semibold">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
-                                                    fill="#9b9b9b" class="bi bi-telephone" viewBox="0 0 16 16">
-                                                    <path
-                                                        d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z" />
-                                                </svg>
-                                                <span>(123) 456-7890</span>
-                                            </a>
                                             <a href="#" class="d-flex gap-2 align-items-center fs-13 fw-semibold">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                    fill="#9b9b9b" class="bi bi-compass" viewBox="0 0 16 16">
-                                                    <path
-                                                        d="M8 16.016a7.5 7.5 0 0 0 1.962-14.74A1 1 0 0 0 9 0H7a1 1 0 0 0-.962 1.276A7.5 7.5 0 0 0 8 16.016zm6.5-7.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z" />
-                                                    <path d="m6.94 7.44 4.95-2.83-2.83 4.95-4.949 2.83 2.828-4.95z" />
-                                                </svg>
-                                                <span>Directions</span>
-                                            </a>
-                                        </div>
-                                        <!-- end contact content -->
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- end /. card list -->
-                    <!-- start card list -->
-                    <div class="card border-0 shadow-sm overflow-hidden rounded-4 mb-4 card-hover card-hover-bg">
-                        <a href="listing-details.html" class="stretched-link"></a>
-                        <div class="card-body p-0">
-                            <div class="g-0 row">
-                                <div class="col-lg-5 col-md-5 col-xl-4 position-relative">
-                                    <div class="card-image-hover dark-overlay h-100 overflow-hidden position-relative">
-                                        <!-- start image -->
-                                        <img src="assets/images/place/02.jpg" alt=""
-                                            class="h-100 w-100 object-fit-cover">
-                                        <!-- end /. image -->
-                                        <div
-                                            class="bg-blur card-badge d-inline-block position-absolute start-0 text-white z-2">
-                                            <i class="fa-solid fa-star me-1"></i>Featured</div>
-                                        <div
-                                            class="bg-blur card-badge d-inline-block position-absolute start-0 text-white z-2">
-                                            $100 off $399: eblwc</div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-7 col-md-7 col-xl-8 p-3 p-lg-4 p-md-3 p-sm-4">
-                                    <div class="d-flex flex-column h-100">
-                                        <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
-                                            <a href=""
-                                                class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle"
-                                                data-bs-toggle="tooltip" data-bs-placement="top"
-                                                data-bs-title="Bookmark">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                    fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
-                                                    <path
-                                                        d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z">
-                                                    </path>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                        <div
-                                            class="align-items-center d-flex flex-wrap gap-1 text-primary  card-start mb-2">
-                                            <!-- start ratings -->
-                                            <i class="fa-solid fa-star"></i>
-                                            <!-- end /. ratings -->
-                                            <!-- start rating counter text -->
-                                            <span class="fw-medium text-primary"><span
-                                                    class="fs-6 fw-semibold me-1">(4.5)</span>2,391 reviews</span>
-                                            <!-- end /. rating counter text -->
-                                        </div>
-                                        <!-- start card title -->
-                                        <h4 class="fs-18 fw-semibold mb-0">
-                                            Green Mart Apartment
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                                fill="currentColor" class="bi bi-patch-check-fill text-success"
-                                                viewBox="0 0 16 16">
-                                                <path
-                                                    d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01-.622-.636zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708z">
-                                                </path>
-                                            </svg>
-                                        </h4>
-                                        <!-- end /. card title -->
-                                        <!-- start card description -->
-                                        <p class="mt-3 fs-15">There are many variations of passages of Lorem Ipsum
-                                            available, but the majority have suffered alteration in some form, by injected
-                                            humour</p>
-                                        <!-- end /. card description -->
-                                        <!-- start contact content -->
-                                        <div class="d-flex flex-wrap gap-3 mt-auto z-1">
-                                            <a href="tel:+4733378901"
-                                                class="d-flex gap-2 align-items-center fs-13 fw-semibold">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
-                                                    fill="#9b9b9b" class="bi bi-telephone" viewBox="0 0 16 16">
-                                                    <path
-                                                        d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z" />
-                                                </svg>
-                                                <span>(123) 456-7890</span>
-                                            </a>
-                                            <a href="#" class="d-flex gap-2 align-items-center fs-13 fw-semibold">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                    fill="#9b9b9b" class="bi bi-compass" viewBox="0 0 16 16">
-                                                    <path
-                                                        d="M8 16.016a7.5 7.5 0 0 0 1.962-14.74A1 1 0 0 0 9 0H7a1 1 0 0 0-.962 1.276A7.5 7.5 0 0 0 8 16.016zm6.5-7.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z" />
-                                                    <path d="m6.94 7.44 4.95-2.83-2.83 4.95-4.949 2.83 2.828-4.95z" />
-                                                </svg>
-                                                <span>Directions</span>
-                                            </a>
-                                        </div>
-                                        <!-- end contact content -->
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- end /. card list -->
-                    <!-- start card list -->
-                    <div class="card border-0 shadow-sm overflow-hidden rounded-4 mb-4 card-hover card-hover-bg">
-                        <a href="listing-details.html" class="stretched-link"></a>
-                        <div class="card-body p-0">
-                            <div class="g-0 row">
-                                <div class="col-lg-5 col-md-5 col-xl-4 position-relative">
-                                    <div class="card-image-hover dark-overlay h-100 overflow-hidden position-relative">
-                                        <!-- start image -->
-                                        <img src="assets/images/place/03.jpg" alt=""
-                                            class="h-100 w-100 object-fit-cover">
-                                        <!-- end /. image -->
-                                        <div
-                                            class="bg-blur card-badge d-inline-block position-absolute start-0 text-white z-2">
-                                            <i class="fa-solid fa-star me-1"></i>Featured</div>
-                                        <div
-                                            class="bg-blur card-badge d-inline-block position-absolute start-0 text-white z-2">
-                                            $100 off $399: eblwc</div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-7 col-md-7 col-xl-8 p-3 p-lg-4 p-md-3 p-sm-4">
-                                    <div class="d-flex flex-column h-100">
-                                        <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
-                                            <a href=""
-                                                class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle"
-                                                data-bs-toggle="tooltip" data-bs-placement="top"
-                                                data-bs-title="Bookmark">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                    fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
-                                                    <path
-                                                        d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z">
-                                                    </path>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                        <div
-                                            class="align-items-center d-flex flex-wrap gap-1 text-primary  card-start mb-2">
-                                            <!-- start ratings -->
-                                            <i class="fa-solid fa-star"></i>
-                                            <!-- end /. ratings -->
-                                            <!-- start rating counter text -->
-                                            <span class="fw-medium text-primary"><span
-                                                    class="fs-6 fw-semibold me-1">(4.5)</span>2,391 reviews</span>
-                                            <!-- end /. rating counter text -->
-                                        </div>
-                                        <!-- start card title -->
-                                        <h4 class="fs-18 fw-semibold mb-0">
-                                            The Barber's Lounge
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                                fill="currentColor" class="bi bi-patch-check-fill text-success"
-                                                viewBox="0 0 16 16">
-                                                <path
-                                                    d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01-.622-.636zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708z">
-                                                </path>
-                                            </svg>
-                                        </h4>
-                                        <!-- end /. card title -->
-                                        <!-- start card description -->
-                                        <p class="mt-3 fs-15">All the Lorem Ipsum generators on the Internet tend to repeat
-                                            predefined chunks as necessary, making this the first true generator on the
-                                            Internet.</p>
-                                        <!-- end /. card description -->
-                                        <!-- start contact content -->
-                                        <div class="d-flex flex-wrap gap-3 mt-auto z-1">
-                                            <a href="tel:+4733378901"
-                                                class="d-flex gap-2 align-items-center fs-13 fw-semibold">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
-                                                    fill="#9b9b9b" class="bi bi-telephone" viewBox="0 0 16 16">
-                                                    <path
-                                                        d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z" />
-                                                </svg>
-                                                <span>(123) 456-7890</span>
-                                            </a>
-                                            <a href="#" class="d-flex gap-2 align-items-center fs-13 fw-semibold">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                    fill="#9b9b9b" class="bi bi-compass" viewBox="0 0 16 16">
-                                                    <path
-                                                        d="M8 16.016a7.5 7.5 0 0 0 1.962-14.74A1 1 0 0 0 9 0H7a1 1 0 0 0-.962 1.276A7.5 7.5 0 0 0 8 16.016zm6.5-7.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z" />
-                                                    <path d="m6.94 7.44 4.95-2.83-2.83 4.95-4.949 2.83 2.828-4.95z" />
-                                                </svg>
-                                                <span>Directions</span>
-                                            </a>
-                                        </div>
-                                        <!-- end contact content -->
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- end /. card list -->
-                    <!-- start card list -->
-                    <div class="card border-0 shadow-sm overflow-hidden rounded-4 mb-4 card-hover card-hover-bg">
-                        <a href="listing-details.html" class="stretched-link"></a>
-                        <div class="card-body p-0">
-                            <div class="g-0 row">
-                                <div class="col-lg-5 col-md-5 col-xl-4 position-relative">
-                                    <div class="card-image-hover dark-overlay h-100 overflow-hidden position-relative">
-                                        <!-- start image -->
-                                        <img src="assets/images/place/04.jpg" alt=""
-                                            class="h-100 w-100 object-fit-cover">
-                                        <!-- end /. image -->
-                                        <div
-                                            class="bg-blur card-badge d-inline-block position-absolute start-0 text-white z-2">
-                                            <i class="fa-solid fa-star me-1"></i>Featured</div>
-                                        <div
-                                            class="bg-blur card-badge d-inline-block position-absolute start-0 text-white z-2">
-                                            $100 off $399: eblwc</div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-7 col-md-7 col-xl-8 p-3 p-lg-4 p-md-3 p-sm-4">
-                                    <div class="d-flex flex-column h-100">
-                                        <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
-                                            <a href=""
-                                                class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle"
-                                                data-bs-toggle="tooltip" data-bs-placement="top"
-                                                data-bs-title="Bookmark">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                    fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
-                                                    <path
-                                                        d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z">
-                                                    </path>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                        <div
-                                            class="align-items-center d-flex flex-wrap gap-1 text-primary  card-start mb-2">
-                                            <!-- start ratings -->
-                                            <i class="fa-solid fa-star"></i>
-                                            <!-- end /. ratings -->
-                                            <!-- start rating counter text -->
-                                            <span class="fw-medium text-primary"><span
-                                                    class="fs-6 fw-semibold me-1">(4.5)</span>2,391 reviews</span>
-                                            <!-- end /. rating counter text -->
-                                        </div>
-                                        <!-- start card title -->
-                                        <h4 class="fs-18 fw-semibold mb-0">
-                                            Gaming Expo Spectacle
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                                fill="currentColor" class="bi bi-patch-check-fill text-success"
-                                                viewBox="0 0 16 16">
-                                                <path
-                                                    d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01-.622-.636zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708z">
-                                                </path>
-                                            </svg>
-                                        </h4>
-                                        <!-- end /. card title -->
-                                        <!-- start card description -->
-                                        <p class="mt-3 fs-15">It was popularised in the 1960s with the release of Letraset
-                                            sheets containing Lorem Ipsum passages.</p>
-                                        <!-- end /. card description -->
-                                        <!-- start contact content -->
-                                        <div class="d-flex flex-wrap gap-3 mt-auto z-1">
-                                            <a href="tel:+4733378901"
-                                                class="d-flex gap-2 align-items-center fs-13 fw-semibold">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
-                                                    fill="#9b9b9b" class="bi bi-telephone" viewBox="0 0 16 16">
-                                                    <path
-                                                        d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z" />
-                                                </svg>
-                                                <span>(123) 456-7890</span>
-                                            </a>
-                                            <a href="#" class="d-flex gap-2 align-items-center fs-13 fw-semibold">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                    fill="#9b9b9b" class="bi bi-compass" viewBox="0 0 16 16">
-                                                    <path
-                                                        d="M8 16.016a7.5 7.5 0 0 0 1.962-14.74A1 1 0 0 0 9 0H7a1 1 0 0 0-.962 1.276A7.5 7.5 0 0 0 8 16.016zm6.5-7.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z" />
-                                                    <path d="m6.94 7.44 4.95-2.83-2.83 4.95-4.949 2.83 2.828-4.95z" />
-                                                </svg>
-                                                <span>Directions</span>
-                                            </a>
-                                        </div>
-                                        <!-- end contact content -->
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- end /. card list -->
-                    <!-- start card list -->
-                    <div class="card border-0 shadow-sm overflow-hidden rounded-4 mb-4 card-hover card-hover-bg">
-                        <a href="listing-details.html" class="stretched-link"></a>
-                        <div class="card-body p-0">
-                            <div class="g-0 row">
-                                <div class="col-lg-5 col-md-5 col-xl-4 position-relative">
-                                    <div class="card-image-hover dark-overlay h-100 overflow-hidden position-relative">
-                                        <!-- start image -->
-                                        <img src="assets/images/place/05.jpg" alt=""
-                                            class="h-100 w-100 object-fit-cover">
-                                        <!-- end /. image -->
-                                        <div
-                                            class="bg-blur card-badge d-inline-block position-absolute start-0 text-white z-2">
-                                            <i class="fa-solid fa-star me-1"></i>Featured</div>
-                                        <div
-                                            class="bg-blur card-badge d-inline-block position-absolute start-0 text-white z-2">
-                                            $100 off $399: eblwc</div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-7 col-md-7 col-xl-8 p-3 p-lg-4 p-md-3 p-sm-4">
-                                    <div class="d-flex flex-column h-100">
-                                        <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
-                                            <a href=""
-                                                class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle"
-                                                data-bs-toggle="tooltip" data-bs-placement="top"
-                                                data-bs-title="Bookmark">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                    fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
-                                                    <path
-                                                        d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z">
-                                                    </path>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                        <div
-                                            class="align-items-center d-flex flex-wrap gap-1 text-primary  card-start mb-2">
-                                            <!-- start ratings -->
-                                            <i class="fa-solid fa-star"></i>
-                                            <!-- end /. ratings -->
-                                            <!-- start rating counter text -->
-                                            <span class="fw-medium text-primary"><span
-                                                    class="fs-6 fw-semibold me-1">(4.5)</span>2,391 reviews</span>
-                                            <!-- end /. rating counter text -->
-                                        </div>
-                                        <!-- start card title -->
-                                        <h4 class="fs-18 fw-semibold mb-0">
-                                            Burnowl Tours & Travels
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                                fill="currentColor" class="bi bi-patch-check-fill text-success"
-                                                viewBox="0 0 16 16">
-                                                <path
-                                                    d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01-.622-.636zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708z">
-                                                </path>
-                                            </svg>
-                                        </h4>
-                                        <!-- end /. card title -->
-                                        <!-- start card description -->
-                                        <p class="mt-3 fs-15">All the Lorem Ipsum generators on the Internet tend to repeat
-                                            predefined chunks as necessary, making this the first true generator on the
-                                            Internet.</p>
-                                        <!-- end /. card description -->
-                                        <!-- start contact content -->
-                                        <div class="d-flex flex-wrap gap-3 mt-auto z-1">
-                                            <a href="tel:+4733378901"
-                                                class="d-flex gap-2 align-items-center fs-13 fw-semibold">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
-                                                    fill="#9b9b9b" class="bi bi-telephone" viewBox="0 0 16 16">
-                                                    <path
-                                                        d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z" />
-                                                </svg>
-                                                <span>(123) 456-7890</span>
-                                            </a>
-                                            <a href="#" class="d-flex gap-2 align-items-center fs-13 fw-semibold">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                    fill="#9b9b9b" class="bi bi-compass" viewBox="0 0 16 16">
-                                                    <path
-                                                        d="M8 16.016a7.5 7.5 0 0 0 1.962-14.74A1 1 0 0 0 9 0H7a1 1 0 0 0-.962 1.276A7.5 7.5 0 0 0 8 16.016zm6.5-7.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z" />
-                                                    <path d="m6.94 7.44 4.95-2.83-2.83 4.95-4.949 2.83 2.828-4.95z" />
-                                                </svg>
-                                                <span>Directions</span>
-                                            </a>
-                                        </div>
-                                        <!-- end contact content -->
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- end /. card list -->
-                    <!-- start card list -->
-                    <div class="card border-0 shadow-sm overflow-hidden rounded-4 mb-4 card-hover card-hover-bg">
-                        <a href="listing-details.html" class="stretched-link"></a>
-                        <div class="card-body p-0">
-                            <div class="g-0 row">
-                                <div class="col-lg-5 col-md-5 col-xl-4 position-relative">
-                                    <div class="card-image-hover dark-overlay h-100 overflow-hidden position-relative">
-                                        <!-- start image -->
-                                        <img src="assets/images/place/06.jpg" alt=""
-                                            class="h-100 w-100 object-fit-cover">
-                                        <!-- end /. image -->
-                                        <div
-                                            class="bg-blur card-badge d-inline-block position-absolute start-0 text-white z-2">
-                                            <i class="fa-solid fa-star me-1"></i>Featured</div>
-                                        <div
-                                            class="bg-blur card-badge d-inline-block position-absolute start-0 text-white z-2">
-                                            $100 off $399: eblwc</div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-7 col-md-7 col-xl-8 p-3 p-lg-4 p-md-3 p-sm-4">
-                                    <div class="d-flex flex-column h-100">
-                                        <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
-                                            <a href=""
-                                                class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle"
-                                                data-bs-toggle="tooltip" data-bs-placement="top"
-                                                data-bs-title="Bookmark">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                    fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
-                                                    <path
-                                                        d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z">
-                                                    </path>
-                                                </svg>
-                                            </a>
-                                        </div>
-                                        <div
-                                            class="align-items-center d-flex flex-wrap gap-1 text-primary  card-start mb-2">
-                                            <!-- start ratings -->
-                                            <i class="fa-solid fa-star"></i>
-                                            <!-- end /. ratings -->
-                                            <!-- start rating counter text -->
-                                            <span class="fw-medium text-primary"><span
-                                                    class="fs-6 fw-semibold me-1">(4.5)</span>2,391 reviews</span>
-                                            <!-- end /. rating counter text -->
-                                        </div>
-                                        <!-- start card title -->
-                                        <h4 class="fs-18 fw-semibold mb-0">
-                                            Exclusive Education Aid
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                                fill="currentColor" class="bi bi-patch-check-fill text-success"
-                                                viewBox="0 0 16 16">
-                                                <path
-                                                    d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01-.622-.636zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708z">
-                                                </path>
-                                            </svg>
-                                        </h4>
-                                        <!-- end /. card title -->
-                                        <!-- start card description -->
-                                        <p class="mt-3">The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..",
-                                            comes from a line in section 1.10.32.</p>
-                                        <!-- end /. card description -->
-                                        <!-- start contact content -->
-                                        <div class="d-flex flex-wrap gap-3 mt-auto z-1">
-                                            <a href="tel:+4733378901"
-                                                class="d-flex gap-2 align-items-center fs-13 fw-semibold">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
-                                                    fill="#9b9b9b" class="bi bi-telephone" viewBox="0 0 16 16">
-                                                    <path
-                                                        d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z" />
-                                                </svg>
-                                                <span>(123) 456-7890</span>
-                                            </a>
-                                            <a href="#" class="d-flex gap-2 align-items-center fs-13 fw-semibold">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                    fill="#9b9b9b" class="bi bi-compass" viewBox="0 0 16 16">
-                                                    <path
-                                                        d="M8 16.016a7.5 7.5 0 0 0 1.962-14.74A1 1 0 0 0 9 0H7a1 1 0 0 0-.962 1.276A7.5 7.5 0 0 0 8 16.016zm6.5-7.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z" />
-                                                    <path d="m6.94 7.44 4.95-2.83-2.83 4.95-4.949 2.83 2.828-4.95z" />
-                                                </svg>
-                                                <span>Directions</span>
+                                                <span>if the product have discount price then its show discount price
+                                                    otherwise show the regular price with euro sign also add the text
+                                                    success</span>
                                             </a>
                                         </div>
                                         <!-- end contact content -->
