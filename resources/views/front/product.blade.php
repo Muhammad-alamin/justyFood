@@ -50,7 +50,6 @@
                             <option value="200" {{ request('distance') == '200' ? 'selected' : '' }}>+200 km</option>
                         </select>
 
-
                         <script>
                             $(document).ready(function() {
                                 const $distanceDropdown = $("#distanceDropdown");
@@ -355,11 +354,11 @@
                     </div>
                 </div>
 
-                <!-- Hidden Inputs for Form Submission -->
                 <input type="hidden" name="location_name" id="location_name_product"
-                    value="{{ old('pro_location_name') }}">
+                    value="{{ request('location_name') }}">
                 <input type="hidden" name="location_zipcode" id="location_zipcode_product"
-                    value="{{ old('pro_zipcode') }}">
+                    value="{{ request('location_zipcode') }}">
+
 
                 <style>
                     #location-suggestions-product {
@@ -487,199 +486,198 @@
 
     <script>
         $(document).ready(function() {
-            const $categoryInput = $("#category_id");
-            const $subCategoryInput = $("#subcategory_id");
-            const $childSubCategoryInput = $("#child_subcategory_id");
-            const $distanceInput = $("#distanceDropdown");
-            const $locationNameInput = $("#location_name_product");
-            const $locationZipcodeInput = $("#location_zipcode_product");
-            const $resultsContainer = $("#results-container");
-            const $searchInput = $("#product-search-input");
-            const $locationSuggestionsList = $("#location-suggestions-product");
-            const $productSuggestionsList = $("#product-suggestions-list");
-            const $categoryDropdownBtn = $("#categoryDropdown");
+        const $categoryInput = $("#category_id");
+        const $subCategoryInput = $("#subcategory_id");
+        const $childSubCategoryInput = $("#child_subcategory_id");
+        const $distanceDropdown = $("#distanceDropdown");
+        const $locationNameInput = $("#location_name_product");
+        const $locationZipcodeInput = $("#location_zipcode_product");
+        const $locationInput = $("#location-input-product");
+        const $locationSuggestionsList = $("#location-suggestions-product");
+        const $resultsContainer = $("#results-container");
+        const $searchInput = $("#product-search-input");
+        const $productSuggestionsList = $("#product-suggestions-list");
+        const $categoryDropdownBtn = $("#categoryDropdown");
+        const $searchForm = $("#search-form");
 
+        // Function to submit filters via AJAX
+        function submitFilters() {
+            const formData = $searchForm.serialize();
+            const locationName = $locationNameInput.val();
+            const locationZipcode = $locationZipcodeInput.val();
 
-            // Function to handle AJAX submission
-            function submitFilters() {
-                const formData = $("#search-form").serialize(); // Serialize form data
-                const queryString = formData; // Use serialized data as query string
+            const queryString = `${formData}&location_name=${encodeURIComponent(locationName)}&location_zipcode=${encodeURIComponent(locationZipcode)}`;
 
-                $.ajax({
-                    url: `/product/search?${queryString}`, // Append query string to URL
-                    method: "GET",
-                    headers: {
-                        "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
-                    },
-                    success: function(data) {
-                        if (data.redirect) {
-                            window.location.href = data.redirect; // Redirect to the URL
-                        } else if (data.html) {
-                            $("#results-container").html(data.html); // Update results dynamically
-                        }
-                    },
-                    error: function(error) {
-                        console.error("Error:", error);
+            $.ajax({
+                url: `/product/search?${queryString}`,
+                method: "GET",
+                headers: {
+                    "X-CSRF-TOKEN": $("meta[name='csrf-token']").attr("content"),
+                },
+                success: function(data) {
+                    if (data.redirect) {
+                        window.location.href = data.redirect;
+                    } else if (data.html) {
+                        $resultsContainer.html(data.html);
                     }
-                });
-            }
-
-            // Function to update the dropdown button text
-            function updateDropdownButtonText(text) {
-                $categoryDropdownBtn.text(text);
-            }
-
-            // Prepopulate dropdown based on query params
-            function prepopulateSelection() {
-                const urlParams = new URLSearchParams(window.location.search);
-
-                const categoryId = urlParams.get("category_id");
-                const subCategoryId = urlParams.get("subcategory_id");
-                const childSubCategoryId = urlParams.get("child_subcategory_id");
-
-                if (childSubCategoryId) {
-                    $childSubCategoryInput.val(childSubCategoryId);
-                    updateDropdownButtonText($(`[data-child-subcategory-id="${childSubCategoryId}"]`).text()
-                        .trim());
-                } else if (subCategoryId) {
-                    $subCategoryInput.val(subCategoryId);
-                    updateDropdownButtonText($(`[data-subcategory-id="${subCategoryId}"]`).text().trim());
-                } else if (categoryId) {
-                    $categoryInput.val(categoryId);
-                    updateDropdownButtonText($(`[data-category-id="${categoryId}"]`).text().trim());
-                } else {
-                    updateDropdownButtonText("All Categories");
+                },
+                error: function(error) {
+                    console.error("Error:", error);
                 }
-            }
+            });
+        }
 
-            // Submit the form with the selected values
-            function submitForm() {
-                const form = $("#search-form");
-                form.submit();
-            }
+        // Function to update dropdown button text
+        function updateDropdownButtonText(text) {
+            $categoryDropdownBtn.text(text);
+        }
 
-            // Handle category selection
-            $("[data-category-id]").on("click", function(e) {
-                e.preventDefault();
-                const categoryId = $(this).data("category-id");
+        // Prepopulate dropdown values based on query parameters
+        function prepopulateSelection() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const categoryId = urlParams.get("category_id");
+            const subCategoryId = urlParams.get("subcategory_id");
+            const childSubCategoryId = urlParams.get("child_subcategory_id");
 
+            if (childSubCategoryId) {
+                $childSubCategoryInput.val(childSubCategoryId);
+                updateDropdownButtonText($(`[data-child-subcategory-id="${childSubCategoryId}"]`).text().trim());
+            } else if (subCategoryId) {
+                $subCategoryInput.val(subCategoryId);
+                updateDropdownButtonText($(`[data-subcategory-id="${subCategoryId}"]`).text().trim());
+            } else if (categoryId) {
                 $categoryInput.val(categoryId);
+                updateDropdownButtonText($(`[data-category-id="${categoryId}"]`).text().trim());
+            } else {
+                updateDropdownButtonText("All Categories");
+            }
+        }
+
+        // Retain selected distance value on page reload
+        function retainSelectedDistance() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const selectedDistance = urlParams.get("distance");
+
+            if (selectedDistance) {
+                $distanceDropdown.val(selectedDistance);
+            }
+        }
+
+        // Check if a location is selected and enable/disable distance dropdown
+        function checkLocationSelected() {
+            const locationName = $locationNameInput.val().trim();
+            const locationZipcode = $locationZipcodeInput.val().trim();
+
+            $distanceDropdown.prop('disabled', !(locationName && locationZipcode));
+        }
+
+        // Handle category selection
+        $(`[data-category-id], [data-subcategory-id], [data-child-subcategory-id]`).on("click", function(e) {
+            e.preventDefault();
+
+            if ($(this).data("category-id")) {
+                $categoryInput.val($(this).data("category-id"));
                 $subCategoryInput.val("");
                 $childSubCategoryInput.val("");
-
-                updateDropdownButtonText($(this).text().trim());
-                submitForm();
-            });
-
-            // Handle subcategory selection
-            $("[data-subcategory-id]").on("click", function(e) {
-                e.preventDefault();
-                const subCategoryId = $(this).data("subcategory-id");
-
-                $subCategoryInput.val(subCategoryId);
+            } else if ($(this).data("subcategory-id")) {
+                $subCategoryInput.val($(this).data("subcategory-id"));
                 $childSubCategoryInput.val("");
+            } else if ($(this).data("child-subcategory-id")) {
+                $childSubCategoryInput.val($(this).data("child-subcategory-id"));
+            }
 
-                updateDropdownButtonText($(this).text().trim());
-                submitForm();
-            });
-
-            // Handle child subcategory selection
-            $("[data-child-subcategory-id]").on("click", function(e) {
-                e.preventDefault();
-                const childSubCategoryId = $(this).data("child-subcategory-id");
-
-                $childSubCategoryInput.val(childSubCategoryId);
-
-                updateDropdownButtonText($(this).text().trim());
-                submitForm();
-            });
-
-            // Initialize selections on page load
-            prepopulateSelection();
-
-            // Handle distance selection
-            $("[data-distance]").on("click", function(e) {
-                e.preventDefault();
-                const value = $(this).data("distance");
-                $distanceInput.val(value);
-                $("#distanceDropdown").text(`+ ${value} km`);
-                submitFilters();
-            });
-
-            // Handle search input with suggestions
-            $searchInput.on("input", function() {
-                const searchTerm = $(this).val().trim();
-                if (searchTerm.length > 1) {
-                    $.ajax({
-                        url: `/search-products?term=${encodeURIComponent(searchTerm)}`,
-                        method: "GET",
-                        success: function(data) {
-                            const $productSuggestions = $("#product-suggestions-list");
-                            $productSuggestions.empty();
-                            if (data.length > 0) {
-                                data.forEach((productName) => {
-                                    const listItem = $(
-                                        `<li><span>${productName}</span></li>`);
-                                    listItem.on("click", function() {
-                                        $searchInput.val(productName);
-                                        $productSuggestions.hide();
-                                        submitFilters();
-                                    });
-                                    $productSuggestions.append(listItem);
-                                });
-                                $productSuggestions.show();
-                            } else {
-                                $productSuggestions.hide();
-                            }
-                        },
-                    });
-                }
-            });
-
-            // Handle location input with suggestions
-            $("#location-input-product").on("input", function() {
-                const searchTerm = $(this).val().trim();
-                if (searchTerm.length > 1) {
-                    $.ajax({
-                        url: `/search-locations?term=${encodeURIComponent(searchTerm)}`,
-                        method: "GET",
-                        success: function(data) {
-                            $locationSuggestionsList.empty();
-                            if (data.length > 0) {
-                                data.forEach((location) => {
-                                    const listItem = $(
-                                        `<li><span>${location.zipcode}</span> <span>${location.name}</span></li>`
-                                    );
-                                    listItem.on("click", function() {
-                                        $("#location-input").val(
-                                            `${location.name} (${location.zipcode})`
-                                        );
-                                        $locationNameInput.val(location.name);
-                                        $locationZipcodeInput.val(location
-                                            .zipcode);
-                                        $locationSuggestionsList.hide();
-                                        submitFilters();
-                                    });
-                                    $locationSuggestionsList.append(listItem);
-                                });
-                                $locationSuggestionsList.show();
-                            } else {
-                                $locationSuggestionsList.hide();
-                            }
-                        },
-                    });
-                } else {
-                    $locationSuggestionsList.hide();
-                }
-            });
-
-            // Hide suggestions on clicking outside
-            $(document).on("click", function(e) {
-                if (!$("#location-input-product").is(e.target) && !$locationSuggestionsList.is(e.target)) {
-                    $locationSuggestionsList.hide();
-                }
-            });
+            updateDropdownButtonText($(this).text().trim());
+            $searchForm.submit();
         });
+
+        // Handle distance dropdown selection
+        $distanceDropdown.on("change", function() {
+            if ($(this).val() !== "") {
+                $searchForm.submit();
+            }
+        });
+
+        // Handle product search input with suggestions
+        $searchInput.on("input", function() {
+            const searchTerm = $(this).val().trim();
+
+            if (searchTerm.length > 1) {
+                $.ajax({
+                    url: `/search-products?term=${encodeURIComponent(searchTerm)}`,
+                    method: "GET",
+                    success: function(data) {
+                        $productSuggestionsList.empty();
+                        if (data.length > 0) {
+                            data.forEach(productName => {
+                                const listItem = $(
+                                    `<li><span>${productName}</span></li>`
+                                ).on("click", function() {
+                                    $searchInput.val(productName);
+                                    $productSuggestionsList.hide();
+                                    submitFilters();
+                                });
+                                $productSuggestionsList.append(listItem);
+                            });
+                            $productSuggestionsList.show();
+                        } else {
+                            $productSuggestionsList.hide();
+                        }
+                    },
+                });
+            } else {
+                $productSuggestionsList.hide();
+            }
+        });
+
+        // Handle location input with suggestions
+        $locationInput.on("input", function() {
+            const searchTerm = $(this).val().trim();
+
+            if (searchTerm.length > 1) {
+                $.ajax({
+                    url: `/search-locations?term=${encodeURIComponent(searchTerm)}`,
+                    method: "GET",
+                    success: function(data) {
+                        $locationSuggestionsList.empty();
+
+                        if (data.length > 0) {
+                            data.forEach(location => {
+                                const listItem = $(
+                                    `<li><span>${location.zipcode}</span> <span>${location.name}</span></li>`
+                                ).on("click", function() {
+                                    $locationInput.val(`${location.name} (${location.zipcode})`);
+                                    $locationNameInput.val(location.name);
+                                    $locationZipcodeInput.val(location.zipcode);
+                                    $locationSuggestionsList.hide();
+                                    checkLocationSelected();
+                                    submitFilters();
+                                });
+                                $locationSuggestionsList.append(listItem);
+                            });
+                            $locationSuggestionsList.show();
+                        } else {
+                            $locationSuggestionsList.hide();
+                        }
+                    },
+                });
+            } else {
+                $locationSuggestionsList.hide();
+            }
+        });
+
+        // Hide suggestions when clicking outside
+        $(document).on("click", function(e) {
+            if (!$locationInput.is(e.target) && !$locationSuggestionsList.is(e.target)) {
+                $locationSuggestionsList.hide();
+            }
+        });
+
+        // Initialize on page load
+        prepopulateSelection();
+        retainSelectedDistance();
+        checkLocationSelected();
+    });
+
     </script>
 
 

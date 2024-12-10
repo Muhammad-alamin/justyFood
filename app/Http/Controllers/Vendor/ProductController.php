@@ -22,7 +22,7 @@ class ProductController extends Controller
 {
     public function search(Request $request)
     {
-        
+
         // Initialize the query
         $query = Product::query();
 
