@@ -811,105 +811,114 @@
                     <!-- end /. sidebar filters -->
                 </aside>
                 <div class="col-xl-9 ps-lg-4 ps-xl-5 sidebar">
-                    <!-- start toolbox  -->
-                    <div class="d-flex flex-wrap align-items-center mb-3 gap-2">
-                        <div class="col fs-18 text-nowrap">All <span class="fw-bold text-dark">9,069</span> listing found
-                        </div>
+                <!-- Start toolbox -->
+                <div class="d-flex flex-wrap align-items-center mb-3 gap-2">
+                    <div class="col fs-18 text-nowrap">
+                        All <span class="fw-bold text-dark">{{ $products->total() }}</span> listings found
                     </div>
-                    <!-- end /. toolbox  -->
-                    <!-- start card list -->
+                </div>
+                <!-- End toolbox -->
+
+                <!-- Start card list -->
+                @forelse($products as $product)
                     <div class="card border-0 shadow-sm overflow-hidden rounded-4 mb-4 card-hover card-hover-bg">
-                        <a href="listing-details.html" class="stretched-link"></a>
+                        <a href="" class="stretched-link"></a>
                         <div class="card-body p-0">
                             <div class="g-0 row">
+                                <!-- Product Image -->
                                 <div class="col-lg-5 col-md-5 col-xl-4 position-relative">
-                                    <div class="card-image-hover dark-overlay h-100 overflow-hidden position-relative">
-                                        <!-- start image -->
-                                        <img src="assets/images/place/01.jpg" alt=""
-                                            class="h-100 w-100 object-fit-cover">
-                                        <!-- end /. image -->
+                                    <div class="card-image-hover dark-overlay overflow-hidden position-relative fixed-image-container">
+                                        <img src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
+                                            alt="{{ $product->product_name }}"
+                                            class="fixed-image">
                                     </div>
                                 </div>
+                                <style>
+                                    /* Container to enforce consistent size */
+                                .fixed-image-container {
+                                    width: 100%; /* Ensures container adapts to the column */
+                                    height: 250px; /* Fix the height */
+                                    position: relative;
+                                    overflow: hidden; /* Prevents images from overflowing */
+                                }
+
+                                /* Image to scale proportionally and crop as needed */
+                                .fixed-image {
+                                    width: 100%; /* Make the image responsive */
+                                    height: 100%; /* Match the container's height */
+                                    object-fit: cover; /* Ensures the image fills the container without distortion */
+                                    display: block; /* Ensures no extra spaces */
+                                }
+
+                                </style>
+
+                                <!-- Product Details -->
                                 <div class="col-lg-7 col-md-7 col-xl-8 p-3 p-lg-4 p-md-3 p-sm-4">
                                     <div class="d-flex flex-column h-100">
+                                        <!-- Bookmark Icon -->
                                         <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
-                                            <a href=""
-                                                class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle"
-                                                data-bs-toggle="tooltip" data-bs-placement="top"
-                                                data-bs-title="Bookmark">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                    fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
-                                                    <path
-                                                        d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z">
-                                                    </path>
-                                                </svg>
+                                            <a href="#" class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle"
+                                            data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Bookmark">
+                                                <i class="bi bi-heart"></i>
                                             </a>
                                         </div>
-                                        <div
-                                            class="align-items-center d-flex flex-wrap gap-1 text-primary  card-start mb-2">
-                                            <!-- start ratings -->
-                                            <i class="fa-solid fa-star"></i>
-                                            <!-- end /. ratings -->
-                                            <!-- start rating counter text -->
-                                            <span class="fw-medium text-primary"><span class="fs-6 fw-semibold me-1">(if
-                                                    the customer search by distace then its showing the calculation km based
-                                                    on customer search & product lon & lat)</span>zipcode & location
-                                                name</span>
-                                            <!-- end /. rating counter text -->
+
+                                        <!-- Ratings and Location -->
+                                        <div class="align-items-center d-flex flex-wrap gap-1 text-primary card-start mb-2">
+                                            <i class="fa-solid fa-location-dot"></i>
+                                            <span class="fw-medium text-primary">
+                                                {{ $product->pro_location_name }} ({{ $product->pro_zipcode }})
+                                                @if($product->pro_lat && $product->pro_lon && isset($request) && $request->filled('distance'))
+                                                   ( {{ number_format($product->distance, 2) }} km)
+                                                @endif
+                                            </span>
                                         </div>
-                                        <!-- start card title -->
+
+                                        <!-- Product Name -->
                                         <h4 class="fs-18 fw-semibold mb-0">
-                                            Product name
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                                fill="currentColor" class="bi bi-patch-check-fill text-success"
-                                                viewBox="0 0 16 16">
-                                                <path
-                                                    d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01-.622-.636zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708z">
-                                                </path>
-                                            </svg>
+                                            {{ $product->product_name }}
+                                            @if($product->product_status === 'Active')
+                                                <i class="bi bi-patch-check-fill text-success"></i>
+                                            @endif
                                         </h4>
-                                        <!-- end /. card title -->
-                                        <!-- start card description -->
-                                        <p class="mt-3 fs-15">product desctription </p>
-                                        <!-- end /. card description -->
-                                        <!-- start contact content -->
+
+                                        <!-- Product Description -->
+                                        <p class="mt-3 fs-15">
+                                            {!! \Illuminate\Support\Str::limit(strip_tags($product->product_description), 100) !!}
+                                        </p>
+
+                                        <!-- Price -->
                                         <div class="d-flex flex-wrap gap-3 mt-auto z-1">
-                                            <a href="#" class="d-flex gap-2 align-items-center fs-13 fw-semibold">
-                                                <span>if the product have discount price then its show discount price
-                                                    otherwise show the regular price with euro sign also add the text
-                                                    success</span>
-                                            </a>
+                                            @if($product->product_discount_price)
+                                                <span class="text-success fw-semibold">
+                                                    €{{ number_format($product->product_discount_price, 2) }}
+                                                </span>
+                                                <del class="text-muted">
+                                                    €{{ number_format($product->product_regular_price, 2) }}
+                                                </del>
+                                            @else
+                                                <span class="text-primary fw-semibold">
+                                                    €{{ number_format($product->product_regular_price, 2) }}
+                                                </span>
+                                            @endif
                                         </div>
-                                        <!-- end contact content -->
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <!-- end /. card list -->
-                    <!-- start pagination -->
-                    <nav class="justify-content-center mt-5 pagination align-items-center">
-                        <a class="prev page-numbers" href="#">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
-                                class="bi bi-arrow-left-short" viewBox="0 0 16 16">
-                                <path fill-rule="evenodd"
-                                    d="M12 8a.5.5 0 0 1-.5.5H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5H11.5a.5.5 0 0 1 .5.5z" />
-                            </svg>
-                            previous
-                        </a>
-                        <span class="page-numbers current">1</span>
-                        <a class="page-numbers" href="#">2</a>
-                        <a class="next page-numbers" href="#">
-                            next
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
-                                class="bi bi-arrow-right-short" viewBox="0 0 16 16">
-                                <path fill-rule="evenodd"
-                                    d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z" />
-                            </svg>
-                        </a>
-                    </nav>
-                    <!-- end /. pagination -->
-                </div>
+                @empty
+                    <p class="text-center">No products found based on your search criteria.</p>
+                @endforelse
+                <!-- End card list -->
+
+                <!-- Start Pagination -->
+                <nav class="justify-content-center mt-5 pagination align-items-center">
+                    {{ $products->links() }}
+                </nav>
+                <!-- End Pagination -->
+            </div>
+
             </div>
         </div>
     </div>

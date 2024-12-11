@@ -100,6 +100,7 @@ class ProductController extends Controller
             'categories' => Category::all(),
             'subCategories' => ParentSubCategory::all(),
             'childSubCategories' => ChildSubCategory::all(),
+            'request' => $request, // Pass the request object
         ]);
     }
 

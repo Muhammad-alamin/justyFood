@@ -73,146 +73,17 @@
         </div>
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav m-auto mb-2 mb-lg-0">
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" aria-current="page" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
-                        Home
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="index.html">Home (Main)</a></li>
-                        <li><a class="dropdown-item" href="home-classic.html">Home (Classic)</a></li>
-                        <li><a class="dropdown-item" href="home-rounded.html">Home (Rounded)</a></li>
-                        <li><a class="dropdown-item" href="home-map.html">Home (Map)</a></li>
-                        <li><a class="dropdown-item" href="home-grid.html">Home (Grid)</a></li>
-                        <li><a class="dropdown-item" href="home-waves.html">Home (Waves)</a></li>
-                        <li><a class="dropdown-item" href="home-car.html">Home (Car)&nbsp;<span class="badge text-bg-primary fw-semibold">New</span></a></li>
-                        <li><a class="dropdown-item" href="home-restaurant.html">Home (Restaurant)&nbsp;<span class="badge text-bg-primary fw-semibold">New</span></a></li>
-                    </ul>
-                </li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle material-ripple" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="typcn typcn-weather-stormy top-menu-icon"></i>Dashboard
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="dashboard/dashboard.html">Dashboard</a></li>
-                        <li><a class="dropdown-item" href="dashboard/bookings.html">Bookings</a></li>
-                        <li><a class="dropdown-item" href="dashboard/messages.html">Message</a></li>
-                        <li><a class="dropdown-item" href="dashboard/wallet.html">Wallet</a></li>
-                        <li><a class="dropdown-item" href="dashboard/profile.html">Edit Profile</a></li>
-                        <li><a class="dropdown-item" href="dashboard/add-listing.html">Add listing</a></li>
-                        <li><a class="dropdown-item" href="dashboard/my-listing.html">My listing</a></li>
-                        <li><a class="dropdown-item" href="dashboard/bookings.html">Bookings</a></li>
-                        <li><a class="dropdown-item" href="dashboard/reviews.html">Reviews</a></li>
-                        <li><a class="dropdown-item" href="dashboard/bookmark.html">Bookmark</a></li>
-                        <li><a class="dropdown-item" href="dashboard/setting-app.html">Settings</a></li>
-                        <li><a class="dropdown-item" href="dashboard/invoice.html">Invoice</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
-                        Listing
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li class="nav-item dropdown">
-                            <a class="dropdown-item dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">List View</a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="listings-list-left.html">Left Sidebar</a></li>
-                                <li><a class="dropdown-item" href="listings-list-right.html">Right Sidebar</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="dropdown-item dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Grid View 1</a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="listings-grid-1-left.html">Left Sidebar</a></li>
-                                <li><a class="dropdown-item" href="listings-grid-1-right.html">Right Sidebar</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="dropdown-item dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Grid View 2</a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="listings-grid-2-left.html">Left Sidebar</a></li>
-                                <li><a class="dropdown-item" href="listings-grid-2-right.html">Right Sidebar</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="dropdown-item dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Half Map + Sidebar</a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="listings-map.html">Half Map List</a></li>
-                                <li><a class="dropdown-item" href="listings-map-car.html">Half Map List (Car)&nbsp;<span class="badge text-bg-primary fw-semibold">New</span></a></li>
-                                <li><a class="dropdown-item" href="listings-map-grid-1.html">Half Map Grid 1</a></li>
-                                <li><a class="dropdown-item" href="listings-map-grid-2.html">Half Map Grid 2</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="dropdown-item dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Listing Details</a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="listing-details.html">Listing Details 1</a></li>
-                                <li><a class="dropdown-item" href="listing-details-2.html">Listing Details 2</a></li>
-                                <li><a class="dropdown-item" href="listing-details-car.html">Listing Details Car <span class="badge text-bg-primary fw-semibold">New</span></a></li>
-                            </ul>
-                        </li>
-                    </ul>
+                <li class="nav-item">
+                    <a class="nav-link" href="listings-map-grid-1.html">Home</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="listings-map-grid-1.html">Explore</a>
+                    <a class="nav-link" href="listings-map-grid-1.html">Blogs</a>
                 </li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
-                        Template
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li class="nav-item dropdown">
-                            <a class="dropdown-item dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">About</a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="about.html">About us 1</a></li>
-                                <li><a class="dropdown-item" href="about-2.html">About us 2</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="dropdown-item dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Agent</a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="agent.html">Agent</a></li>
-                                <li><a class="dropdown-item" href="agent-details.html">Agent Details</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="dropdown-item dropdown-toggle" href="blog.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Blog</a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="blog.html">Blog</a></li>
-                                <li><a class="dropdown-item" href="blog-details.html">Blog Standard</a></li>
-                                <li><a class="dropdown-item" href="blog-post-galary.html">Blog Galary</a></li>
-                                <li><a class="dropdown-item" href="blog-post-video.html">Blog Video</a></li>
-                                <li><a class="dropdown-item" href="blog-post-audio.html">Blog Audio</a></li>
-                                <li><a class="dropdown-item" href="blog-archive.html">Blog Archive</a></li>
-                            </ul>
-                        </li>
-                        <li><a class="dropdown-item" href="add-listing.html">Add Listing</a></li>
-                        <li><a class="dropdown-item" href="submit-rider.html">Submit Rider</a></li>
-                        <li><a class="dropdown-item" href="contact.html">Contact</a></li>
-                        <li><a class="dropdown-item" href="pricing.html">Pricing</a></li>
-                        <li class="nav-item dropdown">
-                            <a class="dropdown-item dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Authentication</a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="sign-in.html">Sign In</a></li>
-                                <li><a class="dropdown-item active" href="sign-up.html">Sign Up</a></li>
-                                <li><a class="dropdown-item" href="forgot-password.html">Forgot Password</a></li>
-                                <li><a class="dropdown-item" href="two-factor-auth.html">Two factor authentication</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="dropdown-item dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Specialty</a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="404.html">404 Page</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="dropdown-item dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Help Center</a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="faq.html">Faq Page</a></li>
-                                <li><a class="dropdown-item" href="terms-conditions.html">Terms & Conditions</a></li>
-                            </ul>
-                        </li>
-                        <li><a class="dropdown-item" href="style-guide.html">Style Guide</a></li>
-                    </ul>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="listings-map-grid-1.html">About us</a>
+                </li><li class="nav-item">
+                    <a class="nav-link" href="listings-map-grid-1.html">Contact us</a>
                 </li>
             </ul>
             <div class="d-sm-none">

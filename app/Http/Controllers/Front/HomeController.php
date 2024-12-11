@@ -38,7 +38,7 @@ class HomeController extends Controller
     public function index(){
     //     $data['categories'] = Category::all();
     //     $data['subCategories'] = ParentSubCategory::all();
-    //     $data['sliders'] = Slider::all();
+
     //     $data['featured_products'] = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->where('featured_products',1)->limit(4)->get();
 
     //    $data['best_selling_products'] = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->where('best_selling_products',1)->limit(4)->get();
@@ -46,8 +46,18 @@ class HomeController extends Controller
     //    $data['popular_products'] = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->where('popular_products',1)->limit(4)->get();
     //     $products = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->get();
     //     return view("front.home",$data , compact('products'));
+        // Fetch 8 categories for homepage display
+        $homepageCategories = Category::where('display_homepage', 1) // Only categories marked to display on the homepage
+        ->orderBy('created_at', 'desc') // Optionally order by creation date
+        ->take(8) // Limit to 8 categories
+        ->get();
+         // Fetch the latest 6 products
+        $latestProducts = Product::orderBy('created_at', 'desc')
+        ->take(6)
+        ->get();
+        $sliders = Slider::all();
         $categories = Category::with(['parentSubcategories.childSubcategories'])->get();
-        return view("front.home", compact('categories'));
+        return view("front.home", compact('categories','sliders','homepageCategories', 'latestProducts'));
     }
 
     // Controller function
