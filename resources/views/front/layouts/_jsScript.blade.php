@@ -16,6 +16,7 @@
 <script src="{{asset('front/assets/plugins/ion.rangeSlider/ion.rangeSlider.min.js')}}"></script>
 <script src="{{asset('front/assets/plugins/magnific-popup/jquery.magnific-popup.min.js')}}"></script>
 <script src="{{asset('front/assets/plugins/select2/select2.min.js')}}"></script>
-<!-- Custom script for this template -->
 <script src="{{asset('front/assets/js/script.js')}}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
+        <script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script><!-- Custom script for this template -->

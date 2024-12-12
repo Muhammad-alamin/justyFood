@@ -1,890 +1,436 @@
 @extends('front.layouts.master')
 @section('content')
 
-@section('title')
-    @if (isset($product->seo_title))
-        {{$product->seo_title}}
-    @endif
-@endsection
-@section('keywords')
-    @if (isset($product->seo_keywords))
-        {{$product->seo_keywords}}
-    @endif
-@endsection
-@section('description')
-    @if (isset($product->seo_description))
-        {{$product->seo_description}}
-    @endif
-@endsection
+<!-- start details header -->
+<div class="py-4">
+    <div class="container">
+        <div class="justify-content-between row align-items-center g-4">
+            <div class="col-lg col-xxl-8">
+                <h1 class="h2 page-header-title fw-semibold">{{ $product->product_name }}</h1>
+                <ul class="list-inline list-separator d-flex align-items-center mb-2">
+                    {{-- <li class="list-inline-item">
+                        <a class="fw-medium" href="#">Chuijhal<i class="fa-solid fa-arrow-up-right-from-square fs-14 ms-2"></i></a>
+                    </li> --}}
+                    <li class="list-inline-item">
+                        <div class="d-flex align-items-center gap-2 ms-auto">
+                            <!-- Dynamic Rating Stars -->
+                            <div class="d-flex align-items-center text-primary rating-stars">
+                                @for($i = 1; $i <= 5; $i++)
+                                    @if($i <= floor($averageRating))
+                                        <i class="fa fa-star text-primary"></i>
+                                    @elseif($i - $averageRating < 1)
+                                        <i class="fa fa-star-half-alt text-primary"></i>
+                                    @else
+                                        <i class="fa fa-star text-muted"></i>
+                                    @endif
+                                @endfor
+                            </div>
 
-    <!-- Start of Main -->
-    <main class="main mb-10 pb-1">
-        <!-- Start of Breadcrumb -->
-        <nav class="breadcrumb-nav container">
-
-            @if(session('error_message'))
-                <div class="alert alert-danger">
-                    {{session()->get('error_message')}}
+                            <!-- Start Counter Text -->
+                            <span class="fw-medium text-primary">
+                                <span class="fs-6 fw-semibold me-1">
+                                    ({{ number_format($averageRating, 1) }}) <!-- Dynamic average rating -->
+                                </span>
+                                <small>{{ $totalRatings }} reviews</small> <!-- Dynamic total reviews -->
+                            </span>
+                            <!-- End Counter Text -->
+                        </div>
+                    </li>
+                </ul>
+                <ul class="fs-14 fw-medium list-inline list-separator mb-0 text-muted">
+                    {{-- <li class="list-inline-item">Published 7 hours ago</li> --}}
+                    <li class="list-inline-item">Location: {{ $product->pro_location_name }}, ({{ $product->pro_zipcode }})</li>
+                </ul>
+            </div>
+            <div class="col-lg-auto">
+                <!-- start checkbbox bookmark -->
+                <div class="form-check form-check-bookmark mb-2 mb-sm-0">
+                    <input class="form-check-input" type="checkbox" value="" id="jobBookmarkCheck">
+                    <label class="form-check-label" for="jobBookmarkCheck">
+                        <span class="form-check-bookmark-default">
+                            <i class="fa-regular fa-heart me-1"></i> Save this listing
+                        </span>
+                        <span class="form-check-bookmark-active">
+                            <i class="fa-solid fa-heart me-1"></i> Saved
+                        </span>
+                    </label>
                 </div>
-            @endif
+                <!-- end /. checkbbox bookmark -->
+                {{-- <div class="small mt-1">46 people bookmarked this place</div> --}}
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end /. details header -->
+<!-- satart gallery -->
+<div class="container">
+    <div class="rounded-4 overflow-hidden">
+        <div class="row gx-2 zoom-gallery">
+            <div class="col-md-12">
+                <a class="d-block position-relative" href="{{ asset('images/products/'.$product->product_thumbnail_image) }}">
+                    <img class="img-fluid w-100" src="{{ asset('images/products/'.$product->product_thumbnail_image) }}" alt="{{ $product->product_name }}">
+                    <div class="position-absolute bottom-0 end-0 mb-3 me-3">
+                        <span class="align-items-center btn btn-light btn-sm d-flex d-md-none fw-semibold gap-2">
+                            <i class="fa-solid fa-expand"></i>
+                            <span> View photos</span>
+                        </span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="d-flex justify-content-end mt-2">
+        <span class="small text-dark fw-semibold">Published:</span>
+        <span class="small ms-1 text-muted">{{ $product->created_at->format('d M Y') }}</span>
+    </div>
+</div>
+<!-- end /. gallery -->
+<!-- start listing details -->
+<div class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 content">
+                <div class="mb-4">
+                    <h4 class="fw-semibold fs-3 mb-4">Listing <span class="font-caveat text-primary">Details</span></h4>
+                    <p>{!! $product->product_description !!}</p>
+                </div>
+                <hr class="my-5">
+                <!-- start reviews section -->
+                <div class="mb-4">
+                    <h4 class="fw-semibold fs-3 mb-4">Latest Property <span class="font-caveat text-primary">Reviews</span></h4>
+                    <div class="border p-4 mb-5 rounded-4">
+                        <div class="row g-4 align-items-center">
+                            <div class="col-sm-auto">
+                                <div class="rating-block text-center">
+                                    <!-- Start Title -->
+                                    <h5 class="font-caveat fs-4 mb-4">Average user rating</h5>
+                                    <!-- End Title -->
 
-            <ul class="breadcrumb bb-no">
-                <li><a href="javascript:void(0)">@lang('public.home')</a></li>
-                    @if (app()->getLocale() == 'gr')
-                    <li>{{ $product->category->category_name_german }}</li>
-                    @elseif (app()->getLocale() == 'it')
-                    <li>{{ $product->category->category_name_italian }}</li>
-
-                    @elseif (app()->getLocale() == 'fr')
-                    <li>{{ $product->category->category_name_french }}</li>
-
-                    @elseif (app()->getLocale() == 'sp')
-                    <li>{{ $product->category->category_name_spanish }}</li>
-
-                    @else
-                    <li>{{ $product->category->category_name }}</li>
-                    @endif
-                @if (isset($product->ParentSubcategory))
-                    @if (app()->getLocale() == 'gr')
-                        <li>{{ $product->ParentSubcategory->sub_cat_name_german }}</li>
-                    @elseif (app()->getLocale() == 'it')
-                        <li>{{ $product->ParentSubcategory->sub_cat_name_italian }}</li>
-                    @elseif (app()->getLocale() == 'fr')
-                        <li>{{ $product->ParentSubcategory->sub_cat_name_french }}</li>
-                    @elseif (app()->getLocale() == 'sp')
-                        <li>{{ $product->ParentSubcategory->sub_cat_name_spanish }}</li>
-                    @else
-                        <li>{{ $product->ParentSubcategory->sub_cat_name }}</li>
-                    @endif
-
-                @endif
-
-                @if (isset($product->ChildSubcategory))
-                    @if (app()->getLocale() == 'gr')
-                    <li>{{ $product->ChildSubcategory->child_sub_cat_name_german }}</li>
-                    @elseif (app()->getLocale() == 'it')
-                    <li>{{ $product->ChildSubcategory->child_sub_cat_name_italian }}</li>
-
-                    @elseif (app()->getLocale() == 'fr')
-                    <li>{{ $product->ChildSubcategory->child_sub_cat_name_french }}</li>
-
-                    @elseif (app()->getLocale() == 'sp')
-                    <li>{{ $product->ChildSubcategory->child_sub_cat_name_spanish }}</li>
-
-                    @else
-                    <li>{{ $product->ChildSubcategory->child_sub_cat_name }}</li>
-                    @endif
-                @endif
-
-                    @if (app()->getLocale() == 'gr')
-                    <li>{{$product->product_name_german}}</li>
-                    @elseif (app()->getLocale() == 'it')
-                    <li>{{$product->product_name_italian}}</li>
-
-                    @elseif (app()->getLocale() == 'fr')
-                    <li>{{$product->product_name_french}}</li>
-
-                    @elseif (app()->getLocale() == 'sp')
-                    <li>{{$product->product_name_spanish}}</li>
-
-                    @else
-                    <li>{{$product->product_name}}</li>
-                    @endif
-            </ul>
-        </nav>
-        <!-- End of Breadcrumb -->
-
-        <!-- Start of Page Content -->
-        <div class="page-content">
-            <div class="container">
-                <div class="row gutter-lg">
-                    <div class="main-content">
-                        <form action="{{route('addToCart')}}" method="post" enctype="multipart/form-data">
-                            @csrf
-                            <input type="hidden" value="{{$product->id}}" name="pro_id">
-                            <input type="hidden" value="{{$product->brand_id}}" name="brand_id">
-                            <input type="hidden" value="{{$product->category_id}}" name="category_id">
-                            <input type="hidden" value="{{$product->product_name}}" name="pro_name">
-                            <input type="hidden" value="{{$product->product_code}}" name="pro_code">
-                            @if($product->product_discount_price == null)
-                            <input type="hidden" value="{{$product->product_regular_price}}" name="pro_price">
-                            @elseif(count($attribute_products) > 0)
-                            <input type="hidden" id="price" value="{{$product->product_regular_price}}" name="pro_price">
-                            @else
-                            <input type="hidden" value="{{$product->product_discount_price}}" name="pro_price">
-                            @endif
-                            <div class="product product-single row">
-                                <div class="col-md-6 mb-6">
-                                    <div class="product-gallery product-gallery-sticky">
-                                        <div class="swiper-container product-single-swiper swiper-theme nav-inner" data-swiper-options="{
-                                                                                    'navigation': {
-                                                                                        'nextEl': '.swiper-button-next',
-                                                                                        'prevEl': '.swiper-button-prev'
-                                                                                    }
-                                                                                }">
-                                            <div class="swiper-wrapper row cols-1 gutter-no">
-                                                <div class="swiper-slide">
-                                                    <figure class="product-image">
-                                                        <img  src="{{asset('images/products/'.$product->product_thumbnail_image)}}"
-                                                              data-zoom-image="{{asset('images/products/'.$product->product_thumbnail_image)}}"
-                                                              alt="{{$product->seo_title}}" width="400" height="400">
-                                                    </figure>
-                                                </div>
-                                                @php($images = json_decode($product->product_image))
-                                                    @if($images)
-                                                        @foreach($images as $eachimage)
-                                                            <div class="swiper-slide">
-                                                                <figure class="product-image">
-                                                                    <img  src="{{asset('images/products/'.$eachimage)}}"
-                                                                         data-zoom-image="{{asset('images/products/'.$eachimage)}}"
-                                                                         alt="{{$product->seo_title}}" width="400" height="400">
-                                                                </figure>
-                                                            </div>
-                                                        @endforeach
-                                                    @endif
-                                            </div>
-                                            <button class="swiper-button-next"></button>
-                                            <button class="swiper-button-prev"></button>
-                                        </div>
-                                        <div class="product-thumbs-wrap swiper-container" data-swiper-options="{
-                                                                                    'navigation': {
-                                                                                        'nextEl': '.swiper-button-next',
-                                                                                        'prevEl': '.swiper-button-prev'
-                                                                                    }
-                                                                                }">
-                                            <div class="product-thumbs swiper-wrapper row cols-4 gutter-sm">
-                                                <div class="product-thumb swiper-slide">
-                                                    <img  src="{{asset('images/products/'.$product->product_thumbnail_image)}}"
-                                                         alt="Product Thumb" width="200" height="100">
-                                                </div>
-                                                @php($images = json_decode($product->product_image))
-                                                    @if($images)
-                                                        @foreach($images as $eachimage)
-                                                            <div class="product-thumb swiper-slide">
-                                                                <img  src="{{asset('images/products/'.$eachimage)}}"
-                                                                     alt="{{$product->seo_title}}" width="200" height="100">
-                                                            </div>
-                                                        @endforeach
-                                                    @endif
-                                            </div>
-                                            <span class="swiper-button-next"></span>
-                                            <span class="swiper-button-prev"></span>
-                                        </div>
+                                    <!-- Start Rating Point -->
+                                    <div class="rating-point position-relative ml-auto mr-auto">
+                                        <!-- Start Svg Icon -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-star text-primary">
+                                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                                        </svg>
+                                        <!-- End Svg Icon -->
+                                        <h3 class="position-absolute mb-0 fs-18 text-primary">
+                                            {{ number_format($averageRating, 1) }}
+                                        </h3>
                                     </div>
-                                </div>
-                                <div class="col-md-6 mb-4 mb-md-6">
-                                    <div class="product-details" data-sticky-options="{'minWidth': 767}">
-                                        @if (app()->getLocale() == 'gr')
-                                        <h1 class="product-title">{{$product->product_name_german}}</h1>
-                                        @elseif (app()->getLocale() == 'it')
-                                        <h1 class="product-title">{{$product->product_name_italian}}</h1>
+                                    <!-- End Rating Point -->
 
-                                        @elseif (app()->getLocale() == 'fr')
-                                        <h1 class="product-title">{{$product->product_name_french}}</h1>
-
-                                        @elseif (app()->getLocale() == 'sp')
-                                        <h1 class="product-title">{{$product->product_name_spanish}}</h1>
-
-                                        @else
-                                        <h1 class="product-title">{{$product->product_name}}</h1>
-                                        @endif
-                                        <div class="product-bm-wrapper">
-                                            {{-- <figure class="brand">
-                                                <img src="{{asset($brandImage->brand_image)}}" alt="Brand"
-                                                     width="102" height="48" />
-                                            </figure> --}}
-                                            <div class="product-meta">
-                                                <div class="product-categories">
-                                                    @lang('public.category'):
-                                                    @if (app()->getLocale() == 'gr')
-                                                    <span class="product-category"><a href="javascript:void(0)">{{$product->category->category_name_german}}</a></span>
-
-                                                        @elseif (app()->getLocale() == 'it')
-                                                        <span class="product-category"><a href="javascript:void(0)">{{$product->category->category_name_italian}}</a></span>
-
-                                                        @elseif (app()->getLocale() == 'fr')
-                                                        <span class="product-category"><a href="javascript:void(0)">{{$product->category->category_name_french}}</a></span>
-
-                                                        @elseif (app()->getLocale() == 'sp')
-                                                        <span class="product-category"><a href="javascript:void(0)">{{$product->category->category_name_spanish}}</a></span>
-
-                                                        @else
-                                                        <span class="product-category"><a href="javascript:void(0)">{{$product->category->category_name}}</a></span>
-                                                        @endif
-                                                </div>
-                                                <div class="product-sku">
-                                                    @lang('public.sku'): <span>{{$product->sku}}</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="product-short-desc">
-                                            <ul class=" list-style-none">
-                                                <li>@lang('public.vat_notice')</li>
-                                            </ul>
-                                        </div>
-
-                                        <hr class="product-divider">
-                                        @if(\Illuminate\Support\Facades\Auth::check())
-                                            <div class="product-price">
-                                                @if($product->product_discount_price == null)
-                                                    <ins class="new-price">€ {{ number_format($product->product_regular_price, 2) }}</ins>
-                                                @elseif(count($attribute_products) > 0)
-                                                    <div id="getPrice" class="product-price" ><ins class="new-price">Please Select Varient</ins></div>
-                                                @else
-                                                    <ins class="new-price">€ {{ number_format($product->product_discount_price, 2) }}</ins>
-                                                    {{-- <del class="old-price">€ {{ number_format($product->product_regular_price, 2) }}</del> --}}
-                                                @endif
-                                            </div>
-                                        @endif
-                                        <div class="product-meta">
-                                            <div class="product-categories">
-                                                @lang('public.content'):
-                                                <span class="product-category"><a href="javascript:void(0)">{{$product->product_content}}</a></span>
-                                            </div>
-                                        </div>
-                                        <!-- Display specific messages -->
-                                        @if(Session::has('error_minimum_quantity'))
-                                            <p style="color: red;">
-                                                @lang('public.minimum_quantity')
-                                            </p>
-                                        @endif
-
-                                        @if(Session::has('error_product_exists'))
-                                            <p style="color: red;">
-                                                @lang('public.product_exists')
-                                            </p>
-                                        @endif
-
-                                        @if(Session::has('error_stock_not_available'))
-                                            <p style="color: red;">
-                                                @lang('public.stock_not_available')
-                                            </p>
-                                        @endif
-
-                                        @if(Session::has('success'))
-                                            <p style="color: green;">
-                                                @lang('public.product_added')
-                                            </p>
-                                        @endif
-
-                                        @if($avarageStarRating>0)
-                                            <div class="ratings-container">
-                                                @for($star = 1; $star <= $avarageStarRating; $star++)
-
-                                                    <i class="fas fa-star" style="color: darkorange"></i>
-                                                @endfor
-
-                                                @for ($j = $avarageStarRating+1; $j <= 5; $j++)
-
-                                                    <i class="fas fa-star" style="color: lightgrey"></i>
-                                                @endfor
-
-                                                <a href="javascript:void(0)" class="rating-reviews scroll-to" style="padding: 1%; font-size: medium">({{$avarageRating}})</a>
-                                                <a href="javascript:void(0)"  style="padding: 1%; font-size: small">({{$ratingCount}} Reviews)</a>
-
-                                            </div>
-                                        @endif
-                                        <hr class="product-divider">
-                                        @if(count($attribute_products) > 0)
-                                            <div class="product-form product-variation-form product-color-swatch">
-                                                <label>@lang('public.color'):</label>
-                                                <div class="d-flex align-items-center product-variations">
-                                                    <select id="Colour" name="pro_colour" class="form-control form-control-md">
-                                                        <option value="" selected disabled>@lang('public.select_color')</option>
-                                                        @foreach($product->attributes as $key => $value)
-                                                            <option value="{{$product->id}}-{{$value->attributes_colour}}">{{$value->attributes_colour}}</option>
-                                                        @endforeach
-                                                    </select>
-                                                </div>
-                                                @error('pro_colour')<i class="text-danger" style="color: red; font-size: 15px;">{{$message}}</i>@enderror
-                                            </div>
-                                            <div class="product-form product-variation-form product-size-swatch">
-                                                <label class="mb-1">@lang('public.size'):</label>
-                                                <div class="flex-wrap d-flex align-items-center product-variations">
-                                                    <select id="sellSize" name="pro_size" class="form-control form-control-md">
-                                                        <option value="" selected disabled>@lang('public.select_size')</option>
-                                                        @foreach($product->attributes as $key => $value)
-                                                            <option value="{{$product->id}}-{{$value->attributes_size}}">{{$value->attributes_size}}</option>
-                                                            <?php $product_size = $value->attributes_size ?>
-                                                        @endforeach
-                                                    </select>
-                                                </div>
-                                                @error('pro_size')<i class="text-danger">{{$message}}</i>@enderror
-                                            </div>
-                                        @endif
-
-                                        <div class="fix-bottom">
-                                            <div class="product-form container">
-                                                <div class="product-qty-form">
-                                                    <div class="input-group">
-                                                        <input type="button" value="-" class="button-minus quantity_minus" data-quantity_minus="-1" data-pro_id="{{$product->id}}" data-field="quantity">
-                                                        <input step="1" min="1" maxlength="10" value="1" data-value="1" id="quantity_update_ajax" name="quantity" class="quantity-field">
-                                                        <input type="button" id="input" value="+" class="button-plus stock_manage quantity_plus" data-quantity_plus="1" data-pro_id="{{$product->id}}" data-field="quantity">
-                                                    </div>
-                                                    @if(count($attribute_products) > 0)
-                                                        <button class="btn btn-primary" id="add_to_cart_button" style="margin-left: 10px" type="submit" disabled>
-                                                            <i class="w-icon-cart"></i>
-                                                            <span>@lang('public.add_to_cart')</span>
-                                                        </button>
-                                                    @elseif($product->product_quantity < 1)
-                                                        <button class="btn btn-primary" style="margin-left: 10px" type="submit">
-                                                            <i class="w-icon-cart"></i>
-                                                            <span>@lang('public.add_to_cart')</span>
-                                                        </button>
-                                                    @else
-                                                        <button class="btn btn-primary" style="margin-left: 10px" type="submit">
-                                                            <i class="w-icon-cart"></i>
-                                                            <span>@lang('public.add_to_cart')</span>
-                                                        </button>
-                                                    @endif
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="social-links-wrapper">
-                                            <div class="social-links">
-                                                <div class="social-icons social-no-color border-thin">
-                                                    <a href="https://www.facebook.com/profile.php?id=61565342429701" class="social-icon social-facebook w-icon-facebook"></a>
-                                                    <a href="javascript:void(0)" class="social-icon social-twitter w-icon-twitter"></a>
-                                                    <a href="javascript:void(0)" class="social-icon social-pinterest fab fa-pinterest-p"></a>
-                                                    <a href="javascript:void(0)" class="social-icon social-whatsapp fab fa-whatsapp"></a>
-                                                    <a href="javascript:void(0)" class="social-icon social-youtube fab fa-linkedin-in"></a>
-                                                </div>
-                                            </div>
-                                            <span class="divider d-xs-show"></span>
-                                            <div class="product-link-wrapper d-flex">
-                                                @php($countWishlist = 0)
-                                                @if(\Illuminate\Support\Facades\Auth::check())
-                                                    @php($countWishlist = \App\Model\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $product->id ])->count())
-                                                    <button type="button" class="updateWishlist btn-product-icon btn-sm" data-pro_id="{{$product->id}}">
-                                                        <i class="@if($countWishlist > 0) w-icon-heart-full @else w-icon-heart @endif"></i>
-                                                    </button>
-                                                @else
-                                                    <a class="btn-product-icon btn-sm w-icon-heart userLogin"><span></span></a>
-                                                @endif
-
-                                                @php($countComparelist = 0)
-                                                @php($countComparelist = \App\Model\Compare::where(['product_id' => $product->id, 'session_id' => \Illuminate\Support\Facades\Session::get('session_id') ])->count())
-                                                <button type="button" class="btn-product-icon btn-md btn-icon-left updateCompare" data-product_id="{{$product->id}}">
-                                                    <i class="@if($countComparelist > 0) w-icon-check-solid @else w-icon-compare @endif"></i>
-                                                </button>
-                                            </div>
-                                        </div>
-
-                                    </div>
+                                    <span class="fs-13">{{ $totalRatings }} Ratings &amp;</span><br>
+                                    <span class="fs-13">{{ $totalReviews }} Reviews</span>
                                 </div>
                             </div>
-                        </form>
-                        <div class="tab tab-nav-boxed tab-nav-underline product-tabs">
-                            <ul class="nav nav-tabs" role="tablist">
-                                <li class="nav-item">
-                                    <a href="#product-tab-description" class="nav-link active">@lang('public.description')</a>
-                                </li>
-                                {{-- <li class="nav-item">
-                                    <a href="#product-tab-vendor" class="nav-link">@lang('public.vendor_info')</a>
-                                </li> --}}
-                                <li class="nav-item">
-                                    <a href="#product-tab-reviews" class="nav-link">@lang('public.customer_reviews')</a>
-                                </li>
-                            </ul>
-                            <div class="tab-content">
-                                <div class="tab-pane active" id="product-tab-description">
-                                    <div class="row mb-4">
-                                        @if($product->video)
-                                        <div class="col-md-6 mb-5">
-                                            <h4 class="title tab-pane-title font-weight-bold mb-2">@lang('public.detail')</h4>
-                                                @if (app()->getLocale() == 'gr')
-                                                <p class="mb-4">{!! \Illuminate\Support\Str::limit($product->product_description_german, 4000) !!}</p>
-                                                @elseif (app()->getLocale() == 'it')
-                                                <p class="mb-4">{!! \Illuminate\Support\Str::limit($product->product_description_italian, 4000) !!}</p>
 
-                                                @elseif (app()->getLocale() == 'fr')
-                                                <p class="mb-4">{!! \Illuminate\Support\Str::limit($product->product_description_french, 4000) !!}</p>
+                            <div class="col">
+                                <div class="rating-position">
+                                    <!-- Start Title -->
+                                    <h5 class="font-caveat fs-4 mb-4">Rating breakdown</h5>
+                                    <!-- End Title -->
 
-                                                @elseif (app()->getLocale() == 'sp')
-                                                <p class="mb-4">{!! \Illuminate\Support\Str::limit($product->product_description_spanish, 4000) !!}</p>
-
-                                                @else
-                                                <p class="mb-4">{!! \Illuminate\Support\Str::limit($product->product_description, 4000) !!}</p>
-                                                @endif
-                                        </div>
-                                        <div class="col-md-6 mb-5">
-                                            <video controls href="#" width="450" height="300" style="background-color: #bebebe;">
-                                                <source src="{{asset('images/products/video/'.$product->video)}}" alt="banner" width="610" height="30" style="background-color: #bebebe;">
-                                            </video>
-                                            <a class="btn-play-video btn-iframe" href="{{asset('images/products/video/'.$product->video)}}" width="610" height="300"></a>
-                                        </div>
-                                        @else
-                                        <div class="col-md-10 mb-10">
-                                            <h4 class="title tab-pane-title font-weight-bold mb-2">@lang('public.detail')</h4>
-                                            @if (app()->getLocale() == 'gr')
-                                            <p class="mb-4">{!! \Illuminate\Support\Str::limit($product->product_description_german, 4000) !!}</p>
-                                            @elseif (app()->getLocale() == 'it')
-                                            <p class="mb-4">{!! \Illuminate\Support\Str::limit($product->product_description_italian, 4000) !!}</p>
-
-                                            @elseif (app()->getLocale() == 'fr')
-                                            <p class="mb-4">{!! \Illuminate\Support\Str::limit($product->product_description_french, 4000) !!}</p>
-
-                                            @elseif (app()->getLocale() == 'sp')
-                                            <p class="mb-4">{!! \Illuminate\Support\Str::limit($product->product_description_spanish, 4000) !!}</p>
-
-                                            @else
-                                            <p class="mb-4">{!! \Illuminate\Support\Str::limit($product->product_description, 4000) !!}</p>
-                                            @endif
-                                        </div>
-                                        @endif
-                                    </div>
-                                    <!-- <div class="row cols-md-3">
-                                        <div class="mb-3">
-                                            <h5 class="sub-title font-weight-bold"><span class="mr-3">1.</span>@lang('public.free_shipping_return')</h5>
-                                            <p class="detail pl-5">@lang('public.free_shipping_return_desc')</p>
-                                        </div>
-                                        <div class="mb-3">
-                                            <h5 class="sub-title font-weight-bold"><span>2.</span>@lang('public.free_easy_returns')</h5>
-                                            <p class="detail pl-5">@lang('public.free_easy_returns_desc')</p>
-                                        </div>
-                                        <div class="mb-3">
-                                            <h5 class="sub-title font-weight-bold"><span>3.</span>@lang('public.special_financing')</h5>
-                                            <p class="detail pl-5">@lang('public.special_financing_desc')</p>
-                                        </div>
-                                    </div> -->
-                                </div>
-                                <div class="tab-pane" id="product-tab-reviews">
-                                    <div class="row mb-4">
-                                        @if($avarageStarRating > 0)
-                                        <div class="col-xl-4 col-lg-5 mb-4">
-                                            <div class="ratings-wrapper">
-                                                <div class="avg-rating-container">
-                                                    <h4 class="avg-mark font-weight-bolder ls-50">{{number_format($avarageRating, 2)}}</h4>
+                                    @foreach ($ratingBreakdown as $stars => $percentage)
+                                        <div class="align-items-center d-flex mb-2 rating-dimension gap-2">
+                                            <!-- Start Rating Quantity -->
+                                            <div class="d-flex align-items-center gap-2">
+                                                <span class="fs-14 fw-semibold rating-points">{{ $stars }}</span>
+                                                <div class="d-flex align-items-center text-primary rating-stars">
+                                                    @for ($i = 1; $i <= 5; $i++)
+                                                        <i class="{{ $i <= $stars ? 'fa-star-icon' : 'fa-star-icon none' }}"></i>
+                                                    @endfor
                                                 </div>
                                             </div>
-                                            <div class="avg-rating">
-                                                <p class="text-dark mb-1">@lang('public.average_rating')</p>
-                                                <div class="ratings-container">
-                                                    @for($star = 1; $star <= $avarageStarRating; $star++)
-                                                        <i class="fas fa-star" style="color: darkorange"></i>
-                                                    @endfor
+                                            <!-- End Rating Quantity -->
 
-                                                    @for ($j = $avarageStarRating + 1; $j <= 5; $j++)
-                                                        <i class="fas fa-star" style="color: lightgrey"></i>
-                                                    @endfor
-                                                    <a href="#" style="font-size: large" >({{$ratingCount}} @lang('public.reviews'))</a>
-                                                </div>
+                                            <!-- Start Progress -->
+                                            <div class="progress flex-grow-1 me-2">
+                                                <div class="progress-bar {{ $percentage > 70 ? 'bg-primary' : ($percentage > 40 ? 'bg-warning' : 'text-bg-danger') }}" role="progressbar" style="width: {{ $percentage }}%" aria-valuenow="{{ $percentage }}" aria-valuemin="0" aria-valuemax="100"></div>
                                             </div>
+                                            <!-- End Progress -->
                                         </div>
-                                        @endif
-                                        <div class="col-xl-8 col-lg-7 mb-4">
-                                            <div class="review-form-wrapper">
-                                                <h3 class="title tab-pane-title font-weight-bold mb-1">@lang('public.submit_review')</h3>
-                                                <p class="mb-3">@lang('public.review_disclaimer')</p>
-                                                <form action="{{route('rating.store')}}" method="post" class="review-form" enctype="multipart/form-data">
-                                                    @csrf
-                                                    <input type="hidden" value="{{$product->id}}" name="pro_id">
-                                                    <div class="rating-form">
-                                                        <label for="rating">@lang('public.your_rating')</label>
-                                                        <span class="rating-stars" name="rating">
-                                                            <a class="star-1" href="#">1</a>
-                                                            <a class="star-2" href="#">2</a>
-                                                            <a class="star-3" href="#">3</a>
-                                                            <a class="star-4" href="#">4</a>
-                                                            <a class="star-5" href="#">5</a>
-                                                        </span>
-                                                        <select name="rating" id="rating" required style="display: none;">
-                                                            <option value="5">@lang('public.perfect')</option>
-                                                            <option value="4">@lang('public.good')</option>
-                                                            <option value="3">@lang('public.average')</option>
-                                                            <option value="2">@lang('public.not_that_bad')</option>
-                                                            <option value="1">@lang('public.very_poor')</option>
-                                                            @error('rating')<i class="text-danger" style="color: red">{{$message}}</i>@enderror
-                                                        </select>
-                                                    </div>
-                                                    <div>
-                                                        <label class="form-label" for="rating">@lang('public.select_image')</label>
-                                                        <input type="file" multiple name="image[]" class="form-control" id="customFile" />
-                                                    </div>
-                                                    <textarea cols="30" rows="6" placeholder="@lang('public.write_review_here')" class="form-control" id="review" name="review" required></textarea>
-                                                    @error('review')<i class="text-danger" style="color: red">{{$message}}</i>@enderror
-                                                    <button type="submit" class="btn btn-dark">@lang('public.submit_review')</button>
-                                                </form>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <br>
-                                    <br>
-                                    <div class="tab tab-nav-boxed tab-nav-outline tab-nav-center">
-                                        <!-- Modal HTML embedded directly into document -->
-                                        <div id="ex1" class="modal">
-                                            <div class="tab-content">
-                                                @if(count($AllRatings) > 0)
-                                                    @foreach($AllRatings as $rating)
-                                                    <div class="tab-pane active" id="show-all">
-                                                        <ul class="comments list-style-none">
-                                                            <li class="comment">
-                                                                <div class="comment-body">
-                                                                    <div class="comment-content">
-                                                                        <h4 class="comment-author">
-                                                                            <a href="#">{{$rating['users']['name']}}</a>
-                                                                            <span class="comment-date">{{date("d-m-Y H:i:s", strtotime($rating['created_at']))}}</span>
-                                                                        </h4>
-                                                                        <div class="ratings-container comment-rating">
-                                                                            <?php
-                                                                            $count = 1;
-                                                                            while ($count <= $rating['rating']) {
-                                                                            ?>
-                                                                                <span style="color: orange; font-size: large "><strong>&#9733;</strong></span>
-                                                                            <?php
-                                                                                $count++;
-                                                                            }
-                                                                            ?>
-                                                                        </div>
-                                                                        <p>{{$rating['review']}}</p>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="profile-ud-item">
-                                                                    @if($rating->rating_image)
-                                                                    <div class="profile-ud wider">
-                                                                        @php($images = json_decode($rating->rating_image))
-                                                                        @foreach($images as $eachimage)
-                                                                        <img src="{{asset('images/rating/images/'.$eachimage)}}" class="img-fluid " alt="" style="height: 80px; width: 80px;" data-zoom-image="{{asset('images/rating/images/'.$eachimage)}}" width="400" height="400">
-                                                                        @endforeach
-                                                                    </div>
-                                                                    @endif
-                                                                </div>
-                                                            </li>
-                                                        </ul>
-                                                    </div>
-                                                    @endforeach
-                                                    <hr>
-                                                @else
-                                                    <br>
-                                                    <h4 class="alert-title text-center text-danger">
-                                                        <i class="w-icon-exclamation-triangle"></i> @lang('public.no_reviews_available')</h4>
-                                                @endif
-                                            </div>
-                                            <a href="#" rel="modal:close">@lang('public.close')</a>
-                                        </div>
-
-                                        <!-- Link to open the modal -->
-                                        <div class="text-center">
-                                            <a href="#ex1" rel="modal:open" class="btn btn-outline btn-rounded">@lang('public.view_all_reviews')</a>
-                                        </div>
-                                    </div>
+                                    @endforeach
                                 </div>
                             </div>
                         </div>
-                        <section class="related-product-section">
-                            <div class="title-link-wrapper mb-4">
-                                <h4 class="title">@lang('public.related_products')</h4>
-                                <a href="{{route('category.product',encrypt($related_productsId->id))}}" class="btn btn-dark btn-link btn-slide-right btn-icon-right">@lang('public.more_products')<i class="w-icon-long-arrow-right"></i></a>
-                            </div>
-                            @if(count($related_products) > 0 )
-                                <div class="swiper-container swiper-theme" data-swiper-options="{
-                                        'spaceBetween': 20,
-                                        'slidesPerView': 2,
-                                        'breakpoints': {
-                                            '576': {
-                                                'slidesPerView': 3
-                                            },
-                                            '768': {
-                                                'slidesPerView': 4
-                                            },
-                                            '992': {
-                                                'slidesPerView': 3
-                                            }
-                                        }
-                                    }">
-                                    <div class="swiper-wrapper row cols-lg-3 cols-md-4 cols-sm-3 cols-2">
-                                        @foreach($related_products as $related_product)
-                                            <div class="swiper-slide product">
-                                                <figure class="product-media">
-                                                    <a href="{{route('product.details',encrypt($related_product->id))}}">
-                                                        <img src="{{asset('images/products/'.$related_product->product_thumbnail_image)}}" alt="@lang('public.product')"
-                                                             width="300" height="338" />
-                                                    </a>
-                                                    <div class="product-action-horizontal">
-                                                        <input type="hidden" value="{{$related_product->id}}" name="pro_id">
-                                                        <input type="hidden" value="{{$related_product->brand_id}}" name="brand_id">
-                                                        <input type="hidden" value="{{$related_product->category_id}}" name="category_id">
-                                                        <input type="hidden" value="{{$related_product->product_name}}" name="pro_name">
-                                                        <input type="hidden" value="{{$related_product->product_code}}" name="pro_code">
-                                                        <input type="hidden" id="price" value="{{$related_product->product_regular_price}}" name="pro_price">
-                                                         <?php $attributes = \App\Model\Attributes::where('product_id',$related_product->id)->count(); ?>
-                                                        <!--@if($attributes > 0 )
-                                                            <a href="{{route('product.details',encrypt($related_product->id))}}" class="btn-product-icon w-icon-hamburger " title="@lang('public.add_to_cart')">
-                                                            </a>
-                                                        @elseif($related_product->product_quantity < 1)
-                                                            <a href="{{route('product.details',encrypt($related_product->id))}}" class="btn-product-icon w-icon-hamburger " title="@lang('public.add_to_cart')">
-                                                            </a>
-                                                        @else
-                                                            @php($countCartItem = 0 )
-                                                            @php($countCartItem = \App\Model\Cart::where(['pro_id' => $related_product->id, 'session_id' => \Illuminate\Support\Facades\Session::get('session_id') ])->count())
-                                                            <button type="button" class="btn-product-icon btn-cart @if($countCartItem > 0)  w-icon-cart @else w-icon-cart @endif updateCart" title="@lang('public.add_to_cart')"
-                                                                    data-cart_pro_id="{{$related_product->id}}"
-                                                                    @if($related_product->product_discount_price) data-productprice="{{$related_product->product_discount_price}}" @else data-productprice="{{$related_product->product_regular_price}}" @endif
-                                                                    data-category_id="{{$related_product->category_id}}"
-                                                                    data-brand_id="{{$related_product->brand_id}}"
-                                                                    data-product_name="{{$related_product->product_name}}"
-                                                                    data-product_code="{{$related_product->product_code}}">
-                                                            </button>
-                                                        @endif -->
-                                                        @php($countWishlist = 0 )
-                                                        @if(\Illuminate\Support\Facades\Auth::check())
-                                                            @php($countWishlist = \App\Model\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $related_product->id ])->count())
-                                                            <button type="button" class="updateWishlist btn-product-icon btn-sm" data-pro_id="{{$related_product->id}}"> <i class=" @if($countWishlist > 0) w-icon-heart-full @else w-icon-heart @endif ">
-                                                                </i></button>
-                                                        @else
-                                                            <a  class="btn-product-icon btn-sm w-icon-heart userLogin" title="@lang('public.add_to_wishlist')"><span></span></a>
-                                                        @endif
-
-                                                        @php($countComparelist = 0 )
-                                                        @php($countComparelist = \App\Model\Compare::where(['product_id' => $related_product->id, 'session_id' => \Illuminate\Support\Facades\Session::get('session_id') ])->count())
-                                                        <button type="button" class="btn-product-icon btn-md btn-icon-left updateCompare" data-product_id="{{$related_product->id}}" title="@lang('public.add_to_compare_list')"><i class="@if($countComparelist > 0)  w-icon-check-solid @else w-icon-compare @endif"></i></button>
-                                                    </div>
-                                                </figure>
-                                                <div class="product-details">
-                                                    <div class="product-cat">
-                                                        <a href="{{route('product.details',encrypt($related_product->id))}}">{{$related_product->category_name}}</a>
-                                                    </div>
-                                                    <h3 class="product-name">
-                                                        @if (app()->getLocale() == 'gr')
-                                                        <a href="{{ route('product.details', encrypt($related_product->id)) }}">{{ $related_product->product_name_german }}</a>
-                                                        @elseif (app()->getLocale() == 'it')
-                                                        <a href="{{route('product.details',encrypt($related_product->id))}}">{{$related_product->product_name_italian}}</a>
-
-                                                        @elseif (app()->getLocale() == 'fr')
-                                                        <a href="{{route('product.details',encrypt($related_product->id))}}">{{$related_product->product_name_french}}</a>
-
-                                                        @elseif (app()->getLocale() == 'sp')
-                                                        <a href="{{route('product.details',encrypt($related_product->id))}}">{{$related_product->product_name_spanish}}</a>
-
-                                                        @else
-                                                        <a href="{{ route('product.details', encrypt($related_product->id)) }}">{{ $related_product->product_name }}</a>
-                                                        @endif
-                                                    </h3>
-                                                    <div class="ratings-container">
-                                                        @if(App\Model\Rating::where('rating_approval','=', 'Approved')
-                                                                        ->where('product_id',$related_product->id)->sum('rating'))
-                                                            <?php
-                                                            $relatedRatingSum = App\Model\Rating::where('rating_approval','=', 'Approved')
-                                                                ->where('product_id',$related_product->id)->sum('rating');
-                                                            $relatedRatingCount = App\Model\Rating::where('rating_approval','=', 'Approved')
-                                                                ->where('product_id',$related_product->id)->count();
-
-                                                            if ($relatedRatingCount>0){
-                                                                $relatedAvarageRating = round($relatedRatingSum/$relatedRatingCount,2);
-                                                                $relatedAvarageStarRating = round($relatedRatingSum/$relatedRatingCount);
-                                                            }else{
-                                                                $relatedAvarageStarRating = 0;
-                                                                $relatedAvarageRating = 0;
-                                                            }
-                                                            ?>
-
-                                                            <div class="ratings-container">
-
-                                                                @for($star = 1; $star <= $relatedAvarageStarRating; $star++)
-
-                                                                    <i class="fas fa-star" style="color: darkorange"></i>
-                                                                @endfor
-
-                                                                @for ($j = $relatedAvarageStarRating+1; $j <= 5; $j++)
-
-                                                                    <i class="fas fa-star" style="color: lightgrey"></i>
-                                                                @endfor
-
-                                                                <a href="product-default.html" >({{$relatedRatingCount}} @lang('public.reviews'))</a>
-                                                            </div>
-                                                        @else
-                                                            <span href="#" >@lang('public.no_review')</span>
-                                                        @endif
-                                                    </div>
-                                                     @if(\Illuminate\Support\Facades\Auth::check())
-                                                        <div class="product-price">
-                                                            @if($related_product->product_discount_price == null)
-                                                                <ins class="new-price">€ {{ number_format($related_product->product_regular_price , 2)  }}</ins>
-                                                            @else
-                                                                <ins class="new-price">€ {{ number_format($related_product->product_discount_price , 2)  }}</ins>
-                                                                {{-- <del class="old-price">€ {{ number_format($related_product->product_regular_price , 2) }}</del> --}}
-                                                            @endif
-                                                        </div>
-                                                    @endif
-                                                </div>
-                                                <div class="product-cat">
-                                                    <a href="javascript:void(0)">Mindestbestellmenge 20 kg</a>
-                                                </div>
-                                            </div>
-                                        @endforeach
-                                    </div>
-                                </div>
-                            @else
-                                <h4 class="alert-title text-center text-danger">
-                                    <i class="w-icon-exclamation-triangle"></i> @lang('public.no_product_from_vendor')</h4>
-                            @endif
-                        </section>
                     </div>
-                    <!-- End of Main Content -->
-                    <aside class="sidebar product-sidebar sidebar-fixed right-sidebar sticky-sidebar-wrapper">
-                        <div class="sidebar-overlay"></div>
-                        <a class="sidebar-close" href="#"><i class="close-icon"></i></a>
-                        <a href="#" class="sidebar-toggle d-flex d-lg-none"><i class="fas fa-chevron-left"></i></a>
-                        <div class="sidebar-content scrollable">
-                            <div class="sticky-sidebar">
-                                <div class="widget widget-icon-box mb-6">
-                                    <div class="icon-box icon-box-side">
-                                        <span class="icon-box-icon text-dark">
-                                            <i class="w-icon-truck" style="color: #32CD32"></i>
-                                        </span>
-                                        <div class="icon-box-content">
-                                            <!--<h4 class="icon-box-title">@lang('public.secure_payment')</h4>-->
-                                            <!--<p class="text-default">@lang('public.ensure_secure_payment')</p>-->
-                                            <h4 class="icon-box-title">Sichere Zahlung</h4>
-                                            <p class="text-default">Garantierte Abwicklung</p>
-                                        </div>
-                                    </div>
-                                    <div class="icon-box icon-box-side">
-                                        <span class="icon-box-icon text-dark">
-                                            <i class="w-icon-bag" style="color: #32CD32"></i>
-                                        </span>
-                                        <div class="icon-box-content">
-                                            <h4 class="icon-box-title">@lang('public.money_back')</h4>
-                                            <p class="text-default">Preisgarantie bei Nachweis eines günstigeren Lieferanten</p>
-                                        </div>
-                                    </div>
-                                    <div class="icon-box icon-box-side">
-                                        <span class="icon-box-icon text-dark">
-                                            <i class="w-icon-money" style="color: #32CD32"></i>
-                                        </span>
-                                        <div class="icon-box-content">
-                                            <h4 class="icon-box-title">@lang('public.customer_support')</h4>
-                                            <p class="text-default">@lang('public.call_or_email')</p>
-                                        </div>
-                                    </div>
+                    @foreach ($ratings as $review)
+                    <div class="d-flex mb-4">
+                        <div class="flex-shrink-0">
+                            <img src="{{ asset('images/profile/' . ($review->users->avatar ?? 'default-avatar.png')) }}" alt="..." height="70" width="70" class="object-fit-cover rounded-circle">
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <div class="comment-header d-flex flex-wrap gap-2 mb-3">
+                                <div>
+                                    <h4 class="fs-18 mb-0">{{ $review->users->name }}</h4>
+                                    <div class="comment-datetime fs-12 text-muted">{{ \Carbon\Carbon::parse($review->created_at)->format('d M Y \a\t h:i a') }}</div>
                                 </div>
-                                <!-- End of Widget Icon Box -->
-
-                                <div class="widget widget-banner mb-9">
-                                    @foreach($marketing_banners as $marketing_banner)
-                                    <div class="banner banner-fixed br-sm">
-                                        <figure>
-                                            <img src="{{asset($marketing_banner->banner_image)}}" alt="Banner" width="266" height="220" style="background-color: white;" />
-                                        </figure>
+                                <!-- start rating -->
+                                <div class="d-flex align-items-center gap-2 ms-auto">
+                                    <div class="d-flex align-items-center text-primary rating-stars">
+                                        @for ($i = 1; $i <= 5; $i++)
+                                            <i class="fa-star-icon {{ $review->rating >= $i ? '' : ($review->rating >= $i - 0.5 ? 'half' : 'none') }}"></i>
+                                        @endfor
                                     </div>
-                                    @endforeach
+                                    <span class="fs-14 fw-semibold rating-points">{{ number_format($review->rating, 1) }}/5</span>
                                 </div>
-                                <!-- End of Widget Banner -->
-
-                                <div class="widget widget-products">
-                                    <div class="title-link-wrapper mb-2">
-                                        <span class="text-dark">
-                                            <i class="w-icon-ruby" style="font-size: 20px; margin-right:5px;"></i>
-                                        </span>
-                                        <h4 class="title title-link font-weight-bold">@lang('public.top_offers')</h4>
-                                    </div>
-
-                                    @if(count($featured_products) > 0 )
-                                    <div class="swiper nav-top">
-                                        <div class="swiper-container swiper-theme nav-top" data-swiper-options="{
-                                            'slidesPerView': 1,
-                                            'spaceBetween': 20,
-                                            'navigation': {
-                                                'prevEl': '.swiper-button-prev',
-                                                'nextEl': '.swiper-button-next'
-                                            }
-                                        }">
-                                            <div class="swiper-wrapper">
-                                                @foreach($featured_products as $eachProduct)
-                                                <div class="widget-col swiper-slide">
-                                                    <div class="product product-widget">
-                                                        <figure class="product-media">
-                                                            <a href="{{route('product.details',encrypt($eachProduct->id))}}">
-                                                                <img src="{{asset('images/products/'.$eachProduct->product_thumbnail_image)}}" alt="Product" width="100" height="113" />
-                                                            </a>
-                                                        </figure>
-                                                        <div class="product-details">
-                                                            <h4 class="product-name">
-                                                                @if (app()->getLocale() == 'gr')
-                                                                <a href="{{ route('product.details', encrypt($eachProduct->id)) }}">{{ $eachProduct->product_name_german }}</a>
-                                                                @elseif (app()->getLocale() == 'it')
-                                                                <a href="{{route('product.details',encrypt($eachProduct->id))}}">{{$eachProduct->product_name_italian}}</a>
-
-                                                                @elseif (app()->getLocale() == 'fr')
-                                                                <a href="{{route('product.details',encrypt($eachProduct->id))}}">{{$eachProduct->product_name_french}}</a>
-
-                                                                @elseif (app()->getLocale() == 'sp')
-                                                                <a href="{{route('product.details',encrypt($eachProduct->id))}}">{{$eachProduct->product_name_spanish}}</a>
-
-                                                                @else
-                                                                <a href="{{ route('product.details', encrypt($eachProduct->id)) }}">{{ $eachProduct->product_name }}</a>
-                                                                @endif
-                                                            </h4>
-                                                            @if(App\Model\Rating::where('rating_approval','=', 'Approved')
-                                                            ->where('product_id',$eachProduct->id)->sum('rating'))
-                                                            <?php
-                                                            $relatedRatingSum = App\Model\Rating::where('rating_approval','=', 'Approved')
-                                                                ->where('product_id',$eachProduct->id)->sum('rating');
-                                                            $relatedRatingCount = App\Model\Rating::where('rating_approval','=', 'Approved')
-                                                                ->where('product_id',$eachProduct->id)->count();
-
-                                                            if ($relatedRatingCount>0){
-                                                                $relatedAvarageRating = round($relatedRatingSum/$relatedRatingCount,2);
-                                                                $relatedAvarageStarRating = round($relatedRatingSum/$relatedRatingCount);
-                                                            }else{
-                                                                $relatedAvarageStarRating = 0;
-                                                                $relatedAvarageRating = 0;
-                                                            }
-                                                            ?>
-
-                                                            <div class="ratings-container">
-                                                                @for($star = 1; $star <= $relatedAvarageStarRating; $star++)
-                                                                    <i class="fas fa-star" style="color: darkorange"></i>
-                                                                @endfor
-
-                                                                @for ($j = $relatedAvarageStarRating+1; $j <= 5; $j++)
-                                                                    <i class="fas fa-star" style="color: lightgrey"></i>
-                                                                @endfor
-
-                                                                <a href="{{route('product.details',encrypt($eachProduct->id))}}" >({{$relatedRatingCount}} @lang('public.reviews')</a>
-                                                            </div>
-                                                            @else
-                                                            <span href="#" >@lang('public.no_review')</span>
-                                                            @endif
-                                                            <div class="product-pa-wrapper">
-                                                                 @if(\Illuminate\Support\Facades\Auth::check())
-                                                                    <div class="product-price">
-                                                                        @if($eachProduct->product_discount_price == null)
-                                                                        <ins class="new-price">€ {{number_format($eachProduct->product_regular_price,2)}}</ins>
-                                                                        @else
-                                                                        <ins class="new-price">€ {{number_format($eachProduct->product_discount_price,2)}}</ins>
-                                                                        {{-- <del class="old-price">€ {{number_format($eachProduct->product_regular_price,2)}}</del> --}}
-                                                                        @endif
-                                                                    </div>
-                                                                @endif
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                @endforeach
+                                <!-- end /. rating -->
+                            </div>
+                            <div class="fs-15">{{ $review->review }}</div>
+                            <div class="row mt-3 g-2 review-image zoom-gallery">
+                                @foreach (json_decode($review->rating_image) as $image)  <!-- Assuming it's stored as JSON -->
+                                    <div class="col-auto">
+                                        <a href="{{ asset('images/rating/images/' . $image) }}" class="galary-overlay-hover dark-overlay position-relative d-block overflow-hidden rounded-3">
+                                            <img src="{{ asset('images/rating/images/' . $image) }}" alt="" class="img-fluid rounded-3 object-fit-cover" height="70" width="112">
+                                            <div class="galary-hover-element h-100 position-absolute start-50 top-50 translate-middle w-100">
+                                                <i class="fa-solid fa-expand text-white position-absolute top-50 start-50 translate-middle bg-primary rounded-1 p-2 lh-1"></i>
                                             </div>
-                                            <button class="swiper-button-next"></button>
-                                            <button class="swiper-button-prev"></button>
-                                        </div>
+                                        </a>
                                     </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+                <!-- end /. reviews section -->
+                <hr class="my-5">
+                <!-- Start Comment and Rating Form Section -->
+
+                <style>
+                    .star-rating {
+                    display: flex;
+                    flex-direction: row-reverse; /*Reverses the order of the stars */
+                }
+
+                .star-rating input[type="radio"] {
+                    display: none;
+                }
+
+                .star-rating label.star {
+                    font-size: 24px;
+                    color: grey;
+                    cursor: pointer;
+                    margin-right: 5px; /* Adjust spacing between stars if necessary */
+                }
+
+                .star-rating input[type="radio"]:checked ~ label.star,
+                .star-rating label.star:hover {
+                    color: orange;
+                }
+                </style>
+                <div class="mb-4 mb-lg-0">
+                    <h4 class="fw-semibold fs-3 mb-4">Leave a <span class="font-caveat text-primary">Rating</span></h4>
+                    <form action="{{ route('rating.store') }}" method="POST" class="row g-4" enctype="multipart/form-data">
+                        @csrf
+                        <input type="hidden" name="pro_id" value="{{ $product->id }}">
+
+                        <!-- Rating Section -->
+                        <div class="col-sm-12">
+                            <label class="required fw-medium mb-2">Rate the Product</label>
+                            <div class="rating-container">
+                                <div class="star-rating">
+                                    <input type="radio" id="1-star" name="rating" value="1" required>
+                                    <label for="1-star" class="star">&#9733;</label>
+                                    <input type="radio" id="2-stars" name="rating" value="2">
+                                    <label for="2-stars" class="star">&#9733;</label>
+                                    <input type="radio" id="3-stars" name="rating" value="3">
+                                    <label for="3-stars" class="star">&#9733;</label>
+                                    <input type="radio" id="4-stars" name="rating" value="4">
+                                    <label for="4-stars" class="star">&#9733;</label>
+                                    <input type="radio" id="5-stars" name="rating" value="5">
+                                    <label for="5-stars" class="star">&#9733;</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review Textarea -->
+                        <div class="col-sm-12">
+                            <div class="">
+                                <label class="required fw-medium mb-2">Comment</label>
+                                <textarea class="form-control" rows="7" placeholder="Write your review here" name="review" required></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Image Upload -->
+                        <div class="col-sm-12">
+                            <label class="fw-medium mb-2">Upload Images (Optional)</label>
+                            <input type="file" name="image[]" multiple class="form-control" accept=".jpg,.jpeg,.png" style="height: 35px; !important">
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="col-sm-12 text-end">
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </div>
+                    </form>
+                </div>
+                <!-- End Comment and Rating Form Section -->
+
+            </div>
+            <div class="col-lg-4 ps-xxl-5 sidebar">
+                <div class="border mb-4 p-4 rounded-4">
+                    <h4 class="fw-semibold mb-4">Provider <span class="font-caveat text-primary">information</span></h4>
+                    <hr class="my-5" style="margin-top: 0px !important; margin-bottom: 0px !important;">
+                    <form class="row g-4">
+                        <div class="col-sm-12">
+                            <!-- start product and vendor details -->
+                            <ul class="d-flex flex-column fs-14 gap-2 list-unstyled mb-1 mt-4 text-muted">
+                                <!-- Vendor Address -->
+                                @if ($product->vendor)
+                                    <li><i class="fa-solid fa-user fs-13 me-2"></i>Name: {{ $product->vendor->name }}</li>
+                                    <li><i class="fa-solid fa-location-dot fs-13 me-2"></i>Address: {{ $product->vendor->address }}, {{ $product->vendor->city }}, {{ $product->vendor->state }} - {{ $product->vendor->zip }}</li>
+                                    <li><i class="fa-solid fa-envelope fs-13 me-2"></i>Email: {{ $product->vendor->email }}</li>
+                                    <li><i class="fa-solid fa-phone fs-13 me-2"></i>Phone: {{ $product->vendor->mobile }}</li>
+                                @else
+                                    <li><i class="fa-solid fa-user fs-13 me-2"></i>Vendor: Information not available</li>
+                                @endif
+                            </ul>
+
+                            <!-- Product Price Section -->
+                            <div class="row g-0">
+                                <div class="col-sm-6 ps-0 py-3">
+                                    @if ($product->product_discount_price)
+                                        <p class="fs-5 fw-bold fw-medium mb-0 text-primary">${{ $product->product_discount_price }} <del class="text-muted fs-6">${{ $product->product_regular_price }}</del></p>
                                     @else
-                                    <h4 class="alert-title text-center text-danger">
-                                        <i class="w-icon-exclamation-triangle"></i> @lang('public.no_featured_product')</h4>
+                                        <p class="fs-5 fw-bold fw-medium mb-0 text-primary"><del>${{ $product->product_regular_price }}</del></p>
                                     @endif
                                 </div>
                             </div>
+                            <!-- end product and vendor details -->
                         </div>
-                    </aside>
-
-                    <!-- End of Sidebar -->
+                        <div class="col-sm-12">
+                            <button type="submit" class="btn btn-dark w-100" style="margin-bottom: 10px;"> Send Message </button>
+                            <br>
+                            <button type="submit" class="btn btn-primary w-100"> Buy Now </button>
+                            <div class="small text-center mt-2">Powered by JustyFood</div>
+                        </div>
+                    </form>
                 </div>
+                <!-- start opening hours -->
+                <div class="border p-4 rounded-4">
+                    <div class="align-items-center d-flex justify-content-between mb-4">
+                        <h4 class="w-semibold mb-0">Pickup <span class="font-caveat text-primary">Time</span></h4>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-clock" viewBox="0 0 16 16">
+                            <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"></path>
+                            <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="align-items-center d-flex justify-content-between mb-3">
+                        {{-- <span class="fw-semibold">Monday</span> --}}
+                        <span class="fw-semibold">
+                            @if ($product->pickup_start_time && $product->pickup_end_time)
+                                {{ \Carbon\Carbon::parse($product->pickup_start_time)->format('g:i a') }} - {{ \Carbon\Carbon::parse($product->pickup_end_time)->format('g:i a') }}
+                            @else
+                                Pickup time not available
+                            @endif
+                        </span>
+                    </div>
+                </div>
+                <!-- end /. opening hours -->
             </div>
         </div>
-        <!-- End of Page Content -->
-    </main>
-    <!-- End of Main -->
+    </div>
+</div>
+<!-- end /. listing details -->
+<!-- start listings carousel -->
+<div class="py-5 position-relative overflow-hidden">
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-sm-10 col-md-10 col-lg-8 col-xl-7">
+                <!-- start section header -->
+                <div class="section-header text-center mb-5" data-aos="fade-down">
+                    <!-- start subtitle -->
+                    <div class="d-inline-block font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-primary">Similar Listings</div>
+                    <!-- end /. subtitle -->
+                    <!-- start title -->
+                    <h2 class="display-5 fw-semibold mb-3 section-header__title text-capitalize">Similar Listings you may like</h2>
+                    <!-- end /. title -->
+                    <!-- start description -->
+                    <div class="sub-title fs-16">Discover exciting categories. <span class="text-primary fw-semibold">Find what you’re looking for.</span></div>
+                    <!-- end /. description -->
+                </div>
+                <!-- end /. section header -->
+            </div>
+        </div>
+        <div class="listings-carousel owl-carousel owl-theme owl-nav-bottom">
+            <!-- start listing card -->
+            @foreach ($relatedProducts as $relatedProduct)
+                <div class="card rounded-3 w-100 flex-fill overflow-hidden">
+                    <!-- start card link -->
+                    <a href="{{ route('front.product.details', encrypt($relatedProduct->id)) }}" class="stretched-link"></a>
+                    <!-- end /. card link -->
 
+                    <!-- start card image wrap -->
+                    <div class="card-img-wrap card-image-hover overflow-hidden">
+                        <img src="{{ asset('images/products/' . $relatedProduct->product_thumbnail_image) }}" alt="{{ $relatedProduct->product_name }}" class="img-fluid">
+                        <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
+                            <a href="#" class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Bookmark">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
+                                    <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- end /. card image wrap -->
+
+                    <div class="d-flex flex-column h-100 position-relative p-4">
+                        <div class="align-items-center bg-primary d-flex justify-content-center position-absolute rounded-circle text-white"></div>
+                        <div class="align-items-center d-flex flex-wrap gap-1 text-primary card-start">
+                            <!-- start ratings -->
+                            <i class="fa-solid fa-star"></i>
+                            <!-- end /. ratings -->
+                            <!-- start ratings counter text -->
+                            <span class="fw-medium text-primary">
+                                <span class="fs-5 fw-semibold me-1">
+                                    {{ number_format($relatedProduct->average_rating, 1) }}
+                                </span>
+                                ({{ $relatedProduct->reviews_count }} reviews)
+                            </span>
+                            <!-- end /. ratings counter text -->
+                        </div>
+                        <!-- start card title -->
+                        <h4 class="fs-5 fw-semibold mb-0">{{ $relatedProduct->product_name }}</h4>
+                        <p class="location">{{ $relatedProduct->pro_location_name }} & ({{ $relatedProduct->pro_zipcode }})</p>
+                        <!-- end /. card title -->
+                    </div>
+                </div>
+            @endforeach
+            <!-- end /. listing card -->
+        </div>
+<style>
+    /* Ensuring card's height is consistent */
+.listings-carousel .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Ensuring the card's content stays within the same height */
+.listings-carousel .card-img-wrap {
+    position: relative;
+    overflow: hidden;
+    height: 200px; /* Fixed height for images */
+}
+
+/* Ensuring text doesn't overflow in the location */
+.listings-carousel .card .location {
+    white-space: nowrap; /* Prevents the location text from wrapping */
+    overflow: hidden;
+    text-overflow: ellipsis; /* Shows "..." if the location is too long */
+    width: 100%; /* Makes sure it takes full available space */
+}
+
+/* Make sure all the card content fills the available space equally */
+.listings-carousel .card .d-flex.flex-column {
+    flex-grow: 1;
+    display: flex;
+    justify-content: space-between; /* This makes sure the content is spaced evenly */
+}
+
+</style>
+    </div>
+</div>
+<!-- end /. listings carousel -->
 
 @endsection
 

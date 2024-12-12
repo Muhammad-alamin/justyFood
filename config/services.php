@@ -29,5 +29,10 @@ return [
         'secret' => env('AWS_SECRET_ACCESS_KEY'),
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
+    'google' => [
+        'client_id' => '673507098397-5aneaknnhskcr4cveu6s5o4hh0vr8jtc.apps.googleusercontent.com',
+        'client_secret' => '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',
+        'redirect' => 'http://localhost:8000/authorized/google/callback',
+    ],
 
 ];

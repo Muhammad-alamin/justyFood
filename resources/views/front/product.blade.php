@@ -849,9 +849,8 @@
                                     object-fit: cover; /* Ensures the image fills the container without distortion */
                                     display: block; /* Ensures no extra spaces */
                                 }
-
                                 </style>
-
+                                
                                 <!-- Product Details -->
                                 <div class="col-lg-7 col-md-7 col-xl-8 p-3 p-lg-4 p-md-3 p-sm-4">
                                     <div class="d-flex flex-column h-100">

@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\WithdrawController;
 use App\Http\Controllers\Front\CuponsController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Front\CustomerController;
+use App\Http\Controllers\LoginWithGoogleController;
 use App\Http\Controllers\Vendor\ProductController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Front\HomeController;
@@ -41,6 +42,8 @@ require __DIR__.'/auth.php';
 
 Route::get('/', [HomeController::class,'index'])->name('home');
 
+Route::get('authorized/google', [LoginWithGoogleController::class, 'redirectToGoogle']);
+Route::get('authorized/google/callback', [LoginWithGoogleController::class, 'handleGoogleCallback']);
 //admin route
 Route::middleware(['auth', 'admin','prevent-back-history'])->group(function (){
 
@@ -377,10 +380,13 @@ Route::middleware(['auth', 'vendor','prevent-back-history'])->group(function (){
 
 Route::get('/search-products', [HomeController::class, 'searchProductNames'])->name('search.product-names');
 Route::get('/search-locations', [HomeController::class, 'searchZipcodeNames'])->name('search.locations');
-Route::get('/product/search', [ProductController::class, 'search'])->name('product.search');
+Route::get('/product/search', [\App\Http\Controllers\Front\ProductController::class, 'search'])->name('product.search');
 
+//prpduct details route
+Route::get('/front/product/details/{id}', [\App\Http\Controllers\Front\ProductController::class, 'productDetails'])->name('front.product.details');
 
-
+//product rating
+Route::post('/rating-store', [\App\Http\Controllers\Front\RatingController::class, 'addRating'])->name('rating.store');
 
 //coupon apply in ajax
 Route::post('/cart/apply-coupon',[CuponsController::class,'applyCoupon']);

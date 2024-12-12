@@ -1,0 +1,145 @@
+<?php
+
+namespace App\Http\Controllers\Front;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\ChildSubCategory;
+use App\Models\ParentSubCategory;
+use App\Models\ZipCoordinate;
+use App\Models\Category;
+use App\Models\Product;
+use App\Models\Rating;
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
+
+
+
+class ProductController extends Controller
+{
+    public function search(Request $request)
+    {
+
+        // Initialize the query
+        $query = Product::query();
+
+        // Filter by category
+        if ($request->filled('category_id')) {
+            $query->where('category_id', $request->category_id);
+        }
+
+        // Filter by sub-category
+        if ($request->filled('subcategory_id')) {
+            $query->where('sub_cat_id', $request->subcategory_id);
+        }
+
+        // Filter by child sub-category
+        if ($request->filled('child_subcategory_id')) {
+            $query->where('child_sub_cat_id', $request->child_subcategory_id);
+        }
+
+        // Filter by search input (product name, description, etc.)
+        if ($request->filled('search_input')) {
+            $searchInput = $request->search_input;
+            $query->where(function ($q) use ($searchInput) {
+                $q->where('product_name', 'LIKE', "%$searchInput%")
+                    ->orWhere('product_description', 'LIKE', "%$searchInput%");
+            });
+        }
+
+        // Filter by location (zipcode or name) - Without distance
+        if ($request->filled('location_zipcode') && !$request->filled('distance')) {
+            $zipcode = $request->location_zipcode;
+
+            // Filter by location (zipcode)
+            $query->whereHas('zipCoordinate', function ($query) use ($zipcode) {
+                $query->where('zipcode', $zipcode);
+            });
+        }
+
+        // Apply distance filter if both location and distance are provided
+        if ($request->filled('distance') && $request->filled('location_zipcode')) {
+            $distance = $request->distance;
+
+            // Get the latitude and longitude of the entered zip code
+            $location = ZipCoordinate::where('zipcode', $request->location_zipcode)->first();
+
+            if ($location) {
+                // Using Haversine Formula for distance calculation
+                $query->selectRaw("products.*,
+                    (6371 * acos(
+                        cos(radians(?)) * cos(radians(zip_coordinates.lat)) *
+                        cos(radians(zip_coordinates.lon) - radians(?)) +
+                        sin(radians(?)) * sin(radians(zip_coordinates.lat))
+                    )) AS distance", [$location->lat, $location->lon, $location->lat])
+                    ->join('zip_coordinates', 'products.zip_coordinate_id', '=', 'zip_coordinates.id')
+                    ->having('distance', '<=', $distance);
+            }
+        }
+
+        // Execute the query to get the products
+        $products = $query->paginate(10); // Using pagination for better UX
+        // dd($products);
+
+
+        // For AJAX request, return the results
+        if ($request->ajax()) {
+            $queryParams = http_build_query($request->except(['_token']));
+            $redirectUrl = url('/product/search') . '?' . $queryParams;
+
+            return response()->json(['redirect' => $redirectUrl]);
+        }
+
+
+        // Non-AJAX request fallback
+        return view('front.product', [
+            'products' => $products,
+            'categories' => Category::all(),
+            'subCategories' => ParentSubCategory::all(),
+            'childSubCategories' => ChildSubCategory::all(),
+            'request' => $request, // Pass the request object
+        ]);
+    }
+
+    public function productDetails(Request $request, $id)
+    {
+        // Decrypt product ID
+        $d_id = decrypt($id);
+
+        // Fetch product details
+        $product = Product::with('vendor', 'category')
+            ->where('id', $d_id)
+            ->where('product_status', 'Active')
+            ->firstOrFail();
+
+        // Fetch ratings for the product
+        $ratings = Rating::where('product_id', $d_id)
+            ->where('rating_status', 'Active')
+            ->get();
+
+        // Calculate average rating and count
+        $averageRating = $ratings->avg('rating') ?? 0; // Default to 0 if no ratings
+        $totalRatings = $ratings->count();
+
+        // Count reviews (ratings with non-empty reviews)
+        $totalReviews = $ratings->whereNotNull('review')->count();
+
+        // Calculate rating breakdown (percentage for each star level)
+        $ratingBreakdown = [];
+        for ($i = 1; $i <= 5; $i++) {
+            $count = $ratings->where('rating', $i)->count();
+            $ratingBreakdown[$i] = $totalRatings > 0 ? ($count / $totalRatings) * 100 : 0;
+        }
+
+        // Fetch related products based on the category of the current product
+        $relatedProducts = Product::where('category_id', $product->category_id)
+        ->where('id', '!=', $d_id) // Exclude the current product
+        ->where('product_status', 'Active')
+        ->take(4) // Limit the number of related products to display
+        ->get();
+        // Return data to the view
+        return view('front.productDetails', compact('product', 'ratings', 'averageRating', 'totalRatings', 'totalReviews', 'ratingBreakdown', 'relatedProducts'));
+    }
+
+
+}

@@ -8,6 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
+    public function vendor()
+    {
+        return $this->belongsTo(User::class, 'vendor_id');
+    }
+
     public function attributes(){
         return $this->hasMany(Attributes::class,'product_id');
     }

@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Model;
+namespace App\Models;
 
+use App\Models\Product;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 
@@ -11,6 +12,6 @@ class Rating extends Model
         return $this->belongsTo(Product::class,'product_id');
     }
     public function users(){
-        return $this->belongsTo(User::class,'user_id');
+        return $this->belongsTo(\App\Models\User::class,'user_id');
     }
 }

@@ -134,7 +134,6 @@
 
 
                                 <div class="vertical-divider"></div>
-
                                 <!-- Categories Dropdown -->
                                 <div class="dropdown align-items-center d-flex search-field w-100">
                                     <button class="btn btn-light dropdown-toggle w-100" type="button" id="categoryDropdown" data-bs-toggle="dropdown" aria-expanded="false">
@@ -142,18 +141,40 @@
                                     </button>
                                     <ul class="dropdown-menu w-100" aria-labelledby="categoryDropdown">
                                         @foreach ($categories as $category)
-                                            <li class="dropdown-item dropdown">
-                                                <a class="dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" data-category-id="{{ $category->id }}">{{ $category->category_name }}</a>
+                                            <li class="dropdown-item {{ $category->parentSubcategories->count() ? 'dropdown' : '' }}">
+                                                <a
+                                                    class="{{ $category->parentSubcategories->count() ? 'dropdown-toggle' : '' }}"
+                                                    href="#"
+                                                    role="button"
+                                                    data-bs-toggle="{{ $category->parentSubcategories->count() ? 'dropdown' : '' }}"
+                                                    data-category-id="{{ $category->id }}"
+                                                >
+                                                    {{ $category->category_name }}
+                                                </a>
                                                 @if ($category->parentSubcategories->count())
                                                     <ul class="dropdown-menu">
                                                         @foreach ($category->parentSubcategories as $subCategory)
-                                                            <li class="dropdown-item dropdown">
-                                                                <a class="dropdown-toggle" href="#" role="button" data-subcategory-id="{{ $subCategory->id }}">{{ $subCategory->sub_cat_name }}</a>
+                                                            <li class="dropdown-item {{ $subCategory->childSubcategories->count() ? 'dropdown' : '' }}">
+                                                                <a
+                                                                    class="{{ $subCategory->childSubcategories->count() ? 'dropdown-toggle' : '' }}"
+                                                                    href="#"
+                                                                    role="button"
+                                                                    data-bs-toggle="{{ $subCategory->childSubcategories->count() ? 'dropdown' : '' }}"
+                                                                    data-subcategory-id="{{ $subCategory->id }}"
+                                                                >
+                                                                    {{ $subCategory->sub_cat_name }}
+                                                                </a>
                                                                 @if ($subCategory->childSubcategories->count())
                                                                     <ul class="dropdown-menu">
                                                                         @foreach ($subCategory->childSubcategories as $childSubCategory)
                                                                             <li>
-                                                                                <a class="dropdown-item" href="#" data-child-subcategory-id="{{ $childSubCategory->id }}">{{ $childSubCategory->child_sub_cat_name }}</a>
+                                                                                <a
+                                                                                    class="dropdown-item"
+                                                                                    href="#"
+                                                                                    data-child-subcategory-id="{{ $childSubCategory->id }}"
+                                                                                >
+                                                                                    {{ $childSubCategory->child_sub_cat_name }}
+                                                                                </a>
                                                                             </li>
                                                                         @endforeach
                                                                     </ul>
@@ -166,6 +187,7 @@
                                         @endforeach
                                     </ul>
                                 </div>
+
 
                                 <!-- Hidden Inputs to Store Selected IDs -->
                                 <input type="hidden" name="category_id" id="category_id" value="">
@@ -197,75 +219,97 @@
 
                                     }
 
-                                    /* Dropdown Menu Styling */
+                                    /* Dropdown Button Styling */
+                                    #categoryDropdown {
+                                        background-color: transparent;
+                                        border-bottom: 1px solid #dee2e6;
+                                        border-radius: 0;
+                                        text-transform: capitalize;
+                                    }
+
+                                    /* Main Dropdown Menu */
                                     .dropdown-menu {
-                                        border: none;
-                                        /* Remove the background and border */
-                                        box-shadow: none;
-                                        /* Remove the shadow */
-                                        padding: 0;
-                                        /* Remove extra padding */
+                                        position: absolute;
+                                        z-index: 1050; /* Ensure it's above the slider */
+                                        background-color: #fff;
+                                        border: 1px solid #dee2e6;
+                                        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
                                         min-width: 250px;
+                                        overflow: visible;
+                                        padding: 0;
                                     }
 
                                     /* Individual Dropdown Items */
                                     .dropdown-item {
-                                        display: flex;
-                                        justify-content: space-between;
-                                        /* Align the arrow to the right */
-                                        align-items: center;
                                         padding: 10px 15px;
                                         font-size: 14px;
-
+                                        display: flex;
+                                        justify-content: space-between;
+                                        align-items: center;
+                                        color: #000;
+                                        cursor: pointer;
+                                        transition: all 0.3s;
                                     }
 
-                                    .dropdown-item:last-child {
-                                        border-bottom: none;
-                                        /* Remove the last item's border */
+                                    .dropdown-item:hover {
+                                        background-color: #f8f9fa;
                                     }
 
                                     /* Submenu Styling */
-                                    .dropdown-item.dropdown:hover>.dropdown-menu {
+                                    .dropdown-item.dropdown:hover > .dropdown-menu {
                                         display: block;
                                         position: absolute;
                                         top: 0;
-                                        left: 100%;
-                                        /* Position submenus to the right */
+                                        left: 100%; /* Align submenus to the right */
+                                        z-index: 1060;
                                         margin-top: -10px;
                                     }
 
-                                    .dropdown-item.dropdown>.dropdown-toggle::after {
+                                    /* Add an arrow for submenus */
+                                    .dropdown-item.dropdown > .dropdown-toggle::after {
+                                        content: '▸';
+                                        margin-left: 10px;
                                         float: right;
-                                        /* Aligns the arrow to the right */
+                                        font-size: 12px;
+                                        color: #888;
+                                        transition: transform 0.3s;
                                     }
 
-                                    .dropdown-item.dropdown:hover>.dropdown-toggle::after {
+                                    .dropdown-item.dropdown:hover > .dropdown-toggle::after {
                                         transform: rotate(90deg);
-                                        /* Optional: Rotates the arrow for a hover effect */
                                     }
 
-
-                                    #categoryDropdown {
-                                        border-bottom: 1px solid #dee2e6;
-                                        /* Light gray underline */
-                                        border-radius: 0;
-                                        /* Ensure no rounding at the bottom */
+                                    /* Ensure no arrow appears for items without children */
+                                    .dropdown-item:not(.dropdown) > .dropdown-toggle::after {
+                                        display: none;
                                     }
 
-                                    /* Responsive adjustments */
+                                    /* Fix Dropdown Display Issues with Parent Containers */
+                                    .hero-header-waves {
+                                        position: relative;
+                                        z-index: 1; /* Ensures slider is beneath dropdown */
+                                        overflow: visible; /* Prevents clipping */
+                                    }
+
+                                    .header-carousel {
+                                        position: relative;
+                                        z-index: 0; /* Slider stays behind dropdown */
+                                    }
+
+                                    /* Responsive Adjustments */
                                     @media (max-width: 768px) {
                                         .dropdown-menu {
                                             position: static;
                                             width: 100%;
+                                            box-shadow: none;
                                         }
 
-                                        .dropdown-item.dropdown:hover>.dropdown-menu {
+                                        .dropdown-item.dropdown:hover > .dropdown-menu {
                                             position: static;
                                             margin-top: 0;
                                         }
 
                                         .dropdown-item {
-                                            justify-content: space-between;
                                             padding: 12px;
                                             font-size: 16px;
                                         }
@@ -899,9 +943,9 @@
                         <!-- Start card image wrap -->
                         <div class="card-img-wrap card-image-hover overflow-hidden dark-overlay rounded-4">
                             <!-- Start card link -->
-                            <a href="{{ url('product/' . $product->id) }}" class="stretched-link"></a>
+                            <a href="{{ route('front.product.details', encrypt($product->id)) }}" class="stretched-link"></a>
                             <!-- End card link -->
-                            <img src="{{ asset('images/products/' . $product->product_thumbnail_image) }}" alt="{{ $product->product_thumbnail_image }}" class="img-fluid w-100">
+                            <img src="{{ asset('images/products/' . $product->product_thumbnail_image) }}" alt="{{ $product->product_thumbnail_image }}" class="img-fluid w-100 img-fit">
                             <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
                                 <a href="" class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Bookmark">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
@@ -922,16 +966,23 @@
                                 </h4>
                                 <!-- End card title -->
                                 <!-- Start card description -->
-                                <p class="mb-0 fs-13">{{ $product->pro_location_name }} ({{ $product->pro_zipcode }})</p>
+                                <p class="mb-0 fs-13"><i class="fa-solid fa-location-dot"></i> {{ $product->pro_location_name }} ({{ $product->pro_zipcode }})</p>
                                 <!-- End card description -->
                             </div>
                         </div>
                         <!-- Start price -->
                         <div class="fs-6 fw-bold text-primary text-uppercase mt-3">
                             @if ($product->product_discount_price)
-                                €{{ $product->product_discount_price }}
+                                <span class="text-success fw-semibold">
+                                    €{{ number_format($product->product_discount_price, 2) }}
+                                </span>
+                                <del class="text-muted">
+                                    €{{ number_format($product->product_regular_price, 2) }}
+                                </del>
                             @else
-                                €{{ $product->product_regular_price }}
+                                <span class="text-primary fw-semibold">
+                                    €{{ number_format($product->product_regular_price, 2) }}
+                                </span>
                             @endif
                         </div>
                         <!-- End price -->
