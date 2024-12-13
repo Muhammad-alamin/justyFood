@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\SliderController;
 use App\Http\Controllers\Admin\CouponsController;
 use App\Http\Controllers\Admin\MainPageSeoController;
 use App\Http\Controllers\Admin\WithdrawController;
+use App\Http\Controllers\Front\CheckoutController;
 use App\Http\Controllers\Front\CuponsController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Front\CustomerController;
@@ -397,9 +398,21 @@ Route::post('/cart/apply-coupon/php',[CuponsController::class,'applyCouponPhp'])
 //front cusstomer reg/login
 Route::resource('customer',CustomerController::class);
 
+//wishlist route
+Route::post('/update-wish-list',[HomeController::class,'updateWishlist']);
+Route::get('/wishlist-count', [HomeController::class, 'getWishlistCount'])->name('wishlist.count');
+Route::get('/wishlist',[WishlistController::class,'index'])->name('wishlist');
+//checkout route
+Route::match(['get', 'post'], '/checkout', [CheckoutController::class, 'index'])->name('checkout');
+
+Route::post('/apply-coupon', [\App\Http\Controllers\Front\CuponsController::class, 'applyCoupon'])->name('apply.coupon');
+
+
+
+
 //Customer Account information
 Route::middleware('auth','prevent-back-history')->group(function (){
-    Route::match(['get','post'],'/checkout','Front\CheckoutController@index')->name('checkout');
+    // Route::match(['get','post'],'/checkout','Front\CheckoutController@index')->name('checkout');
     Route::get('dashboard/{id}',[\App\Http\Controllers\Front\DashboardController::class,'index'])->name('customer.dashboard');
     Route::get('/orders','Front\DashboardController@orders')->name('customer.orders');
     Route::get('/orders/details/{id}','Front\DashboardController@details')->name('customer.orders.details');

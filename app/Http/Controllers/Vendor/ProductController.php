@@ -20,7 +20,7 @@ use App\Models\ParentSubCategory;
 
 class ProductController extends Controller
 {
-    
+
     /**
      * Display a listing of the resource.
      *
@@ -262,9 +262,9 @@ class ProductController extends Controller
                 $img->move($path, $file_name);
                 $product->product_thumbnail_image = $file_name;
 
-                // Delete old thumbnail if it exists
-                if ($product->product_thumbnail_image && file_exists(public_path($path . $product->product_thumbnail_image))) {
-                    unlink(public_path($path . $product->product_thumbnail_image));
+                // // Delete old thumbnail if it exists
+                if ($product->product_thumbnail_image != null && file_exists($product->product_thumbnail_image)){
+                    unlink($product->product_thumbnail_image);
                 }
             }
 

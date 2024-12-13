@@ -7,6 +7,7 @@ use App\Mail\OrderNotification;
 use App\Mail\OrderNotificationVendor;
 use App\Mail\ReceiveContactInfo;
 use App\Mail\RfqSellerNotification;
+use App\Models\Wishlist;
 use App\Models\Attributes;
 use App\Models\BidRfq;
 use App\Models\BrandCommission;
@@ -23,6 +24,7 @@ use App\Models\User;
 use App\Models\VendoRating;
 use App\Models\VendorProfit;
 use App\Models\ZipCoordinate;
+use Auth;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -59,6 +61,39 @@ class HomeController extends Controller
         $categories = Category::with(['parentSubcategories.childSubcategories'])->get();
         return view("front.home", compact('categories','sliders','homepageCategories', 'latestProducts'));
     }
+
+    // Controller Method
+public function updateWishlist(Request $request)
+{
+    if ($request->ajax()) {
+        $data = $request->all();
+
+        $countWishlist = Wishlist::where(['user_id' => Auth::user()->id, 'w_product_id' => $data['product_id']])->count();
+        if ($countWishlist == 0) {
+            // Add product to wishlist
+            $wishlist = new Wishlist();
+            $wishlist->user_id = Auth::user()->id;
+            $wishlist->w_product_id = $data['product_id'];
+            $wishlist->save();
+            return response()->json(['status' => true, 'action' => 'add']);
+        } else {
+            // Remove product from wishlist
+            Wishlist::where(['user_id' => Auth::user()->id, 'w_product_id' => $data['product_id']])->delete();
+            return response()->json(['status' => true, 'action' => 'remove']);
+        }
+    }
+}
+public function getWishlistCount()
+{
+    $count = 0;
+    if (Auth::check()) {
+        $count = Wishlist::where('user_id', Auth::user()->id)->count();
+    }
+    return response()->json(['count' => $count]);
+}
+
+
+
 
     // Controller function
     public function searchProductNames(Request $request)

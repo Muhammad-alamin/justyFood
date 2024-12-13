@@ -9,10 +9,27 @@
         </a>
         <div class="d-flex order-lg-2">
             <!-- start button -->
-            <a href="signin.html" class="d-flex align-items-center justify-content-center p-0 btn-user position-relative" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-custom-class="custom-tooltip" data-bs-title="Favourite">
+            @if(\Illuminate\Support\Facades\Auth::check())
+            @php
+                $wishlistCount = \App\Models\Wishlist::where('user_id', auth()->user()->id)->count();
+            @endphp
+            <a href="{{ route('wishlist') }}" class="d-flex align-items-center justify-content-center p-0 btn-user position-relative"
+            data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
+            data-bs-title="Favourite">
                 <i class="fa-solid fa-heart"></i>
-                <span class="align-items-center bg-primary d-flex end-0 fs-11 justify-content-center nav-count position-absolute rounded-circle text-white">0</span>
+                <span id="wishlist-count" class="align-items-center bg-primary d-flex end-0 fs-11 justify-content-center nav-count position-absolute rounded-circle text-white wishlist-count">
+                    {{ $wishlistCount }}
+                </span>
             </a>
+        @else
+            <a href="{{ route('login') }}" class="d-flex align-items-center justify-content-center p-0 btn-user position-relative"
+            data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
+            data-bs-title="Favourite">
+                <i class="fa-solid fa-heart"></i>
+                <span id="wishlist-count" class="align-items-center bg-primary d-flex end-0 fs-11 justify-content-center nav-count position-absolute rounded-circle text-white">0</span>
+            </a>
+        @endif
+
             <!-- end /. button -->
             <!-- start button -->
             @if (Route::has('login'))
@@ -74,7 +91,7 @@
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav m-auto mb-2 mb-lg-0">
                 <li class="nav-item">
-                    <a class="nav-link" href="listings-map-grid-1.html">Home</a>
+                    <a class="nav-link" href="{{route('home')}}">Home</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="listings-map-grid-1.html">Blogs</a>

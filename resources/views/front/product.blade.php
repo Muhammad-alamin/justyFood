@@ -41,7 +41,6 @@
                         <select class="input-select position-absolute top-50" name="distance" id="distanceDropdown">
                             <option value="" {{ request('distance') == '' ? 'selected' : '' }}>Select Distance
                             </option>
-                            <option value="1" {{ request('distance') == '1' ? 'selected' : '' }}>+1 km</option>
                             <option value="5" {{ request('distance') == '5' ? 'selected' : '' }}>+5 km</option>
                             <option value="10" {{ request('distance') == '10' ? 'selected' : '' }}>+10 km</option>
                             <option value="20" {{ request('distance') == '20' ? 'selected' : '' }}>+20 km</option>
@@ -154,31 +153,43 @@
                 <div class="col-md-2 col-lg-2 col-xl-2 d-none d-lg-block">
                     <!-- Custom Styled Dropdown -->
                     <div class="dropdown align-items-center d-flex search-field w-100">
-                        <button class="btn btn-light dropdown-toggle w-100" type="button" id="categoryDropdown"
-                            data-bs-toggle="dropdown" aria-expanded="false">
+                        <button class="btn btn-light dropdown-toggle w-100" type="button" id="categoryDropdown" data-bs-toggle="dropdown" aria-expanded="false">
                             All Categories
                         </button>
                         <ul class="dropdown-menu w-100" aria-labelledby="categoryDropdown">
                             @foreach ($categories as $category)
-                                <li class="dropdown-item dropdown">
-                                    <a class="dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                                        data-category-id="{{ $category->id }}">
+                                <li class="dropdown-item {{ $category->parentSubcategories->count() ? 'dropdown' : '' }}">
+                                    <a
+                                        class="{{ $category->parentSubcategories->count() ? 'dropdown-toggle' : '' }}"
+                                        href="#"
+                                        role="button"
+                                        data-bs-toggle="{{ $category->parentSubcategories->count() ? 'dropdown' : '' }}"
+                                        data-category-id="{{ $category->id }}"
+                                    >
                                         {{ $category->category_name }}
                                     </a>
                                     @if ($category->parentSubcategories->count())
                                         <ul class="dropdown-menu">
                                             @foreach ($category->parentSubcategories as $subCategory)
-                                                <li class="dropdown-item dropdown">
-                                                    <a class="dropdown-toggle" href="#" role="button"
-                                                        data-subcategory-id="{{ $subCategory->id }}">
+                                                <li class="dropdown-item {{ $subCategory->childSubcategories->count() ? 'dropdown' : '' }}">
+                                                    <a
+                                                        class="{{ $subCategory->childSubcategories->count() ? 'dropdown-toggle' : '' }}"
+                                                        href="#"
+                                                        role="button"
+                                                        data-bs-toggle="{{ $subCategory->childSubcategories->count() ? 'dropdown' : '' }}"
+                                                        data-subcategory-id="{{ $subCategory->id }}"
+                                                    >
                                                         {{ $subCategory->sub_cat_name }}
                                                     </a>
                                                     @if ($subCategory->childSubcategories->count())
                                                         <ul class="dropdown-menu">
                                                             @foreach ($subCategory->childSubcategories as $childSubCategory)
                                                                 <li>
-                                                                    <a class="dropdown-item" href="#"
-                                                                        data-child-subcategory-id="{{ $childSubCategory->id }}">
+                                                                    <a
+                                                                        class="dropdown-item"
+                                                                        href="#"
+                                                                        data-child-subcategory-id="{{ $childSubCategory->id }}"
+                                                                    >
                                                                         {{ $childSubCategory->child_sub_cat_name }}
                                                                     </a>
                                                                 </li>
@@ -194,7 +205,8 @@
                         </ul>
                     </div>
 
-                    <!-- Hidden Inputs -->
+
+                    <!-- Hidden Inputs to Store Selected IDs -->
                     <input type="hidden" name="category_id" id="category_id" value="">
                     <input type="hidden" name="subcategory_id" id="subcategory_id" value="">
                     <input type="hidden" name="child_subcategory_id" id="child_subcategory_id" value="">
@@ -204,69 +216,126 @@
                     <style>
                         .btn-light {
                             background-color: transparent !important;
+                            /* Makes the background transparent */
                             border: none;
-                            font-size: 14px;
+                            /* Removes any border */
+                            box-shadow: none;
+                            /* Removes box shadow */
+
                             font-weight: normal;
+                            /* Keeps the font bold if needed */
                             text-transform: capitalize;
-                            text-align: left;
                         }
 
                         .btn-light:hover,
-                        .btn-light:focus {
-                            background-color: #f8f9fa;
+                        .btn-light:focus,
+                        .btn-light:active {
+                            background-color: transparent !important;
+                            /* Ensures hover styles remain transparent */
+                            border: none;
+                            box-shadow: none;
+
                         }
 
+                        /* Dropdown Button Styling */
+                        #categoryDropdown {
+                            margin-top: 10px;
+                            background-color: transparent;
+                            /* border-bottom: 1px solid #dee2e6; */
+                            border-radius: 0;
+                            text-transform: capitalize;
+                        }
+
+                        /* Main Dropdown Menu */
                         .dropdown-menu {
-                            border: none;
-                            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+                            position: absolute;
+                            z-index: 1050; /* Ensure it's above the slider */
+                            background-color: #fff;
+                            border: 1px solid #dee2e6;
+                            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
                             min-width: 250px;
+                            overflow: visible;
                             padding: 0;
                         }
 
+                        /* Individual Dropdown Items */
                         .dropdown-item {
+                            padding: 10px 15px;
+                            font-size: 14px;
                             display: flex;
                             justify-content: space-between;
                             align-items: center;
-                            padding: 10px 15px;
-                            font-size: 14px;
+                            color: #000;
                             cursor: pointer;
+                            transition: all 0.3s;
                         }
 
                         .dropdown-item:hover {
                             background-color: #f8f9fa;
                         }
 
-                        .dropdown-item.dropdown:hover>.dropdown-menu {
+                        /* Submenu Styling */
+                        .dropdown-item.dropdown:hover > .dropdown-menu {
                             display: block;
                             position: absolute;
                             top: 0;
-                            left: 100%;
+                            left: 100%; /* Align submenus to the right */
+                            z-index: 1060;
                             margin-top: -10px;
-                            z-index: 1000;
                         }
 
-                        .dropdown-item.dropdown>.dropdown-toggle::after {
+                        /* Add an arrow for submenus */
+                        .dropdown-item.dropdown > .dropdown-toggle::after {
+                            content: '▸';
+                            margin-left: 10px;
                             float: right;
+                            font-size: 12px;
+                            color: #888;
+                            transition: transform 0.3s;
                         }
 
-                        .dropdown-item.dropdown:hover>.dropdown-toggle::after {
+                        .dropdown-item.dropdown:hover > .dropdown-toggle::after {
                             transform: rotate(90deg);
                         }
 
+                        /* Ensure no arrow appears for items without children */
+                        .dropdown-item:not(.dropdown) > .dropdown-toggle::after {
+                            display: none;
+                        }
+
+                        /* Fix Dropdown Display Issues with Parent Containers */
+                        .hero-header-waves {
+                            position: relative;
+                            z-index: 1; /* Ensures slider is beneath dropdown */
+                            overflow: visible; /* Prevents clipping */
+                        }
+
+                        .header-carousel {
+                            position: relative;
+                            z-index: 0; /* Slider stays behind dropdown */
+                        }
+
+                        /* Responsive Adjustments */
                         @media (max-width: 768px) {
                             .dropdown-menu {
                                 position: static;
                                 width: 100%;
+                                box-shadow: none;
                             }
 
-                            .dropdown-item.dropdown:hover>.dropdown-menu {
+                            .dropdown-item.dropdown:hover > .dropdown-menu {
                                 position: static;
                                 margin-top: 0;
                             }
 
                             .dropdown-item {
-                                font-size: 16px;
                                 padding: 12px;
+                                font-size: 16px;
+                            }
+
+                            #categoryDropdown {
+                                padding: 12px 20px;
+                                font-size: 16px;
                             }
                         }
                     </style>
@@ -822,7 +891,7 @@
                 <!-- Start card list -->
                 @forelse($products as $product)
                     <div class="card border-0 shadow-sm overflow-hidden rounded-4 mb-4 card-hover card-hover-bg">
-                        <a href="" class="stretched-link"></a>
+                        <a href="{{ route('front.product.details', encrypt($product->id)) }}" class="stretched-link"></a>
                         <div class="card-body p-0">
                             <div class="g-0 row">
                                 <!-- Product Image -->
@@ -850,18 +919,32 @@
                                     display: block; /* Ensures no extra spaces */
                                 }
                                 </style>
-                                
+
                                 <!-- Product Details -->
                                 <div class="col-lg-7 col-md-7 col-xl-8 p-3 p-lg-4 p-md-3 p-sm-4">
                                     <div class="d-flex flex-column h-100">
                                         <!-- Bookmark Icon -->
                                         <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
-                                            <a href="#" class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle"
-                                            data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Bookmark">
-                                                <i class="bi bi-heart"></i>
-                                            </a>
+                                            @if(Auth::check())
+                                                @php
+                                                    $countWishlist = \App\Models\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $product->id])->count();
+                                                @endphp
+                                                <!-- Dynamic Wishlist Button -->
+                                                <a href="javascript:void(0)"
+                                                class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle updateWishlist"
+                                                data-pro_id="{{ $product->id }}"
+                                                data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Bookmark">
+                                                    <!-- Check if product is in wishlist and set correct icon class -->
+                                                    <i class="fa-heart @if($countWishlist > 0) fa-solid @else fa-regular @endif"></i>
+                                                </a>
+                                            @else
+                                                <!-- If the user is not logged in, show empty heart and redirect to login -->
+                                                <a href="javascript:void(0)" class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle userLogin"
+                                                data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Login to Bookmark">
+                                                    <i class="fa-regular fa-heart me-1"></i>
+                                                </a>
+                                            @endif
                                         </div>
-
                                         <!-- Ratings and Location -->
                                         <div class="align-items-center d-flex flex-wrap gap-1 text-primary card-start mb-2">
                                             <i class="fa-solid fa-location-dot"></i>
@@ -883,7 +966,7 @@
 
                                         <!-- Product Description -->
                                         <p class="mt-3 fs-15">
-                                            {!! \Illuminate\Support\Str::limit(strip_tags($product->product_description), 100) !!}
+                                            {!! \Illuminate\Support\Str::limit(strip_tags($product->product_description), 250) !!}
                                         </p>
 
                                         <!-- Price -->

@@ -911,7 +911,7 @@
                         <!-- start title -->
                         <h2
                             class="fw-semibold mb-0 section-header__title text-capitalize text-center text-xl-start display-6">
-                            Popular Restaurants</h2>
+                            Popular Foods</h2>
                         <!-- end /. title -->
                         <!-- start description -->
                         <div class="sub-title fs-16 text-center text-xl-start">Discover exciting categories. <span
@@ -947,11 +947,25 @@
                             <!-- End card link -->
                             <img src="{{ asset('images/products/' . $product->product_thumbnail_image) }}" alt="{{ $product->product_thumbnail_image }}" class="img-fluid w-100 img-fit">
                             <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
-                                <a href="" class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Bookmark">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
-                                        <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"></path>
-                                    </svg>
-                                </a>
+                                @if(Auth::check())
+                                    @php
+                                        $countWishlist = \App\Models\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $product->id])->count();
+                                    @endphp
+                                    <!-- Dynamic Wishlist Button -->
+                                    <a href="javascript:void(0)"
+                                       class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle updateWishlist"
+                                       data-pro_id="{{ $product->id }}"
+                                       data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Bookmark">
+                                        <!-- Check if product is in wishlist and set correct icon class -->
+                                        <i class="fa-heart @if($countWishlist > 0) fa-solid @else fa-regular @endif"></i>
+                                    </a>
+                                @else
+                                    <!-- If the user is not logged in, show empty heart and redirect to login -->
+                                    <a href="javascript:void(0)" class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle userLogin"
+                                       data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Login to Bookmark">
+                                        <i class="fa-regular fa-heart me-1"></i>
+                                    </a>
+                                @endif
                             </div>
                         </div>
                         <!-- End card image wrap -->
@@ -996,7 +1010,7 @@
     <!-- end /. listing section -->
     <!-- start testimonial -->
     <div class="py-5 dark-overlay position-relative overflow-hidden mx-3 mb-3 rounded-4 text-white">
-        <img src="assets/images/testimonial-bg-4.jpg" class="bg-image js-image-parallax" alt="">
+        <img src="{{asset('front/assets/images/testimonial-bg-4.jpg')}}" class="bg-image js-image-parallax" alt="">
         <div class="container py-4 overlay-content">
             <div class="row justify-content-center">
                 <div class="col-sm-10 col-md-10 col-lg-8 col-xl-7">
