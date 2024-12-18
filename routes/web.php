@@ -408,6 +408,15 @@ Route::match(['get', 'post'], '/checkout', [CheckoutController::class, 'index'])
 Route::post('/apply-coupon', [\App\Http\Controllers\Front\CuponsController::class, 'applyCoupon'])->name('apply.coupon');
 
 
+Route::post('/initiate-payment', [\App\Http\Controllers\Front\PaymentController::class, 'initiatePayment'])->name('payment.initiate');
+Route::post('/webhooks/mollie', [\App\Http\Controllers\Front\PaymentController::class, 'handleWebhookNotification'])->name('webhooks.mollie');
+Route::get('/order-success', [\App\Http\Controllers\Front\PaymentController::class, 'paymentSuccess'])->name('order.success');
+
+Route::get('/check-auth', function () {
+    return response()->json(['authenticated' => Auth::check()]);
+});
+
+
 
 
 //Customer Account information

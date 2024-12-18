@@ -13,6 +13,7 @@
         "laravel/sanctum": "^2.11",
         "laravel/socialite": "^5.16",
         "laravel/tinker": "^2.5",
+        "mollie/laravel-mollie": "^2.21",
         "munafio/chatify": "^1.6"
     },
     "require-dev": {

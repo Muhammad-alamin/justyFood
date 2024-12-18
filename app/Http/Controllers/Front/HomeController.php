@@ -54,7 +54,7 @@ class HomeController extends Controller
         ->take(8) // Limit to 8 categories
         ->get();
          // Fetch the latest 6 products
-        $latestProducts = Product::orderBy('created_at', 'desc')
+        $latestProducts = Product::orderBy('created_at', 'asc')
         ->take(6)
         ->get();
         $sliders = Slider::all();

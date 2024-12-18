@@ -249,11 +249,12 @@
                         .star-rating {
                             display: flex;
                             flex-direction: row-reverse;
-                            /*Reverses the order of the stars */
+                            /* Reverse the visual order */
+                            justify-content: flex-end;
                         }
 
                         .star-rating input[type="radio"] {
-                            display: none;
+                            display: none; /* Hide radio buttons */
                         }
 
                         .star-rating label.star {
@@ -261,11 +262,12 @@
                             color: grey;
                             cursor: pointer;
                             margin-right: 5px;
-                            /* Adjust spacing between stars if necessary */
                         }
 
-                        .star-rating input[type="radio"]:checked~label.star,
-                        .star-rating label.star:hover {
+                        .star-rating input[type="radio"]:checked ~ label.star,
+                        .star-rating label.star:hover,
+                        .star-rating label.star:hover ~ label.star {
+                            /* Highlight the current star and all previous stars */
                             color: orange;
                         }
                     </style>
@@ -282,16 +284,20 @@
                                 <label class="required fw-medium mb-2">Rate the Product</label>
                                 <div class="rating-container">
                                     <div class="star-rating">
-                                        <input type="radio" id="1-star" name="rating" value="1" required>
-                                        <label for="1-star" class="star">&#9733;</label>
-                                        <input type="radio" id="2-stars" name="rating" value="2">
-                                        <label for="2-stars" class="star">&#9733;</label>
-                                        <input type="radio" id="3-stars" name="rating" value="3">
-                                        <label for="3-stars" class="star">&#9733;</label>
+                                        <input type="radio" id="5-stars" name="rating" value="5" required>
+                                        <label for="5-stars" class="star">&#9733;</label>
+
                                         <input type="radio" id="4-stars" name="rating" value="4">
                                         <label for="4-stars" class="star">&#9733;</label>
-                                        <input type="radio" id="5-stars" name="rating" value="5">
-                                        <label for="5-stars" class="star">&#9733;</label>
+
+                                        <input type="radio" id="3-stars" name="rating" value="3">
+                                        <label for="3-stars" class="star">&#9733;</label>
+
+                                        <input type="radio" id="2-stars" name="rating" value="2">
+                                        <label for="2-stars" class="star">&#9733;</label>
+
+                                        <input type="radio" id="1-star" name="rating" value="1">
+                                        <label for="1-star" class="star">&#9733;</label>
                                     </div>
                                 </div>
                             </div>
@@ -363,7 +369,10 @@
                                 Send Message
                             </a>
                             <br>
-                            <button type="submit" class="btn btn-primary w-100">Buy Now</button>
+                            <button type="button" id="buy-now" class="btn btn-primary w-100">
+                                Buy Now
+                            <span id="loading-indicator" class="spinner-border spinner-border-sm text-light ms-2" style="display: none;" role="status" aria-hidden="true"></span>
+                            </button>
 
                             <!-- Apply Coupon Section -->
                             <div class="small text-center mt-2">

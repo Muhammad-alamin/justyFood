@@ -103,41 +103,40 @@ class CuponsController extends Controller
 //            }
 //        }
 //    }
-public function applyCoupon(Request $request)
-{
-    if ($request->ajax()) {
-        $couponCode = $request->coupon_code;
-        $productPrice = $request->product_price;
+    public function applyCoupon(Request $request)
+    {
+        if ($request->ajax()) {
+            $couponCode = $request->coupon_code;
+            $productPrice = $request->product_price;
 
-        $today = Carbon::now()->format('d-m-Y'); // '31-05-2025' format
 
-        // Find the coupon
-        $coupon = Cupon::where('coupon_code', $couponCode)
-            ->where('status', 1)
-            ->whereDate('expiry_date', '>=', $today)
-            ->first();
-            
-        if ($coupon) {
-            // Calculate the discounted price
-            if ($coupon->amount_type == 'Percentage') {
-                $discountedPrice = $productPrice - ($productPrice * ($coupon->amount / 100));
+            $today = Carbon::now()->format('d-m-Y'); // '31-05-2025' format
+
+            // Find the coupon
+            $coupon = Cupon::where('coupon_code', $couponCode)
+                ->where('status', 1)
+                ->whereDate('expiry_date', '>=', $today)
+                ->first();
+
+            if ($coupon) {
+                // Calculate the discounted price
+                if ($coupon->amount_type == 'Percentage') {
+                    $discountedPrice = $productPrice - ($productPrice * ($coupon->amount / 100));
+                } else {
+                    $discountedPrice = $productPrice - $coupon->amount;
+                }
+                return response()->json([
+                    'valid' => true,
+                    'discounted_price' => $discountedPrice, // Properly formatted discounted price
+                    'message' => 'Coupon applied successfully!',
+                ]);
             } else {
-                $discountedPrice = $productPrice - $coupon->amount;
+                return response()->json([
+                    'valid' => false,
+                    'message' => 'Invalid or expired coupon.',
+                ]);
             }
-
-            return response()->json([
-                'valid' => true,
-                'discounted_price' => max($discountedPrice, 0), // Ensure price is not negative
-                'message' => 'Coupon applied successfully!',
-            ]);
-        } else {
-            return response()->json([
-                'valid' => false,
-                'message' => 'Invalid or expired coupon.',
-            ]);
         }
     }
-}
-
 
 }
