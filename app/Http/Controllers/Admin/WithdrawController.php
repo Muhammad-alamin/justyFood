@@ -5,20 +5,46 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Model\BankInfo;
 use App\Model\Withdraw;
+use App\Models\BrandCommission;
+use App\Models\PaymentId;
 use App\VendorProfit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class WithdrawController extends Controller
 {
-    public function index(){
-        $data ['withdraws'] = DB::table('withdraws')
-        ->join('bank_infos','withdraws.bank_info_id','bank_infos.id')
-        ->join('users','withdraws.vendor_id', 'users.id')
-        ->select('bank_infos.*','users.*','withdraws.*')
-        ->get();
-        return view('admin.withdraw.index',$data);
+
+    public function toggleStatus(Request $request)
+{
+    $paymentId = PaymentId::find($request->id);
+
+    if ($paymentId) {
+        // Check if vendor commission exists
+        $vendorCommission = BrandCommission::where('vendor_id', $paymentId->vendor_id)->first();
+
+        if (!$vendorCommission) {
+            return response()->json(['message' => 'Set consumer commission first before approving the payment ID.'], 400);
+        }
+
+        // Update the payment approval status
+        $paymentId->payment_approval = $request->status;
+        $paymentId->save();
+
+        return response()->json(['message' => 'Payment ID status updated successfully!']);
     }
+
+    return response()->json(['message' => 'Payment ID not found.'], 404);
+}
+
+
+    public function index()
+    {
+        // Fetch all payment IDs with associated vendor information
+        $paymentIds = PaymentId::with('vendor')->get();
+
+        return view('admin.withdraw.index', compact('paymentIds'));
+    }
+
 
     public function withdrawEdit($id)
     {

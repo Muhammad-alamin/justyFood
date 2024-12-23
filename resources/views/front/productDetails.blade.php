@@ -369,6 +369,8 @@
                                 Send Message
                             </a>
                             <br>
+                            <!-- Example: Adding vendor ID dynamically in the DOM -->
+                            <input type="hidden" id="vendor-id" value="{{ $product->vendor->id }}">
                             <button type="button" id="buy-now" class="btn btn-primary w-100">
                                 Buy Now
                             <span id="loading-indicator" class="spinner-border spinner-border-sm text-light ms-2" style="display: none;" role="status" aria-hidden="true"></span>

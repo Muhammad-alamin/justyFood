@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateChatifyFavoritesTable extends Migration
+class CreatePaymentIdsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,11 @@ class CreateChatifyFavoritesTable extends Migration
      */
     public function up()
     {
-        Schema::create('ch_favorites', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->bigInteger('user_id');
-            $table->bigInteger('favorite_id');
+        Schema::create('payment_ids', function (Blueprint $table) {
+            $table->id();
+            $table->string('vendor_id')->nullable();
+            $table->text('payment_id')->nullable();
+            $table->enum('payment_approval',['Approved','Unapproved'])->default('Unapproved');
             $table->timestamps();
         });
     }
@@ -28,6 +29,6 @@ class CreateChatifyFavoritesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('ch_favorites');
+        Schema::dropIfExists('payment_ids');
     }
 }

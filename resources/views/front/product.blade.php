@@ -568,6 +568,8 @@
         const $productSuggestionsList = $("#product-suggestions-list");
         const $categoryDropdownBtn = $("#categoryDropdown");
         const $searchForm = $("#search-form");
+        const $orderBySelect = $("#order-by");
+        const $categoryFilters = $("#category-filters");
 
         // Function to submit filters via AJAX
         function submitFilters() {
@@ -595,6 +597,44 @@
                 }
             });
         }
+
+        // Function to handle category checkbox selection like radio buttons
+        $categoryFilters.on("change", ".category-checkbox", function() {
+            // Uncheck all other checkboxes except the current one
+            $(".category-checkbox").not(this).prop("checked", false);
+
+            // Update the hidden category_id input with the selected category ID
+            const selectedCategoryId = $(this).val();
+            $categoryInput.val(selectedCategoryId);
+
+            // Submit the form to apply the filter (via AJAX or regular submit)
+            $searchForm.submit();
+        });
+
+        // Handle order by selection change
+        $orderBySelect.on("change", function() {
+            console.log("Selected Order By:", $(this).val()); // Check the selected value
+            $("#order_by").val($(this).val());  // Ensure the hidden input is updated
+            $searchForm.submit();  // Trigger form submission
+        });
+
+        // Prepopulate the category filter based on the current category_id in the URL (if present)
+        const currentCategoryId = "{{ request()->category_id }}";
+        if (currentCategoryId) {
+            $(`#category_${currentCategoryId}`).prop("checked", true);
+        }
+
+        // Handle order by selection change
+        $orderBySelect.on("change", function() {
+            $searchForm.submit();  // Trigger form submission when order-by changes
+        });
+
+
+        // Handle form submission for other filters (like search input, location, etc.)
+        $searchForm.on('submit', function(e) {
+            e.preventDefault();  // Prevent the default form submission
+            submitFilters();  // Submit filters via AJAX
+        });
 
         // Function to update dropdown button text
         function updateDropdownButtonText(text) {
@@ -754,131 +794,52 @@
         <div class="container">
             <div class="row">
                 <aside class="col-xl-3 filters-col content pe-lg-4 pe-xl-5 shadow-end">
-                    <!-- start sidebar filters -->
                     <div class="js-sidebar-filters-mobile">
-                        <!-- filter header -->
-                        <div
-                            class="border-bottom d-flex justify-content-between align-items-center p-3 sidebar-filters-header d-xl-none">
-                            <div
-                                class="align-items-center btn-icon d-flex filter-close justify-content-center rounded-circle">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                    fill="currentColor" class="bi bi-x-lg" viewBox="0 0 16 16">
-                                    <path
-                                        d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
-                                </svg>
-                            </div>
-                            <span class="fs-3 fw-semibold">Filters</span>
-                            <span class="text-primary fw-medium">Clear</span>
-                        </div>
-                        <!-- end /. filter header -->
                         <div class="sidebar-filters-body p-3 p-xl-0">
-                            <div class="mb-4 border-bottom pb-4">
-                                <div class="mb-3">
-                                    <h4 class="fs-5 fw-semibold mb-1">Price Filter</h4>
-                                    <p class="mb-0 small">Select min and max price range</p>
-                                </div>
-                                <!-- Start Range Slider -->
-                                <div class="js-range-slider"></div>
-                                <!-- End Range Slider -->
-                            </div>
+                            <!-- Categories Filter -->
                             <div class="mb-4 border-bottom pb-4">
                                 <div class="mb-3">
                                     <h4 class="fs-5 fw-semibold mb-2">Categories</h4>
-                                    <p class="mb-0 small">Duis a leo sit amet odio volutpat auctor ut a lorem.</p>
+                                    <p class="mb-0 small">Choose a category to filter by.</p>
                                 </div>
-                                <!-- Start Form Check -->
-                                <div class="form-check mb-2">
-                                    <input class="form-check-input" type="checkbox" value="" id="skillsOne">
-                                    <label class="form-check-label" for="skillsOne">Eat & Drink<span
-                                            class="count fs-13 ms-1 text-muted">(62)</span></label>
+                                <div id="category-filters">
+                                    @foreach($categories as $category)
+                                        <div class="form-check mb-2">
+                                            <!-- Only one checkbox can be checked at a time -->
+                                            <input class="form-check-input category-checkbox" type="checkbox" value="{{ $category->id }}" id="category_{{ $category->id }}"
+                                                @if(request()->category_id == $category->id) checked @endif>
+                                            <label class="form-check-label" for="category_{{ $category->id }}">
+                                                {{ $category->category_name }}
+                                                <span class="count fs-13 ms-1 text-muted">({{ $category->products_count }})</span>
+                                            </label>
+                                        </div>
+                                    @endforeach
                                 </div>
-                                <!-- End Form Check -->
-                                <!-- Start Form Check -->
-                                <div class="form-check mb-2">
-                                    <input class="form-check-input" type="checkbox" value="" id="skillsTwo"
-                                        checked>
-                                    <label class="form-check-label" for="skillsTwo">Coaching<span
-                                            class="count fs-13 ms-1 text-muted">(31)</span></label>
-                                </div>
-                                <!-- End Form Check -->
-                                <!-- Start Form Check -->
-                                <div class="form-check mb-2">
-                                    <input class="form-check-input" type="checkbox" value="" id="skillsThree">
-                                    <label class="form-check-label" for="skillsThree">Apartments<span
-                                            class="count fs-13 ms-1 text-muted">(20)</span></label>
-                                </div>
-                                <!-- End Form Check -->
-                                <!-- Start Form Check -->
-                                <div class="form-check mb-2">
-                                    <input class="form-check-input" type="checkbox" value="" id="skillsFour">
-                                    <label class="form-check-label" for="skillsFour">Services<span
-                                            class="count fs-13 ms-1 text-muted">(43)</span></label>
-                                </div>
-                                <!-- End Form Check -->
-                                <!-- Start Form Check -->
-                                <div class="form-check mb-2">
-                                    <input class="form-check-input" type="checkbox" value="" id="skillsFive">
-                                    <label class="form-check-label" for="skillsFive">Classifieds<span
-                                            class="count fs-13 ms-1 text-muted">(16)</span></label>
-                                </div>
-                                <!-- End Form Check -->
-                                <!-- Start Form Check -->
-                                <div class="form-check mb-2">
-                                    <input class="form-check-input" type="checkbox" value="" id="skillsSix">
-                                    <label class="form-check-label" for="skillsSix">Fitness<span
-                                            class="count fs-13 ms-1 text-muted">(22)</span></label>
-                                </div>
-                                <!-- End Form Check -->
-                                <!-- Start Form Check -->
-                                <div class="form-check mb-2">
-                                    <input class="form-check-input" type="checkbox" value="" id="skillsSeven">
-                                    <label class="form-check-label" for="skillsSeven">Events<span
-                                            class="count fs-13 ms-1 text-muted">(21)</span></label>
-                                </div>
-                                <!-- End Form Check -->
-                                <!-- Start Form Check -->
-                                <div class="form-check mb-0">
-                                    <input class="form-check-input" type="checkbox" value="" id="skillsEight">
-                                    <label class="form-check-label" for="skillsEight">Other<span
-                                            class="count fs-13 ms-1 text-muted">(17)</span></label>
-                                </div>
-                                <!-- End Form Check -->
                             </div>
+
+                            <!-- Order By Filter -->
                             <div class="mb-4 border-bottom pb-4">
                                 <div class="mb-3">
                                     <h4 class="fs-5 fw-semibold mb-1">Order by</h4>
-                                    <p class="mb-0 small">Duis a leo sit amet odio volutpat auctor ut a lorem.</p>
+                                    <p class="mb-0 small">Sort products based on your preference.</p>
                                 </div>
-                                <!-- Start Select2 -->
-                                <select class="form-select">
-                                    <option value="1">Latest</option>
-                                    <option value="2">Nearby</option>
-                                    <option value="3">Top rated</option>
-                                    <option value="4">Random</option>
-                                    <option value="5">A-Z</option>
+                                <select class="form-select" id="order-by">
+                                    <option value="1" @if(request()->order_by == '1') selected @endif>Latest</option>
+                                    <option value="5" @if(request()->order_by == '5') selected @endif>A-Z</option>
                                 </select>
-                                <!-- /.End Select2 -->
                             </div>
-                            <!-- start apply button -->
-                            <button type="button" class="btn btn-primary w-100">Apply filters</button>
-                            <!-- end /. apply button -->
-                            <!-- start clear filters -->
-                            <a href="#"
-                                class="align-items-center d-flex fw-medium gap-2 justify-content-center mt-2 small text-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                    fill="currentColor" class="bi bi-arrow-clockwise" viewBox="0 0 16 16">
-                                    <path fill-rule="evenodd"
-                                        d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z" />
-                                    <path
-                                        d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z" />
-                                </svg>
-                                Clear filters
-                            </a>
-                            <!-- end /. clear filters -->
                         </div>
                     </div>
-                    <!-- end /. sidebar filters -->
                 </aside>
+
+                <!-- Hidden Search Form -->
+                <form id="search-form" method="GET" action="{{ route('product.search') }}" style="display: none;">
+                    <!-- Hidden Fields for Filters -->
+                    <input type="hidden" name="category_id" id="category_id" value="{{ request()->category_id }}">
+                    <input type="hidden" name="order_by" id="order_by" value="{{ request()->order_by }}">
+                    <!-- Add any other hidden fields here for additional filters like location, search term, etc. -->
+                </form>
+
                 <div class="col-xl-9 ps-lg-4 ps-xl-5 sidebar">
                 <!-- Start toolbox -->
                 <div class="d-flex flex-wrap align-items-center mb-3 gap-2">

@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Front\CustomerController;
 use App\Http\Controllers\LoginWithGoogleController;
 use App\Http\Controllers\Vendor\ProductController;
+use App\Http\Controllers\Vendor\VendorPaymentController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Front\HomeController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -47,6 +48,8 @@ Route::get('authorized/google', [LoginWithGoogleController::class, 'redirectToGo
 Route::get('authorized/google/callback', [LoginWithGoogleController::class, 'handleGoogleCallback']);
 //admin route
 Route::middleware(['auth', 'admin','prevent-back-history'])->group(function (){
+
+    Route::post('/admin/payment/toggle-status', [WithdrawController::class, 'toggleStatus'])->name('admin.payment.toggleStatus');
 
     //main page seo
     Route::get('admin/mainPage_seo/create', [MainPageSeoController::class,'create'])->name('admin.mainPage_seo.create');
@@ -283,6 +286,10 @@ Route::middleware(['auth', 'admin','prevent-back-history'])->group(function (){
 Route::middleware(['auth', 'vendor','prevent-back-history'])->group(function (){
 
 
+    Route::get('vendor/payment/create', [VendorPaymentController::class, 'create'])->name('vendor.payment.create');
+    Route::post('vendor/payment/store', [VendorPaymentController::class, 'store'])->name('vendor.payment.store');
+    Route::put('vendor/payment/update/{id}', [VendorPaymentController::class, 'update'])->name('vendor.payment.update');
+
     //Seller Message
     Route::get('customer-message','Vendor\CustomerMessageController@index')->name('vendor.customerMessage');
     Route::get('send-message/customer/{id}','Vendor\CustomerMessageController@show')->name('sendMessage.customer');
@@ -411,6 +418,8 @@ Route::post('/apply-coupon', [\App\Http\Controllers\Front\CuponsController::clas
 Route::post('/initiate-payment', [\App\Http\Controllers\Front\PaymentController::class, 'initiatePayment'])->name('payment.initiate');
 Route::post('/webhooks/mollie', [\App\Http\Controllers\Front\PaymentController::class, 'handleWebhookNotification'])->name('webhooks.mollie');
 Route::get('/order-success', [\App\Http\Controllers\Front\PaymentController::class, 'paymentSuccess'])->name('order.success');
+Route::get('/vendor-payout-success', [\App\Http\Controllers\Front\PaymentController::class, 'payoutSuccess'])->name('vendor.payout.success');
+Route::post('/vendor-payout-webhook', [\App\Http\Controllers\Front\PaymentController::class, 'payoutWebhook'])->name('vendor.payout.webhook');
 
 Route::get('/check-auth', function () {
     return response()->json(['authenticated' => Auth::check()]);

@@ -16,6 +16,13 @@
                                             <div class="card-head">
                                                 <h5 class="card-title">Create Food</h5>
                                             </div>
+                                                <!-- Warning Message -->
+                                                @if($paymentSettings && $paymentSettings->payment_approval === 'Unapproved')
+                                                    <div class="alert alert-warning">
+                                                        <strong>Notice:</strong> Your payment ID is currently <strong>unapproved</strong>.
+                                                        Please configure and get it approved before uploading products. <a href="{{ route('vendor.payment.create') }}" target="_blank">click here to config.</a>
+                                                    </div>
+                                                @endif
                                                 <form action="{{ route('products.store') }}" method="post" class="gy-3"
                                                     enctype="multipart/form-data">
                                                     @csrf
@@ -137,6 +144,24 @@
                                                                             name="product_quantity" id="product_quantity"
                                                                             value="" placeholder="Enter Food quantity">
                                                                         @error('product_quantity')
+                                                                            <i class="text-danger">{{ $message }}</i>
+                                                                        @enderror
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <!-- Expiration Date Field -->
+                                                            <div class="col-lg-6">
+                                                                <div class="form-group">
+                                                                    <div class="form-control-wrap">
+                                                                        <label for="product_expires" class="form-label">Product Expiration Date</label>
+                                                                        <input
+                                                                            type="date"
+                                                                            class="form-control"
+                                                                            name="product_expires"
+                                                                            id="product_expires"
+                                                                            value="{{ old('product_expires') }}"
+                                                                            placeholder="Enter expiration date">
+                                                                        @error('product_expires')
                                                                             <i class="text-danger">{{ $message }}</i>
                                                                         @enderror
                                                                     </div>
@@ -298,8 +323,10 @@
                                                             </div>
                                                             <div class="col-lg-12">
                                                                 <div class="form-group mt-2">
-                                                                    <button type="submit"
-                                                                        class="btn btn-lg btn-primary">submit</button>
+                                                                    <button type="submit" class="btn btn-lg btn-primary"
+                                                                        @if($paymentSettings && $paymentSettings->payment_approval === 'Unapproved') disabled @endif>
+                                                                        Submit
+                                                                    </button>
                                                                 </div>
                                                             </div>
                                                     </div>

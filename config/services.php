@@ -35,4 +35,8 @@ return [
         'redirect' => 'http://localhost:8000/authorized/google/callback',
     ],
 
+    'mollie' => [
+        'key' => 'test_F5RrQVkwUz3DgPwucQhsB7SBvHkFBm',
+    ],
+
 ];

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Vendor;
 use App\Http\Controllers\Controller;
 use App\Models\Brand;
 use App\Models\Category;
+use App\Models\PaymentId;
 use App\Models\Product;
 use App\Models\User;
 use App\Models\ZipCoordinate;
@@ -56,10 +57,12 @@ class ProductController extends Controller
      */
     public function create()
     {
+        $vendorId = auth()->id(); // Replace with the actual method to get the vendor's ID
+        $paymentSettings = PaymentId::where('vendor_id', $vendorId)->first();
         $data['categories'] = Category::all();
         $data ['users'] = User::all();
         $data ['brands'] = Brand::all();
-        return view('vendor.product.create',$data);
+        return view('vendor.product.create',$data ,compact('paymentSettings'));
     }
 
 
@@ -72,6 +75,16 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
+        $vendorId = auth()->id(); // Get the authenticated vendor's ID
+        $paymentSettings = PaymentId::where('vendor_id', $vendorId)->first();
+
+        // Check if payment is unapproved
+        if (!$paymentSettings || $paymentSettings->payment_approval === 'Unapproved') {
+            return redirect()->back()->withErrors([
+                'payment' => 'Please configure and get your payment ID approved before uploading products.',
+            ]);
+        }
+
         if (auth()->user()->demo_id == 1) {
             session()->flash('error', 'Demo account cannot change anything! Thanks.');
             return redirect()->route('products.index');
@@ -87,6 +100,7 @@ class ProductController extends Controller
                 'zipcode' => 'required',
                 'pickup_start_time' => 'required|date_format:H:i',
                 'pickup_end_time' => 'required|date_format:H:i|after:pickup_start_time',
+                'product_expires' => 'nullable|date|after:today',
             ]);
 
             $data = [];
@@ -105,6 +119,7 @@ class ProductController extends Controller
             $data['product_status'] = $request->product_status;
             $data['pickup_start_time'] = $request->pickup_start_time;
             $data['pickup_end_time'] = $request->pickup_end_time;
+            $data['product_expires'] = $request->product_expires;
             $data['product_approval'] = 'Approved';
             $data['created_at'] = \Carbon\Carbon::now()->toDateTimeString();
 
@@ -207,6 +222,7 @@ class ProductController extends Controller
                 'zipcode' => 'required',
                 'pickup_start_time' => 'required|date_format:H:i',
                 'pickup_end_time' => 'required|date_format:H:i|after:pickup_start_time',
+                'product_expires' => 'nullable|date|after:today',
             ]);
 
             $d_id = decrypt($id);
@@ -227,6 +243,7 @@ class ProductController extends Controller
             $product->product_status = $request->product_status;
             $product->pickup_start_time = $request->pickup_start_time;
             $product->pickup_end_time = $request->pickup_end_time;
+            $product->product_expires = $request->product_expires;
             $product->product_approval = 'Approved';
             $product->updated_at = \Carbon\Carbon::now()->toDateTimeString();
 

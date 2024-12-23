@@ -354,7 +354,7 @@
                         </a>
                         <ul class="nk-menu-sub">
                             <li class="nk-menu-item">
-                                <a href="{{route('withdraw.index')}}" class="nk-menu-link @if(request()->routeIs('withdraw.index'))  active @endif"><span class="nk-menu-text">Approved Withdraw</span></a>
+                                <a href="{{route('withdraw.index')}}" class="nk-menu-link @if(request()->routeIs('withdraw.index'))  active @endif"><span class="nk-menu-text">Approved Payment ID</span></a>
                             </li>
                         </ul><!-- .nk-menu-sub -->
                     </li><!-- .nk-menu-item -->

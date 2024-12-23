@@ -177,26 +177,12 @@
                     <li class="nk-menu-item has-sub">
                         <a href="#" class="nk-menu-link nk-menu-toggle">
                             <span class="nk-menu-icon"><em class="icon ni ni-wallet"></em></span>
-                            <span class="nk-menu-text">Withdraw</span>
+                            <span class="nk-menu-text">Payment</span>
                         </a>
                         <ul class="nk-menu-sub">
                             <li class="nk-menu-item">
-                                <a href="{{route('vendor.payout.info')}}" class="nk-menu-link">
-                                    <span class="nk-menu-icon"></span>
-                                    <span class="nk-menu-text">Pay out info</span>
-                                </a>
-                            </li>
-                            <li class="nk-menu-item">
-                                <a href="{{route('vendor.withdrawl.create')}}" class="nk-menu-link">
-                                    <span class="nk-menu-icon"></span>
-                                    <span class="nk-menu-text">Withdraw request</span>
-                                </a>
-                            </li>
-
-                            <li class="nk-menu-item">
-                                <a href="{{route('vendor.withdrawl.index')}}" class="nk-menu-link">
-                                    <span class="nk-menu-icon"></span>
-                                    <span class="nk-menu-text">Withdraw</span>
+                                <a href="{{route('vendor.payment.create')}}" class="nk-menu-link @if(request()->routeIs('vendor.payment.create'))  active @endif">
+                                    <span class="nk-menu-text">Add/Edit Account</span>
                                 </a>
                             </li>
                         </ul><!-- .nk-menu-sub -->

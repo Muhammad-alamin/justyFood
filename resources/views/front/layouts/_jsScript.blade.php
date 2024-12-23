@@ -79,115 +79,120 @@
 
 
     $(document).ready(function () {
-    let finalPrice = null; // Global variable to store the final price after applying the coupon
-    let appliedCoupon = ""; // Variable to store the currently applied coupon code
-    const originalPrice = parseFloat($("#price").text()); // Store the original product price
 
-    // Toggle the coupon input box
-    $("#apply-coupon-link").click(function () {
-        $("#apply-coupon-link").hide(); // Hide the "Apply Coupon" link
-        $("#coupon-box").slideDown(); // Show the input box
-    });
+        let finalPrice = null; // Global variable to store the final price after applying the coupon
+        let appliedCoupon = ""; // Variable to store the currently applied coupon code
+        const originalPrice = parseFloat($("#price").text()); // Store the original product price
 
-    // Handle coupon code input
-    $("#coupon-code").on("blur", function () {
-        const couponCode = $(this).val().trim();
+        // Toggle the coupon input box
+        $("#apply-coupon-link").click(function () {
+            $("#apply-coupon-link").hide(); // Hide the "Apply Coupon" link
+            $("#coupon-box").slideDown(); // Show the input box
+        });
 
-        if (couponCode === "") {
-            $("#coupon-message").text("Please enter a coupon code").css("color", "red");
-            return;
+        // Handle coupon code input
+        $("#coupon-code").on("blur", function () {
+            const couponCode = $(this).val().trim();
+
+            if (couponCode === "") {
+                $("#coupon-message").text("Please enter a coupon code").css("color", "red");
+                return;
+            }
+
+            if (couponCode === appliedCoupon) {
+                $("#coupon-message").text("Coupon already applied!").css("color", "green");
+                return;
+            }
+
+            // AJAX request to validate the coupon
+            $.ajax({
+                type: "POST",
+                url: "/apply-coupon",
+                data: {
+                    "_token": "{{ csrf_token() }}",
+                    "coupon_code": couponCode,
+                    "product_price": originalPrice // Always send the original price
+                },
+                success: function (response) {
+                    if (response.valid) {
+                        // Update the price and store the applied coupon
+                        finalPrice = response.discounted_price; // Update the final price with the new discount
+                        appliedCoupon = couponCode; // Update the applied coupon code
+                        $("#price").text(response.discounted_price.toFixed(2)); // Display the new discounted price
+                        // Style the input box and display success message
+                        $("#coupon-code").css("border-color", "green");
+                        $("#coupon-message").text(response.message).css("color", "green");
+                    } else {
+                        // Invalid coupon - reset price and show error
+                        finalPrice = originalPrice; // Revert to original price
+                        appliedCoupon = ""; // Clear the applied coupon code
+                        $("#price").text(originalPrice.toFixed(2)); // Reset the price to original
+                        $("#coupon-code").css("border-color", "red");
+                        $("#coupon-message").text(response.message).css("color", "red");
+                    }
+                },
+                error: function () {
+                    alert("An error occurred while validating the coupon.");
+                }
+            });
+        });
+
+        // Handle "Buy Now" button click
+        $("#buy-now").click(function () {
+            const couponCode = $("#coupon-code").val().trim(); // Get the coupon code if entered
+            const priceToUse = finalPrice !== null ? finalPrice : originalPrice;
+
+            // Show loading indicator
+            $("#loading-indicator").show();
+
+            // AJAX request to check if user is authenticated
+            $.ajax({
+                type: "GET",
+                url: "/check-auth", // A route to check if the user is authenticated
+                success: function (response) {
+                    if (!response.authenticated) {
+                        // Redirect to login if not authenticated
+                        window.location.href = "/login";
+                    } else {
+                        // Proceed to initiate payment
+                        initiatePayment(priceToUse, couponCode);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error checking authentication:", xhr.responseText);
+                    alert("Error checking authentication. Please try again.");
+                    // Hide loading indicator in case of an error
+                    $("#loading-indicator").hide();
+                }
+            });
+        });
+
+        // Function to initiate payment
+        function initiatePayment(price, couponCode) {
+            const vendorId = $("#vendor-id").val(); // Dynamically fetch vendor ID
+
+            $.ajax({
+                type: "POST",
+                url: "/initiate-payment",
+                data: {
+                    "_token": "{{ csrf_token() }}",
+                    "price": price,
+                    "coupon_code": couponCode,
+                    "vendor_id": vendorId // Pass vendor ID
+                },
+                success: function (response) {
+                    // Redirect to Mollie payment page
+                    window.location.href = response.payment_url;
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error initiating payment:", xhr.responseText);
+                    alert("Error processing the payment. Please try again.");
+                    // Hide loading indicator in case of an error
+                    $("#loading-indicator").hide();
+                }
+            });
         }
 
-        if (couponCode === appliedCoupon) {
-            $("#coupon-message").text("Coupon already applied!").css("color", "green");
-            return;
-        }
-
-        // AJAX request to validate the coupon
-        $.ajax({
-            type: "POST",
-            url: "/apply-coupon",
-            data: {
-                "_token": "{{ csrf_token() }}",
-                "coupon_code": couponCode,
-                "product_price": originalPrice // Always send the original price
-            },
-            success: function (response) {
-                if (response.valid) {
-                    // Update the price and store the applied coupon
-                    finalPrice = response.discounted_price; // Update the final price with the new discount
-                    appliedCoupon = couponCode; // Update the applied coupon code
-                    $("#price").text(response.discounted_price.toFixed(2)); // Display the new discounted price
-                    // Style the input box and display success message
-                    $("#coupon-code").css("border-color", "green");
-                    $("#coupon-message").text(response.message).css("color", "green");
-                } else {
-                    // Invalid coupon - reset price and show error
-                    finalPrice = originalPrice; // Revert to original price
-                    appliedCoupon = ""; // Clear the applied coupon code
-                    $("#price").text(originalPrice.toFixed(2)); // Reset the price to original
-                    $("#coupon-code").css("border-color", "red");
-                    $("#coupon-message").text(response.message).css("color", "red");
-                }
-            },
-            error: function () {
-                alert("An error occurred while validating the coupon.");
-            }
-        });
     });
-
-    // Handle "Buy Now" button click
-    $("#buy-now").click(function () {
-        const couponCode = $("#coupon-code").val().trim(); // Get the coupon code if entered
-        const priceToUse = finalPrice !== null ? finalPrice : originalPrice;
-
-        // Show loading indicator
-        $("#loading-indicator").show();
-
-        // AJAX request to check if user is authenticated
-        $.ajax({
-            type: "GET",
-            url: "/check-auth", // A route to check if the user is authenticated
-            success: function (response) {
-                if (!response.authenticated) {
-                    // Redirect to login if not authenticated
-                    window.location.href = "/login";
-                } else {
-                    // Proceed to initiate payment
-                    initiatePayment(priceToUse, couponCode);
-                }
-            },
-            error: function (xhr, status, error) {
-                console.error("Error checking authentication:", xhr.responseText);
-                alert("Error checking authentication. Please try again.");
-                // Hide loading indicator in case of an error
-                $("#loading-indicator").hide();
-            }
-        });
-    });
-
-    // Function to initiate payment
-    function initiatePayment(price, couponCode) {
-        $.ajax({
-            type: "POST",
-            url: "/initiate-payment",
-            data: {
-                "_token": "{{ csrf_token() }}",
-                "price": price,
-                "coupon_code": couponCode
-            },
-            success: function (response) {
-                // Redirect to Mollie payment page
-                window.location.href = response.payment_url;
-            },
-            error: function (xhr, status, error) {
-                console.error("Error initiating payment:", xhr.responseText);
-                alert("Error processing the payment. Please try again.");
-                // Hide loading indicator in case of an error
-                $("#loading-indicator").hide();
-            }
-        });
-    }
-});
 
 </script>

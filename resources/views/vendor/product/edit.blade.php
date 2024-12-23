@@ -184,6 +184,24 @@
                                                             </div>
                                                         </div>
                                                     </div>
+                                                    <!-- Expiration Date Field -->
+                                                    <div class="col-lg-6">
+                                                        <div class="form-group">
+                                                            <div class="form-control-wrap">
+                                                                <label for="product_expires" class="form-label">Product Expiration Date</label>
+                                                                <input
+                                                                    type="date"
+                                                                    class="form-control"
+                                                                    name="product_expires"
+                                                                    id="product_expires"
+                                                                    value="{{ old('product_expires', $product->product_expires) }}"
+                                                                    placeholder="Enter expiration date">
+                                                                @error('product_expires')
+                                                                    <i class="text-danger">{{ $message }}</i>
+                                                                @enderror
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                     <!-- Pickup Start Time -->
                                                     <div class="col-lg-6">
                                                         <div class="form-group">

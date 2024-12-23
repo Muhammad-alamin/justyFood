@@ -5,7 +5,7 @@
         <!-- start background header carousel -->
         <div class="header-carousel owl-carousel owl-theme position-absolute top-0 start-0 end-0 h-100">
             @foreach ($sliders as $slider)
-            <img class="h-100 object-fit-cover" src="{{ asset($slider->slider_image) }}" alt="{{ $slider->slider_title }}">
+                <img class="h-100 object-fit-cover" src="{{ asset($slider->slider_image) }}" alt="{{ $slider->slider_title }}">
             @endforeach
         </div>
         <!-- end /. background header carousel -->
@@ -39,13 +39,17 @@
                                 <!-- search bar style css & js -->
                                 <style>
                                     :root {
-                                        --dropdown-bg: #fff; /* Light mode background */
-                                        --dropdown-text: #000; /* Light mode text */
+                                        --dropdown-bg: #fff;
+                                        /* Light mode background */
+                                        --dropdown-text: #000;
+                                        /* Light mode text */
                                     }
 
                                     [data-theme="dark"] {
-                                        --dropdown-bg: rgba(0, 0, 0, 0.8); /* Dark mode background (transparent) */
-                                        --dropdown-text: #fff; /* Dark mode text */
+                                        --dropdown-bg: rgba(0, 0, 0, 0.8);
+                                        /* Dark mode background (transparent) */
+                                        --dropdown-text: #fff;
+                                        /* Dark mode text */
                                     }
 
                                     #suggestions-list {
@@ -55,8 +59,10 @@
                                         top: 100%;
                                         left: 0;
                                         z-index: 1000;
-                                        background: var(--dropdown-bg); /* Dynamic background */
-                                        color: var(--dropdown-text); /* Dynamic text color */
+                                        background: var(--dropdown-bg);
+                                        /* Dynamic background */
+                                        color: var(--dropdown-text);
+                                        /* Dynamic text color */
                                         list-style: none;
                                         padding: 0;
                                         margin: 0;
@@ -70,18 +76,18 @@
                                     }
 
                                     #suggestions-list li:hover {
-                                        background-color: rgba(255, 255, 255, 0.2); /* Slight hover effect */
+                                        background-color: rgba(255, 255, 255, 0.2);
+                                        /* Slight hover effect */
                                     }
-
                                 </style>
 
                                 <script>
-                                    let selectedProduct = null;  // To track the selected product name
+                                    let selectedProduct = null; // To track the selected product name
                                     const searchInput = document.getElementById('search-input');
                                     const suggestionsList = document.getElementById('suggestions-list');
 
                                     // Handle input change for search (No automatic search)
-                                    searchInput.addEventListener('input', function () {
+                                    searchInput.addEventListener('input', function() {
                                         const searchTerm = this.value.trim();
 
                                         // Only show suggestions when user types, but do not trigger search
@@ -94,21 +100,25 @@
                                                         data.forEach(productName => {
                                                             const listItem = document.createElement('li');
                                                             listItem.textContent = productName;
-                                                            listItem.addEventListener('click', function () {
-                                                                selectedProduct = productName;  // Track the selected product
-                                                                searchInput.value = productName;  // Update the input with the selected product name
-                                                                suggestionsList.style.display = 'none';  // Hide the suggestions list
-                                                                triggerSearch(selectedProduct);  // Trigger search based on the selected product
+                                                            listItem.addEventListener('click', function() {
+                                                                selectedProduct = productName; // Track the selected product
+                                                                searchInput.value =
+                                                                    productName; // Update the input with the selected product name
+                                                                suggestionsList.style.display =
+                                                                    'none'; // Hide the suggestions list
+                                                                triggerSearch(
+                                                                    selectedProduct
+                                                                ); // Trigger search based on the selected product
                                                             });
                                                             suggestionsList.appendChild(listItem);
                                                         });
-                                                        suggestionsList.style.display = 'block';  // Show suggestions list
+                                                        suggestionsList.style.display = 'block'; // Show suggestions list
                                                     } else {
-                                                        suggestionsList.style.display = 'none';  // Hide if no suggestions
+                                                        suggestionsList.style.display = 'none'; // Hide if no suggestions
                                                     }
                                                 });
                                         } else {
-                                            suggestionsList.style.display = 'none';  // Hide suggestions if input is empty
+                                            suggestionsList.style.display = 'none'; // Hide suggestions if input is empty
                                         }
                                     });
 
@@ -125,7 +135,7 @@
                                     }
 
                                     // Hide suggestions when clicking outside the input field
-                                    document.addEventListener('click', function (e) {
+                                    document.addEventListener('click', function(e) {
                                         if (!searchInput.contains(e.target) && !suggestionsList.contains(e.target)) {
                                             suggestionsList.style.display = 'none';
                                         }
@@ -136,43 +146,37 @@
                                 <div class="vertical-divider"></div>
                                 <!-- Categories Dropdown -->
                                 <div class="dropdown align-items-center d-flex search-field w-100">
-                                    <button class="btn btn-light dropdown-toggle w-100" type="button" id="categoryDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <button class="btn btn-light dropdown-toggle w-100" type="button" id="categoryDropdown"
+                                        data-bs-toggle="dropdown" aria-expanded="false">
                                         All Categories
                                     </button>
                                     <ul class="dropdown-menu w-100" aria-labelledby="categoryDropdown">
                                         @foreach ($categories as $category)
-                                            <li class="dropdown-item {{ $category->parentSubcategories->count() ? 'dropdown' : '' }}">
-                                                <a
-                                                    class="{{ $category->parentSubcategories->count() ? 'dropdown-toggle' : '' }}"
-                                                    href="#"
-                                                    role="button"
+                                            <li
+                                                class="dropdown-item {{ $category->parentSubcategories->count() ? 'dropdown' : '' }}">
+                                                <a class="{{ $category->parentSubcategories->count() ? 'dropdown-toggle' : '' }}"
+                                                    href="#" role="button"
                                                     data-bs-toggle="{{ $category->parentSubcategories->count() ? 'dropdown' : '' }}"
-                                                    data-category-id="{{ $category->id }}"
-                                                >
+                                                    data-category-id="{{ $category->id }}">
                                                     {{ $category->category_name }}
                                                 </a>
                                                 @if ($category->parentSubcategories->count())
                                                     <ul class="dropdown-menu">
                                                         @foreach ($category->parentSubcategories as $subCategory)
-                                                            <li class="dropdown-item {{ $subCategory->childSubcategories->count() ? 'dropdown' : '' }}">
-                                                                <a
-                                                                    class="{{ $subCategory->childSubcategories->count() ? 'dropdown-toggle' : '' }}"
-                                                                    href="#"
-                                                                    role="button"
+                                                            <li
+                                                                class="dropdown-item {{ $subCategory->childSubcategories->count() ? 'dropdown' : '' }}">
+                                                                <a class="{{ $subCategory->childSubcategories->count() ? 'dropdown-toggle' : '' }}"
+                                                                    href="#" role="button"
                                                                     data-bs-toggle="{{ $subCategory->childSubcategories->count() ? 'dropdown' : '' }}"
-                                                                    data-subcategory-id="{{ $subCategory->id }}"
-                                                                >
+                                                                    data-subcategory-id="{{ $subCategory->id }}">
                                                                     {{ $subCategory->sub_cat_name }}
                                                                 </a>
                                                                 @if ($subCategory->childSubcategories->count())
                                                                     <ul class="dropdown-menu">
                                                                         @foreach ($subCategory->childSubcategories as $childSubCategory)
                                                                             <li>
-                                                                                <a
-                                                                                    class="dropdown-item"
-                                                                                    href="#"
-                                                                                    data-child-subcategory-id="{{ $childSubCategory->id }}"
-                                                                                >
+                                                                                <a class="dropdown-item" href="#"
+                                                                                    data-child-subcategory-id="{{ $childSubCategory->id }}">
                                                                                     {{ $childSubCategory->child_sub_cat_name }}
                                                                                 </a>
                                                                             </li>
@@ -230,7 +234,8 @@
                                     /* Main Dropdown Menu */
                                     .dropdown-menu {
                                         position: absolute;
-                                        z-index: 1050; /* Ensure it's above the slider */
+                                        z-index: 1050;
+                                        /* Ensure it's above the slider */
                                         background-color: #fff;
                                         border: 1px solid #dee2e6;
                                         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
@@ -256,17 +261,18 @@
                                     }
 
                                     /* Submenu Styling */
-                                    .dropdown-item.dropdown:hover > .dropdown-menu {
+                                    .dropdown-item.dropdown:hover>.dropdown-menu {
                                         display: block;
                                         position: absolute;
                                         top: 0;
-                                        left: 100%; /* Align submenus to the right */
+                                        left: 100%;
+                                        /* Align submenus to the right */
                                         z-index: 1060;
                                         margin-top: -10px;
                                     }
 
                                     /* Add an arrow for submenus */
-                                    .dropdown-item.dropdown > .dropdown-toggle::after {
+                                    .dropdown-item.dropdown>.dropdown-toggle::after {
                                         content: '▸';
                                         margin-left: 10px;
                                         float: right;
@@ -275,25 +281,28 @@
                                         transition: transform 0.3s;
                                     }
 
-                                    .dropdown-item.dropdown:hover > .dropdown-toggle::after {
+                                    .dropdown-item.dropdown:hover>.dropdown-toggle::after {
                                         transform: rotate(90deg);
                                     }
 
                                     /* Ensure no arrow appears for items without children */
-                                    .dropdown-item:not(.dropdown) > .dropdown-toggle::after {
+                                    .dropdown-item:not(.dropdown)>.dropdown-toggle::after {
                                         display: none;
                                     }
 
                                     /* Fix Dropdown Display Issues with Parent Containers */
                                     .hero-header-waves {
                                         position: relative;
-                                        z-index: 1; /* Ensures slider is beneath dropdown */
-                                        overflow: visible; /* Prevents clipping */
+                                        z-index: 1;
+                                        /* Ensures slider is beneath dropdown */
+                                        overflow: visible;
+                                        /* Prevents clipping */
                                     }
 
                                     .header-carousel {
                                         position: relative;
-                                        z-index: 0; /* Slider stays behind dropdown */
+                                        z-index: 0;
+                                        /* Slider stays behind dropdown */
                                     }
 
                                     /* Responsive Adjustments */
@@ -304,7 +313,7 @@
                                             box-shadow: none;
                                         }
 
-                                        .dropdown-item.dropdown:hover > .dropdown-menu {
+                                        .dropdown-item.dropdown:hover>.dropdown-menu {
                                             position: static;
                                             margin-top: 0;
                                         }
@@ -322,76 +331,76 @@
                                 </style>
 
                                 <script>
-                                    document.addEventListener('DOMContentLoaded', function () {
-                                    const categoryDropdown = document.getElementById('categoryDropdown');
+                                    document.addEventListener('DOMContentLoaded', function() {
+                                        const categoryDropdown = document.getElementById('categoryDropdown');
 
-                                    // Handle category selection
-                                    document.querySelectorAll('[data-category-id]').forEach(item => {
-                                        item.addEventListener('click', function (event) {
-                                            event.preventDefault();
-                                            const categoryId = this.getAttribute('data-category-id');
-                                            const categoryName = this.textContent;
+                                        // Handle category selection
+                                        document.querySelectorAll('[data-category-id]').forEach(item => {
+                                            item.addEventListener('click', function(event) {
+                                                event.preventDefault();
+                                                const categoryId = this.getAttribute('data-category-id');
+                                                const categoryName = this.textContent;
 
-                                            // Update dropdown button text
-                                            categoryDropdown.textContent = categoryName;
+                                                // Update dropdown button text
+                                                categoryDropdown.textContent = categoryName;
 
-                                            // Update hidden input value
-                                            document.getElementById('category_id').value = categoryId;
+                                                // Update hidden input value
+                                                document.getElementById('category_id').value = categoryId;
 
-                                            // Reset subcategory and child subcategory
-                                            document.getElementById('subcategory_id').value = '';
-                                            document.getElementById('child_subcategory_id').value = '';
+                                                // Reset subcategory and child subcategory
+                                                document.getElementById('subcategory_id').value = '';
+                                                document.getElementById('child_subcategory_id').value = '';
+                                            });
+                                        });
+
+                                        // Handle subcategory selection
+                                        document.querySelectorAll('[data-subcategory-id]').forEach(item => {
+                                            item.addEventListener('click', function(event) {
+                                                event.preventDefault();
+                                                const subcategoryId = this.getAttribute('data-subcategory-id');
+                                                const subcategoryName = this.textContent;
+
+                                                // Update dropdown button text
+                                                categoryDropdown.textContent = subcategoryName;
+
+                                                // Update hidden input value
+                                                document.getElementById('subcategory_id').value = subcategoryId;
+
+                                                // Reset child subcategory
+                                                document.getElementById('child_subcategory_id').value = '';
+                                            });
+                                        });
+
+                                        // Handle child subcategory selection
+                                        document.querySelectorAll('[data-child-subcategory-id]').forEach(item => {
+                                            item.addEventListener('click', function(event) {
+                                                event.preventDefault();
+                                                const childSubcategoryId = this.getAttribute('data-child-subcategory-id');
+                                                const childSubcategoryName = this.textContent;
+
+                                                // Update dropdown button text
+                                                categoryDropdown.textContent = childSubcategoryName;
+
+                                                // Update hidden input value
+                                                document.getElementById('child_subcategory_id').value = childSubcategoryId;
+                                            });
                                         });
                                     });
-
-                                    // Handle subcategory selection
-                                    document.querySelectorAll('[data-subcategory-id]').forEach(item => {
-                                        item.addEventListener('click', function (event) {
-                                            event.preventDefault();
-                                            const subcategoryId = this.getAttribute('data-subcategory-id');
-                                            const subcategoryName = this.textContent;
-
-                                            // Update dropdown button text
-                                            categoryDropdown.textContent = subcategoryName;
-
-                                            // Update hidden input value
-                                            document.getElementById('subcategory_id').value = subcategoryId;
-
-                                            // Reset child subcategory
-                                            document.getElementById('child_subcategory_id').value = '';
-                                        });
-                                    });
-
-                                    // Handle child subcategory selection
-                                    document.querySelectorAll('[data-child-subcategory-id]').forEach(item => {
-                                        item.addEventListener('click', function (event) {
-                                            event.preventDefault();
-                                            const childSubcategoryId = this.getAttribute('data-child-subcategory-id');
-                                            const childSubcategoryName = this.textContent;
-
-                                            // Update dropdown button text
-                                            categoryDropdown.textContent = childSubcategoryName;
-
-                                            // Update hidden input value
-                                            document.getElementById('child_subcategory_id').value = childSubcategoryId;
-                                        });
-                                    });
-                                });
                                 </script>
 
                                 <div class="vertical-divider"></div>
 
                                 <div class="align-items-center d-flex search-field w-100 position-relative">
                                     <div class="svg-icon">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-geo-alt"
-                                            viewBox="0 0 16 16">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            fill="currentColor" class="bi bi-geo-alt" viewBox="0 0 16 16">
                                             <path
                                                 d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A31.493 31.493 0 0 1 8 14.58a31.481 31.481 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94zM8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10z" />
                                             <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
                                         </svg>
                                     </div>
-                                    <input type="text" id="location-input" class="form-control search-input filter" placeholder="Zip code or city"
-                                        autocomplete="off">
+                                    <input type="text" id="location-input" class="form-control search-input filter"
+                                        placeholder="Zip code or city" autocomplete="off">
                                     <ul id="location-suggestions" class="dropdown-menu w-100"></ul>
                                 </div>
 
@@ -451,51 +460,54 @@
                                 </style>
 
                                 <script>
-                                    document.getElementById('location-input').addEventListener('input', function () {
-                                    const searchTerm = this.value.trim();
+                                    document.getElementById('location-input').addEventListener('input', function() {
+                                        const searchTerm = this.value.trim();
 
-                                    if (searchTerm.length > 1) {
-                                        fetch(`/search-locations?term=${encodeURIComponent(searchTerm)}`)
-                                            .then(response => response.json())
-                                            .then(data => {
-                                                const suggestionsList = document.getElementById('location-suggestions');
-                                                suggestionsList.innerHTML = '';
+                                        if (searchTerm.length > 1) {
+                                            fetch(`/search-locations?term=${encodeURIComponent(searchTerm)}`)
+                                                .then(response => response.json())
+                                                .then(data => {
+                                                    const suggestionsList = document.getElementById('location-suggestions');
+                                                    suggestionsList.innerHTML = '';
 
-                                                if (data.length > 0) {
-                                                    data.forEach(location => {
-                                                        const listItem = document.createElement('li');
-                                                        listItem.innerHTML = `<span>${location.zipcode}</span> <span>${location.name}</span>`;
-                                                        listItem.addEventListener('click', function () {
-                                                            // Update input field
-                                                            document.getElementById('location-input').value = `${location.name} (${location.zipcode})`;
+                                                    if (data.length > 0) {
+                                                        data.forEach(location => {
+                                                            const listItem = document.createElement('li');
+                                                            listItem.innerHTML =
+                                                                `<span>${location.zipcode}</span> <span>${location.name}</span>`;
+                                                            listItem.addEventListener('click', function() {
+                                                                // Update input field
+                                                                document.getElementById('location-input').value =
+                                                                    `${location.name} (${location.zipcode})`;
 
-                                                            // Update hidden fields
-                                                            document.getElementById('location_name').value = location.name;
-                                                            document.getElementById('location_zipcode').value = location.zipcode;
+                                                                // Update hidden fields
+                                                                document.getElementById('location_name').value = location
+                                                                    .name;
+                                                                document.getElementById('location_zipcode').value = location
+                                                                    .zipcode;
 
-                                                            // Hide suggestions
-                                                            suggestionsList.style.display = 'none';
+                                                                // Hide suggestions
+                                                                suggestionsList.style.display = 'none';
+                                                            });
+                                                            suggestionsList.appendChild(listItem);
                                                         });
-                                                        suggestionsList.appendChild(listItem);
-                                                    });
-                                                    suggestionsList.style.display = 'block';
-                                                } else {
-                                                    suggestionsList.style.display = 'none';
-                                                }
-                                            });
-                                    } else {
-                                        document.getElementById('location-suggestions').style.display = 'none';
-                                    }
-                                });
+                                                        suggestionsList.style.display = 'block';
+                                                    } else {
+                                                        suggestionsList.style.display = 'none';
+                                                    }
+                                                });
+                                        } else {
+                                            document.getElementById('location-suggestions').style.display = 'none';
+                                        }
+                                    });
 
-                                // Hide suggestions when clicking outside
-                                document.addEventListener('click', function (e) {
-                                    const suggestionsList = document.getElementById('location-suggestions');
-                                    if (!document.getElementById('location-input').contains(e.target)) {
-                                        suggestionsList.style.display = 'none';
-                                    }
-                                });
-
+                                    // Hide suggestions when clicking outside
+                                    document.addEventListener('click', function(e) {
+                                        const suggestionsList = document.getElementById('location-suggestions');
+                                        if (!document.getElementById('location-input').contains(e.target)) {
+                                            suggestionsList.style.display = 'none';
+                                        }
+                                    });
                                 </script>
 
                                 <div class="vertical-divider"></div>
@@ -598,6 +610,7 @@
                                         /* Change underline color on hover */
                                         transition: border-bottom-color 0.3s ease-in-out;
                                     }
+
                                     .custom-dropdown .btn:disabled {
                                         cursor: not-allowed;
                                         background-color: #f8f9fa;
@@ -606,73 +619,73 @@
                                 </style>
 
                                 <script>
-                                    document.addEventListener("DOMContentLoaded", function () {
-                                    const locationInput = document.getElementById("location-input");
-                                    const locationZipcode = document.getElementById("location_zipcode");
-                                    const distanceDropdown = document.querySelector(".custom-dropdown .btn");
-                                    const distanceDropdownItems = document.querySelectorAll(".custom-dropdown .dropdown-item");
-                                    const hiddenDistanceInput = document.querySelector(".custom-dropdown input[type='hidden']");
+                                    document.addEventListener("DOMContentLoaded", function() {
+                                        const locationInput = document.getElementById("location-input");
+                                        const locationZipcode = document.getElementById("location_zipcode");
+                                        const distanceDropdown = document.querySelector(".custom-dropdown .btn");
+                                        const distanceDropdownItems = document.querySelectorAll(".custom-dropdown .dropdown-item");
+                                        const hiddenDistanceInput = document.querySelector(".custom-dropdown input[type='hidden']");
 
-                                    // Disable distance dropdown initially
-                                    function toggleDistanceDropdown(enable) {
-                                        if (enable) {
-                                            distanceDropdown.disabled = false;
-                                            distanceDropdown.style.pointerEvents = "auto";
-                                            distanceDropdown.style.opacity = "1";
-                                        } else {
-                                            distanceDropdown.disabled = true;
-                                            distanceDropdown.style.pointerEvents = "none";
-                                            distanceDropdown.style.opacity = "0.5";
+                                        // Disable distance dropdown initially
+                                        function toggleDistanceDropdown(enable) {
+                                            if (enable) {
+                                                distanceDropdown.disabled = false;
+                                                distanceDropdown.style.pointerEvents = "auto";
+                                                distanceDropdown.style.opacity = "1";
+                                            } else {
+                                                distanceDropdown.disabled = true;
+                                                distanceDropdown.style.pointerEvents = "none";
+                                                distanceDropdown.style.opacity = "0.5";
+                                            }
                                         }
-                                    }
-                                    toggleDistanceDropdown(false);
+                                        toggleDistanceDropdown(false);
 
-                                    // Handle zip code selection logic
-                                    const suggestionsList = document.getElementById("location-suggestions");
-                                    suggestionsList.addEventListener("click", function (event) {
-                                        const clickedElement = event.target.closest("li");
-                                        if (clickedElement) {
-                                            const zipCode = clickedElement.querySelector("span:first-child").textContent.trim();
-                                            const locationName = clickedElement.querySelector("span:last-child").textContent.trim();
+                                        // Handle zip code selection logic
+                                        const suggestionsList = document.getElementById("location-suggestions");
+                                        suggestionsList.addEventListener("click", function(event) {
+                                            const clickedElement = event.target.closest("li");
+                                            if (clickedElement) {
+                                                const zipCode = clickedElement.querySelector("span:first-child").textContent.trim();
+                                                const locationName = clickedElement.querySelector("span:last-child").textContent.trim();
 
-                                            // Update input and hidden fields
-                                            locationInput.value = `${locationName} (${zipCode})`;
-                                            locationZipcode.value = zipCode;
+                                                // Update input and hidden fields
+                                                locationInput.value = `${locationName} (${zipCode})`;
+                                                locationZipcode.value = zipCode;
 
-                                            // Enable the distance dropdown
-                                            toggleDistanceDropdown(true);
+                                                // Enable the distance dropdown
+                                                toggleDistanceDropdown(true);
 
-                                            console.log("Selected Zip Code:", zipCode); // Debugging: Verify zip code on first click
+                                                console.log("Selected Zip Code:", zipCode); // Debugging: Verify zip code on first click
 
-                                            // Hide suggestions
-                                            suggestionsList.style.display = "none";
-                                        }
-                                    });
-
-                                    // Handle dropdown item selection
-                                    distanceDropdownItems.forEach((item) => {
-                                        item.addEventListener("click", function () {
-                                            if (!distanceDropdown.disabled) {
-                                                const selectedValue = item.dataset.value;
-                                                const selectedText = item.textContent;
-
-                                                // Update the button text
-                                                distanceDropdown.textContent = selectedText;
-
-                                                // Update the hidden input value
-                                                hiddenDistanceInput.value = selectedValue;
-
-                                                console.log("Selected Distance:", selectedValue); // Debugging: Verify selected distance
+                                                // Hide suggestions
+                                                suggestionsList.style.display = "none";
                                             }
                                         });
-                                    });
 
-                                    // Debugging: Log changes to hidden zip code field
-                                    locationZipcode.addEventListener("change", function () {
-                                        console.log("Hidden Zip Code Changed:", locationZipcode.value);
-                                    });
-                                });
+                                        // Handle dropdown item selection
+                                        distanceDropdownItems.forEach((item) => {
+                                            item.addEventListener("click", function() {
+                                                if (!distanceDropdown.disabled) {
+                                                    const selectedValue = item.dataset.value;
+                                                    const selectedText = item.textContent;
 
+                                                    // Update the button text
+                                                    distanceDropdown.textContent = selectedText;
+
+                                                    // Update the hidden input value
+                                                    hiddenDistanceInput.value = selectedValue;
+
+                                                    console.log("Selected Distance:",
+                                                        selectedValue); // Debugging: Verify selected distance
+                                                }
+                                            });
+                                        });
+
+                                        // Debugging: Log changes to hidden zip code field
+                                        locationZipcode.addEventListener("change", function() {
+                                            console.log("Hidden Zip Code Changed:", locationZipcode.value);
+                                        });
+                                    });
                                 </script>
 
                                 <div class="vertical-divider"></div>
@@ -688,153 +701,162 @@
         </div>
 
         <script>
-            $(document).ready(function () {
-            const $categoryInput = $("#category_id");
-            const $subCategoryInput = $("#subcategory_id");
-            const $childSubCategoryInput = $("#child_subcategory_id");
-            const $distanceInput = $("input[name='distance']");
-            const $locationNameInput = $("#location_name");
-            const $locationZipcodeInput = $("#location_zipcode");
-            const $resultsContainer = $("#results-container");
-            const $searchInput = $("#search-input");
-            const $suggestionsList = $("#location-suggestions");
+            $(document).ready(function() {
+                const $categoryInput = $("#category_id");
+                const $subCategoryInput = $("#subcategory_id");
+                const $childSubCategoryInput = $("#child_subcategory_id");
+                const $distanceInput = $("input[name='distance']");
+                const $locationNameInput = $("#location_name");
+                const $locationZipcodeInput = $("#location_zipcode");
+                const $resultsContainer = $("#results-container");
+                const $searchInput = $("#search-input");
+                const $suggestionsList = $("#location-suggestions");
 
-            // Function to handle AJAX submission
-            function submitFilters() {
-                const formData = $("#search-form").serialize(); // Serialize form data
+                // Function to handle AJAX submission
+                function submitFilters() {
+                    const formData = $("#search-form").serialize(); // Serialize form data
 
-                $.ajax({
-                    url: "/product/search",  // Same as your route
-                    method: "GET",  // Ensure POST is used
-                    data: formData,
-                    headers: {
-                        "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
-                    },
-                    success: function (data) {
-                        if (data.redirect) {
-                            window.location.href = data.redirect; // Redirect to the URL
+                    $.ajax({
+                        url: "/product/search", // Same as your route
+                        method: "GET", // Ensure POST is used
+                        data: formData,
+                        headers: {
+                            "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+                        },
+                        success: function(data) {
+                            if (data.redirect) {
+                                window.location.href = data.redirect; // Redirect to the URL
+                            }
+                            if (data.html) {
+                                $("#results-container").html(data.html); // Update results dynamically
+                            }
+                        },
+                        error: function(error) {
+                            console.error("Error:", error);
                         }
-                        if (data.html) {
-                            $("#results-container").html(data.html); // Update results dynamically
-                        }
-                    },
-                    error: function (error) {
-                        console.error("Error:", error);
+                    });
+                }
+
+                // Handle category selection
+                $("[data-category-id]").on("click", function(e) {
+                    e.preventDefault();
+                    $categoryInput.val($(this).data("category-id"));
+                    $subCategoryInput.val(""); // Reset subcategory
+                    $childSubCategoryInput.val(""); // Reset child subcategory
+                    submitFilters();
+                });
+
+                // Handle subcategory selection
+                $("[data-subcategory-id]").on("click", function(e) {
+                    e.preventDefault();
+                    $subCategoryInput.val($(this).data("subcategory-id"));
+                    $childSubCategoryInput.val(""); // Reset child subcategory
+                    submitFilters();
+                });
+
+                // Handle child subcategory selection
+                $("[data-child-subcategory-id]").on("click", function(e) {
+                    e.preventDefault();
+                    $childSubCategoryInput.val($(this).data("child-subcategory-id"));
+                    submitFilters();
+                });
+
+                // Handle distance selection
+                $("[data-value]").on("click", function(e) {
+                    e.preventDefault();
+                    $distanceInput.val($(this).data("value"));
+                    $("#distanceDropdown").text(`+ ${$(this).data("value")} km`);
+                    submitFilters();
+                });
+
+                // Handle search input with suggestions
+                let selectedProduct = null; // To track the selected product name
+                $searchInput.on("input", function() {
+                    const searchTerm = $(this).val().trim();
+                    const $suggestionsList = $("#suggestions-list");
+
+                    // Show suggestions when typing
+                    if (searchTerm.length > 1) {
+                        $.ajax({
+                            url: `/search-products?term=${encodeURIComponent(searchTerm)}`,
+                            method: "GET",
+                            success: function(data) {
+                                $suggestionsList.empty();
+                                if (data.length > 0) {
+                                    data.forEach((productName) => {
+                                        const listItem = $(
+                                            `<li><span>${productName}</span></li>`);
+                                        listItem.on("click", function() {
+                                            selectedProduct =
+                                                productName; // Track the selected product
+                                            $searchInput.val(
+                                                productName
+                                            ); // Set the input value to the selected product
+                                            $suggestionsList
+                                                .hide(); // Hide suggestions
+                                            submitFilters
+                                                (); // Trigger filter submission with the selected product
+                                        });
+                                        $suggestionsList.append(listItem);
+                                    });
+                                    $suggestionsList.show(); // Show suggestions list
+                                } else {
+                                    $suggestionsList.hide(); // Hide if no suggestions
+                                }
+                            },
+                        });
+                    } else {
+                        $suggestionsList.hide(); // Hide suggestions if input is empty
                     }
                 });
-            }
 
-            // Handle category selection
-            $("[data-category-id]").on("click", function (e) {
-                e.preventDefault();
-                $categoryInput.val($(this).data("category-id"));
-                $subCategoryInput.val(""); // Reset subcategory
-                $childSubCategoryInput.val(""); // Reset child subcategory
-                submitFilters();
-            });
+                // Handle location input with suggestions
+                $("#location-input").on("input", function() {
+                    const searchTerm = $(this).val().trim();
 
-            // Handle subcategory selection
-            $("[data-subcategory-id]").on("click", function (e) {
-                e.preventDefault();
-                $subCategoryInput.val($(this).data("subcategory-id"));
-                $childSubCategoryInput.val(""); // Reset child subcategory
-                submitFilters();
-            });
+                    if (searchTerm.length > 1) {
+                        $.ajax({
+                            url: `/search-locations?term=${encodeURIComponent(searchTerm)}`,
+                            method: "GET",
+                            success: function(data) {
+                                $suggestionsList.empty();
 
-            // Handle child subcategory selection
-            $("[data-child-subcategory-id]").on("click", function (e) {
-                e.preventDefault();
-                $childSubCategoryInput.val($(this).data("child-subcategory-id"));
-                submitFilters();
-            });
-
-            // Handle distance selection
-            $("[data-value]").on("click", function (e) {
-                e.preventDefault();
-                $distanceInput.val($(this).data("value"));
-                $("#distanceDropdown").text(`+ ${$(this).data("value")} km`);
-                submitFilters();
-            });
-
-            // Handle search input with suggestions
-            let selectedProduct = null;  // To track the selected product name
-            $searchInput.on("input", function () {
-                const searchTerm = $(this).val().trim();
-                const $suggestionsList = $("#suggestions-list");
-
-                // Show suggestions when typing
-                if (searchTerm.length > 1) {
-                    $.ajax({
-                        url: `/search-products?term=${encodeURIComponent(searchTerm)}`,
-                        method: "GET",
-                        success: function (data) {
-                            $suggestionsList.empty();
-                            if (data.length > 0) {
-                                data.forEach((productName) => {
-                                    const listItem = $(`<li><span>${productName}</span></li>`);
-                                    listItem.on("click", function () {
-                                        selectedProduct = productName;  // Track the selected product
-                                        $searchInput.val(productName);  // Set the input value to the selected product
-                                        $suggestionsList.hide();  // Hide suggestions
-                                        submitFilters();  // Trigger filter submission with the selected product
+                                if (data.length > 0) {
+                                    data.forEach((location) => {
+                                        const listItem = $(
+                                            `<li><span>${location.zipcode}</span> <span>${location.name}</span></li>`
+                                        );
+                                        listItem.on("click", function() {
+                                            $("#location-input").val(
+                                                `${location.name} (${location.zipcode})`
+                                            );
+                                            $locationNameInput.val(location.name);
+                                            $locationZipcodeInput.val(location
+                                                .zipcode);
+                                            $suggestionsList.hide();
+                                            submitFilters
+                                                (); // Trigger filter submission on location select
+                                        });
+                                        $suggestionsList.append(listItem);
                                     });
-                                    $suggestionsList.append(listItem);
-                                });
-                                $suggestionsList.show();  // Show suggestions list
-                            } else {
-                                $suggestionsList.hide();  // Hide if no suggestions
-                            }
-                        },
-                    });
-                } else {
-                    $suggestionsList.hide();  // Hide suggestions if input is empty
-                }
+                                    $suggestionsList.show();
+                                } else {
+                                    $suggestionsList.hide();
+                                }
+                            },
+                        });
+                    } else {
+                        $suggestionsList.hide();
+                    }
+                });
+
+                // Hide suggestions when clicking outside
+                $(document).on("click", function(e) {
+                    if (!$("#location-input").is(e.target) && !$.contains($suggestionsList[0], e.target)) {
+                        $suggestionsList.hide();
+                    }
+                });
             });
-
-            // Handle location input with suggestions
-            $("#location-input").on("input", function () {
-                const searchTerm = $(this).val().trim();
-
-                if (searchTerm.length > 1) {
-                    $.ajax({
-                        url: `/search-locations?term=${encodeURIComponent(searchTerm)}`,
-                        method: "GET",
-                        success: function (data) {
-                            $suggestionsList.empty();
-
-                            if (data.length > 0) {
-                                data.forEach((location) => {
-                                    const listItem = $(
-                                        `<li><span>${location.zipcode}</span> <span>${location.name}</span></li>`
-                                    );
-                                    listItem.on("click", function () {
-                                        $("#location-input").val(`${location.name} (${location.zipcode})`);
-                                        $locationNameInput.val(location.name);
-                                        $locationZipcodeInput.val(location.zipcode);
-                                        $suggestionsList.hide();
-                                        submitFilters(); // Trigger filter submission on location select
-                                    });
-                                    $suggestionsList.append(listItem);
-                                });
-                                $suggestionsList.show();
-                            } else {
-                                $suggestionsList.hide();
-                            }
-                        },
-                    });
-                } else {
-                    $suggestionsList.hide();
-                }
-            });
-
-            // Hide suggestions when clicking outside
-            $(document).on("click", function (e) {
-                if (!$("#location-input").is(e.target) && !$.contains($suggestionsList[0], e.target)) {
-                    $suggestionsList.hide();
-                }
-            });
-        });
-
         </script>
 
         <!-- waves container -->
@@ -914,7 +936,7 @@
                             Popular Foods</h2>
                         <!-- end /. title -->
                         <!-- start description -->
-                        <div class="sub-title fs-16 text-center text-xl-start">Discover exciting categories. <span
+                        <div class="sub-title fs-16 text-center text-xl-start">Discover exciting foods. <span
                                 class="text-primary fw-semibold">Find what you’re looking for.</span></div>
                         <!-- end /. description -->
                     </div>
@@ -922,7 +944,7 @@
                 </div>
                 <div class="col-12 col-xl-auto">
                     <!-- start button -->
-                    <a href="listings-map-grid-1.html"
+                    {{-- <a href="listings-map-grid-1.html"
                         class="align-items-center d-flex fs-14 fw-bold gap-2 justify-content-center justify-content-xl-end l-spacing-1 text-primary text-uppercase">
                         See All
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
@@ -931,38 +953,46 @@
                                 d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0v-6z">
                             </path>
                         </svg>
-                    </a>
+                    </a> --}}
                     <!-- end /. button -->
                 </div>
             </div>
             <div class="items-carousel owl-carousel owl-theme owl-nav-center">
-               <!-- Start Latest Products Section -->
+                <!-- Start Latest Products Section -->
                 @foreach ($latestProducts as $product)
                     <!-- Start listing card -->
                     <div class="bg-transparent border-0 card card-hover-bg flex-fill overflow-hidden rounded-4 card-width">
                         <!-- Start card image wrap -->
                         <div class="card-img-wrap card-image-hover overflow-hidden dark-overlay rounded-4">
                             <!-- Start card link -->
-                            <a href="{{ route('front.product.details', encrypt($product->id)) }}" class="stretched-link"></a>
+                            <a href="{{ route('front.product.details', encrypt($product->id)) }}"
+                                class="stretched-link"></a>
                             <!-- End card link -->
-                            <img src="{{ asset('images/products/' . $product->product_thumbnail_image) }}" alt="{{ $product->product_thumbnail_image }}" class="img-fluid w-100 img-fit">
+                            <img src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
+                                alt="{{ $product->product_thumbnail_image }}" class="img-fluid w-100 img-fit">
                             <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
-                                @if(Auth::check())
+                                @if (Auth::check())
                                     @php
-                                        $countWishlist = \App\Models\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $product->id])->count();
+                                        $countWishlist = \App\Models\Wishlist::where([
+                                            'user_id' => auth()->user()->id,
+                                            'w_product_id' => $product->id,
+                                        ])->count();
                                     @endphp
                                     <!-- Dynamic Wishlist Button -->
                                     <a href="javascript:void(0)"
-                                       class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle updateWishlist"
-                                       data-pro_id="{{ $product->id }}"
-                                       data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Bookmark">
+                                        class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle updateWishlist"
+                                        data-pro_id="{{ $product->id }}" data-bs-toggle="tooltip"
+                                        data-bs-placement="top" data-bs-title="Bookmark">
                                         <!-- Check if product is in wishlist and set correct icon class -->
-                                        <i class="fa-heart @if($countWishlist > 0) fa-solid @else fa-regular @endif"></i>
+                                        <i
+                                            class="fa-heart @if ($countWishlist > 0) fa-solid @else fa-regular @endif"></i>
                                     </a>
                                 @else
                                     <!-- If the user is not logged in, show empty heart and redirect to login -->
-                                    <a href="javascript:void(0)" class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle userLogin"
-                                       data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Login to Bookmark">
+                                    <a href="javascript:void(0)"
+                                        class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle userLogin"
+                                        data-bs-toggle="tooltip" data-bs-placement="top"
+                                        data-bs-title="Login to Bookmark">
                                         <i class="fa-regular fa-heart me-1"></i>
                                     </a>
                                 @endif
@@ -980,7 +1010,8 @@
                                 </h4>
                                 <!-- End card title -->
                                 <!-- Start card description -->
-                                <p class="mb-0 fs-13"><i class="fa-solid fa-location-dot"></i> {{ $product->pro_location_name }} ({{ $product->pro_zipcode }})</p>
+                                <p class="mb-0 fs-13"><i class="fa-solid fa-location-dot"></i>
+                                    {{ $product->pro_location_name }} ({{ $product->pro_zipcode }})</p>
                                 <!-- End card description -->
                             </div>
                         </div>
@@ -1003,22 +1034,306 @@
                     </div>
                     <!-- End listing card -->
                 @endforeach
-            <!-- End Latest Products Section -->
+                <!-- End Latest Products Section -->
             </div>
         </div>
     </div>
     <!-- end /. listing section -->
+    @if (isset($lowStockProducts) && $lowStockProducts->count() > 0)
+        <!-- start listing section -->
+        <div class="py-5 bg-light rounded-4 mx-3 mt-3 bg-size-contain js-bg-image js-bg-image-lines"
+            data-image-src="assets/images/lines.svg">
+            <div class="container">
+                <div class="align-items-end row g-4 mb-5" data-aos="fade-down">
+                    <div class="col">
+                        <!-- start section header -->
+                        <div class="section-header">
+                            <!-- start subtitle -->
+                            <div
+                                class="font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-center text-primary text-xl-start">
+                                Delicious</div>
+                            <!-- end /. subtitle -->
+                            <!-- start title -->
+                            <h2
+                                class="fw-semibold mb-0 section-header__title text-capitalize text-center text-xl-start display-6">
+                                Soon out of stock</h2>
+                            <!-- end /. title -->
+                            <!-- start description -->
+                            <div class="sub-title fs-16 text-center text-xl-start">Discover exciting foods. <span
+                                    class="text-primary fw-semibold">Find what you’re looking for.</span></div>
+                            <!-- end /. description -->
+                        </div>
+                        <!-- end /. section header -->
+                    </div>
+                    <div class="col-12 col-xl-auto">
+                        <!-- start button -->
+                        {{-- <a href="listings-map-grid-1.html"
+                            class="align-items-center d-flex fs-14 fw-bold gap-2 justify-content-center justify-content-xl-end l-spacing-1 text-primary text-uppercase">
+                            See All
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-arrow-up-right" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd"
+                                    d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0v-6z">
+                                </path>
+                            </svg>
+                        </a> --}}
+                        <!-- end /. button -->
+                    </div>
+                </div>
+                <div class="items-carousel owl-carousel owl-theme owl-nav-center">
+                    <!-- Start Low Stock Products Section -->
+                    @foreach ($lowStockProducts as $product)
+                        <!-- Start listing card -->
+                        <div
+                            class="bg-transparent border-0 card card-hover-bg flex-fill overflow-hidden rounded-4 card-width">
+                            <!-- Start card image wrap -->
+                            <div class="card-img-wrap card-image-hover overflow-hidden dark-overlay rounded-4">
+                                <!-- Start card link -->
+                                <a href="{{ route('front.product.details', encrypt($product->id)) }}"
+                                    class="stretched-link"></a>
+                                <!-- End card link -->
+                                <img src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
+                                    alt="{{ $product->product_thumbnail_image }}" class="img-fluid w-100 img-fit">
+                                <div class="bg-primary card-badge d-inline-block text-white position-absolute">
+                                    {{ $product->product_quantity > 0 ? $product->product_quantity . ' left' : 'Out of stock' }}
+                                </div>
+                                <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
+                                    @if (Auth::check())
+                                        @php
+                                            $countWishlist = \App\Models\Wishlist::where([
+                                                'user_id' => auth()->user()->id,
+                                                'w_product_id' => $product->id,
+                                            ])->count();
+                                        @endphp
+                                        <!-- Dynamic Wishlist Button -->
+                                        <a href="javascript:void(0)"
+                                            class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle updateWishlist"
+                                            data-pro_id="{{ $product->id }}" data-bs-toggle="tooltip"
+                                            data-bs-placement="top" data-bs-title="Bookmark">
+                                            <!-- Check if product is in wishlist and set correct icon class -->
+                                            <i
+                                                class="fa-heart @if ($countWishlist > 0) fa-solid @else fa-regular @endif"></i>
+                                        </a>
+                                    @else
+                                        <!-- If the user is not logged in, show empty heart and redirect to login -->
+                                        <a href="javascript:void(0)"
+                                            class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle userLogin"
+                                            data-bs-toggle="tooltip" data-bs-placement="top"
+                                            data-bs-title="Login to Bookmark">
+                                            <i class="fa-regular fa-heart me-1"></i>
+                                        </a>
+                                    @endif
+                                </div>
+                            </div>
+                            <!-- End card image wrap -->
+                            <div class="row g-1 pt-2">
+                                <div class="col-sm-auto">
+                                    {{-- Badge can go here if needed --}}
+                                </div>
+                                <div class="col-sm order-sm-first">
+                                    <!-- Start card title -->
+                                    <h4 class="fs-5 fw-semibold restaurant-text-truncate overflow-hidden mb-0">
+                                        <span>{{ $product->product_name }}</span>
+                                    </h4>
+                                    <!-- End card title -->
+                                    <!-- Start card description -->
+                                    <p class="mb-0 fs-13"><i class="fa-solid fa-location-dot"></i>
+                                        {{ $product->pro_location_name }} ({{ $product->pro_zipcode }})</p>
+                                    <!-- End card description -->
+                                </div>
+                            </div>
+                            <!-- Start price -->
+                            <div class="fs-6 fw-bold text-primary text-uppercase mt-3">
+                                @if ($product->product_discount_price)
+                                    <span class="text-success fw-semibold">
+                                        €{{ number_format($product->product_discount_price, 2) }}
+                                    </span>
+                                    <del class="text-muted">
+                                        €{{ number_format($product->product_regular_price, 2) }}
+                                    </del>
+                                @else
+                                    <span class="text-primary fw-semibold">
+                                        €{{ number_format($product->product_regular_price, 2) }}
+                                    </span>
+                                @endif
+                            </div>
+                            <!-- End price -->
+                        </div>
+                        <!-- End listing card -->
+                    @endforeach
+                    <!-- End Low Stock Products Section -->
+                </div>
+            </div>
+        </div>
+        <!-- end /. listing section -->
+    @endif
+
+    @if (isset($threeDaysBeforeExpireProducts) && $threeDaysBeforeExpireProducts->count() > 0)
+        <!-- start listing section -->
+        <div class="py-5 bg-light rounded-4 mx-3 mt-3 bg-size-contain js-bg-image js-bg-image-lines"
+            data-image-src="assets/images/lines.svg">
+            <div class="container">
+                <div class="align-items-end row g-4 mb-5" data-aos="fade-down">
+                    <div class="col">
+                        <!-- start section header -->
+                        <div class="section-header">
+                            <div class="font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-center text-primary text-xl-start">
+                                Favourite
+                            </div>
+                            <h2 class="fw-semibold mb-0 section-header__title text-capitalize text-center text-xl-start display-6">
+                                Expiring Soon
+                            </h2>
+                            <div class="sub-title fs-16 text-center text-xl-start">Discover exciting foods. <span
+                                    class="text-primary fw-semibold">Don’t miss out.</span></div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-xl-auto">
+                        {{-- <a href="listings-map-grid-1.html"
+                        class="align-items-center d-flex fs-14 fw-bold gap-2 justify-content-center justify-content-xl-end l-spacing-1 text-primary text-uppercase">
+                            See All
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-arrow-up-right" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd"
+                                    d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0v-6z">
+                                </path>
+                            </svg>
+                        </a> --}}
+                    </div>
+                </div>
+                <div class="items-carousel owl-carousel owl-theme owl-nav-center">
+                    <!-- Start Expiring Soon Products Section -->
+                    @foreach ($threeDaysBeforeExpireProducts as $product)
+                        <div class="bg-transparent border-0 card card-hover-bg flex-fill overflow-hidden rounded-4 card-width">
+                            <div class="card-img-wrap card-image-hover overflow-hidden dark-overlay rounded-4">
+                                <a href="{{ route('front.product.details', encrypt($product->id)) }}"
+                                class="stretched-link"></a>
+                                <img src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
+                                    alt="{{ $product->product_thumbnail_image }}" class="img-fluid w-100 img-fit">
+                                <div class="bg-primary card-badge d-inline-block text-white position-absolute">
+                                    Expires on {{ \Carbon\Carbon::parse($product->product_expires)->format('d M, Y') }}
+                                </div>
+                            </div>
+                            <div class="row g-1 pt-2">
+                                <div class="col-sm-auto"></div>
+                                <div class="col-sm order-sm-first">
+                                    <h4 class="fs-5 fw-semibold restaurant-text-truncate overflow-hidden mb-0">
+                                        <span>{{ $product->product_name }}</span>
+                                    </h4>
+                                    <p class="mb-0 fs-13"><i class="fa-solid fa-location-dot"></i>
+                                        {{ $product->pro_location_name }} ({{ $product->pro_zipcode }})
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="fs-6 fw-bold text-primary text-uppercase mt-3">
+                                @if ($product->product_discount_price)
+                                    <span class="text-success fw-semibold">
+                                        €{{ number_format($product->product_discount_price, 2) }}
+                                    </span>
+                                    <del class="text-muted">
+                                        €{{ number_format($product->product_regular_price, 2) }}
+                                    </del>
+                                @else
+                                    <span class="text-primary fw-semibold">
+                                        €{{ number_format($product->product_regular_price, 2) }}
+                                    </span>
+                                @endif
+                            </div>
+                        </div>
+                    @endforeach
+                    <!-- End Expiring Soon Products Section -->
+                </div>
+            </div>
+        </div>
+    @endif
+
+    @if (isset($pickupAvailableProducts) && $pickupAvailableProducts->count() > 0)
+        <!-- start pickup available products section -->
+        <div class="py-5 bg-light rounded-4 mx-3 mt-3 bg-size-contain js-bg-image js-bg-image-lines"
+            data-image-src="assets/images/lines.svg">
+            <div class="container">
+                <div class="align-items-end row g-4 mb-5" data-aos="fade-down">
+                    <div class="col">
+                        <!-- start section header -->
+                        <div class="section-header">
+                            <div class="font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-center text-primary text-xl-start">
+                                Pickup Available Now
+                            </div>
+                            <h2 class="fw-semibold mb-0 section-header__title text-capitalize text-center text-xl-start display-6">
+                                Ready for Pickup
+                            </h2>
+                            <div class="sub-title fs-16 text-center text-xl-start">Hurry up! These products are available for pickup now. <span
+                                    class="text-primary fw-semibold">Don’t miss out.</span></div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-xl-auto">
+                        {{-- <a href="listings-map-grid-1.html"
+                        class="align-items-center d-flex fs-14 fw-bold gap-2 justify-content-center justify-content-xl-end l-spacing-1 text-primary text-uppercase">
+                            See All
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-arrow-up-right" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd"
+                                    d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0v-6z">
+                                </path>
+                            </svg>
+                        </a> --}}
+                    </div>
+                </div>
+                <div class="items-carousel owl-carousel owl-theme owl-nav-center">
+                    <!-- Start Pickup Available Products Section -->
+                    @foreach ($pickupAvailableProducts as $product)
+                        <div class="bg-transparent border-0 card card-hover-bg flex-fill overflow-hidden rounded-4 card-width">
+                            <div class="card-img-wrap card-image-hover overflow-hidden dark-overlay rounded-4">
+                                <a href="{{ route('front.product.details', encrypt($product->id)) }}"
+                                class="stretched-link"></a>
+                                <img src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
+                                    alt="{{ $product->product_thumbnail_image }}" class="img-fluid w-100 img-fit">
+                                <div class="bg-primary card-badge d-inline-block text-white position-absolute">
+                                    Pickup Available Now
+                                </div>
+                            </div>
+                            <div class="row g-1 pt-2">
+                                <div class="col-sm-auto"></div>
+                                <div class="col-sm order-sm-first">
+                                    <h4 class="fs-5 fw-semibold restaurant-text-truncate overflow-hidden mb-0">
+                                        <span>{{ $product->product_name }}</span>
+                                    </h4>
+                                    <p class="mb-0 fs-13"><i class="fa-solid fa-location-dot"></i>
+                                        {{ $product->pro_location_name }} ({{ $product->pro_zipcode }})
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="fs-6 fw-bold text-primary text-uppercase mt-3">
+                                @if ($product->product_discount_price)
+                                    <span class="text-success fw-semibold">
+                                        €{{ number_format($product->product_discount_price, 2) }}
+                                    </span>
+                                    <del class="text-muted">
+                                        €{{ number_format($product->product_regular_price, 2) }}
+                                    </del>
+                                @else
+                                    <span class="text-primary fw-semibold">
+                                        €{{ number_format($product->product_regular_price, 2) }}
+                                    </span>
+                                @endif
+                            </div>
+                        </div>
+                    @endforeach
+                    <!-- End Pickup Available Products Section -->
+                </div>
+            </div>
+        </div>
+    @endif
+
     <!-- start testimonial -->
     <div class="py-5 dark-overlay position-relative overflow-hidden mx-3 mb-3 rounded-4 text-white">
-        <img src="{{asset('front/assets/images/testimonial-bg-4.jpg')}}" class="bg-image js-image-parallax" alt="">
+        <img src="{{ asset('front/assets/images/testimonial-bg-4.jpg') }}" class="bg-image js-image-parallax" alt="">
         <div class="container py-4 overlay-content">
             <div class="row justify-content-center">
                 <div class="col-sm-10 col-md-10 col-lg-8 col-xl-7">
                     <!-- start section header -->
                     <div class="section-header text-center mb-5" data-aos="fade-down">
                         <!-- start subtitle -->
-                        <div
-                            class="d-inline-block font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-primary">
+                        <div class="d-inline-block font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-primary">
                             Testimonial</div>
                         <!-- end /. subtitle -->
                         <!-- start title -->
@@ -1026,8 +1341,8 @@
                             Say About Us</h2>
                         <!-- end /. title -->
                         <!-- start description -->
-                        <div class="sub-title fs-16">Discover exciting categories. <span
-                                class="text-primary fw-semibold">Find what you’re looking for.</span></div>
+                        <div class="sub-title fs-16">Our customers love the quality and freshness of our products. <span
+                                class="text-primary fw-semibold">Find out why.</span></div>
                         <!-- end /. description -->
                     </div>
                     <!-- end /. section header -->
@@ -1036,25 +1351,37 @@
             <div class="row justify-content-center">
                 <div class="col-sm-10 col-md-10 col-lg-10">
                     <div class="testimonial-carousel owl-carousel owl-theme">
+                        <!-- Testimonial Item 1 -->
                         <div class="testimonial-item">
                             <div class="text-center mb-3">
                                 <img src="assets/images/quote-white.svg" alt="" class="m-auto w-auto">
                             </div>
-                            <div class="fs-3 text-center">It is a long established fact that a reader will be distracted by
-                                the readable content of a page when looking at its layout. The point of using Lorem Ipsum is
-                                that it has a more-or-less normal distribution of letters, as opposed to using 'Content
-                                here, content here', making it look like readable English. </div>
-                            <div class="text-center mt-4 fw-semibold">MARK, SOUTH EVERETT</div>
+                            <div class="fs-3 text-center">"The freshness and taste of the food are unmatched. Every bite
+                                is full of flavor, and I can always count on getting the best quality. It's like having a
+                                five-star meal at home every time! Highly recommend!"</div>
+                            <div class="text-center mt-4 fw-semibold">JULIA, HAPPY CUSTOMER</div>
                         </div>
+
+                        <!-- Testimonial Item 2 -->
                         <div class="testimonial-item">
                             <div class="text-center mb-3">
                                 <img src="assets/images/quote-white.svg" alt="" class="m-auto w-auto">
                             </div>
-                            <div class="fs-3 text-center">It is a long established fact that a reader will be distracted by
-                                the readable content of a page when looking at its layout. The point of using Lorem Ipsum is
-                                that it has a more-or-less normal distribution of letters, as opposed to using 'Content
-                                here, content here', making it look like readable English. </div>
-                            <div class="text-center mt-4 fw-semibold">MARK, SOUTH EVERETT</div>
+                            <div class="fs-3 text-center">"I’ve tried so many food providers, but nothing compares to the
+                                variety and quality here. The ingredients are fresh, and the meals are always delivered on
+                                time. This is now my go-to for all my meals!"</div>
+                            <div class="text-center mt-4 fw-semibold">TOM, LOYAL CUSTOMER</div>
+                        </div>
+
+                        <!-- Testimonial Item 3 -->
+                        <div class="testimonial-item">
+                            <div class="text-center mb-3">
+                                <img src="assets/images/quote-white.svg" alt="" class="m-auto w-auto">
+                            </div>
+                            <div class="fs-3 text-center">"Absolutely love the service! The food is delicious and perfect
+                                for my busy schedule. Plus, knowing that it’s made with care and high-quality ingredients
+                                makes me feel good about every meal I order." </div>
+                            <div class="text-center mt-4 fw-semibold">SARAH, SATISFIED CUSTOMER</div>
                         </div>
                     </div>
                 </div>
@@ -1062,5 +1389,5 @@
         </div>
     </div>
     <!-- end /. testimonial -->
-@endsection
 
+@endsection

@@ -38,6 +38,15 @@ class ProductController extends Controller
             $query->where('child_sub_cat_id', $request->child_subcategory_id);
         }
 
+        // Filter by order-by option
+        if ($request->filled('order_by')) {
+            if ($request->order_by == '1') {
+                $query->orderBy('created_at', 'desc');  // Latest products
+            } elseif ($request->order_by == '5') {
+                $query->orderBy('product_name', 'asc');  // Alphabetical order (A-Z)
+            }
+        }
+
         // Filter by search input (product name, description, etc.)
         if ($request->filled('search_input')) {
             $searchInput = $request->search_input;

@@ -27,6 +27,7 @@ use App\Models\ZipCoordinate;
 use Auth;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
@@ -53,13 +54,30 @@ class HomeController extends Controller
         ->orderBy('created_at', 'desc') // Optionally order by creation date
         ->take(8) // Limit to 8 categories
         ->get();
+
+        // Fetch products with quantity less than 3
+        $lowStockProducts = Product::where('product_quantity', '<', 4)
+        ->orderBy('created_at', 'desc') // Sort as per your preference
+        ->get();
+
+        // Fetch products expiring in the next 3 days
+        $threeDaysBeforeExpireProducts = Product::where('product_expires', '<=', Carbon::now()->addDays(3))
+        ->where('product_expires', '>=', Carbon::now()) // Ensure expiration is still in the future
+        ->orderBy('product_expires', 'asc') // Optional: Sort by expiration date
+        ->get();
+
+        // Fetch products where current time is between start_time and end_time
+        $pickupAvailableProducts = Product::whereTime('pickup_start_time', '<=', Carbon::now()->toTimeString())
+        ->whereTime('pickup_end_time', '>=', Carbon::now()->toTimeString())
+        ->orderBy('pickup_start_time', 'asc')
+        ->get();
          // Fetch the latest 6 products
         $latestProducts = Product::orderBy('created_at', 'asc')
         ->take(6)
         ->get();
         $sliders = Slider::all();
         $categories = Category::with(['parentSubcategories.childSubcategories'])->get();
-        return view("front.home", compact('categories','sliders','homepageCategories', 'latestProducts'));
+        return view("front.home", compact('categories','sliders','homepageCategories', 'latestProducts','lowStockProducts','threeDaysBeforeExpireProducts','pickupAvailableProducts'));
     }
 
     // Controller Method

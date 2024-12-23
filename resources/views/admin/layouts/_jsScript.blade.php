@@ -130,6 +130,30 @@
         });
     });
 
+    $(document).on('change', '.toggle-status', function () {
+        const paymentId = $(this).data('id');
+        const status = $(this).is(':checked') ? 'Approved' : 'Unapproved';
+
+        $.ajax({
+            url: "{{ route('admin.payment.toggleStatus') }}",
+            method: 'POST',
+            data: {
+                _token: "{{ csrf_token() }}",
+                id: paymentId,
+                status: status,
+            },
+            success: function (response) {
+                alert(response.message);
+                location.reload(); // Reload the page to reflect changes
+            },
+            error: function (response) {
+                alert(response.responseJSON.message); // Display the error message
+                $(this).prop('checked', !$(this).is(':checked')); // Revert the checkbox state
+            }.bind(this) // Ensure `this` refers to the checkbox
+        });
+    });
+
+
 </script>
 
 
