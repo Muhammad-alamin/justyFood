@@ -83,7 +83,7 @@
                 </form>
 
                 <!-- Start Bottom Text -->
-                <div class="bottom-text text-center mt-4"> Don't have an account? <a href="{{route('customer.create')}}" class="fw-medium text-decoration-underline">Sign In</a>
+                <div class="bottom-text text-center mt-4"> Don't have an account? <a href="{{route('customer.create')}}" class="fw-medium text-decoration-underline">Sign Up</a>
 
                 </div>
                 <!-- /.End Bottom Text -->

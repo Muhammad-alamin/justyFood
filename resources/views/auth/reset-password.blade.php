@@ -1,4 +1,4 @@
-<x-guest-layout>
+{{-- <x-guest-layout>
     <x-auth-card>
         <x-slot name="logo">
             <a href="/">
@@ -45,4 +45,69 @@
             </div>
         </form>
     </x-auth-card>
-</x-guest-layout>
+</x-guest-layout> --}}
+
+
+@extends('front.layouts.master')
+@section('content')
+<div class="p-3 p-sm-5">
+    <div class="row g-4 g-xl-5 justify-content-between align-items-center">
+        <div class="col-xl-5 d-flex justify-content-center">
+            <div class="authentication-wrap overflow-hidden position-relative text-center text-sm-start my-5">
+                <!-- Start Header Text -->
+                <div class="mb-5">
+                    <h2 class="display-6 fw-semibold mb-3">Password <span class="font-caveat text-primary">Reset</span></h2>
+                    <p class="mb-0">Reset your password and regain access to your account by entering the required details below.</p>
+                </div>
+                <!-- /.End Header Text -->
+                <form method="POST" action="{{ route('password.update') }}">
+                    @csrf
+                    <!-- Password Reset Token -->
+                    <input type="hidden" name="token" value="{{ $request->route('token') }}">
+
+                    <!-- Start Form Group -->
+                    <div class="form-group mb-4">
+                        <label class="required">Enter Email</label>
+                        <input type="email" name="email" :value="old('email', $request->email)" required autofocus class="form-control">
+                    </div>
+                    <!-- /.End Form Group -->
+
+                    <!-- Start Form Group -->
+                    <div class="form-group mb-4">
+                        <label class="required">Password</label>
+                        <input id="password" type="password" name="password" required class="form-control password" autocomplete="off">
+                        <i data-bs-toggle="#password" class="fa-regular fa-eye-slash toggle-password"></i>
+                    </div>
+                    <!-- /.End Form Group -->
+
+                    <!-- Start Form Group -->
+                    <div class="form-group mb-4">
+                        <label class="required">Confirm Password</label>
+                        <input id="password_confirmation" type="password" name="password_confirmation" required class="form-control c-password" autocomplete="off">
+                        <i data-bs-toggle="#password_confirmation" class="fa-regular fa-eye-slash toggle-password"></i>
+                    </div>
+                    <!-- /.End Form Group -->
+
+                    <!-- Start Button -->
+                    <button type="submit" class="btn btn-primary btn-lg w-100">Reset Password</button>
+                    <!-- End Button -->
+                </form>
+                <!-- Start Bottom Text -->
+                <div class="bottom-text text-center mt-4">Remember your password? <a href="{{route('login')}}" class="fw-medium text-decoration-underline">Log in</a> </div>
+                <!-- /.End Bottom Text -->
+            </div>
+        </div>
+        <div class="col-xl-7 d-none d-xl-block">
+            <div class="background-image bg-light d-flex flex-column h-100 justify-content-center p-5 rounded-4" data-image-src="assets/images/lines.svg">
+                <div class="py-5 text-center">
+                    <div class="mb-5">
+                        <h2 class="fw-semibold">Reset your password<br> and regain access.</h2>
+                        <p>We are here to help you recover your account. Just enter your email and follow the instructions to reset your password. It's quick and secure.</p>
+                    </div>
+                    <img src="assets/images/png-img/forgot-password.png" alt="Password Reset Illustration" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection

@@ -38,17 +38,13 @@ use Illuminate\Support\Facades\Session;
 
 class HomeController extends Controller
 {
+    public function privecyPolicy(){
+        return view('front.corporation.privacypolicy');
+    }
+    public function generalTermsCondition(){
+        return view('front.corporation.generalTermsCondition');
+    }
     public function index(){
-    //     $data['categories'] = Category::all();
-    //     $data['subCategories'] = ParentSubCategory::all();
-
-    //     $data['featured_products'] = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->where('featured_products',1)->limit(4)->get();
-
-    //    $data['best_selling_products'] = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->where('best_selling_products',1)->limit(4)->get();
-
-    //    $data['popular_products'] = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->where('popular_products',1)->limit(4)->get();
-    //     $products = Product::with(['attributes', 'priceRanges', 'category', 'subCategory'])->get();
-    //     return view("front.home",$data , compact('products'));
         // Fetch 8 categories for homepage display
         $homepageCategories = Category::where('display_homepage', 1) // Only categories marked to display on the homepage
         ->orderBy('created_at', 'desc') // Optionally order by creation date

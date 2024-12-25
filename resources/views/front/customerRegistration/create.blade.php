@@ -76,7 +76,7 @@
                     <div class="form-check mb-4 text-start">
                         <input class="form-check-input" type="checkbox" name="terms" id="flexCheckDefault" required>
                         <label class="form-check-label" for="flexCheckDefault">
-                            By signing up, you agree to the <a href="terms-conditions.html" class="text-decoration-underline">terms of service</a>.
+                            By signing up, you agree to the <a href="{{route('front.general-terms-condition')}}" target="_blank" class="text-decoration-underline">terms of service</a>.
                         </label>
                     </div>
                     <!-- /.End Checkbox -->

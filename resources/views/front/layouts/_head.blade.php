@@ -4,7 +4,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="shortcut icon" href="{{asset('front/assets/images/favicon.png')}}">
-    <title>ListOn - Directory & Listing HTML Template</title>
+    <title>JustyFood</title>
     <link href="{{asset('front/assets/plugins/aos/aos.min.css')}}" rel="stylesheet">
     <link href="{{asset('front/assets/plugins/bootstrap/css/bootstrap.min.css')}}" rel="stylesheet">
     <link href="{{asset('front/assets/plugins/fontawesome/css/all.min.css')}}" rel="stylesheet">

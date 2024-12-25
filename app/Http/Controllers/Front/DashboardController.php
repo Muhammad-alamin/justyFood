@@ -27,6 +27,75 @@ class DashboardController extends Controller
        }
        return view('front.dashboard.index',$data);
    }
+
+   public function  editProfile($id){
+
+        $decrypt_id = decrypt($id);
+
+        if ($decrypt_id) {
+
+            $data ['userId'] = User::where('id',$decrypt_id)->first();
+        }
+        else{
+            return 'Something Went wrong';
+        }
+        return view('front.dashboard.editProfile',$data);
+    }
+
+    public function updateProfile(Request $request, $id)
+    {
+        try {
+            // Decrypt the user ID
+            $userId = decrypt($id);
+
+            // Find the user
+            $user = User::findOrFail($userId);
+
+            // Validate the input data
+            $request->validate([
+                'name' => 'required|string|max:255',
+                'email' => 'required|email|max:255|unique:users,email,' . $userId,
+                'mobile' => 'nullable|string|max:20',
+                'address' => 'nullable|string|max:255',
+                'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            ]);
+
+            // Update user data
+            $user->name = $request->input('name');
+            $user->email = $request->input('email');
+            $user->mobile = $request->input('mobile');
+            $user->address = $request->input('address');
+
+            // Check if a new password is provided
+            if ($request->filled('password')) {
+                $user->password = bcrypt($request->input('password'));
+            }
+
+            // Handle profile picture upload
+            if ($request->hasFile('image')){
+
+                $path = 'images/profile/';
+                $img = $request->file('image');
+                $file_name = rand(0000,9999).'-'.$img->getFilename().'.'.$img->getClientOriginalExtension();
+                // Image::make($img)->resize(100, 100)->save(public_path('images/profile/').$file_name);
+                $img->move($path,$file_name);
+
+                $user->avatar = $file_name;
+
+            }
+
+            // Save the updated user data
+            $user->save();
+
+            // Redirect back with a success message
+            return redirect()->back()->with('success', 'Profile updated successfully!');
+        } catch (\Exception $e) {
+            // Handle errors
+            return redirect()->back()->with('error', 'Something went wrong: ' . $e->getMessage());
+        }
+    }
+
+
    public function orders(){
        $user_id = Auth::user()->id;
 

@@ -13,6 +13,7 @@ use App\Http\Controllers\Front\CuponsController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Front\CustomerController;
 use App\Http\Controllers\LoginWithGoogleController;
+use App\Http\Controllers\RegisterSellerController;
 use App\Http\Controllers\Vendor\ProductController;
 use App\Http\Controllers\Vendor\VendorPaymentController;
 use Illuminate\Support\Facades\Route;
@@ -43,6 +44,10 @@ use App\Http\Controllers\Vendor\ZipCoordinateController;
 require __DIR__.'/auth.php';
 
 Route::get('/', [HomeController::class,'index'])->name('home');
+
+//sellerRegistration
+Route::get('seller/create',[RegisterSellerController::class,'index'])->name('seller.create');
+Route::post('seller/store',[RegisterSellerController::class,'store'])->name('seller.store');
 
 Route::get('authorized/google', [LoginWithGoogleController::class, 'redirectToGoogle']);
 Route::get('authorized/google/callback', [LoginWithGoogleController::class, 'handleGoogleCallback']);
@@ -390,6 +395,9 @@ Route::get('/search-products', [HomeController::class, 'searchProductNames'])->n
 Route::get('/search-locations', [HomeController::class, 'searchZipcodeNames'])->name('search.locations');
 Route::get('/product/search', [\App\Http\Controllers\Front\ProductController::class, 'search'])->name('product.search');
 
+Route::get('/privecy-policy', [HomeController::class, 'privecyPolicy'])->name('front.privecy-policy');
+Route::get('/general-terms-condition', [HomeController::class, 'generalTermsCondition'])->name('front.general-terms-condition');
+
 //prpduct details route
 Route::get('/front/product/details/{id}', [\App\Http\Controllers\Front\ProductController::class, 'productDetails'])->name('front.product.details');
 
@@ -432,6 +440,9 @@ Route::get('/check-auth', function () {
 Route::middleware('auth','prevent-back-history')->group(function (){
     // Route::match(['get','post'],'/checkout','Front\CheckoutController@index')->name('checkout');
     Route::get('dashboard/{id}',[\App\Http\Controllers\Front\DashboardController::class,'index'])->name('customer.dashboard');
+    Route::get('customer/edit/profile/{id}',[\App\Http\Controllers\Front\DashboardController::class,'editProfile'])->name('customer.edit.profile');
+    Route::post('customer/update/profile/{id}',[\App\Http\Controllers\Front\DashboardController::class,'updateProfile'])->name('customer.update.profile');
+
     Route::get('/orders','Front\DashboardController@orders')->name('customer.orders');
     Route::get('/orders/details/{id}','Front\DashboardController@details')->name('customer.orders.details');
     Route::get('/address','Front\DashboardController@address')->name('customer.address');

@@ -153,43 +153,36 @@
                 <div class="col-md-2 col-lg-2 col-xl-2 d-none d-lg-block">
                     <!-- Custom Styled Dropdown -->
                     <div class="dropdown align-items-center d-flex search-field w-100">
-                        <button class="btn btn-light dropdown-toggle w-100" type="button" id="categoryDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <button class="btn btn-light dropdown-toggle w-100" type="button" id="categoryDropdown"
+                            data-bs-toggle="dropdown" aria-expanded="false">
                             All Categories
                         </button>
                         <ul class="dropdown-menu w-100" aria-labelledby="categoryDropdown">
                             @foreach ($categories as $category)
                                 <li class="dropdown-item {{ $category->parentSubcategories->count() ? 'dropdown' : '' }}">
-                                    <a
-                                        class="{{ $category->parentSubcategories->count() ? 'dropdown-toggle' : '' }}"
-                                        href="#"
-                                        role="button"
+                                    <a class="{{ $category->parentSubcategories->count() ? 'dropdown-toggle' : '' }}"
+                                        href="#" role="button"
                                         data-bs-toggle="{{ $category->parentSubcategories->count() ? 'dropdown' : '' }}"
-                                        data-category-id="{{ $category->id }}"
-                                    >
+                                        data-category-id="{{ $category->id }}">
                                         {{ $category->category_name }}
                                     </a>
                                     @if ($category->parentSubcategories->count())
                                         <ul class="dropdown-menu">
                                             @foreach ($category->parentSubcategories as $subCategory)
-                                                <li class="dropdown-item {{ $subCategory->childSubcategories->count() ? 'dropdown' : '' }}">
-                                                    <a
-                                                        class="{{ $subCategory->childSubcategories->count() ? 'dropdown-toggle' : '' }}"
-                                                        href="#"
-                                                        role="button"
+                                                <li
+                                                    class="dropdown-item {{ $subCategory->childSubcategories->count() ? 'dropdown' : '' }}">
+                                                    <a class="{{ $subCategory->childSubcategories->count() ? 'dropdown-toggle' : '' }}"
+                                                        href="#" role="button"
                                                         data-bs-toggle="{{ $subCategory->childSubcategories->count() ? 'dropdown' : '' }}"
-                                                        data-subcategory-id="{{ $subCategory->id }}"
-                                                    >
+                                                        data-subcategory-id="{{ $subCategory->id }}">
                                                         {{ $subCategory->sub_cat_name }}
                                                     </a>
                                                     @if ($subCategory->childSubcategories->count())
                                                         <ul class="dropdown-menu">
                                                             @foreach ($subCategory->childSubcategories as $childSubCategory)
                                                                 <li>
-                                                                    <a
-                                                                        class="dropdown-item"
-                                                                        href="#"
-                                                                        data-child-subcategory-id="{{ $childSubCategory->id }}"
-                                                                    >
+                                                                    <a class="dropdown-item" href="#"
+                                                                        data-child-subcategory-id="{{ $childSubCategory->id }}">
                                                                         {{ $childSubCategory->child_sub_cat_name }}
                                                                     </a>
                                                                 </li>
@@ -249,7 +242,8 @@
                         /* Main Dropdown Menu */
                         .dropdown-menu {
                             position: absolute;
-                            z-index: 1050; /* Ensure it's above the slider */
+                            z-index: 1050;
+                            /* Ensure it's above the slider */
                             background-color: #fff;
                             border: 1px solid #dee2e6;
                             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
@@ -275,17 +269,18 @@
                         }
 
                         /* Submenu Styling */
-                        .dropdown-item.dropdown:hover > .dropdown-menu {
+                        .dropdown-item.dropdown:hover>.dropdown-menu {
                             display: block;
                             position: absolute;
                             top: 0;
-                            left: 100%; /* Align submenus to the right */
+                            left: 100%;
+                            /* Align submenus to the right */
                             z-index: 1060;
                             margin-top: -10px;
                         }
 
                         /* Add an arrow for submenus */
-                        .dropdown-item.dropdown > .dropdown-toggle::after {
+                        .dropdown-item.dropdown>.dropdown-toggle::after {
                             content: '▸';
                             margin-left: 10px;
                             float: right;
@@ -294,25 +289,28 @@
                             transition: transform 0.3s;
                         }
 
-                        .dropdown-item.dropdown:hover > .dropdown-toggle::after {
+                        .dropdown-item.dropdown:hover>.dropdown-toggle::after {
                             transform: rotate(90deg);
                         }
 
                         /* Ensure no arrow appears for items without children */
-                        .dropdown-item:not(.dropdown) > .dropdown-toggle::after {
+                        .dropdown-item:not(.dropdown)>.dropdown-toggle::after {
                             display: none;
                         }
 
                         /* Fix Dropdown Display Issues with Parent Containers */
                         .hero-header-waves {
                             position: relative;
-                            z-index: 1; /* Ensures slider is beneath dropdown */
-                            overflow: visible; /* Prevents clipping */
+                            z-index: 1;
+                            /* Ensures slider is beneath dropdown */
+                            overflow: visible;
+                            /* Prevents clipping */
                         }
 
                         .header-carousel {
                             position: relative;
-                            z-index: 0; /* Slider stays behind dropdown */
+                            z-index: 0;
+                            /* Slider stays behind dropdown */
                         }
 
                         /* Responsive Adjustments */
@@ -323,7 +321,7 @@
                                 box-shadow: none;
                             }
 
-                            .dropdown-item.dropdown:hover > .dropdown-menu {
+                            .dropdown-item.dropdown:hover>.dropdown-menu {
                                 position: static;
                                 margin-top: 0;
                             }
@@ -555,238 +553,242 @@
 
     <script>
         $(document).ready(function() {
-        const $categoryInput = $("#category_id");
-        const $subCategoryInput = $("#subcategory_id");
-        const $childSubCategoryInput = $("#child_subcategory_id");
-        const $distanceDropdown = $("#distanceDropdown");
-        const $locationNameInput = $("#location_name_product");
-        const $locationZipcodeInput = $("#location_zipcode_product");
-        const $locationInput = $("#location-input-product");
-        const $locationSuggestionsList = $("#location-suggestions-product");
-        const $resultsContainer = $("#results-container");
-        const $searchInput = $("#product-search-input");
-        const $productSuggestionsList = $("#product-suggestions-list");
-        const $categoryDropdownBtn = $("#categoryDropdown");
-        const $searchForm = $("#search-form");
-        const $orderBySelect = $("#order-by");
-        const $categoryFilters = $("#category-filters");
+            const $categoryInput = $("#category_id");
+            const $subCategoryInput = $("#subcategory_id");
+            const $childSubCategoryInput = $("#child_subcategory_id");
+            const $distanceDropdown = $("#distanceDropdown");
+            const $locationNameInput = $("#location_name_product");
+            const $locationZipcodeInput = $("#location_zipcode_product");
+            const $locationInput = $("#location-input-product");
+            const $locationSuggestionsList = $("#location-suggestions-product");
+            const $resultsContainer = $("#results-container");
+            const $searchInput = $("#product-search-input");
+            const $productSuggestionsList = $("#product-suggestions-list");
+            const $categoryDropdownBtn = $("#categoryDropdown");
+            const $searchForm = $("#search-form");
+            const $orderBySelect = $("#order-by");
+            const $categoryFilters = $("#category-filters");
 
-        // Function to submit filters via AJAX
-        function submitFilters() {
-            const formData = $searchForm.serialize();
-            const locationName = $locationNameInput.val();
-            const locationZipcode = $locationZipcodeInput.val();
+            // Function to submit filters via AJAX
+            function submitFilters() {
+                const formData = $searchForm.serialize();
+                const locationName = $locationNameInput.val();
+                const locationZipcode = $locationZipcodeInput.val();
 
-            const queryString = `${formData}&location_name=${encodeURIComponent(locationName)}&location_zipcode=${encodeURIComponent(locationZipcode)}`;
+                const queryString =
+                    `${formData}&location_name=${encodeURIComponent(locationName)}&location_zipcode=${encodeURIComponent(locationZipcode)}`;
 
-            $.ajax({
-                url: `/product/search?${queryString}`,
-                method: "GET",
-                headers: {
-                    "X-CSRF-TOKEN": $("meta[name='csrf-token']").attr("content"),
-                },
-                success: function(data) {
-                    if (data.redirect) {
-                        window.location.href = data.redirect;
-                    } else if (data.html) {
-                        $resultsContainer.html(data.html);
+                $.ajax({
+                    url: `/product/search?${queryString}`,
+                    method: "GET",
+                    headers: {
+                        "X-CSRF-TOKEN": $("meta[name='csrf-token']").attr("content"),
+                    },
+                    success: function(data) {
+                        if (data.redirect) {
+                            window.location.href = data.redirect;
+                        } else if (data.html) {
+                            $resultsContainer.html(data.html);
+                        }
+                    },
+                    error: function(error) {
+                        console.error("Error:", error);
                     }
-                },
-                error: function(error) {
-                    console.error("Error:", error);
+                });
+            }
+
+            // Function to handle category checkbox selection like radio buttons
+            $categoryFilters.on("change", ".category-checkbox", function() {
+                // Uncheck all other checkboxes except the current one
+                $(".category-checkbox").not(this).prop("checked", false);
+
+                // Update the hidden category_id input with the selected category ID
+                const selectedCategoryId = $(this).val();
+                $categoryInput.val(selectedCategoryId);
+
+                // Submit the form to apply the filter (via AJAX or regular submit)
+                $searchForm.submit();
+            });
+
+            // Handle order by selection change
+            $orderBySelect.on("change", function() {
+                console.log("Selected Order By:", $(this).val()); // Check the selected value
+                $("#order_by").val($(this).val()); // Ensure the hidden input is updated
+                $searchForm.submit(); // Trigger form submission
+            });
+
+            // Prepopulate the category filter based on the current category_id in the URL (if present)
+            const currentCategoryId = "{{ request()->category_id }}";
+            if (currentCategoryId) {
+                $(`#category_${currentCategoryId}`).prop("checked", true);
+            }
+
+            // Handle order by selection change
+            $orderBySelect.on("change", function() {
+                $searchForm.submit(); // Trigger form submission when order-by changes
+            });
+
+
+            // Handle form submission for other filters (like search input, location, etc.)
+            $searchForm.on('submit', function(e) {
+                e.preventDefault(); // Prevent the default form submission
+                submitFilters(); // Submit filters via AJAX
+            });
+
+            // Function to update dropdown button text
+            function updateDropdownButtonText(text) {
+                $categoryDropdownBtn.text(text);
+            }
+
+            // Prepopulate dropdown values based on query parameters
+            function prepopulateSelection() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const categoryId = urlParams.get("category_id");
+                const subCategoryId = urlParams.get("subcategory_id");
+                const childSubCategoryId = urlParams.get("child_subcategory_id");
+
+                if (childSubCategoryId) {
+                    $childSubCategoryInput.val(childSubCategoryId);
+                    updateDropdownButtonText($(`[data-child-subcategory-id="${childSubCategoryId}"]`).text()
+                .trim());
+                } else if (subCategoryId) {
+                    $subCategoryInput.val(subCategoryId);
+                    updateDropdownButtonText($(`[data-subcategory-id="${subCategoryId}"]`).text().trim());
+                } else if (categoryId) {
+                    $categoryInput.val(categoryId);
+                    updateDropdownButtonText($(`[data-category-id="${categoryId}"]`).text().trim());
+                } else {
+                    updateDropdownButtonText("All Categories");
+                }
+            }
+
+            // Retain selected distance value on page reload
+            function retainSelectedDistance() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const selectedDistance = urlParams.get("distance");
+
+                if (selectedDistance) {
+                    $distanceDropdown.val(selectedDistance);
+                }
+            }
+
+            // Check if a location is selected and enable/disable distance dropdown
+            function checkLocationSelected() {
+                const locationName = $locationNameInput.val().trim();
+                const locationZipcode = $locationZipcodeInput.val().trim();
+
+                $distanceDropdown.prop('disabled', !(locationName && locationZipcode));
+            }
+
+            // Handle category selection
+            $(`[data-category-id], [data-subcategory-id], [data-child-subcategory-id]`).on("click", function(e) {
+                e.preventDefault();
+
+                if ($(this).data("category-id")) {
+                    $categoryInput.val($(this).data("category-id"));
+                    $subCategoryInput.val("");
+                    $childSubCategoryInput.val("");
+                } else if ($(this).data("subcategory-id")) {
+                    $subCategoryInput.val($(this).data("subcategory-id"));
+                    $childSubCategoryInput.val("");
+                } else if ($(this).data("child-subcategory-id")) {
+                    $childSubCategoryInput.val($(this).data("child-subcategory-id"));
+                }
+
+                updateDropdownButtonText($(this).text().trim());
+                $searchForm.submit();
+            });
+
+            // Handle distance dropdown selection
+            $distanceDropdown.on("change", function() {
+                if ($(this).val() !== "") {
+                    $searchForm.submit();
                 }
             });
-        }
 
-        // Function to handle category checkbox selection like radio buttons
-        $categoryFilters.on("change", ".category-checkbox", function() {
-            // Uncheck all other checkboxes except the current one
-            $(".category-checkbox").not(this).prop("checked", false);
+            // Handle product search input with suggestions
+            $searchInput.on("input", function() {
+                const searchTerm = $(this).val().trim();
 
-            // Update the hidden category_id input with the selected category ID
-            const selectedCategoryId = $(this).val();
-            $categoryInput.val(selectedCategoryId);
-
-            // Submit the form to apply the filter (via AJAX or regular submit)
-            $searchForm.submit();
-        });
-
-        // Handle order by selection change
-        $orderBySelect.on("change", function() {
-            console.log("Selected Order By:", $(this).val()); // Check the selected value
-            $("#order_by").val($(this).val());  // Ensure the hidden input is updated
-            $searchForm.submit();  // Trigger form submission
-        });
-
-        // Prepopulate the category filter based on the current category_id in the URL (if present)
-        const currentCategoryId = "{{ request()->category_id }}";
-        if (currentCategoryId) {
-            $(`#category_${currentCategoryId}`).prop("checked", true);
-        }
-
-        // Handle order by selection change
-        $orderBySelect.on("change", function() {
-            $searchForm.submit();  // Trigger form submission when order-by changes
-        });
-
-
-        // Handle form submission for other filters (like search input, location, etc.)
-        $searchForm.on('submit', function(e) {
-            e.preventDefault();  // Prevent the default form submission
-            submitFilters();  // Submit filters via AJAX
-        });
-
-        // Function to update dropdown button text
-        function updateDropdownButtonText(text) {
-            $categoryDropdownBtn.text(text);
-        }
-
-        // Prepopulate dropdown values based on query parameters
-        function prepopulateSelection() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const categoryId = urlParams.get("category_id");
-            const subCategoryId = urlParams.get("subcategory_id");
-            const childSubCategoryId = urlParams.get("child_subcategory_id");
-
-            if (childSubCategoryId) {
-                $childSubCategoryInput.val(childSubCategoryId);
-                updateDropdownButtonText($(`[data-child-subcategory-id="${childSubCategoryId}"]`).text().trim());
-            } else if (subCategoryId) {
-                $subCategoryInput.val(subCategoryId);
-                updateDropdownButtonText($(`[data-subcategory-id="${subCategoryId}"]`).text().trim());
-            } else if (categoryId) {
-                $categoryInput.val(categoryId);
-                updateDropdownButtonText($(`[data-category-id="${categoryId}"]`).text().trim());
-            } else {
-                updateDropdownButtonText("All Categories");
-            }
-        }
-
-        // Retain selected distance value on page reload
-        function retainSelectedDistance() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const selectedDistance = urlParams.get("distance");
-
-            if (selectedDistance) {
-                $distanceDropdown.val(selectedDistance);
-            }
-        }
-
-        // Check if a location is selected and enable/disable distance dropdown
-        function checkLocationSelected() {
-            const locationName = $locationNameInput.val().trim();
-            const locationZipcode = $locationZipcodeInput.val().trim();
-
-            $distanceDropdown.prop('disabled', !(locationName && locationZipcode));
-        }
-
-        // Handle category selection
-        $(`[data-category-id], [data-subcategory-id], [data-child-subcategory-id]`).on("click", function(e) {
-            e.preventDefault();
-
-            if ($(this).data("category-id")) {
-                $categoryInput.val($(this).data("category-id"));
-                $subCategoryInput.val("");
-                $childSubCategoryInput.val("");
-            } else if ($(this).data("subcategory-id")) {
-                $subCategoryInput.val($(this).data("subcategory-id"));
-                $childSubCategoryInput.val("");
-            } else if ($(this).data("child-subcategory-id")) {
-                $childSubCategoryInput.val($(this).data("child-subcategory-id"));
-            }
-
-            updateDropdownButtonText($(this).text().trim());
-            $searchForm.submit();
-        });
-
-        // Handle distance dropdown selection
-        $distanceDropdown.on("change", function() {
-            if ($(this).val() !== "") {
-                $searchForm.submit();
-            }
-        });
-
-        // Handle product search input with suggestions
-        $searchInput.on("input", function() {
-            const searchTerm = $(this).val().trim();
-
-            if (searchTerm.length > 1) {
-                $.ajax({
-                    url: `/search-products?term=${encodeURIComponent(searchTerm)}`,
-                    method: "GET",
-                    success: function(data) {
-                        $productSuggestionsList.empty();
-                        if (data.length > 0) {
-                            data.forEach(productName => {
-                                const listItem = $(
-                                    `<li><span>${productName}</span></li>`
-                                ).on("click", function() {
-                                    $searchInput.val(productName);
-                                    $productSuggestionsList.hide();
-                                    submitFilters();
+                if (searchTerm.length > 1) {
+                    $.ajax({
+                        url: `/search-products?term=${encodeURIComponent(searchTerm)}`,
+                        method: "GET",
+                        success: function(data) {
+                            $productSuggestionsList.empty();
+                            if (data.length > 0) {
+                                data.forEach(productName => {
+                                    const listItem = $(
+                                        `<li><span>${productName}</span></li>`
+                                    ).on("click", function() {
+                                        $searchInput.val(productName);
+                                        $productSuggestionsList.hide();
+                                        submitFilters();
+                                    });
+                                    $productSuggestionsList.append(listItem);
                                 });
-                                $productSuggestionsList.append(listItem);
-                            });
-                            $productSuggestionsList.show();
-                        } else {
-                            $productSuggestionsList.hide();
-                        }
-                    },
-                });
-            } else {
-                $productSuggestionsList.hide();
-            }
-        });
+                                $productSuggestionsList.show();
+                            } else {
+                                $productSuggestionsList.hide();
+                            }
+                        },
+                    });
+                } else {
+                    $productSuggestionsList.hide();
+                }
+            });
 
-        // Handle location input with suggestions
-        $locationInput.on("input", function() {
-            const searchTerm = $(this).val().trim();
+            // Handle location input with suggestions
+            $locationInput.on("input", function() {
+                const searchTerm = $(this).val().trim();
 
-            if (searchTerm.length > 1) {
-                $.ajax({
-                    url: `/search-locations?term=${encodeURIComponent(searchTerm)}`,
-                    method: "GET",
-                    success: function(data) {
-                        $locationSuggestionsList.empty();
+                if (searchTerm.length > 1) {
+                    $.ajax({
+                        url: `/search-locations?term=${encodeURIComponent(searchTerm)}`,
+                        method: "GET",
+                        success: function(data) {
+                            $locationSuggestionsList.empty();
 
-                        if (data.length > 0) {
-                            data.forEach(location => {
-                                const listItem = $(
-                                    `<li><span>${location.zipcode}</span> <span>${location.name}</span></li>`
-                                ).on("click", function() {
-                                    $locationInput.val(`${location.name} (${location.zipcode})`);
-                                    $locationNameInput.val(location.name);
-                                    $locationZipcodeInput.val(location.zipcode);
-                                    $locationSuggestionsList.hide();
-                                    checkLocationSelected();
-                                    submitFilters();
+                            if (data.length > 0) {
+                                data.forEach(location => {
+                                    const listItem = $(
+                                        `<li><span>${location.zipcode}</span> <span>${location.name}</span></li>`
+                                    ).on("click", function() {
+                                        $locationInput.val(
+                                            `${location.name} (${location.zipcode})`
+                                            );
+                                        $locationNameInput.val(location.name);
+                                        $locationZipcodeInput.val(location
+                                            .zipcode);
+                                        $locationSuggestionsList.hide();
+                                        checkLocationSelected();
+                                        submitFilters();
+                                    });
+                                    $locationSuggestionsList.append(listItem);
                                 });
-                                $locationSuggestionsList.append(listItem);
-                            });
-                            $locationSuggestionsList.show();
-                        } else {
-                            $locationSuggestionsList.hide();
-                        }
-                    },
-                });
-            } else {
-                $locationSuggestionsList.hide();
-            }
+                                $locationSuggestionsList.show();
+                            } else {
+                                $locationSuggestionsList.hide();
+                            }
+                        },
+                    });
+                } else {
+                    $locationSuggestionsList.hide();
+                }
+            });
+
+            // Hide suggestions when clicking outside
+            $(document).on("click", function(e) {
+                if (!$locationInput.is(e.target) && !$locationSuggestionsList.is(e.target)) {
+                    $locationSuggestionsList.hide();
+                }
+            });
+
+            // Initialize on page load
+            prepopulateSelection();
+            retainSelectedDistance();
+            checkLocationSelected();
         });
-
-        // Hide suggestions when clicking outside
-        $(document).on("click", function(e) {
-            if (!$locationInput.is(e.target) && !$locationSuggestionsList.is(e.target)) {
-                $locationSuggestionsList.hide();
-            }
-        });
-
-        // Initialize on page load
-        prepopulateSelection();
-        retainSelectedDistance();
-        checkLocationSelected();
-    });
-
     </script>
 
 
@@ -803,14 +805,16 @@
                                     <p class="mb-0 small">Choose a category to filter by.</p>
                                 </div>
                                 <div id="category-filters">
-                                    @foreach($categories as $category)
+                                    @foreach ($categories as $category)
                                         <div class="form-check mb-2">
                                             <!-- Only one checkbox can be checked at a time -->
-                                            <input class="form-check-input category-checkbox" type="checkbox" value="{{ $category->id }}" id="category_{{ $category->id }}"
-                                                @if(request()->category_id == $category->id) checked @endif>
+                                            <input class="form-check-input category-checkbox" type="checkbox"
+                                                value="{{ $category->id }}" id="category_{{ $category->id }}"
+                                                @if (request()->category_id == $category->id) checked @endif>
                                             <label class="form-check-label" for="category_{{ $category->id }}">
                                                 {{ $category->category_name }}
-                                                <span class="count fs-13 ms-1 text-muted">({{ $category->products_count }})</span>
+                                                <span
+                                                    class="count fs-13 ms-1 text-muted">({{ $category->products_count }})</span>
                                             </label>
                                         </div>
                                     @endforeach
@@ -824,8 +828,10 @@
                                     <p class="mb-0 small">Sort products based on your preference.</p>
                                 </div>
                                 <select class="form-select" id="order-by">
-                                    <option value="1" @if(request()->order_by == '1') selected @endif>Latest</option>
-                                    <option value="5" @if(request()->order_by == '5') selected @endif>A-Z</option>
+                                    <option class="selected">Select sort</option>
+                                    <option value="1" @if (request()->order_by == '1') selected @endif>Latest
+                                    </option>
+                                    <option value="5" @if (request()->order_by == '5') selected @endif>A-Z</option>
                                 </select>
                             </div>
                         </div>
@@ -841,126 +847,141 @@
                 </form>
 
                 <div class="col-xl-9 ps-lg-4 ps-xl-5 sidebar">
-                <!-- Start toolbox -->
-                <div class="d-flex flex-wrap align-items-center mb-3 gap-2">
-                    <div class="col fs-18 text-nowrap">
-                        All <span class="fw-bold text-dark">{{ $products->total() }}</span> listings found
+                    <!-- Start toolbox -->
+                    <div class="d-flex flex-wrap align-items-center mb-3 gap-2">
+                        <div class="col fs-18 text-nowrap">
+                            All <span class="fw-bold text-dark">{{ $products->total() }}</span> listings found
+                        </div>
                     </div>
-                </div>
-                <!-- End toolbox -->
+                    <!-- End toolbox -->
 
-                <!-- Start card list -->
-                @forelse($products as $product)
-                    <div class="card border-0 shadow-sm overflow-hidden rounded-4 mb-4 card-hover card-hover-bg">
-                        <a href="{{ route('front.product.details', encrypt($product->id)) }}" class="stretched-link"></a>
-                        <div class="card-body p-0">
-                            <div class="g-0 row">
-                                <!-- Product Image -->
-                                <div class="col-lg-5 col-md-5 col-xl-4 position-relative">
-                                    <div class="card-image-hover dark-overlay overflow-hidden position-relative fixed-image-container">
-                                        <img src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
-                                            alt="{{ $product->product_name }}"
-                                            class="fixed-image">
+                    <!-- Start card list -->
+                    @forelse($products as $product)
+                        <div class="card border-0 shadow-sm overflow-hidden rounded-4 mb-4 card-hover card-hover-bg">
+                            <a href="{{ route('front.product.details', encrypt($product->id)) }}"
+                                class="stretched-link"></a>
+                            <div class="card-body p-0">
+                                <div class="g-0 row">
+                                    <!-- Product Image -->
+                                    <div class="col-lg-5 col-md-5 col-xl-4 position-relative">
+                                        <div
+                                            class="card-image-hover dark-overlay overflow-hidden position-relative fixed-image-container">
+                                            <img src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
+                                                alt="{{ $product->product_name }}" class="fixed-image">
+                                        </div>
                                     </div>
-                                </div>
-                                <style>
-                                    /* Container to enforce consistent size */
-                                .fixed-image-container {
-                                    width: 100%; /* Ensures container adapts to the column */
-                                    height: 250px; /* Fix the height */
-                                    position: relative;
-                                    overflow: hidden; /* Prevents images from overflowing */
-                                }
+                                    <style>
+                                        /* Container to enforce consistent size */
+                                        .fixed-image-container {
+                                            width: 100%;
+                                            /* Ensures container adapts to the column */
+                                            height: 250px;
+                                            /* Fix the height */
+                                            position: relative;
+                                            overflow: hidden;
+                                            /* Prevents images from overflowing */
+                                        }
 
-                                /* Image to scale proportionally and crop as needed */
-                                .fixed-image {
-                                    width: 100%; /* Make the image responsive */
-                                    height: 100%; /* Match the container's height */
-                                    object-fit: cover; /* Ensures the image fills the container without distortion */
-                                    display: block; /* Ensures no extra spaces */
-                                }
-                                </style>
+                                        /* Image to scale proportionally and crop as needed */
+                                        .fixed-image {
+                                            width: 100%;
+                                            /* Make the image responsive */
+                                            height: 100%;
+                                            /* Match the container's height */
+                                            object-fit: cover;
+                                            /* Ensures the image fills the container without distortion */
+                                            display: block;
+                                            /* Ensures no extra spaces */
+                                        }
+                                    </style>
 
-                                <!-- Product Details -->
-                                <div class="col-lg-7 col-md-7 col-xl-8 p-3 p-lg-4 p-md-3 p-sm-4">
-                                    <div class="d-flex flex-column h-100">
-                                        <!-- Bookmark Icon -->
-                                        <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
-                                            @if(Auth::check())
-                                                @php
-                                                    $countWishlist = \App\Models\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $product->id])->count();
-                                                @endphp
-                                                <!-- Dynamic Wishlist Button -->
-                                                <a href="javascript:void(0)"
-                                                class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle updateWishlist"
-                                                data-pro_id="{{ $product->id }}"
-                                                data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Bookmark">
-                                                    <!-- Check if product is in wishlist and set correct icon class -->
-                                                    <i class="fa-heart @if($countWishlist > 0) fa-solid @else fa-regular @endif"></i>
-                                                </a>
-                                            @else
-                                                <!-- If the user is not logged in, show empty heart and redirect to login -->
-                                                <a href="javascript:void(0)" class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle userLogin"
-                                                data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Login to Bookmark">
-                                                    <i class="fa-regular fa-heart me-1"></i>
-                                                </a>
-                                            @endif
-                                        </div>
-                                        <!-- Ratings and Location -->
-                                        <div class="align-items-center d-flex flex-wrap gap-1 text-primary card-start mb-2">
-                                            <i class="fa-solid fa-location-dot"></i>
-                                            <span class="fw-medium text-primary">
-                                                {{ $product->pro_location_name }} ({{ $product->pro_zipcode }})
-                                                @if($product->pro_lat && $product->pro_lon && isset($request) && $request->filled('distance'))
-                                                   ( {{ number_format($product->distance, 2) }} km)
+                                    <!-- Product Details -->
+                                    <div class="col-lg-7 col-md-7 col-xl-8 p-3 p-lg-4 p-md-3 p-sm-4">
+                                        <div class="d-flex flex-column h-100">
+                                            <!-- Bookmark Icon -->
+                                            <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
+                                                @if (Auth::check())
+                                                    @php
+                                                        $countWishlist = \App\Models\Wishlist::where([
+                                                            'user_id' => auth()->user()->id,
+                                                            'w_product_id' => $product->id,
+                                                        ])->count();
+                                                    @endphp
+                                                    <!-- Dynamic Wishlist Button -->
+                                                    <a href="javascript:void(0)"
+                                                        class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle updateWishlist"
+                                                        data-pro_id="{{ $product->id }}" data-bs-toggle="tooltip"
+                                                        data-bs-placement="top" data-bs-title="Bookmark">
+                                                        <!-- Check if product is in wishlist and set correct icon class -->
+                                                        <i
+                                                            class="fa-heart @if ($countWishlist > 0) fa-solid @else fa-regular @endif"></i>
+                                                    </a>
+                                                @else
+                                                    <!-- If the user is not logged in, show empty heart and redirect to login -->
+                                                    <a href="javascript:void(0)"
+                                                        class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle userLogin"
+                                                        data-bs-toggle="tooltip" data-bs-placement="top"
+                                                        data-bs-title="Login to Bookmark">
+                                                        <i class="fa-regular fa-heart me-1"></i>
+                                                    </a>
                                                 @endif
-                                            </span>
-                                        </div>
-
-                                        <!-- Product Name -->
-                                        <h4 class="fs-18 fw-semibold mb-0">
-                                            {{ $product->product_name }}
-                                            @if($product->product_status === 'Active')
-                                                <i class="bi bi-patch-check-fill text-success"></i>
-                                            @endif
-                                        </h4>
-
-                                        <!-- Product Description -->
-                                        <p class="mt-3 fs-15">
-                                            {!! \Illuminate\Support\Str::limit(strip_tags($product->product_description), 250) !!}
-                                        </p>
-
-                                        <!-- Price -->
-                                        <div class="d-flex flex-wrap gap-3 mt-auto z-1">
-                                            @if($product->product_discount_price)
-                                                <span class="text-success fw-semibold">
-                                                    €{{ number_format($product->product_discount_price, 2) }}
+                                            </div>
+                                            <!-- Ratings and Location -->
+                                            <div
+                                                class="align-items-center d-flex flex-wrap gap-1 text-primary card-start mb-2">
+                                                <i class="fa-solid fa-location-dot"></i>
+                                                <span class="fw-medium text-primary">
+                                                    {{ $product->pro_location_name }} ({{ $product->pro_zipcode }})
+                                                    @if ($product->pro_lat && $product->pro_lon && isset($request) && $request->filled('distance'))
+                                                        ({{ number_format($product->distance, 2) }} km)
+                                                    @endif
                                                 </span>
-                                                <del class="text-muted">
-                                                    €{{ number_format($product->product_regular_price, 2) }}
-                                                </del>
-                                            @else
-                                                <span class="text-primary fw-semibold">
-                                                    €{{ number_format($product->product_regular_price, 2) }}
-                                                </span>
-                                            @endif
+                                            </div>
+
+                                            <!-- Product Name -->
+                                            <h4 class="fs-18 fw-semibold mb-0">
+                                                {{ $product->product_name }}
+                                                @if ($product->product_status === 'Active')
+                                                    <i class="bi bi-patch-check-fill text-success"></i>
+                                                @endif
+                                            </h4>
+
+                                            <!-- Product Description -->
+                                            <p class="mt-3 fs-15">
+                                                {!! \Illuminate\Support\Str::limit(strip_tags($product->product_description), 250) !!}
+                                            </p>
+
+                                            <!-- Price -->
+                                            <div class="d-flex flex-wrap gap-3 mt-auto z-1">
+                                                @if ($product->product_discount_price)
+                                                    <span class="text-success fw-semibold">
+                                                        €{{ number_format($product->product_discount_price, 2) }}
+                                                    </span>
+                                                    <del class="text-muted">
+                                                        €{{ number_format($product->product_regular_price, 2) }}
+                                                    </del>
+                                                @else
+                                                    <span class="text-primary fw-semibold">
+                                                        €{{ number_format($product->product_regular_price, 2) }}
+                                                    </span>
+                                                @endif
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                @empty
-                    <p class="text-center">No products found based on your search criteria.</p>
-                @endforelse
-                <!-- End card list -->
+                    @empty
+                        <p class="text-center">No products found based on your search criteria.</p>
+                    @endforelse
+                    <!-- End card list -->
 
-                <!-- Start Pagination -->
-                <nav class="justify-content-center mt-5 pagination align-items-center">
-                    {{ $products->links() }}
-                </nav>
-                <!-- End Pagination -->
-            </div>
+                    <!-- Start Pagination -->
+                    <nav class="justify-content-center mt-5 pagination align-items-center">
+                        {{ $products->links() }}
+                    </nav>
+                    <!-- End Pagination -->
+                </div>
 
             </div>
         </div>

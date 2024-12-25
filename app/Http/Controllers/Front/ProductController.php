@@ -103,7 +103,7 @@ class ProductController extends Controller
         // Non-AJAX request fallback
         return view('front.product', [
             'products' => $products,
-            'categories' => Category::all(),
+            'categories' => Category::withCount('products')->get(),
             'subCategories' => ParentSubCategory::all(),
             'childSubCategories' => ChildSubCategory::all(),
             'request' => $request, // Pass the request object

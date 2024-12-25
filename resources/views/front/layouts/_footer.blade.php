@@ -5,7 +5,7 @@
             <!-- start app download content -->
             <div class="bg-primary rounded-4">
                 <div class="col-xxl-10 col-md-11 col-10 d-flex flex-md-row flex-column-reverse align-items-md-end align-items-center mx-auto px-0 gap-4">
-                    <img class="app-image flex-shrink-0" src="assets/images/phone-mpckup.png" width="270" alt="Mobile app">
+                    <img class="app-image flex-shrink-0" src="{{asset('front/assets/images/phone-mpckup.png')}}" width="270" alt="Mobile app">
                     <div class="align-items-lg-center align-self-center d-flex flex-column flex-lg-row ps-xxl-4 pt-5 py-md-3 text-center text-md-start">
                         <div class="me-md-5">
                             <h4 class="text-white">Download Our App</h4>
@@ -35,30 +35,22 @@
                         <h6 class="text-white-50 mb-3">Join our Whatsapp:</h6>
                         <a class="align-items-center d-block d-flex whatsapp-number" href="#"><i class="fa-brands fa-whatsapp fs-2 me-2"></i><span class="fs-5 fw-semibold text-decoration-underline">(123) 456-7890</span></a>
                     </div>
-                    <h5 class="fw-bold mb-4">Want to join ListOn?<br> Write us !</h5>
-                    <span>support@ListOn.com</span>
+                    <h5 class="fw-bold mb-4">Want to join justyfood?<br> Write us !</h5>
+                    <span>hello@justyfood.de</span>
                 </div>
                 <div class="border-end col-lg-4 col-md-5 col-sm-6">
                     <h5 class="fw-bold mb-4">Stay Connect</h5>
-                    <div>1123 Fictional St, San Francisco<br class="d-none d-xxl-block"> , CA 94103</div>
+                    <div>Praterstraße <br class="d-none d-xxl-block"> , 28 90429 Nürnberg</div>
                     <div class="mt-4">
                         <a class="d-block fw-medium mb-1" href="#">
                             <i class="fa-solid fa-phone me-2"></i><span>(123) 456-7890</span>
                         </a>
                         <a class="email-link d-block fw-medium" href="#">
                             <i class="fa-solid fa-envelope me-2"></i>
-                            support@ListOn.com
+                            hello@justyfood.de
                         </a>
                     </div>
-                </div>
-                <div class="col-lg-4">
-                    <h5 class="fw-bold mb-4">Get In Touch</h5>
-                    <div class="newsletter position-relative mt-4">
-                        <input type="email" class="form-control" placeholder="name@example.com">
-                        <button type="button" class="btn btn-primary search-btn position-absolute top-50 rounded-circle"><i class="fa-solid fa-angle-right"></i></button>
-                    </div>
-                    <div class="border-top my-4"></div>
-                    <h5 class="fw-bold mb-4">Follow the location</h5>
+                   <br>
                     <!-- start social icon -->
                     <ul class="d-flex flex-wrap gap-2 list-unstyled mb-0 social-icon">
                         <li>
@@ -89,12 +81,28 @@
                     </ul>
                     <!-- /. end social icon -->
                 </div>
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-4">Get In Touch</h5>
+                    {{-- <div class="newsletter position-relative mt-4">
+                        <input type="email" class="form-control" placeholder="name@example.com">
+                        <button type="button" class="btn btn-primary search-btn position-absolute top-50 rounded-circle"><i class="fa-solid fa-angle-right"></i></button>
+                    </div>
+                    <div class="border-top my-4"></div> --}}
+                    <div style="margin-bottom: 5px;"><a href=""> Disclosure </a></div>
+                    <div style="margin-bottom: 5px;"><a href="{{route('front.privecy-policy')}}">Privacy Policy </a></div>
+                    <div style="margin-bottom: 5px;"><a href="{{route('front.general-terms-condition')}}">General Terms and Conditions </a></div>
+                    <div style="margin-bottom: 5px;"><a href="">FAQ </a></div>
+                    <div style="margin-bottom: 5px;"><a href="">About Us </a></div>
+                    <div style="margin-bottom: 5px;"><a href="">Blog </a></div>
+                    <div style="margin-bottom: 5px;"><a href="">Contact Us </a></div>
+
+                </div>
             </div>
         </div>
     </div>
     <div class="container border-top">
         <div class="align-items-center g-3 py-4 row">
-            <div class="col-lg-auto">
+            {{-- <div class="col-lg-auto">
                 <!-- start footer nav -->
                 <ul class="list-unstyled list-separator mb-2 footer-nav">
                     <li class="list-inline-item"><a href="#">Privacy</a></li>
@@ -102,7 +110,7 @@
                     <li class="list-inline-item"><a href="#">Cookies</a></li>
                 </ul>
                 <!-- end /. footer nav -->
-            </div>
+            </div> --}}
             <div class="col-lg order-md-first">
                 <div class="align-items-center row">
                     <!-- start footer logo -->
@@ -111,7 +119,7 @@
                     </a>
                     <!-- end /. footer logo -->
                     <!-- start text -->
-                    <div class="col-sm-auto copy">© 2022 ListOn - All Rights Reserved- All Rights Reserved</div>
+                    <div class="col-sm-auto copy">© <script>document.write(new Date().getFullYear());</script> JustyFood - All Rights Reserved- All Rights Reserved</div>
                     <!-- end /. text -->
                 </div>
             </div>

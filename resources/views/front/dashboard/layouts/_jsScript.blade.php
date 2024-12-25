@@ -25,6 +25,6 @@
             showMethod: 'slideDown',
             timeOut: 5000
         };
-        toastr.success('Directory & Listing HTML Template', 'Welcome to ListOn');
+        toastr.success('Online food market', 'Welcome to JustyFood');
     }, 500);
 </script>
