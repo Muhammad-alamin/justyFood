@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\SliderController;
 use App\Http\Controllers\Admin\CouponsController;
 use App\Http\Controllers\Admin\MainPageSeoController;
 use App\Http\Controllers\Admin\WithdrawController;
+use App\Http\Controllers\Dashboard\ListingController;
 use App\Http\Controllers\Front\CheckoutController;
 use App\Http\Controllers\Front\CuponsController;
 use App\Http\Controllers\Admin\OrderController;
@@ -442,6 +443,23 @@ Route::middleware('auth','prevent-back-history')->group(function (){
     Route::get('dashboard/{id}',[\App\Http\Controllers\Front\DashboardController::class,'index'])->name('customer.dashboard');
     Route::get('customer/edit/profile/{id}',[\App\Http\Controllers\Front\DashboardController::class,'editProfile'])->name('customer.edit.profile');
     Route::post('customer/update/profile/{id}',[\App\Http\Controllers\Front\DashboardController::class,'updateProfile'])->name('customer.update.profile');
+    //add listing
+    Route::get('front/listing/create', [ListingController::class,'create'])->name('front.addlisting.create');
+    Route::post('front/listing/store', [ListingController::class,'store'])->name('front.addlisting.store');
+    Route::get('front/listing/index', [ListingController::class,'index'])->name('front.addlisting.index');
+    Route::get('front/listing/edit/{id}', [ListingController::class,'edit'])->name('front.addlisting.edit');
+    Route::post('front/listing/update/{id}', [ListingController::class,'edit'])->name('front.addlisting.update');
+    Route::get('front/listing/delete/{id}', [ListingController::class,'delete'])->name('front.addlisting.delete');
+
+    //fetch zip code for a vendor
+    Route::post('/get-locations', [ZipCoordinateController::class, 'getLocations'])->name('get.locations');
+
+
+    //ajax parent category data fetch
+    Route::get('/vendor/get/parent_sub_cat-list/{id}',[\App\Http\Controllers\Vendor\ChildSubcategoryController::class,'getSubCat']);
+
+    //ajax child category data fetch
+    Route::get('/vendor/get/child_sub_cat-list/{id}',[\App\Http\Controllers\Vendor\ChildSubcategoryController::class,'getChildSubCat']);
 
     Route::get('/orders','Front\DashboardController@orders')->name('customer.orders');
     Route::get('/orders/details/{id}','Front\DashboardController@details')->name('customer.orders.details');

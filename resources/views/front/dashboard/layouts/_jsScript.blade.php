@@ -14,7 +14,13 @@
 <script src="{{asset('front/dashboard/assets/dist/js/app.min.js')}}"></script>
 <!-- Page Active Scripts(used by this page) -->
 <script src="{{asset('front/dashboard/assets/dist/js/dashboard.js')}}"></script>
-<script>
+
+<script src="{{asset('front/dashboard/assets/plugins/jquery-fancyfileuploader/fancy-file-uploader/jquery.ui.widget.js')}}"></script>
+<script src="{{asset('front/dashboard/assets/plugins/jquery-fancyfileuploader/fancy-file-uploader/jquery.fileupload.js')}}"></script>
+<script src="{{asset('front/dashboard/assets/plugins/jquery-fancyfileuploader/fancy-file-uploader/jquery.iframe-transport.js')}}"></script>
+<script src="{{asset('front/dashboard/assets/plugins/jquery-fancyfileuploader/fancy-file-uploader/jquery.fancy-fileupload.js')}}"></script>
+<!-- Page Scripts(used by all page) -->
+{{-- <script>
     /*-------------------------------------------
         Toastr
     --------------------------------------------- */
@@ -27,4 +33,176 @@
         };
         toastr.success('Online food market', 'Welcome to JustyFood');
     }, 500);
-</script>
+</script> --}}
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        // Pre-fill values if they exist
+        var oldZipcode = "{{ old('zipcode', $product->zipcode ?? '') }}";
+        var oldLocationName = "{{ old('location_name', $product->location_name ?? '') }}";
+        var oldCustomAddress = "{{ old('custom_address', $product->custom_address ?? '') }}";
+        var customCheckboxChecked = "{{ old('customCheckforadress') ? 'true' : 'false' }}";
+
+        // Pre-fill zipcode
+        if (oldZipcode) {
+            $('#zipcode').val(oldZipcode).trigger('input');
+        }
+
+        // Pre-fill custom address if available
+        if (oldCustomAddress) {
+            $('#custom_address').val(oldCustomAddress).prop('disabled', customCheckboxChecked !== 'true');
+        }
+
+        // Pre-fill location name or handle multiple select options
+        if (oldLocationName) {
+            $('#location_name').addClass('d-none'); // Hide input
+            $('#location_select_wrapper').removeClass('d-none'); // Show select
+
+            // Populate the select box with location based on zipcode
+            $.ajax({
+                url: "{{ route('get.locations') }}",
+                method: "POST",
+                data: {
+                    _token: "{{ csrf_token() }}",
+                    zipcode: oldZipcode,
+                },
+                success: function (response) {
+                    if (response.status === 'multiple') {
+                        // Populate select box with multiple locations
+                        $('#location_select').html('<option selected disabled>Select a location</option>');
+                        $.each(response.locations, function (index, location) {
+                            $('#location_select').append(`<option value="${location.name}">${location.name}</option>`);
+                        });
+
+                        // Pre-select the old value
+                        $('#location_select').val(oldLocationName);
+                    } else if (response.status === 'single') {
+                        // If only one location, revert to input
+                        $('#location_name').val(response.location).removeClass('d-none');
+                        $('#location_select_wrapper').addClass('d-none');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error(error);
+                },
+            });
+        }
+
+        // Handle dynamic updates on Zipcode input
+        $('#zipcode').on('input', function () {
+            var zipcode = $(this).val();
+
+            // Reset fields
+            $('#location_name').val('').removeClass('d-none');
+            $('#location_select_wrapper').addClass('d-none');
+            $('#location_select').html('');
+
+            if (zipcode) {
+                $.ajax({
+                    url: "{{ route('get.locations') }}", // Adjust to your backend logic
+                    method: "POST",
+                    data: {
+                        _token: "{{ csrf_token() }}",
+                        zipcode: zipcode
+                    },
+                    success: function (response) {
+                        if (response.status === 'single') {
+                            // Show single location in input field
+                            $('#location_name').val(response.location).removeClass('d-none');
+                            $('#location_select_wrapper').addClass('d-none');
+                            $('#error-message').remove(); // Remove error message if locations are found
+                        } else if (response.status === 'multiple') {
+                            // Hide input field and show select box
+                            $('#location_name').addClass('d-none');
+                            $('#location_select_wrapper').removeClass('d-none');
+
+                            // Populate select box with multiple locations
+                            $('#location_select').append('<option selected disabled>Select a location</option>');
+                            $.each(response.locations, function (index, location) {
+                                $('#location_select').append(`<option value="${location.name}">${location.name}</option>`);
+                            });
+
+                            // Set the old value in the select box, if available
+                            var oldLocationName = "{{ old('location_name', $product->location_name ?? '') }}";
+                            if (oldLocationName) {
+                                $('#location_select').val(oldLocationName);
+                            }
+                            $('#error-message').remove(); // Remove error message if locations are found
+                        } else {
+                            // Show error message under location select box
+                            if ($('#error-message').length === 0) {
+                                $('#location_select_wrapper').after(`<div id="error-message" class="text-danger">${response.message}</div>`);
+                            }
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error(error);
+                    }
+                });
+            }
+        });
+
+        // Checkbox for enabling/disabling custom address
+        const customCheckbox = document.getElementById('customCheckforadress');
+        const customAddressField = document.getElementById('custom_address');
+
+        customCheckbox.addEventListener('change', function () {
+            if (customCheckbox.checked) {
+                customAddressField.disabled = false;
+            } else {
+                customAddressField.disabled = true;
+            }
+        });
+
+        // Category change handler for dynamic Subcategory and Child Subcategory
+        $('select[name="category_id"]').on('change', function () {
+            var category_id = $(this).val();
+            if (category_id) {
+                $.ajax({
+                    url: "{{ url('/vendor/get/parent_sub_cat-list/') }}/" + category_id,
+                    type: "get",
+                    dataType: "json",
+                    success: function (data) {
+                        $("#parentSubCategorySelect").empty().removeAttr('disabled');
+                        $("#parentSubCategorySelect").append('<option value="" selected disabled>Select Subcategory</option>');
+                        $.each(data, function (key, value) {
+                            $("#parentSubCategorySelect").append('<option value="' + value.id + '">' + value.sub_cat_name + '</option>');
+                        });
+                    },
+                    error: function (xhr, status, error) {
+                        console.error(error);
+                    }
+                });
+            } else {
+                alert('No category selected');
+            }
+        });
+
+        // Parent Subcategory change handler for Child Subcategory
+        $('select[name="parent_sub_cat"]').on('change', function () {
+            var parent_sub_cat_id = $(this).val();
+            if (parent_sub_cat_id) {
+                $.ajax({
+                    url: "{{ url('/vendor/get/child_sub_cat-list/') }}/" + parent_sub_cat_id,
+                    type: "get",
+                    dataType: "json",
+                    success: function (data) {
+                        $("#childSubCategorySelect").empty().removeAttr('disabled');
+                        $("#childSubCategorySelect").append('<option value="" selected disabled>Select Child Subcategory</option>');
+                        $.each(data, function (key, value) {
+                            $("#childSubCategorySelect").append('<option value="' + value.id + '">' + value.child_sub_cat_name + '</option>');
+                        });
+                    },
+                    error: function (xhr, status, error) {
+                        console.error(error);
+                    }
+                });
+            } else {
+                alert('No subcategory selected');
+            }
+        });
+
+    });
+ </script>
+
+
