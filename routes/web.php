@@ -9,6 +9,8 @@ use App\Http\Controllers\Admin\CouponsController;
 use App\Http\Controllers\Admin\MainPageSeoController;
 use App\Http\Controllers\Admin\WithdrawController;
 use App\Http\Controllers\Dashboard\ListingController;
+use App\Http\Controllers\Dashboard\RatingController;
+use App\Http\Controllers\Dashboard\WishlistController;
 use App\Http\Controllers\Front\CheckoutController;
 use App\Http\Controllers\Front\CuponsController;
 use App\Http\Controllers\Admin\OrderController;
@@ -450,6 +452,22 @@ Route::middleware('auth','prevent-back-history')->group(function (){
     Route::get('front/listing/edit/{id}', [ListingController::class,'edit'])->name('front.addlisting.edit');
     Route::post('front/listing/update/{id}', [ListingController::class,'edit'])->name('front.addlisting.update');
     Route::get('front/listing/delete/{id}', [ListingController::class,'delete'])->name('front.addlisting.delete');
+
+    //customer wishlist
+    Route::get('front/customer/wishlist', [WishlistController::class, 'getWishlist'])->name('customer.wishlist.index');
+    Route::delete('/wishlist/remove/{id}', [WishlistController::class, 'removeWishlistItem'])->name('customer.wishlist.remove');
+
+    //customer order
+    Route::get('front/customer/order', [\App\Http\Controllers\Dashboard\OrderController::class, 'index'])->name('customer.order.index');
+    Route::get('front/customer/order/details/{id}', [\App\Http\Controllers\Dashboard\OrderController::class, 'details'])->name('customer.order.details');
+    Route::get('front/customer/order/print/{id}', [\App\Http\Controllers\Dashboard\OrderController::class, 'print'])->name('customer.order.print');
+
+    //customer ratings
+
+    Route::get('front/customer/ratings', [RatingController::class, 'showRatings'])->name('customer.ratings.index');
+    Route::get('front/customer/ratings/{id}/edit', [RatingController::class, 'edit'])->name('customer.ratings.edit');
+    Route::put('front/customer/ratings/update/{id}', [RatingController::class, 'update'])->name('customer.ratings.update');
+    Route::get('front/customer/ratings/delete/{id}', [RatingController::class, 'destroy'])->name('customer.ratings.destroy');
 
     //fetch zip code for a vendor
     Route::post('/get-locations', [ZipCoordinateController::class, 'getLocations'])->name('get.locations');

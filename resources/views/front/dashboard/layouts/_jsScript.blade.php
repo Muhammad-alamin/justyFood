@@ -203,6 +203,24 @@
         });
 
     });
+
+    $(document).on('click', '.remove-wishlist-item', function() {
+        let wishlistId = $(this).data('id');
+
+        $.ajax({
+            url: `/wishlist/remove/${wishlistId}`,
+            type: 'DELETE',
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(response) {
+                alert('Item removed from wishlist');
+                location.reload();
+            },
+            error: function(error) {
+                alert('Error removing item');
+            }
+        });
+    });
+
  </script>
-
-

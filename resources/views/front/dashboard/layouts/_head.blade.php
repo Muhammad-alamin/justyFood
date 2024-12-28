@@ -2,7 +2,9 @@
     <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ListOn - Directory & Listing HTML Template</title>
+    <meta name="csrf-token" content="{{csrf_token()}}">
+
+    <title>JustFood - Online Food Market</title>
     <!-- App favicon -->
     <link rel="shortcut icon" href="{{asset('front/dashboard/assets/dist/img/favicon.png')}}">
     <!-- Global Styles(used by all pages) -->
