@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Front;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Models\Product;
 use App\Models\User;
+use App\Models\Wishlist;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -14,19 +16,64 @@ use PhpParser\Node\Stmt\Else_;
 
 class DashboardController extends Controller
 {
-   public function  index($id){
+    public function index($id)
+    {
+        $decrypt_id = Crypt::decryptString($id);
 
-       $decrypt_id = Crypt::decryptString($id);
+        if (!$decrypt_id) {
+            return 'Something Went Wrong';
+        }
 
-       if ($decrypt_id) {
+        // Get the user details
+        $user = User::where('id', $decrypt_id)->first();
 
-           $data ['userId'] = User::where('id',$decrypt_id)->first();
-       }
-       else{
-           return 'Something Went wrong';
-       }
-       return view('front.dashboard.index',$data);
-   }
+        if (!$user) {
+            return 'User Not Found';
+        }
+
+        // Count total orders for the user
+        $orderCount = Order::where('user_id', $decrypt_id)->count();
+
+        // Get monthly order statistics
+        $monthlyOrders = Order::selectRaw("
+    CASE
+        WHEN order_month = 'January' THEN '2024-01-01'
+        WHEN order_month = 'February' THEN '2024-02-01'
+        WHEN order_month = 'March' THEN '2024-03-01'
+        WHEN order_month = 'April' THEN '2024-04-01'
+        WHEN order_month = 'May' THEN '2024-05-01'
+        WHEN order_month = 'June' THEN '2024-06-01'
+        WHEN order_month = 'July' THEN '2024-07-01'
+        WHEN order_month = 'August' THEN '2024-08-01'
+        WHEN order_month = 'September' THEN '2024-09-01'
+        WHEN order_month = 'October' THEN '2024-10-01'
+        WHEN order_month = 'November' THEN '2024-11-01'
+        WHEN order_month = 'December' THEN '2024-12-01'
+        ELSE NULL
+    END as formatted_month, COUNT(*) as total
+")
+->where('user_id', $decrypt_id)
+->groupBy('formatted_month')
+->pluck('total', 'formatted_month');
+
+
+
+
+        // Count total wishlists for the user
+        $wishlistCount = Wishlist::where('user_id', $decrypt_id)->count();
+
+        // Count total listings for the user based on vendor_id
+        $listingCount = Product::where('vendor_id', $decrypt_id)->count();
+
+        // Pass data to the view
+        return view('front.dashboard.index', [
+            'user' => $user,
+            'orderCount' => $orderCount,
+            'monthlyOrders' => $monthlyOrders,
+            'wishlistCount' => $wishlistCount,
+            'listingCount' => $listingCount,
+        ]);
+    }
 
    public function  editProfile($id){
 

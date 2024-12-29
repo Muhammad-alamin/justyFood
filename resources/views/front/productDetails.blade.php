@@ -254,7 +254,8 @@
                         }
 
                         .star-rating input[type="radio"] {
-                            display: none; /* Hide radio buttons */
+                            display: none;
+                            /* Hide radio buttons */
                         }
 
                         .star-rating label.star {
@@ -264,9 +265,9 @@
                             margin-right: 5px;
                         }
 
-                        .star-rating input[type="radio"]:checked ~ label.star,
+                        .star-rating input[type="radio"]:checked~label.star,
                         .star-rating label.star:hover,
-                        .star-rating label.star:hover ~ label.star {
+                        .star-rating label.star:hover~label.star {
                             /* Highlight the current star and all previous stars */
                             color: orange;
                         }
@@ -337,53 +338,115 @@
                                 <!-- Vendor Address -->
                                 @if ($product->vendor)
                                     <li><i class="fa-solid fa-user fs-13 me-2"></i>Name: {{ $product->vendor->name }}</li>
-                                    <li><i class="fa-solid fa-location-dot fs-13 me-2"></i>Address: {{ $product->vendor->address }},
-                                        {{ $product->vendor->city }}, {{ $product->vendor->state }} - {{ $product->vendor->zip }}</li>
-                                    <li><i class="fa-solid fa-envelope fs-13 me-2"></i>Email: {{ $product->vendor->email }}</li>
-                                    <li><i class="fa-solid fa-phone fs-13 me-2"></i>Phone: {{ $product->vendor->mobile }}</li>
+                                    <li><i class="fa-solid fa-location-dot fs-13 me-2"></i>Address:
+                                        {{ $product->vendor->address }},
+                                        {{ $product->vendor->city }}, {{ $product->vendor->state }} -
+                                        {{ $product->vendor->zip }}</li>
+                                    @if ($product->vendor->role_as === null)
+                                        <li><i class="fa-solid fa-envelope fs-13 me-2"></i>Email:
+                                            {{ $product->vendor->email }}</li>
+                                        <li><i class="fa-solid fa-phone fs-13 me-2"></i>Phone:
+                                            {{ $product->vendor->mobile }}</li>
+                                    @endif
                                 @else
                                     <li><i class="fa-solid fa-user fs-13 me-2"></i>Vendor: Information not available</li>
                                 @endif
                             </ul>
 
-                            <!-- Product Price Section -->
-                            <div class="row g-0">
-                                <div class="col-sm-6 ps-0 py-3">
-                                    @if ($product->product_discount_price)
-                                        <p id="product-price" class="fs-5 fw-bold fw-medium mb-0 text-primary">
-                                            €<span id="price">{{ $product->product_discount_price }}</span>
-                                            <del class="text-muted fs-6">€{{ $product->product_regular_price }}</del>
-                                        </p>
-                                    @else
-                                        <p id="product-price" class="fs-5 fw-bold fw-medium mb-0 text-primary">
-                                            €<span id="price">{{ $product->product_regular_price }}</span>
-                                        </p>
-                                    @endif
+                            @if ($product->vendor->role_as === 'vendor')
+                                <!-- Product Price Section -->
+                                <div class="row g-0">
+                                    <div class="col-sm-6 ps-0 py-3">
+                                        @if ($product->product_discount_price)
+                                            <p id="product-price" class="fs-5 fw-bold fw-medium mb-0 text-primary">
+                                                €<span id="price">{{ $product->product_discount_price }}</span>
+                                                <del class="text-muted fs-6">€{{ $product->product_regular_price }}</del>
+                                            </p>
+                                        @else
+                                            <p id="product-price" class="fs-5 fw-bold fw-medium mb-0 text-primary">
+                                                €<span id="price">{{ $product->product_regular_price }}</span>
+                                            </p>
+                                        @endif
+                                    </div>
                                 </div>
-                            </div>
+                            @endif
                         </div>
 
                         <div class="col-sm-12">
-                            <!-- Chat and Buy Now -->
-                            <a href="{{ URL('/chatify/'.$product->vendor->id)}}" target="_blank" class="btn btn-dark w-100" style="margin-bottom: 10px;">
-                                Send Message
-                            </a>
-                            <br>
-                            <!-- Example: Adding vendor ID dynamically in the DOM -->
-                            <input type="hidden" id="vendor-id" value="{{ $product->vendor->id }}">
-                            <button type="button" id="buy-now" class="btn btn-primary w-100">
-                                Buy Now
-                            <span id="loading-indicator" class="spinner-border spinner-border-sm text-light ms-2" style="display: none;" role="status" aria-hidden="true"></span>
-                            </button>
+                            @if ($product->vendor->role_as === null)
+                                <br>
+                                <!-- Chat and Buy Now -->
+                                <a href="{{ URL('/chatify/' . $product->vendor->id) }}" target="_blank"
+                                    class="btn btn-dark w-100" style="margin-bottom: 10px;">
+                                    <i class="fa-solid fa-envelope" style="margin-right: 5px;"></i> Send Message
+                                </a>
+                                <br>
+                                <br>
+                                <!-- Chat and Buy Now -->
+                                <ul class="d-flex flex-wrap gap-3 list-unstyled mb-0 social-icon">
+                                    <li>
+                                        <!-- Instagram -->
+                                        <a href="https://www.instagram.com/yourprofile/" target="_blank"
+                                            class="rounded-circle align-items-center d-flex fs-19 icon-wrap justify-content-center rounded-2 text-white inst"
+                                            style="background-color: #E1306C;">
+                                            <i class="fab fa-instagram"></i>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <!-- Twitter -->
+                                        <a href="https://twitter.com/intent/tweet?url={{ route('front.product.details', encrypt($product->id)) }}&text=Check out this amazing product!"
+                                            target="_blank"
+                                            class="rounded-circle align-items-center d-flex fs-19 icon-wrap justify-content-center rounded-2 text-white twi"
+                                            style="background-color: #1DA1F2;">
+                                            <i class="fab fa-twitter"></i>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <!-- YouTube -->
+                                        <a href="https://www.youtube.com/channel/yourchannelid" target="_blank"
+                                            class="rounded-circle align-items-center d-flex fs-19 icon-wrap justify-content-center rounded-2 text-white you"
+                                            style="background-color: #FF0000;">
+                                            <i class="fab fa-youtube"></i>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <!-- Facebook -->
+                                        <a href="https://www.facebook.com/sharer/sharer.php?u={{ route('front.product.details', encrypt($product->id)) }}"
+                                            target="_blank"
+                                            class="rounded-circle align-items-center d-flex fs-19 icon-wrap justify-content-center rounded-2 text-white fb"
+                                            style="background-color: #1877F2;">
+                                            <i class="fab fa-facebook-f"></i>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <!-- WhatsApp -->
+                                        <a href="https://api.whatsapp.com/send?text=Check out this amazing product! {{ route('front.product.details', encrypt($product->id)) }}"
+                                            target="_blank"
+                                            class="rounded-circle align-items-center d-flex fs-19 icon-wrap justify-content-center rounded-2 text-white whatsapp"
+                                            style="background-color: #25D366;">
+                                            <i class="fa-brands fa-whatsapp"></i>
+                                        </a>
+                                    </li>
+                                </ul>
+                            @elseif ($product->vendor->role_as === 'vendor')
+                                <!-- Example: Adding vendor ID dynamically in the DOM -->
+                                <input type="hidden" id="vendor-id" value="{{ $product->vendor->id }}">
+                                <button type="button" id="buy-now" class="btn btn-primary w-100">
+                                    <i class="fa-solid fa-bag-shopping" style="margin-right: 5px;"></i> Buy Now
+                                    <span id="loading-indicator" class="spinner-border spinner-border-sm text-light ms-2"
+                                        style="display: none;" role="status" aria-hidden="true"></span>
+                                </button>
 
-                            <!-- Apply Coupon Section -->
-                            <div class="small text-center mt-2">
-                                <a href="javascript:void(0)" id="apply-coupon-link">Apply Coupon?</a>
-                            </div>
-                            <div id="coupon-box" class="mt-3" style="display: none;">
-                                <input type="text" id="coupon-code" class="form-control" placeholder="Enter Coupon Code">
-                                <small id="coupon-message" class="text-muted"></small>
-                            </div>
+                                <!-- Apply Coupon Section -->
+                                <div class="small text-center mt-2">
+                                    <a href="javascript:void(0)" id="apply-coupon-link">Apply Coupon?</a>
+                                </div>
+                                <div id="coupon-box" class="mt-3" style="display: none;">
+                                    <input type="text" id="coupon-code" class="form-control"
+                                        placeholder="Enter Coupon Code">
+                                    <small id="coupon-message" class="text-muted"></small>
+                                </div>
+                            @endif
                         </div>
                     </div>
                     <!-- start opening hours -->
@@ -453,27 +516,33 @@
                         <div class="card-img-wrap card-image-hover overflow-hidden">
                             <img src="{{ asset('images/products/' . $relatedProduct->product_thumbnail_image) }}"
                                 alt="{{ $relatedProduct->product_name }}" class="img-fluid">
-                                <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
-                                    @if(Auth::check())
-                                        @php
-                                            $countWishlist = \App\Models\Wishlist::where(['user_id' => auth()->user()->id, 'w_product_id' => $relatedProduct->id])->count();
-                                        @endphp
-                                        <!-- Dynamic Wishlist Button -->
-                                        <a href="javascript:void(0)"
-                                           class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle updateWishlist"
-                                           data-pro_id="{{ $relatedProduct->id }}"
-                                           data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Bookmark">
-                                            <!-- Check if product is in wishlist and set correct icon class -->
-                                            <i class="fa-heart @if($countWishlist > 0) fa-solid @else fa-regular @endif"></i>
-                                        </a>
-                                    @else
-                                        <!-- If the user is not logged in, show empty heart and redirect to login -->
-                                        <a href="javascript:void(0)" class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle userLogin"
-                                           data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Login to Bookmark">
-                                            <i class="fa-regular fa-heart me-1"></i>
-                                        </a>
-                                    @endif
-                                </div>
+                            <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
+                                @if (Auth::check())
+                                    @php
+                                        $countWishlist = \App\Models\Wishlist::where([
+                                            'user_id' => auth()->user()->id,
+                                            'w_product_id' => $relatedProduct->id,
+                                        ])->count();
+                                    @endphp
+                                    <!-- Dynamic Wishlist Button -->
+                                    <a href="javascript:void(0)"
+                                        class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle updateWishlist"
+                                        data-pro_id="{{ $relatedProduct->id }}" data-bs-toggle="tooltip"
+                                        data-bs-placement="top" data-bs-title="Bookmark">
+                                        <!-- Check if product is in wishlist and set correct icon class -->
+                                        <i
+                                            class="fa-heart @if ($countWishlist > 0) fa-solid @else fa-regular @endif"></i>
+                                    </a>
+                                @else
+                                    <!-- If the user is not logged in, show empty heart and redirect to login -->
+                                    <a href="javascript:void(0)"
+                                        class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle userLogin"
+                                        data-bs-toggle="tooltip" data-bs-placement="top"
+                                        data-bs-title="Login to Bookmark">
+                                        <i class="fa-regular fa-heart me-1"></i>
+                                    </a>
+                                @endif
+                            </div>
                         </div>
                         <!-- end /. card image wrap -->
 

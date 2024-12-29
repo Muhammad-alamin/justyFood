@@ -22,7 +22,6 @@
                                 <th>SL.</th>
                                 <th>Product Name</th>
                                 <th>Category</th>
-                                <th>Price</th>
                                 <th>Stock</th>
                                 <th>Image</th>
                                 <th>Action</th>
@@ -34,7 +33,6 @@
                                     <th>{{ $key + 1 }}</th>
                                     <td>{{ $product->product_name }}</td>
                                     <td>{{ $product->category->category_name }}</td>
-                                    <td>€ {{ $product->product_regular_price }}</td>
                                     <td>{{ $product->product_quantity }}</td>
                                     <td>
                                         <img src="{{ asset('images/products/' . $product->product_thumbnail_image) }}" alt="{{ $product->product_name }}" class="img-fluid" style="height: 50px; width: 50px;">
