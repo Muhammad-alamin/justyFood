@@ -2952,7 +2952,7 @@ hr {
     height: 52px;
     font-size: 16px;
     padding: 6px 125px 6px 55px;
-    border-radius: 30px;
+    /* border-radius: 30px; */
 }
 
 [dir=rtl] .search-select-input .form-control {

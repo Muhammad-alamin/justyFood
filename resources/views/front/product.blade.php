@@ -1,10 +1,11 @@
 @extends('front.layouts.master')
 
 @section('content')
+
     <!-- start header search bar  -->
     <form action="{{ route('product.search') }}" method="get" id="search-form">
         @csrf
-        <div class="border-bottom border-top p-3 p-xl-0 search-bar">
+        <div class="border-bottom border-top p-3 p-xl-0 search-bar search-bar-container">
             <div class="row g-3 g-xl-0">
                 <!-- search bar title -->
                 <div class="col-12 d-xl-none">
@@ -15,10 +16,10 @@
                 </div>
                 <div class="col-md-8 col-lg-5 col-xl-5">
                     <!-- Product Search Bar -->
-                    <div class="search-select-input has-icon has-icon-y position-relative">
+                    <div class="search-select-input has-icon has-icon-y position-relative search-bar-field">
                         <!-- Input -->
                         <input class="form-control" type="text" id="product-search-input" name="search_input"
-                            placeholder="What are you looking for?" value="{{ request('search_input') }}"
+                            placeholder="Search.." value="{{ request('search_input') }}"
                             autocomplete="off">
 
                         <!-- Icon -->
@@ -150,9 +151,9 @@
                         });
                     </script>
                 </div>
-                <div class="col-md-2 col-lg-2 col-xl-2 d-none d-lg-block">
+                <div class="col-md-2 col-lg-2 col-xl-2">
                     <!-- Custom Styled Dropdown -->
-                    <div class="dropdown align-items-center d-flex search-field w-100">
+                    <div class="dropdown align-items-center d-flex search-field w-100 search-bar-field">
                         <button class="btn btn-light dropdown-toggle w-100" type="button" id="categoryDropdown"
                             data-bs-toggle="dropdown" aria-expanded="false">
                             All Categories
@@ -234,8 +235,6 @@
                         #categoryDropdown {
                             margin-top: 10px;
                             background-color: transparent;
-                            /* border-bottom: 1px solid #dee2e6; */
-                            border-radius: 0;
                             text-transform: capitalize;
                         }
 
@@ -334,6 +333,8 @@
                             #categoryDropdown {
                                 padding: 12px 20px;
                                 font-size: 16px;
+                                border: 1px solid #dee2e6;
+                                border-radius: 10;
                             }
                         }
                     </style>
@@ -402,12 +403,12 @@
                 </div>
 
 
-                <div class="col-md-2 col-lg-2 col-xl-5 d-none d-lg-block">
-                    <div class="search-select-input has-icon has-icon-y position-relative">
+                <div class="col-md-2 col-lg-2 col-xl-5">
+                    <div class="search-select-input has-icon has-icon-y position-relative search-bar-field">
                         <!-- input -->
                         <input type="text" id="location-input-product" class="form-control search-input filter"
                             placeholder="Zip code or city" autocomplete="off"
-                            value="{{ request('location_name') ? request('location_name') . ' (' . request('location_zipcode') . ')' : '' }}">
+                            value="{{ request('location_name') ? request('location_name') . ' (' . request('location_zipcode') . ')' : '' }}" style="border-width: 1px 1px 1px 1px !important; border-radius: 10px;">
                         <!-- icon -->
                         <svg class="form-icon-start position-absolute top-50 search-icon z-1 bi bi-geo-alt"
                             xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
@@ -550,6 +551,7 @@
         </div>
     </form>
     <!-- end /. header search bar  -->
+
 
     <script>
         $(document).ready(function() {
