@@ -43,8 +43,15 @@ class CustomerController extends Controller
         $request->validate([
             'username' => 'required|max:20',
             'email' => 'required|unique:users',
-            'password' => 'required|confirmed|min:8',
-            // 'g-recaptcha-response' => 'required|captcha'
+            'password' => [
+                'required',
+                'confirmed',
+                'min:8',
+                'regex:/[A-Z]/',       // Must contain at least one uppercase letter
+                'regex:/[a-z]/',       // Must contain at least one lowercase letter
+                'regex:/[0-9]/',       // Must contain at least one number
+                'regex:/[@$!%*?&#]/',  // Must contain a special character
+            ],
         ]);
 
         $user = new User();

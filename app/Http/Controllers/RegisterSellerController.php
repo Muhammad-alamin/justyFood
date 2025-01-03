@@ -19,19 +19,25 @@ class RegisterSellerController extends Controller
 
     public function store(Request $request)
     {
-
+       
         $request->validate([
-            'name' => 'required',
+            'name' => 'required|max:20',
             'email' => 'required|unique:users',
-            'mobile' => 'required|unique:users',
-            'password' => 'required|confirmed',
+            'password' => [
+                'required',
+                'confirmed',
+                'min:8',
+                'regex:/[A-Z]/',       // Must contain at least one uppercase letter
+                'regex:/[a-z]/',       // Must contain at least one lowercase letter
+                'regex:/[0-9]/',       // Must contain at least one number
+                'regex:/[@$!%*?&#]/',  // Must contain a special character
+            ],
         ]);
 
         $user = new User();
 
         $user->name = $request->name;
         $user->email = $request->email;
-        $user->mobile = $request->mobile;
         $user->country = $request->country;
         $user->role_as = 'vendor';
         $user->status = 'Active';

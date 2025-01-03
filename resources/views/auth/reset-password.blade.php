@@ -104,7 +104,7 @@
                         <h2 class="fw-semibold">Reset your password<br> and regain access.</h2>
                         <p>We are here to help you recover your account. Just enter your email and follow the instructions to reset your password. It's quick and secure.</p>
                     </div>
-                    <img src="assets/images/png-img/forgot-password.png" alt="Password Reset Illustration" class="img-fluid">
+                    <img src="{{ asset('front/assets/images/forgot-password.png') }}" alt="Password Reset Illustration" class="img-fluid">
                 </div>
             </div>
         </div>

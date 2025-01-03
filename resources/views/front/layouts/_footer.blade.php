@@ -5,7 +5,7 @@
             <!-- start app download content -->
             <div class="bg-primary rounded-4">
                 <div class="col-xxl-10 col-md-11 col-10 d-flex flex-md-row flex-column-reverse align-items-md-end align-items-center mx-auto px-0 gap-4">
-                    <img class="app-image flex-shrink-0" src="{{asset('front/assets/images/phone-mpckup.png')}}" width="270" alt="Mobile app">
+                    <img class="app-image flex-shrink-0" src="{{ asset('front/assets/images/footer_logo.png') }}" width="270" alt="Mobile app">
                     <div class="align-items-lg-center align-self-center d-flex flex-column flex-lg-row ps-xxl-4 pt-5 py-md-3 text-center text-md-start">
                         <div class="me-md-5">
                             <h4 class="text-white">Download Our App</h4>

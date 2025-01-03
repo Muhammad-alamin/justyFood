@@ -11,7 +11,7 @@
                 @php
                     $wishlistCount = \App\Models\Wishlist::where('user_id', auth()->user()->id)->count();
                 @endphp
-                <a href="{{ route('wishlist') }}"
+                <a href="{{ route('customer.wishlist.index') }}"
                     class="d-flex align-items-center justify-content-center p-0 btn-user position-relative"
                     data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
                     data-bs-title="Favourite">
@@ -97,7 +97,7 @@
             </button>
             <!-- end /. button -->
             <!-- start button -->
-            <a href="add-listing.html" class="btn btn-primary d-none d-sm-flex fw-medium gap-2 hstack rounded-5">
+            <a href="{{route('front.addlisting.create')}}" class="btn btn-primary d-none d-sm-flex fw-medium gap-2 hstack rounded-5">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
                     class="bi bi-plus-circle" viewBox="0 0 16 16">
                     <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />

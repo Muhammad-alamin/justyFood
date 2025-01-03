@@ -146,6 +146,11 @@
                                 <div class="vertical-divider"></div>
                                 <!-- Categories Dropdown -->
                                 <div class="dropdown align-items-center d-flex search-field w-100">
+                                    <div class="svg-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-box" viewBox="0 0 16 16">
+                                            <path d="M4.5 1a1 1 0 0 0-.894.553L0 8l3.606 6.447a1 1 0 0 0 .894.553h7a1 1 0 0 0 .894-.553L16 8l-3.606-6.447A1 1 0 0 0 11.5 1h-7zM2.06 8l2.72-4.853L8 3.894l3.22-1.747L13.94 8l-2.72 4.853L8 12.106l-3.22 1.747L2.06 8z"/>
+                                        </svg>
+                                    </div>
                                     <button class="btn btn-light dropdown-toggle w-100" type="button" id="categoryDropdown"
                                         data-bs-toggle="dropdown" aria-expanded="false">
                                         All Categories
@@ -311,6 +316,7 @@
                                             position: static;
                                             width: 100%;
                                             box-shadow: none;
+                                            width: 200px !important;
                                         }
 
                                         .dropdown-item.dropdown:hover>.dropdown-menu {
@@ -512,7 +518,7 @@
 
                                 <div class="vertical-divider"></div>
 
-                                <div class="align-items-center d-flex search-field w-100">
+                                <div class="align-items-center d-flex search-field w-100 d-none d-lg-block">
                                     <div class="custom-dropdown">
                                         <button class="btn btn-light dropdown-toggle" type="button" id="distanceDropdown"
                                             data-bs-toggle="dropdown" aria-expanded="false">
@@ -1177,10 +1183,12 @@
                     <div class="col">
                         <!-- start section header -->
                         <div class="section-header">
-                            <div class="font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-center text-primary text-xl-start">
+                            <div
+                                class="font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-center text-primary text-xl-start">
                                 Favourite
                             </div>
-                            <h2 class="fw-semibold mb-0 section-header__title text-capitalize text-center text-xl-start display-6">
+                            <h2
+                                class="fw-semibold mb-0 section-header__title text-capitalize text-center text-xl-start display-6">
                                 Expiring Soon
                             </h2>
                             <div class="sub-title fs-16 text-center text-xl-start">Discover exciting foods. <span
@@ -1203,10 +1211,11 @@
                 <div class="items-carousel owl-carousel owl-theme owl-nav-center">
                     <!-- Start Expiring Soon Products Section -->
                     @foreach ($threeDaysBeforeExpireProducts as $product)
-                        <div class="bg-transparent border-0 card card-hover-bg flex-fill overflow-hidden rounded-4 card-width">
+                        <div
+                            class="bg-transparent border-0 card card-hover-bg flex-fill overflow-hidden rounded-4 card-width">
                             <div class="card-img-wrap card-image-hover overflow-hidden dark-overlay rounded-4">
                                 <a href="{{ route('front.product.details', encrypt($product->id)) }}"
-                                class="stretched-link"></a>
+                                    class="stretched-link"></a>
                                 <img src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
                                     alt="{{ $product->product_thumbnail_image }}" class="img-fluid w-100 img-fit">
                                 <div class="bg-primary card-badge d-inline-block text-white position-absolute">
@@ -1255,14 +1264,16 @@
                     <div class="col">
                         <!-- start section header -->
                         <div class="section-header">
-                            <div class="font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-center text-primary text-xl-start">
+                            <div
+                                class="font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-center text-primary text-xl-start">
                                 Pickup Available Now
                             </div>
-                            <h2 class="fw-semibold mb-0 section-header__title text-capitalize text-center text-xl-start display-6">
+                            <h2
+                                class="fw-semibold mb-0 section-header__title text-capitalize text-center text-xl-start display-6">
                                 Ready for Pickup
                             </h2>
-                            <div class="sub-title fs-16 text-center text-xl-start">Hurry up! These products are available for pickup now. <span
-                                    class="text-primary fw-semibold">Don’t miss out.</span></div>
+                            <div class="sub-title fs-16 text-center text-xl-start">Hurry up! These products are available
+                                for pickup now. <span class="text-primary fw-semibold">Don’t miss out.</span></div>
                         </div>
                     </div>
                     <div class="col-12 col-xl-auto">
@@ -1281,10 +1292,11 @@
                 <div class="items-carousel owl-carousel owl-theme owl-nav-center">
                     <!-- Start Pickup Available Products Section -->
                     @foreach ($pickupAvailableProducts as $product)
-                        <div class="bg-transparent border-0 card card-hover-bg flex-fill overflow-hidden rounded-4 card-width">
+                        <div
+                            class="bg-transparent border-0 card card-hover-bg flex-fill overflow-hidden rounded-4 card-width">
                             <div class="card-img-wrap card-image-hover overflow-hidden dark-overlay rounded-4">
                                 <a href="{{ route('front.product.details', encrypt($product->id)) }}"
-                                class="stretched-link"></a>
+                                    class="stretched-link"></a>
                                 <img src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
                                     alt="{{ $product->product_thumbnail_image }}" class="img-fluid w-100 img-fit">
                                 <div class="bg-primary card-badge d-inline-block text-white position-absolute">
@@ -1326,14 +1338,16 @@
 
     <!-- start testimonial -->
     <div class="py-5 dark-overlay position-relative overflow-hidden mx-3 mb-3 rounded-4 text-white">
-        <img src="{{ asset('front/assets/images/testimonial-bg-4.jpg') }}" class="bg-image js-image-parallax" alt="">
+        <img src="{{ asset('front/assets/images/testimonial-bg-4.jpg') }}" class="bg-image js-image-parallax"
+            alt="">
         <div class="container py-4 overlay-content">
             <div class="row justify-content-center">
                 <div class="col-sm-10 col-md-10 col-lg-8 col-xl-7">
                     <!-- start section header -->
                     <div class="section-header text-center mb-5" data-aos="fade-down">
                         <!-- start subtitle -->
-                        <div class="d-inline-block font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-primary">
+                        <div
+                            class="d-inline-block font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-primary">
                             Testimonial</div>
                         <!-- end /. subtitle -->
                         <!-- start title -->

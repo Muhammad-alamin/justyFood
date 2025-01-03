@@ -29,6 +29,89 @@
 <script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
 <script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script><!-- Custom script for this template -->
 
+
+<style>
+    .text-success {
+        color: green !important;
+    }
+    .text-danger {
+        color: red !important;
+    }
+</style>
+
+<script>
+    $(document).ready(function () {
+        const $passwordField = $('#password');
+        const $confirmPasswordField = $('#confirmPassword');
+        const $submitButton = $('#submitButton');
+        const $passwordMatch = $('#passwordMatch');
+
+        const $indicators = {
+            uppercase: $('#uppercase'),
+            lowercase: $('#lowercase'),
+            number: $('#number'),
+            special: $('#special'),
+            length: $('#length'),
+        };
+
+        // Hide the password match message initially
+        $passwordMatch.hide();
+
+        function validatePassword() {
+            const value = $passwordField.val();
+
+            // Check for each requirement and update the UI
+            $indicators.uppercase.toggleClass('text-success', /[A-Z]/.test(value));
+            $indicators.uppercase.toggleClass('text-danger', !/[A-Z]/.test(value));
+
+            $indicators.lowercase.toggleClass('text-success', /[a-z]/.test(value));
+            $indicators.lowercase.toggleClass('text-danger', !/[a-z]/.test(value));
+
+            $indicators.number.toggleClass('text-success', /[0-9]/.test(value));
+            $indicators.number.toggleClass('text-danger', !/[0-9]/.test(value));
+
+            $indicators.special.toggleClass('text-success', /[@$!%*?&#]/.test(value));
+            $indicators.special.toggleClass('text-danger', !/[@$!%*?&#]/.test(value));
+
+            $indicators.length.toggleClass('text-success', value.length >= 8);
+            $indicators.length.toggleClass('text-danger', value.length < 8);
+
+            validateConfirmationPassword(); // Validate confirm password whenever main password changes
+        }
+
+        function validateConfirmationPassword() {
+            const passwordValue = $passwordField.val();
+            const confirmPasswordValue = $confirmPasswordField.val();
+
+            if (confirmPasswordValue === '') {
+                // Nachricht ausblenden, wenn das Bestätigungspasswort leer ist
+                $passwordMatch.hide();
+            } else if (passwordValue === confirmPasswordValue) {
+                // Wenn die Passwörter übereinstimmen
+                $passwordMatch.text('Passwörter stimmen überein').removeClass('text-danger').addClass('text-success').show();
+            } else {
+                // Wenn die Passwörter nicht übereinstimmen
+                $passwordMatch.text('Passwörter stimmen nicht überein').removeClass('text-success').addClass('text-danger').show();
+            }
+
+            // Enable the submit button only if both the main password is valid and passwords match
+            const isValidPassword =
+                /[A-Z]/.test(passwordValue) &&
+                /[a-z]/.test(passwordValue) &&
+                /[0-9]/.test(passwordValue) &&
+                /[@$!%*?&#]/.test(passwordValue) &&
+                passwordValue.length >= 8;
+
+            $submitButton.prop('disabled', !(isValidPassword && passwordValue === confirmPasswordValue));
+        }
+
+        // Bind events to validate password and confirmation password in real-time
+        $passwordField.on('input', validatePassword);
+        $confirmPasswordField.on('input', validateConfirmationPassword);
+    });
+</script>
+
+
 <script>
     $(".updateWishlist").click(function() {
         var product_id = $(this).data('pro_id'); // Get product ID from the button's data attribute

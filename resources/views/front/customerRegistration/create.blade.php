@@ -6,36 +6,27 @@
             <div class="authentication-wrap overflow-hidden position-relative text-center text-sm-start my-5">
                 <!-- Start Header Text -->
                 <div class="mb-5">
-                    <h2 class="display-6 fw-semibold mb-3">Welcome back! Please <span class="font-caveat text-primary">Sign up</span> to continue.</h2>
-                    <p class="mb-0">Unlock a world of exclusive content, enjoy special offers, and be the first to dive into exciting news and updates by joining our community!</p>
+                    <h2 class="display-6 fw-semibold mb-3">Willkommen zurück! Bitte <span class="font-caveat text-primary">Registrieren Sie sich</span>, um fortzufahren.</h2>
+                    <p class="mb-0">Entdecken Sie eine Welt exklusiver Inhalte, genießen Sie Sonderangebote und erhalten Sie als Erster spannende Neuigkeiten, indem Sie unserer Community beitreten!</p>
                 </div>
                 <!-- /.End Header Text -->
                 <!-- Start Social Button Wrapper -->
                 <div class="d-grid gap-3 mb-3">
                     <!-- Start Social login Button -->
-                    <a class="align-items-center btn btn-dark btn-lg d-flex linkedin-btn position-relative text-start" href="#">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-apple" viewBox="0 0 16 16">
-                            <path d="M11.182.008C11.148-.03 9.923.023 8.857 1.18c-1.066 1.156-.902 2.482-.878 2.516.024.034 1.52.087 2.475-1.258.955-1.345.762-2.391.728-2.43Zm3.314 11.733c-.048-.096-2.325-1.234-2.113-3.422.212-2.189 1.675-2.789 1.698-2.854.023-.065-.597-.79-1.254-1.157a3.692 3.692 0 0 0-1.563-.434c-.108-.003-.483-.095-1.254.116-.508.139-1.653.589-1.968.607-.316.018-1.256-.522-2.267-.665-.647-.125-1.333.131-1.824.328-.49.196-1.422.754-2.074 2.237-.652 1.482-.311 3.83-.067 4.56.244.729.625 1.924 1.273 2.796.576.984 1.34 1.667 1.659 1.899.319.232 1.219.386 1.843.067.502-.308 1.408-.485 1.766-.472.357.013 1.061.154 1.782.539.571.197 1.111.115 1.652-.105.541-.221 1.324-1.059 2.238-2.758.347-.79.505-1.217.473-1.282Z" />
-                            <path d="M11.182.008C11.148-.03 9.923.023 8.857 1.18c-1.066 1.156-.902 2.482-.878 2.516.024.034 1.52.087 2.475-1.258.955-1.345.762-2.391.728-2.43Zm3.314 11.733c-.048-.096-2.325-1.234-2.113-3.422.212-2.189 1.675-2.789 1.698-2.854.023-.065-.597-.79-1.254-1.157a3.692 3.692 0 0 0-1.563-.434c-.108-.003-.483-.095-1.254.116-.508.139-1.653.589-1.968.607-.316.018-1.256-.522-2.267-.665-.647-.125-1.333.131-1.824.328-.49.196-1.422.754-2.074 2.237-.652 1.482-.311 3.83-.067 4.56.244.729.625 1.924 1.273 2.796.576.984 1.34 1.667 1.659 1.899.319.232 1.219.386 1.843.067.502-.308 1.408-.485 1.766-.472.357.013 1.061.154 1.782.539.571.197 1.111.115 1.652-.105.541-.221 1.324-1.059 2.238-2.758.347-.79.505-1.217.473-1.282Z" />
-                        </svg>
-                        <span class="ms-3">Sign up with Apple</span> </a>
-                    <!-- /.End Social login Button -->
-                    <!-- Start Social login Button -->
-                    <a class="align-items-center btn btn-lg btn-light d-flex google-btn position-relative text-start" href="#">
+                    <a class="align-items-center btn btn-lg btn-primary d-flex google-btn position-relative text-start" href="#">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-google" viewBox="0 0 16 16">
                             <path d="M15.545 6.558a9.42 9.42 0 0 1 .139 1.626c0 2.434-.87 4.492-2.384 5.885h.002C11.978 15.292 10.158 16 8 16A8 8 0 1 1 8 0a7.689 7.689 0 0 1 5.352 2.082l-2.284 2.284A4.347 4.347 0 0 0 8 3.166c-2.087 0-3.86 1.408-4.492 3.304a4.792 4.792 0 0 0 0 3.063h.003c.635 1.893 2.405 3.301 4.492 3.301 1.078 0 2.004-.276 2.722-.764h-.003a3.702 3.702 0 0 0 1.599-2.431H8v-3.08h7.545z" />
                         </svg>
-                        <span class="ms-3">Sign up with Google</span>
+                        <span class="ms-3">Mit Google anmelden</span>
                     </a>
-                    <!-- Start Social login Button -->
                 </div>
                 <!-- /.End Social Button Wrapper -->
                 <!-- Start Text -->
-                <p class="mb-0">We won't post anything without your permission and your personal details are kept private</p>
+                <p class="mb-0">Wir werden ohne Ihre Erlaubnis nichts veröffentlichen und Ihre persönlichen Daten bleiben privat.</p>
                 <!-- /.End Text -->
                 <!-- Start Divider -->
                 <div class="align-items-center d-flex my-5">
-                    <hr class="flex-grow-1 m-0"> <span class="fs-16 fw-bold px-3 text-dark">Or</span>
+                    <hr class="flex-grow-1 m-0"> <span class="fs-16 fw-bold px-3 text-dark">Oder</span>
                     <hr class="flex-grow-1 m-0">
                 </div>
                 <!-- /.End Divider -->
@@ -43,7 +34,7 @@
                     @csrf
                     <!-- Start Form Group -->
                     <div class="form-group mb-4">
-                        <label class="required">Full Name</label>
+                        <label class="required">Vollständiger Name</label>
                         <input type="text" class="form-control" name="username" id="username" value="{{ old('username') }}" required>
                         @error('username')<i class="text-danger">{{ $message }}</i>@enderror
                     </div>
@@ -51,7 +42,7 @@
 
                     <!-- Start Form Group -->
                     <div class="form-group mb-4">
-                        <label class="required">Email</label>
+                        <label class="required">E-Mail</label>
                         <input type="email" class="form-control" name="email" id="email" value="{{ old('email') }}" required>
                         @error('email')<i class="text-danger">{{ $message }}</i>@enderror
                     </div>
@@ -59,16 +50,24 @@
 
                     <!-- Start Form Group -->
                     <div class="form-group mb-4">
-                        <label class="required">Password</label>
+                        <label class="required">Passwort</label>
                         <input id="password" type="password" class="form-control password" name="password" required>
-                        @error('password')<i class="text-danger">{{ $message }}</i>@enderror
+                        <div id="passwordStrength">
+                            <small><span id="uppercase" class="text-danger">Großbuchstabe</span></small>,
+                            <small><span id="lowercase" class="text-danger">Kleinbuchstabe</span></small>,
+                            <small><span id="number" class="text-danger">Zahl</span></small>,
+                            <small><span id="special" class="text-danger">Sonderzeichen</span></small>,
+                            <small><span id="length" class="text-danger">Mindestens 8 Zeichen</span></small>
+                        </div>
                     </div>
+
                     <!-- /.End Form Group -->
 
                     <!-- Start Form Group -->
                     <div class="form-group mb-4">
-                        <label class="required">Confirm Password</label>
+                        <label class="required">Passwort bestätigen</label>
                         <input id="confirmPassword" type="password" class="form-control c-password" name="password_confirmation" required>
+                        <small id="passwordMatch" class="text-danger" style="display: none;">Passwörter stimmen nicht überein</small>
                     </div>
                     <!-- /.End Form Group -->
 
@@ -76,18 +75,18 @@
                     <div class="form-check mb-4 text-start">
                         <input class="form-check-input" type="checkbox" name="terms" id="flexCheckDefault" required>
                         <label class="form-check-label" for="flexCheckDefault">
-                            By signing up, you agree to the <a href="{{route('front.general-terms-condition')}}" target="_blank" class="text-decoration-underline">terms of service</a>.
+                            Mit der Anmeldung stimmen Sie den <a href="{{route('front.general-terms-condition')}}" target="_blank" class="text-decoration-underline">Nutzungsbedingungen</a> zu.
                         </label>
                     </div>
                     <!-- /.End Checkbox -->
 
                     <!-- Start Button -->
-                    <button type="submit" class="btn btn-primary btn-lg w-100">Sign Up</button>
+                    <button type="submit" id="submitButton" class="btn btn-primary btn-lg w-100" disabled>Registrieren</button>
                     <!-- End Button -->
                 </form>
 
                 <!-- Start Bottom Text -->
-                <div class="bottom-text mt-4"> Already have an account? <a href="{{route('login')}}" class="fw-medium text-decoration-underline">Sign In</a> </div>
+                <div class="bottom-text mt-4"> Sie haben bereits ein Konto? <a href="{{route('login')}}" class="fw-medium text-decoration-underline">Anmelden</a> </div>
                 <!-- /.End Bottom Text -->
             </div>
         </div>
@@ -95,10 +94,10 @@
             <div class="background-image bg-light d-flex flex-column h-100 justify-content-center p-5 rounded-4" data-image-src="assets/images/lines.svg">
                 <div class="py-5 text-center">
                     <div class="mb-5">
-                        <h2 class="fw-semibold">Effortlessly organize your<br> workspace with ease.</h2>
-                        <p>It is a long established fact that a reader will be distracted by the readable<br> content of a page when looking at its layout. </p>
+                        <h2 class="fw-semibold">Organisieren Sie mühelos Ihren<br> Arbeitsplatz mit Leichtigkeit.</h2>
+                        <p>Es ist eine allgemein bekannte Tatsache, dass der Leser vom lesbaren<br> Inhalt einer Seite abgelenkt wird, wenn er sich das Layout ansieht.</p>
                     </div>
-                    <img src="assets/images/png-img/real-time-analytics.png" alt="" class="img-fluid">
+                    <img src="{{ asset('front/assets/images/register.png') }}" alt="" class="img-fluid">
                 </div>
             </div>
         </div>
@@ -106,3 +105,5 @@
 </div>
 
 @endsection
+
+
