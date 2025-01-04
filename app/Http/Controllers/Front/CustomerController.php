@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use App\Mail\UserRegistered;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Auth;
+
 
 class CustomerController extends Controller
 {
@@ -38,36 +40,43 @@ class CustomerController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
-    {
-        $request->validate([
-            'username' => 'required|max:20',
-            'email' => 'required|unique:users',
-            'password' => [
-                'required',
-                'confirmed',
-                'min:8',
-                'regex:/[A-Z]/',       // Must contain at least one uppercase letter
-                'regex:/[a-z]/',       // Must contain at least one lowercase letter
-                'regex:/[0-9]/',       // Must contain at least one number
-                'regex:/[@$!%*?&#]/',  // Must contain a special character
-            ],
-        ]);
 
-        $user = new User();
 
-        $user->name = $request->username;
-        $user->email = $request->email;
-        $user->password = Hash::make($request->password);
-        $user->status = 'Active';
-        $user->save();
+     public function store(Request $request)
+     {
+         $request->validate([
+             'username' => 'required|max:20',
+             'email' => 'required|unique:users|email',
+             'password' => [
+                 'required',
+                 'confirmed',
+                 'min:8',
+                 'regex:/[A-Z]/',
+                 'regex:/[a-z]/',
+                 'regex:/[0-9]/',
+                 'regex:/[@$!%*?&#]/',
+             ],
+         ]);
 
-        // Send confirmation email
-        // Mail::to('giorga.bertol@amogusto.com')->send(new UserRegistered($user));
-        // Mail::to('alamin.softdevloper@gmail.com')->send(new UserRegistered($user));
+         // Create new user
+         $user = new User();
+         $user->name = $request->username;
+         $user->email = $request->email;
+         $user->password = Hash::make($request->password);
+         $user->status = 'Active';
+         $user->save();
 
-        return redirect()->route('login');
+          // Log the user in
+        Auth::login($user);
+         // Send registration email
+         Mail::to($user->email)->send(new UserRegistered($user));
+
+         // Redirect to the user's dashboard
+         return redirect()->route('customer.dashboard', [
+                'id' => \Illuminate\Support\Facades\Crypt::encryptString(\Illuminate\Support\Facades\Auth::user()->id)
+            ]);
     }
+
 
     /**
      * Display the specified resource.
@@ -89,8 +98,8 @@ class CustomerController extends Controller
     public function edit($id)
     {
         $cus_id = decrypt($id);
-        $data ['userId'] = User::where('id',$cus_id)->first();
-        return view('front.customerInformation.edit',$data);
+        $data['userId'] = User::where('id', $cus_id)->first();
+        return view('front.customerInformation.edit', $data);
     }
 
     /**
@@ -105,14 +114,12 @@ class CustomerController extends Controller
         if (auth()->user()->demo_id == 1) {
             Toastr::error('Demo account are not change anything!', 'error', ["positionClass" => "toast-top-right"]);
             return redirect()->back();
-        }
-        else
-        {
+        } else {
             $d_id = decrypt($id);
             $request->validate([
                 'username' => 'required|max:20',
-                'email' => 'required|unique:users,email,'.$d_id,
-                'mobile' => 'required|unique:users,mobile,'.$d_id,
+                'email' => 'required|unique:users,email,' . $d_id,
+                'mobile' => 'required|unique:users,mobile,' . $d_id,
             ]);
 
             $data = User::find($d_id);
@@ -124,21 +131,19 @@ class CustomerController extends Controller
             $old_pass = $request->cur_password;
             $new_pass = $request->new_password;
             $confirm_pass = $request->conf_password;
-            if (Hash::check($old_pass, $db_pass)){
-                if ($new_pass == $confirm_pass){
+            if (Hash::check($old_pass, $db_pass)) {
+                if ($new_pass == $confirm_pass) {
                     $data->update([
                         'password' => Hash::make($request->new_password)
                     ]);
                     auth()->logout();
                     return redirect()->route('login');
-                }
-                else{
+                } else {
                     Toastr::error('Neues Passwort und Bestätigungspasswort stimmen nicht überein.', 'error', ["positionClass" => "toast-top-right"]);
                     return redirect()->back();
                 }
 
-            }
-            else{
+            } else {
                 Toastr::error('Altes Passwort stimmt nicht überein.', 'error', ["positionClass" => "toast-top-right"]);
                 return redirect()->back();
             }

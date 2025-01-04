@@ -60,6 +60,7 @@
                     <p class="mb-0">Reset your password and regain access to your account by entering the required details below.</p>
                 </div>
                 <!-- /.End Header Text -->
+
                 <form method="POST" action="{{ route('password.update') }}">
                     @csrf
                     <!-- Password Reset Token -->
@@ -74,22 +75,28 @@
 
                     <!-- Start Form Group -->
                     <div class="form-group mb-4">
-                        <label class="required">Password</label>
-                        <input id="password" type="password" name="password" required class="form-control password" autocomplete="off">
-                        <i data-bs-toggle="#password" class="fa-regular fa-eye-slash toggle-password"></i>
+                        <label class="required">Passwort</label>
+                        <input id="password" type="password" class="form-control password" name="password" required>
+                        <div id="passwordStrength">
+                            <small><span id="uppercase" class="text-danger">Großbuchstabe</span></small>,
+                            <small><span id="lowercase" class="text-danger">Kleinbuchstabe</span></small>,
+                            <small><span id="number" class="text-danger">Zahl</span></small>,
+                            <small><span id="special" class="text-danger">Sonderzeichen</span></small>,
+                            <small><span id="length" class="text-danger">Mindestens 8 Zeichen</span></small>
+                        </div>
                     </div>
                     <!-- /.End Form Group -->
 
                     <!-- Start Form Group -->
                     <div class="form-group mb-4">
-                        <label class="required">Confirm Password</label>
-                        <input id="password_confirmation" type="password" name="password_confirmation" required class="form-control c-password" autocomplete="off">
-                        <i data-bs-toggle="#password_confirmation" class="fa-regular fa-eye-slash toggle-password"></i>
+                        <label class="required">Passwort bestätigen</label>
+                        <input id="confirmPassword" type="password" class="form-control c-password" name="password_confirmation" required>
+                        <small id="passwordMatch" class="text-danger" style="display: none;">Passwörter stimmen nicht überein</small>
                     </div>
                     <!-- /.End Form Group -->
 
                     <!-- Start Button -->
-                    <button type="submit" class="btn btn-primary btn-lg w-100">Reset Password</button>
+                    <button type="submit" id="submitButton" class="btn btn-primary btn-lg w-100" disabled>Reset Password</button>
                     <!-- End Button -->
                 </form>
                 <!-- Start Bottom Text -->

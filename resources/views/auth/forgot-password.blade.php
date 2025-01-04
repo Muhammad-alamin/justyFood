@@ -48,6 +48,16 @@
                     <p class="mb-0">Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.</p>
                 </div>
                 <!-- /.End Header Text -->
+                <!-- Session Status -->
+                @if (session('status'))
+                <div class="mb-4 text-green-600" style="color: green;">
+                    {{ __('Wir haben Ihnen den Link zum Zurücksetzen Ihres Passworts per E-Mail geschickt!') }}
+                </div>
+                @endif
+
+                <!-- Validation Errors -->
+                <x-auth-validation-errors class="mb-4" :errors="$errors" />
+
                 <form method="POST" action="{{ route('password.email') }}">
                     @csrf
                     <!-- Start Form Group -->

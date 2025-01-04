@@ -436,6 +436,8 @@ Route::get('/check-auth', function () {
     return response()->json(['authenticated' => Auth::check()]);
 });
 
+//front contact
+Route::get('contact-us', 'Front\ContactUsController@contactus')->name('front.contactUs');
 
 
 
@@ -485,6 +487,7 @@ Route::middleware('auth','prevent-back-history')->group(function (){
     Route::get('/edit-address/{id}','Front\DashboardController@edit')->name('customer.edit.address');
     Route::post('/address/update/{id}','Front\DashboardController@update')->name('customer.address.update');
     Route::post('/get-vat-rate', 'Front\CheckoutController@getVatRate');
+
 
     //front Invoice
     Route::get('front/invoice/{id}', 'Front\DashboardController@invoice')->name('front.invoice')->middleware('localization');
