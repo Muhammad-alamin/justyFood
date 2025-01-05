@@ -7,10 +7,9 @@ use App\Http\Requests\Auth\LoginRequest;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cookie;
 use Redirect;
 use Illuminate\View\View;
-
-
 
 class AuthenticatedSessionController extends Controller
 {
@@ -33,23 +32,31 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(LoginRequest $request)
     {
-        $request->authenticate();
+        $remember = $request->has('remember'); // Check if "Remember Me" is checked
+
+        $request->authenticate($remember);
+
+        // Store email and password in cookies if "Remember Me" is checked
+        if ($remember) {
+            Cookie::queue('remember_email', $request->email, 60); // 60 minutes
+            Cookie::queue('remember_password', encrypt($request->password), 60); // Encrypted password
+        } else {
+            // Clear cookies if "Remember Me" is not checked
+            Cookie::queue(Cookie::forget('remember_email'));
+            Cookie::queue(Cookie::forget('remember_password'));
+        }
 
         $request->session()->regenerate();
 
-            if (Auth::user()->role_as == 'admin')
-
+        if (Auth::user()->role_as == 'admin') {
             return redirect()->route('admin.dashboard');
-
-            elseif (Auth::user()->role_as == 'vendor'){
-
-                return redirect()->route('vendor.dashboard');
-            }
-            else{
-                return redirect()->route('home');
-            }
-        // return redirect()->intended(RouteServiceProvider::HOME);
+        } elseif (Auth::user()->role_as == 'vendor') {
+            return redirect()->route('vendor.dashboard');
+        } else {
+            return redirect()->route('home');
+        }
     }
+
 
     /**
      * Destroy an authenticated session.
@@ -62,8 +69,11 @@ class AuthenticatedSessionController extends Controller
         Auth::guard('web')->logout();
 
         $request->session()->invalidate();
-
         $request->session()->regenerateToken();
+
+        // // Clear cookies on logout
+        // Cookie::queue(Cookie::forget('remember_email'));
+        // Cookie::queue(Cookie::forget('remember_password'));
 
         return redirect('/');
     }

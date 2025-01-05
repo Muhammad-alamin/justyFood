@@ -19,13 +19,13 @@ class LoginWithGoogleController extends Controller
     {
         try {
             $user = Socialite::driver('google')->user();
+
             // Check if user exists by Google ID
             $finduser = User::where('google_id', $user->id)->first();
 
             if ($finduser) {
                 // If user with Google ID exists, log them in
                 Auth::login($finduser);
-                return redirect()->intended('/'); // Redirect to the desired page after login
             } else {
                 // Check if a user exists with the same email
                 $finduserByEmail = User::where('email', $user->email)->first();
@@ -48,10 +48,21 @@ class LoginWithGoogleController extends Controller
                 }
             }
 
-            return redirect()->intended('/'); // Redirect to the desired page after login
+            // Check the role of the logged-in user and redirect accordingly
+            $user = Auth::user();
+            if ($user->role_as == 'admin') {
+                return redirect()->route('admin.dashboard');
+            } elseif ($user->role_as == 'vendor') {
+                return redirect()->route('vendor.dashboard');
+            } else {
+                return redirect()->route('customer.dashboard', [
+                    'id' => \Illuminate\Support\Facades\Crypt::encryptString($user->id),
+                ]);
+            }
         } catch (Exception $e) {
             // Log or display error for debugging
             return redirect('/login')->withErrors(['error' => $e->getMessage()]);
         }
     }
+
 }
