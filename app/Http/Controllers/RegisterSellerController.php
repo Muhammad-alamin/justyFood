@@ -10,6 +10,9 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\Auth\Events\Registered;
 
+use App\Mail\SellerWelcomeMail;
+use Illuminate\Support\Facades\Mail;
+
 class RegisterSellerController extends Controller
 {
     public function index()
@@ -17,9 +20,9 @@ class RegisterSellerController extends Controller
         return view('RegisterSeller');
     }
 
+
     public function store(Request $request)
     {
-       
         $request->validate([
             'name' => 'required|max:20',
             'email' => 'required|unique:users',
@@ -34,17 +37,23 @@ class RegisterSellerController extends Controller
             ],
         ]);
 
+        // Create a new user
         $user = new User();
-
         $user->name = $request->name;
         $user->email = $request->email;
         $user->country = $request->country;
         $user->role_as = 'vendor';
         $user->status = 'Active';
         $user->password = Hash::make($request->password);
-
         $user->save();
 
-        return redirect()->route('login');
+        // Log the user in
+        Auth::login($user);
+        
+        // Send welcome email to seller
+        Mail::to($user->email)->send(new SellerWelcomeMail($user));
+
+        return redirect()->route('vendor.dashboard');
     }
+
 }

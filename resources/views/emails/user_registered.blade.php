@@ -465,37 +465,31 @@
                     <tr>
                         <td class="email-masthead">
                             <a href="{{ route('home') }}" class="f-fallback email-masthead_name">
-                                <img class="logo-dark" src="{{ asset('front/assets/images/logowhite.png') }}"
-                                    alt="Justyfood">
+                                <img class="logo-dark" src="{{ asset('front/assets/images/logowhite.png') }}" alt="Justyfood">
                             </a>
                         </td>
                     </tr>
                     <!-- Email Body -->
                     <tr>
                         <td class="email-body" width="570" cellpadding="0" cellspacing="0">
-                            <table class="email-body_inner" align="center" width="570" cellpadding="0"
-                                cellspacing="0" role="presentation">
+                            <table class="email-body_inner" align="center" width="570" cellpadding="0" cellspacing="0" role="presentation">
                                 <!-- Body content -->
                                 <tr>
                                     <td class="content-cell">
                                         <div class="f-fallback">
                                             <h1>Hallo!</h1>
                                             <p>Willkommen bei Justyfood! Ihr Konto wurde erfolgreich erstellt. Sie
-                                                können jetzt Ihr Konto verwenden, um Bestellungen zu tätigen und alle
-                                                Funktionen zu nutzen.</p>
+                                                können jetzt Ihr Konto verwenden, um Ihr Geschäft zu verwalten und Produkte zu verkaufen.</p>
 
                                             <!-- Action Button to Dashboard -->
-                                            <table class="body-action" align="center" width="100%" cellpadding="0"
-                                                cellspacing="0" role="presentation">
+                                            <table class="body-action" align="center" width="100%" cellpadding="0" cellspacing="0" role="presentation">
                                                 <tr>
                                                     <td align="center">
-                                                        <table width="100%" border="0" cellspacing="0"
-                                                            cellpadding="0" role="presentation">
+                                                        <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
                                                             <tr>
                                                                 <td align="center">
-                                                                    <a href="{{ route('customer.dashboard', ['id' => \Illuminate\Support\Facades\Crypt::encryptString(\Illuminate\Support\Facades\Auth::user()->id)]) }}"
-                                                                        class="f-fallback button button--green"
-                                                                        target="_blank">
+                                                                    <a href="{{ route('vendor.dashboard') }}"
+                                                                        class="f-fallback button button--green" target="_blank">
                                                                         Zu Ihrem Dashboard
                                                                     </a>
                                                                 </td>
@@ -506,8 +500,7 @@
                                             </table>
 
                                             <p>Falls Sie Probleme beim Einloggen haben oder Fragen haben, können Sie
-                                                sich jederzeit bei uns melden. <br><strong>Viel Spaß bei
-                                                    Justyfood!</strong></p>
+                                                sich jederzeit bei uns melden. <br><strong>Viel Erfolg bei Justyfood!</strong></p>
 
                                             <p>Vielen Dank,<br>Das Justyfood-Team</p>
                                         </div>
@@ -518,8 +511,7 @@
                     </tr>
                     <tr>
                         <td>
-                            <table class="email-footer" align="center" width="570" cellpadding="0" cellspacing="0"
-                                role="presentation">
+                            <table class="email-footer" align="center" width="570" cellpadding="0" cellspacing="0" role="presentation">
                                 <tr>
                                     <td class="content-cell" align="center">
                                         <p class="f-fallback sub align-center">
@@ -537,5 +529,6 @@
         </tr>
     </table>
 </body>
+
 
 </html>

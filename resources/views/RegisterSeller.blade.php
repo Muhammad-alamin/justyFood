@@ -291,6 +291,7 @@
                     <div class="form-group mb-4">
                         <label class="required">Passwort</label>
                         <input id="password" type="password" class="form-control password" name="password" required>
+                        <i data-bs-toggle="#password" class="fa-regular fa-eye-slash toggle-password" style="top: 30px !important"></i>
                         <div id="passwordStrength">
                             <small><span id="uppercase" class="text-danger">Großbuchstabe</span></small>,
                             <small><span id="lowercase" class="text-danger">Kleinbuchstabe</span></small>,
@@ -305,6 +306,7 @@
                     <div class="form-group mb-4">
                         <label class="required">Passwort bestätigen</label>
                         <input id="confirmPassword" type="password" class="form-control c-password" name="password_confirmation" required>
+                        <i data-bs-toggle="#confirmPassword" class="fa-regular fa-eye-slash toggle-password" style="top: 30px !important"></i>
                         <small id="passwordMatch" class="text-danger" style="display: none;">Passwörter stimmen nicht überein</small>
                     </div>
                     <!-- /.End Form Group -->

@@ -18,7 +18,7 @@ class ResetPasswordNotification extends BaseResetPassword
         $url = $this->resetUrl($notifiable);
 
         return (new MailMessage)
-            ->subject('Reset Your Password')
+            ->subject('Setzen Sie Ihr Passwort zurück')
             ->view('emails.custom-reset-password', [
                 'url' => $url,
                 'name' => $notifiable->name, // Pass any additional variables you need
