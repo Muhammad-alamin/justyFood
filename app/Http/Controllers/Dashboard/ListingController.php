@@ -19,7 +19,7 @@ class ListingController extends Controller
         // Fetching products along with their category information
         $products = Product::with('category') // Assuming a relationship is defined in the Product model
             ->where('product_approval', 'Approved')
-            ->where('vendor_id',auth()->user()->id) // Only fetch approved products
+            ->where('vendor_id', auth()->user()->id) // Only fetch approved products
             ->orderBy('id', 'DESC') // Latest first
             ->get();
 
@@ -30,9 +30,9 @@ class ListingController extends Controller
     {
         $vendorId = auth()->id(); // Replace with the actual method to get the vendor's ID
         $data['categories'] = Category::all();
-        $data ['users'] = User::all();
-        $data ['brands'] = Brand::all();
-        return view('front.dashboard.listing.create',$data);
+        $data['users'] = User::all();
+        $data['brands'] = Brand::all();
+        return view('front.dashboard.listing.create', $data);
     }
 
 
@@ -67,16 +67,15 @@ class ListingController extends Controller
         $request->validate([
             'product_name' => 'required|string|max:255',
             'category_id' => 'required|integer',
-            'parent_sub_cat' => 'nullable|integer',
-            'child_sub_cat' => 'nullable|integer',
             'product_code' => 'required|string|max:255',
             'product_quantity' => 'required|integer',
             'product_status' => 'required|string|in:Active,Inactive',
             'pickup_start_time' => 'required|date_format:H:i',
-            'pickup_end_time' => 'required|date_format:H:i|after:pickup_start_time',
+            'pickup_end_time' => 'required|date_format:H:i',
             'product_expires' => 'nullable|date|after:today',
             'product_description' => 'nullable|string',
             'thumbnail_image' => 'nullable|mimes:jpeg,png,webp|max:2048',
+            'gallery_images' => 'nullable',
             'zipcode' => 'required|string|max:10',
             'location_name' => 'required|string',
         ]);
@@ -109,6 +108,31 @@ class ListingController extends Controller
             $data['product_thumbnail_image'] = $file_name;
         }
 
+        if ($request->hasFile('gallery_images')) {
+            $galleryImages = $request->file('gallery_images');
+            $imagePaths = []; // Store the image paths for database
+
+            foreach ($galleryImages as $image) {
+                // Ensure the image is valid
+                if ($image->isValid()) {
+                    $path = 'images/products/';
+                    $file_name = rand(1000, 9999) . '-' . $image->getClientOriginalName();
+
+                    // Move the image to the public directory
+                    $image->move(public_path($path), $file_name);
+
+                    // Add the image name to the array
+                    $imagePaths[] = $file_name;
+                }
+            }
+
+            // Encode the array of image names into JSON
+            if (count($imagePaths) > 0) {
+                $data['product_image'] = json_encode($imagePaths);
+            }
+        }
+
+
         // Find the location based on the zipcode
         $zipDetails = DB::table('zip_coordinates')->where('zipcode', $request->zipcode)->get();
         if ($zipDetails->isNotEmpty()) {
@@ -133,7 +157,6 @@ class ListingController extends Controller
         if ($request->has('customCheckforadress') && $request->customCheckforadress) {
             $data['custom_address'] = $request->custom_address;
         }
-
         // Insert the product data into the database
         DB::table('products')->insert($data);
 
@@ -199,6 +222,32 @@ class ListingController extends Controller
             $product->product_thumbnail_image = $file_name;
         }
 
+        $getProduct = [];
+        if ($request->hasFile('gallery_images')) {
+            $products = $request->file('gallery_images');
+
+            foreach ($products as $eachProduct) {
+                $path = 'images/products/';
+                $file_name = rand(0000, 9999) . '-' . $eachProduct->getClientOriginalName();
+                $eachProduct->move($path, $file_name);
+                //Image::make($eachProduct)->resize(500,370)->save($path.$file_name);
+
+                $getProduct[] = $file_name;
+            }
+            $images = json_decode($product->product_image);
+            $path = 'images/products/';
+            if (isset($images)) {
+                foreach ($images as $eachImage) {
+                    unlink($path . $eachImage);
+                }
+            }
+
+            $singleProduct = json_encode($getProduct);
+
+            $product->product_image = $singleProduct;
+
+        }
+
         // Handle location details
         $zipDetails = DB::table('zip_coordinates')->where('zipcode', $request->zipcode)->get();
         if ($zipDetails->isNotEmpty()) {
@@ -252,6 +301,12 @@ class ListingController extends Controller
             unlink(public_path('images/products/' . $product->product_thumbnail_image));
         }
 
+        $images = json_decode($product->product_image);
+        $path = 'images/products/';
+
+        foreach ($images as $eachImage) {
+            unlink($path . $eachImage);
+        }
         // Delete the product from the database
         $product->delete();
 

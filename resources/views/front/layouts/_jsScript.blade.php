@@ -34,13 +34,14 @@
     .text-success {
         color: green !important;
     }
+
     .text-danger {
         color: red !important;
     }
 </style>
 
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         const $passwordField = $('#password');
         const $confirmPasswordField = $('#confirmPassword');
         const $submitButton = $('#submitButton');
@@ -88,10 +89,12 @@
                 $passwordMatch.hide();
             } else if (passwordValue === confirmPasswordValue) {
                 // Wenn die Passwörter übereinstimmen
-                $passwordMatch.text('Passwörter stimmen überein').removeClass('text-danger').addClass('text-success').show();
+                $passwordMatch.text('Passwörter stimmen überein').removeClass('text-danger').addClass(
+                    'text-success').show();
             } else {
                 // Wenn die Passwörter nicht übereinstimmen
-                $passwordMatch.text('Passwörter stimmen nicht überein').removeClass('text-success').addClass('text-danger').show();
+                $passwordMatch.text('Passwörter stimmen nicht überein').removeClass('text-success').addClass(
+                    'text-danger').show();
             }
 
             // Enable the submit button only if both the main password is valid and passwords match
@@ -161,20 +164,20 @@
 
 
 
-    $(document).ready(function () {
+    $(document).ready(function() {
 
         let finalPrice = null; // Global variable to store the final price after applying the coupon
         let appliedCoupon = ""; // Variable to store the currently applied coupon code
         const originalPrice = parseFloat($("#price").text()); // Store the original product price
 
         // Toggle the coupon input box
-        $("#apply-coupon-link").click(function () {
+        $("#apply-coupon-link").click(function() {
             $("#apply-coupon-link").hide(); // Hide the "Apply Coupon" link
             $("#coupon-box").slideDown(); // Show the input box
         });
 
         // Handle coupon code input
-        $("#coupon-code").on("blur", function () {
+        $("#coupon-code").on("blur", function() {
             const couponCode = $(this).val().trim();
 
             if (couponCode === "") {
@@ -196,12 +199,14 @@
                     "coupon_code": couponCode,
                     "product_price": originalPrice // Always send the original price
                 },
-                success: function (response) {
+                success: function(response) {
                     if (response.valid) {
                         // Update the price and store the applied coupon
-                        finalPrice = response.discounted_price; // Update the final price with the new discount
+                        finalPrice = response
+                            .discounted_price; // Update the final price with the new discount
                         appliedCoupon = couponCode; // Update the applied coupon code
-                        $("#price").text(response.discounted_price.toFixed(2)); // Display the new discounted price
+                        $("#price").text(response.discounted_price.toFixed(
+                            2)); // Display the new discounted price
                         // Style the input box and display success message
                         $("#coupon-code").css("border-color", "green");
                         $("#coupon-message").text(response.message).css("color", "green");
@@ -209,19 +214,20 @@
                         // Invalid coupon - reset price and show error
                         finalPrice = originalPrice; // Revert to original price
                         appliedCoupon = ""; // Clear the applied coupon code
-                        $("#price").text(originalPrice.toFixed(2)); // Reset the price to original
+                        $("#price").text(originalPrice.toFixed(
+                            2)); // Reset the price to original
                         $("#coupon-code").css("border-color", "red");
                         $("#coupon-message").text(response.message).css("color", "red");
                     }
                 },
-                error: function () {
+                error: function() {
                     alert("An error occurred while validating the coupon.");
                 }
             });
         });
 
         // Handle "Buy Now" button click
-        $("#buy-now").click(function () {
+        $("#buy-now").click(function() {
             const couponCode = $("#coupon-code").val().trim(); // Get the coupon code if entered
             const priceToUse = finalPrice !== null ? finalPrice : originalPrice;
 
@@ -232,7 +238,7 @@
             $.ajax({
                 type: "GET",
                 url: "/check-auth", // A route to check if the user is authenticated
-                success: function (response) {
+                success: function(response) {
                     if (!response.authenticated) {
                         // Redirect to login if not authenticated
                         window.location.href = "/login";
@@ -241,7 +247,7 @@
                         initiatePayment(priceToUse, couponCode);
                     }
                 },
-                error: function (xhr, status, error) {
+                error: function(xhr, status, error) {
                     console.error("Error checking authentication:", xhr.responseText);
                     alert("Error checking authentication. Please try again.");
                     // Hide loading indicator in case of an error
@@ -263,11 +269,11 @@
                     "coupon_code": couponCode,
                     "vendor_id": vendorId // Pass vendor ID
                 },
-                success: function (response) {
+                success: function(response) {
                     // Redirect to Mollie payment page
                     window.location.href = response.payment_url;
                 },
-                error: function (xhr, status, error) {
+                error: function(xhr, status, error) {
                     console.error("Error initiating payment:", xhr.responseText);
                     alert("Error processing the payment. Please try again.");
                     // Hide loading indicator in case of an error
@@ -277,5 +283,264 @@
         }
 
     });
+</script>
 
+<!-- add listing javascript -->
+<script>
+    $(document).ready(function() {
+        // Pre-fill values if they exist
+        var oldZipcode = "{{ old('zipcode', $product->zipcode ?? '') }}";
+        var oldLocationName = "{{ old('location_name', $product->location_name ?? '') }}";
+        var oldCustomAddress = "{{ old('custom_address', $product->custom_address ?? '') }}";
+        var customCheckboxChecked = "{{ old('customCheckforadress') ? 'true' : 'false' }}";
+
+        // Pre-fill zipcode
+        if (oldZipcode) {
+            $('#zipcode').val(oldZipcode).trigger('input');
+        }
+
+        // Pre-fill custom address if available
+        if (oldCustomAddress) {
+            $('#custom_address').val(oldCustomAddress).prop('disabled', customCheckboxChecked !== 'true');
+        }
+
+        // Pre-fill location name or handle multiple select options
+        if (oldLocationName) {
+            $('#location_name').addClass('d-none'); // Hide input
+            $('#location_select_wrapper').removeClass('d-none'); // Show select
+
+            // Populate the select box with location based on zipcode
+            $.ajax({
+                url: "{{ route('get.locations') }}",
+                method: "POST",
+                data: {
+                    _token: "{{ csrf_token() }}",
+                    zipcode: oldZipcode,
+                },
+                success: function(response) {
+                    if (response.status === 'multiple') {
+                        // Populate select box with multiple locations
+                        $('#location_select').html(
+                            '<option selected disabled>Select a location</option>');
+                        $.each(response.locations, function(index, location) {
+                            $('#location_select').append(
+                                `<option value="${location.name}">${location.name}</option>`
+                            );
+                        });
+
+                        // Pre-select the old value
+                        $('#location_select').val(oldLocationName);
+                    } else if (response.status === 'single') {
+                        // If only one location, revert to input
+                        $('#location_name').val(response.location).removeClass('d-none');
+                        $('#location_select_wrapper').addClass('d-none');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error(error);
+                },
+            });
+        }
+
+        // Handle dynamic updates on Zipcode input
+        $('#zipcode').on('input', function() {
+            var zipcode = $(this).val();
+
+            // Reset fields
+            $('#location_name').val('').removeClass('d-none');
+            $('#location_select_wrapper').addClass('d-none');
+            $('#location_select').html('');
+
+            if (zipcode) {
+                $.ajax({
+                    url: "{{ route('get.locations') }}", // Adjust to your backend logic
+                    method: "POST",
+                    data: {
+                        _token: "{{ csrf_token() }}",
+                        zipcode: zipcode
+                    },
+                    success: function(response) {
+                        if (response.status === 'single') {
+                            // Show single location in input field
+                            $('#location_name').val(response.location).removeClass(
+                                'd-none');
+                            $('#location_select_wrapper').addClass('d-none');
+                            $('#error-message')
+                                .remove(); // Remove error message if locations are found
+                        } else if (response.status === 'multiple') {
+                            // Hide input field and show select box
+                            $('#location_name').addClass('d-none');
+                            $('#location_select_wrapper').removeClass('d-none');
+
+                            // Populate select box with multiple locations
+                            $('#location_select').append(
+                                '<option selected disabled>Select a location</option>');
+                            $.each(response.locations, function(index, location) {
+                                $('#location_select').append(
+                                    `<option value="${location.name}">${location.name}</option>`
+                                );
+                            });
+
+                            // Set the old value in the select box, if available
+                            var oldLocationName =
+                                "{{ old('location_name', $product->location_name ?? '') }}";
+                            if (oldLocationName) {
+                                $('#location_select').val(oldLocationName);
+                            }
+                            $('#error-message')
+                                .remove(); // Remove error message if locations are found
+                        } else {
+                            // Show error message under location select box
+                            if ($('#error-message').length === 0) {
+                                $('#location_select_wrapper').after(
+                                    `<div id="error-message" class="text-danger">${response.message}</div>`
+                                );
+                            }
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error(error);
+                    }
+                });
+            }
+        });
+
+        // Checkbox for enabling/disabling custom address
+        const customCheckbox = document.getElementById('customCheckforadress');
+        const customAddressField = document.getElementById('custom_address');
+
+        customCheckbox.addEventListener('change', function() {
+            if (customCheckbox.checked) {
+                customAddressField.disabled = false;
+            } else {
+                customAddressField.disabled = true;
+            }
+        });
+
+        // Get old values from the server-side blade template
+        var oldCategoryId = '{{ old('category_id') }}';
+        var oldParentSubCatId = '{{ old('parent_sub_cat') }}';
+        var oldChildSubCatId = '{{ old('child_sub_cat') }}';
+
+        // Flags to ensure old values are applied only once
+        var oldValuesApplied = {
+            parentSubCat: false,
+            childSubCat: false
+        };
+
+        // Function to populate parent subcategories
+        function loadParentSubcategories(category_id, selectedParentSubCatId = null) {
+            $("#parentSubCategorySelect").empty().attr('disabled', 'disabled');
+            $("#parentSubCategorySelect").append(
+                '<option value="" selected disabled>Select Subcategory</option>');
+
+            if (category_id) {
+                $.ajax({
+                    url: "{{ url('/vendor/get/parent_sub_cat-list/') }}/" + category_id,
+                    type: "get",
+                    dataType: "json",
+                    success: function(data) {
+                        $("#parentSubCategorySelect").removeAttr('disabled');
+                        if (data.length > 0) {
+                            $.each(data, function(key, value) {
+                                $("#parentSubCategorySelect").append(
+                                    '<option value="' + value.id + '">' + value
+                                    .sub_cat_name + '</option>'
+                                );
+                            });
+
+                            // Apply old value only once
+                            if (!oldValuesApplied.parentSubCat && oldParentSubCatId) {
+                                $('#parentSubCategorySelect').val(oldParentSubCatId).trigger(
+                                    'change');
+                                oldValuesApplied.parentSubCat = true; // Prevent re-application
+                            } else if (selectedParentSubCatId) {
+                                $('#parentSubCategorySelect').val(selectedParentSubCatId).trigger(
+                                    'change');
+                            }
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error(error);
+                    }
+                });
+            }
+        }
+
+        // Function to populate child subcategories
+        function loadChildSubcategories(parent_sub_cat_id, selectedChildSubCatId = null) {
+            $("#childSubCategorySelect").empty().attr('disabled', 'disabled');
+            $("#childSubCategorySelect").append(
+                '<option value="" selected disabled>Select Child Subcategory</option>');
+
+            if (parent_sub_cat_id) {
+                $.ajax({
+                    url: "{{ url('/vendor/get/child_sub_cat-list/') }}/" + parent_sub_cat_id,
+                    type: "get",
+                    dataType: "json",
+                    success: function(data) {
+                        $("#childSubCategorySelect").removeAttr('disabled');
+                        if (data.length > 0) {
+                            $.each(data, function(key, value) {
+                                $("#childSubCategorySelect").append(
+                                    '<option value="' + value.id + '">' + value
+                                    .child_sub_cat_name + '</option>'
+                                );
+                            });
+
+                            // Apply old value only once
+                            if (!oldValuesApplied.childSubCat && oldChildSubCatId) {
+                                $('#childSubCategorySelect').val(oldChildSubCatId);
+                                oldValuesApplied.childSubCat = true; // Prevent re-application
+                            } else if (selectedChildSubCatId) {
+                                $('#childSubCategorySelect').val(selectedChildSubCatId);
+                            }
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error(error);
+                    }
+                });
+            }
+        }
+
+        // Handle category change
+        $('select[name="category_id"]').on('change', function() {
+            var category_id = $(this).val();
+
+            // Reset parent and child subcategory dropdowns
+            $("#parentSubCategorySelect").empty().attr('disabled', 'disabled');
+            $("#parentSubCategorySelect").append(
+                '<option value="" selected disabled>Select Subcategory</option>');
+            $("#childSubCategorySelect").empty().attr('disabled', 'disabled');
+            $("#childSubCategorySelect").append(
+                '<option value="" selected disabled>Select Child Subcategory</option>');
+
+            if (category_id) {
+                loadParentSubcategories(category_id);
+            }
+        });
+
+        // Handle parent subcategory change
+        $('select[name="parent_sub_cat"]').on('change', function() {
+            var parent_sub_cat_id = $(this).val();
+
+            // Reset child subcategory dropdown
+            $("#childSubCategorySelect").empty().attr('disabled', 'disabled');
+            $("#childSubCategorySelect").append(
+                '<option value="" selected disabled>Select Child Subcategory</option>');
+
+            if (parent_sub_cat_id) {
+                loadChildSubcategories(parent_sub_cat_id);
+            }
+        });
+
+        // Trigger category change on page load with old values
+        if (oldCategoryId) {
+            $('select[name="category_id"]').val(oldCategoryId).trigger('change');
+        }
+
+
+
+    });
 </script>
