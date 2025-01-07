@@ -452,7 +452,7 @@ Route::middleware('auth','prevent-back-history')->group(function (){
     Route::post('front/listing/store', [ListingController::class,'store'])->name('front.addlisting.store');
     Route::get('front/listing/index', [ListingController::class,'index'])->name('front.addlisting.index');
     Route::get('front/listing/edit/{id}', [ListingController::class,'edit'])->name('front.addlisting.edit');
-    Route::post('front/listing/update/{id}', [ListingController::class,'edit'])->name('front.addlisting.update');
+    Route::post('front/listing/update/{id}', [ListingController::class,'update'])->name('front.addlisting.update');
     Route::get('front/listing/delete/{id}', [ListingController::class,'delete'])->name('front.addlisting.delete');
 
     //customer wishlist

@@ -165,10 +165,11 @@ class ListingController extends Controller
         return redirect()->route('front.addlisting.index');
     }
 
-    public function update(Request $request, $encryptedId)
+    public function update(Request $request, $id)
     {
+        // dd($request);
         // Decrypt the product ID
-        $productId = decrypt($encryptedId);
+        $productId = decrypt($id);
 
         // Retrieve the product from the database
         $product = Product::findOrFail($productId);
@@ -180,16 +181,15 @@ class ListingController extends Controller
         $request->validate([
             'product_name' => 'required|string|max:255',
             'category_id' => 'required|integer',
-            'parent_sub_cat' => 'nullable|integer',
-            'child_sub_cat' => 'nullable|integer',
             'product_code' => 'required|string|max:255',
             'product_quantity' => 'required|integer',
             'product_status' => 'required|string|in:Active,Inactive',
-            'pickup_start_time' => 'required|date_format:H:i',
-            'pickup_end_time' => 'required|date_format:H:i|after:pickup_start_time',
+            'pickup_start_time' => 'required',
+            'pickup_end_time' => 'required',
             'product_expires' => 'nullable|date|after:today',
             'product_description' => 'nullable|string',
             'thumbnail_image' => 'nullable|mimes:jpeg,png,webp|max:2048',
+            'gallery_images' => 'nullable',
             'zipcode' => 'required|string|max:10',
             'location_name' => 'required|string',
         ]);

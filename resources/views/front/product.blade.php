@@ -42,6 +42,7 @@
                         <select class="input-select position-absolute top-50" name="distance" id="distanceDropdown">
                             <option value="" {{ request('distance') == '' ? 'selected' : '' }}>Select Distance
                             </option>
+                            <option value="whole_town" {{ request('distance') == 'whole_town' ? 'selected' : '' }}>whole town</option>
                             <option value="5" {{ request('distance') == '5' ? 'selected' : '' }}>+5 km</option>
                             <option value="10" {{ request('distance') == '10' ? 'selected' : '' }}>+10 km</option>
                             <option value="20" {{ request('distance') == '20' ? 'selected' : '' }}>+20 km</option>

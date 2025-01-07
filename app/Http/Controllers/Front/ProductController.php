@@ -19,7 +19,7 @@ class ProductController extends Controller
 {
     public function search(Request $request)
     {
-
+        // dd($request);
         // Initialize the query
         $query = Product::query();
 
@@ -41,9 +41,9 @@ class ProductController extends Controller
         // Filter by order-by option
         if ($request->filled('order_by')) {
             if ($request->order_by == '1') {
-                $query->orderBy('created_at', 'desc');  // Latest products
+                $query->orderBy('created_at', 'desc'); // Latest products
             } elseif ($request->order_by == '5') {
-                $query->orderBy('product_name', 'asc');  // Alphabetical order (A-Z)
+                $query->orderBy('product_name', 'asc'); // Alphabetical order (A-Z)
             }
         }
 
@@ -56,40 +56,47 @@ class ProductController extends Controller
             });
         }
 
-        // Filter by location (zipcode or name) - Without distance
-        if ($request->filled('location_zipcode') && !$request->filled('distance')) {
-            $zipcode = $request->location_zipcode;
+        // Filter by location (whole town or specific zipcode)
+        if ($request->filled('distance') && $request->distance === 'whole_town' && $request->filled('location_name')) {
+            $location_name = $request->location_name;
 
-            // Filter by location (zipcode)
-            $query->whereHas('zipCoordinate', function ($query) use ($zipcode) {
-                $query->where('zipcode', $zipcode);
-            });
-        }
+            // Fetch the city name associated with the zipcode
+            $city = ZipCoordinate::where('name', $location_name)->first();
+            if ($city) {
 
-        // Apply distance filter if both location and distance are provided
-        if ($request->filled('distance') && $request->filled('location_zipcode')) {
+                // Filter all products within the same city
+                $query->whereHas('zipCoordinate', function ($query) use ($location_name) {
+                    $query->where('name', $location_name);
+                });
+
+            }
+        } elseif ($request->filled('distance') && $request->filled('location_zipcode')) {
+            // Apply distance filter if not "whole town"
             $distance = $request->distance;
-
-            // Get the latitude and longitude of the entered zip code
             $location = ZipCoordinate::where('zipcode', $request->location_zipcode)->first();
 
             if ($location) {
                 // Using Haversine Formula for distance calculation
                 $query->selectRaw("products.*,
-                    (6371 * acos(
-                        cos(radians(?)) * cos(radians(zip_coordinates.lat)) *
-                        cos(radians(zip_coordinates.lon) - radians(?)) +
-                        sin(radians(?)) * sin(radians(zip_coordinates.lat))
-                    )) AS distance", [$location->lat, $location->lon, $location->lat])
+                (6371 * acos(
+                    cos(radians(?)) * cos(radians(zip_coordinates.lat)) *
+                    cos(radians(zip_coordinates.lon) - radians(?)) +
+                    sin(radians(?)) * sin(radians(zip_coordinates.lat))
+                )) AS distance", [$location->lat, $location->lon, $location->lat])
                     ->join('zip_coordinates', 'products.zip_coordinate_id', '=', 'zip_coordinates.id')
                     ->having('distance', '<=', $distance);
             }
+        } elseif ($request->filled('location_name')) {
+            $location_name = $request->location_name;
+
+            // Filter by location (zipcode) without distance
+            $query->whereHas('zipCoordinate', function ($query) use ($location_name) {
+                $query->where('name', $location_name);
+            });
         }
 
         // Execute the query to get the products
         $products = $query->paginate(10); // Using pagination for better UX
-        // dd($products);
-
 
         // For AJAX request, return the results
         if ($request->ajax()) {
@@ -98,7 +105,6 @@ class ProductController extends Controller
 
             return response()->json(['redirect' => $redirectUrl]);
         }
-
 
         // Non-AJAX request fallback
         return view('front.product', [
@@ -109,6 +115,7 @@ class ProductController extends Controller
             'request' => $request, // Pass the request object
         ]);
     }
+
 
     public function productDetails(Request $request, $id)
     {
@@ -142,10 +149,10 @@ class ProductController extends Controller
 
         // Fetch related products based on the category of the current product
         $relatedProducts = Product::where('category_id', $product->category_id)
-        ->where('id', '!=', $d_id) // Exclude the current product
-        ->where('product_status', 'Active')
-        ->take(4) // Limit the number of related products to display
-        ->get();
+            ->where('id', '!=', $d_id) // Exclude the current product
+            ->where('product_status', 'Active')
+            ->take(4) // Limit the number of related products to display
+            ->get();
         // Return data to the view
         return view('front.productDetails', compact('product', 'ratings', 'averageRating', 'totalRatings', 'totalReviews', 'ratingBreakdown', 'relatedProducts'));
     }

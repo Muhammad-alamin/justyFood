@@ -525,6 +525,7 @@
                                             + 200 km
                                         </button>
                                         <ul class="dropdown-menu" aria-labelledby="distanceDropdown">
+                                            <li class="dropdown-item" data-value="whole_town">whole town</li>
                                             <li class="dropdown-item" data-value="50">+ 5 km</li>
                                             <li class="dropdown-item" data-value="10">+ 10 km</li>
                                             <li class="dropdown-item" data-value="20">+ 20 km</li>
@@ -705,7 +706,7 @@
                 </div>
             </div>
         </div>
-
+{{--
         <script>
             $(document).ready(function() {
                 const $categoryInput = $("#category_id");
@@ -863,7 +864,7 @@
                     }
                 });
             });
-        </script>
+        </script> --}}
 
         <!-- waves container -->
         <div class="position-relative z-2">
