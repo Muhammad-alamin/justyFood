@@ -147,18 +147,24 @@
                                 <!-- Categories Dropdown -->
                                 <div class="dropdown align-items-center d-flex search-field w-100">
                                     <div class="svg-icon">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-box" viewBox="0 0 16 16">
-                                            <path d="M4.5 1a1 1 0 0 0-.894.553L0 8l3.606 6.447a1 1 0 0 0 .894.553h7a1 1 0 0 0 .894-.553L16 8l-3.606-6.447A1 1 0 0 0 11.5 1h-7zM2.06 8l2.72-4.853L8 3.894l3.22-1.747L13.94 8l-2.72 4.853L8 12.106l-3.22 1.747L2.06 8z"/>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            fill="currentColor" class="bi bi-box" viewBox="0 0 16 16">
+                                            <path
+                                                d="M4.5 1a1 1 0 0 0-.894.553L0 8l3.606 6.447a1 1 0 0 0 .894.553h7a1 1 0 0 0 .894-.553L16 8l-3.606-6.447A1 1 0 0 0 11.5 1h-7zM2.06 8l2.72-4.853L8 3.894l3.22-1.747L13.94 8l-2.72 4.853L8 12.106l-3.22 1.747L2.06 8z" />
                                         </svg>
                                     </div>
                                     <button class="btn btn-light dropdown-toggle w-100" type="button" id="categoryDropdown"
                                         data-bs-toggle="dropdown" aria-expanded="false">
-                                        All Categories
+                                        Categories
                                     </button>
                                     <ul class="dropdown-menu w-100" aria-labelledby="categoryDropdown">
+                                        <li class="dropdown-item">
+                                            <a href="#" data-category-id="0">All categories</a>
+                                        </li>
                                         @foreach ($categories as $category)
                                             <li
-                                                class="dropdown-item {{ $category->parentSubcategories->count() ? 'dropdown' : '' }}">
+                                                class="dropdown-item
+                                            {{ $category->parentSubcategories->count() ? 'dropdown' : '' }}">
                                                 <a class="{{ $category->parentSubcategories->count() ? 'dropdown-toggle' : '' }}"
                                                     href="#" role="button"
                                                     data-bs-toggle="{{ $category->parentSubcategories->count() ? 'dropdown' : '' }}"
@@ -350,12 +356,17 @@
                                                 // Update dropdown button text
                                                 categoryDropdown.textContent = categoryName;
 
-                                                // Update hidden input value
-                                                document.getElementById('category_id').value = categoryId;
-
-                                                // Reset subcategory and child subcategory
-                                                document.getElementById('subcategory_id').value = '';
-                                                document.getElementById('child_subcategory_id').value = '';
+                                                // If "All categories" is selected
+                                                if (categoryId === "0") {
+                                                    document.getElementById('category_id').value = '';
+                                                    document.getElementById('subcategory_id').value = '';
+                                                    document.getElementById('child_subcategory_id').value = '';
+                                                } else {
+                                                    // Update category ID and reset subcategories
+                                                    document.getElementById('category_id').value = categoryId;
+                                                    document.getElementById('subcategory_id').value = '';
+                                                    document.getElementById('child_subcategory_id').value = '';
+                                                }
                                             });
                                         });
 
@@ -369,10 +380,8 @@
                                                 // Update dropdown button text
                                                 categoryDropdown.textContent = subcategoryName;
 
-                                                // Update hidden input value
+                                                // Update subcategory ID and reset child subcategories
                                                 document.getElementById('subcategory_id').value = subcategoryId;
-
-                                                // Reset child subcategory
                                                 document.getElementById('child_subcategory_id').value = '';
                                             });
                                         });
@@ -387,7 +396,7 @@
                                                 // Update dropdown button text
                                                 categoryDropdown.textContent = childSubcategoryName;
 
-                                                // Update hidden input value
+                                                // Update child subcategory ID
                                                 document.getElementById('child_subcategory_id').value = childSubcategoryId;
                                             });
                                         });
@@ -520,13 +529,13 @@
 
                                 <div class="align-items-center d-flex search-field w-100 d-none d-lg-block">
                                     <div class="custom-dropdown">
-                                        <button class="btn btn-light dropdown-toggle" type="button" id="distanceDropdown"
-                                            data-bs-toggle="dropdown" aria-expanded="false">
+                                        <button class="btn btn-light dropdown-toggle" type="button"
+                                            id="distanceDropdown" data-bs-toggle="dropdown" aria-expanded="false">
                                             + 200 km
                                         </button>
                                         <ul class="dropdown-menu" aria-labelledby="distanceDropdown">
                                             <li class="dropdown-item" data-value="whole_town">whole town</li>
-                                            <li class="dropdown-item" data-value="50">+ 5 km</li>
+                                            <li class="dropdown-item" data-value="5">+ 5 km</li>
                                             <li class="dropdown-item" data-value="10">+ 10 km</li>
                                             <li class="dropdown-item" data-value="20">+ 20 km</li>
                                             <li class="dropdown-item" data-value="30">+ 30 km</li>
@@ -706,7 +715,7 @@
                 </div>
             </div>
         </div>
-{{--
+        {{--
         <script>
             $(document).ready(function() {
                 const $categoryInput = $("#category_id");

@@ -19,13 +19,15 @@ class ProductController extends Controller
 {
     public function search(Request $request)
     {
-        // dd($request);
         // Initialize the query
         $query = Product::query();
 
-        // Filter by category
-        if ($request->filled('category_id')) {
+        // Filter by category if a specific category is selected
+        if ($request->filled('category_id') && $request->category_id != '0') {
             $query->where('category_id', $request->category_id);
+        } elseif ($request->filled('category_id') && $request->category_id == '') {
+            // If 'All Categories' is selected, show all products
+            $query->whereNotNull('id'); // This effectively means show all products
         }
 
         // Filter by sub-category
@@ -38,7 +40,7 @@ class ProductController extends Controller
             $query->where('child_sub_cat_id', $request->child_subcategory_id);
         }
 
-        // Filter by order-by option
+        // Other filters (order-by, search input, location, etc.)
         if ($request->filled('order_by')) {
             if ($request->order_by == '1') {
                 $query->orderBy('created_at', 'desc'); // Latest products
@@ -47,7 +49,6 @@ class ProductController extends Controller
             }
         }
 
-        // Filter by search input (product name, description, etc.)
         if ($request->filled('search_input')) {
             $searchInput = $request->search_input;
             $query->where(function ($q) use ($searchInput) {
@@ -63,12 +64,10 @@ class ProductController extends Controller
             // Fetch the city name associated with the zipcode
             $city = ZipCoordinate::where('name', $location_name)->first();
             if ($city) {
-
                 // Filter all products within the same city
                 $query->whereHas('zipCoordinate', function ($query) use ($location_name) {
                     $query->where('name', $location_name);
                 });
-
             }
         } elseif ($request->filled('distance') && $request->filled('location_zipcode')) {
             // Apply distance filter if not "whole town"
@@ -78,11 +77,11 @@ class ProductController extends Controller
             if ($location) {
                 // Using Haversine Formula for distance calculation
                 $query->selectRaw("products.*,
-                (6371 * acos(
-                    cos(radians(?)) * cos(radians(zip_coordinates.lat)) *
-                    cos(radians(zip_coordinates.lon) - radians(?)) +
-                    sin(radians(?)) * sin(radians(zip_coordinates.lat))
-                )) AS distance", [$location->lat, $location->lon, $location->lat])
+                    (6371 * acos(
+                        cos(radians(?)) * cos(radians(zip_coordinates.lat)) *
+                        cos(radians(zip_coordinates.lon) - radians(?)) +
+                        sin(radians(?)) * sin(radians(zip_coordinates.lat))
+                    )) AS distance", [$location->lat, $location->lon, $location->lat])
                     ->join('zip_coordinates', 'products.zip_coordinate_id', '=', 'zip_coordinates.id')
                     ->having('distance', '<=', $distance);
             }
@@ -95,6 +94,12 @@ class ProductController extends Controller
             });
         }
 
+        // Reset filters if location_name is not provided
+        if (!$request->filled('location_name')) {
+            $query->withoutGlobalScope('zipCoordinate'); // Reset location-related filters
+        }
+
+
         // Execute the query to get the products
         $products = $query->paginate(10); // Using pagination for better UX
 
@@ -106,12 +111,16 @@ class ProductController extends Controller
             return response()->json(['redirect' => $redirectUrl]);
         }
 
+        // Calculate total product count
+        $totalProductsCount = Product::count();
+
         // Non-AJAX request fallback
         return view('front.product', [
             'products' => $products,
             'categories' => Category::withCount('products')->get(),
             'subCategories' => ParentSubCategory::all(),
             'childSubCategories' => ChildSubCategory::all(),
+            'totalProductsCount' => $totalProductsCount, // Pass total count here
             'request' => $request, // Pass the request object
         ]);
     }

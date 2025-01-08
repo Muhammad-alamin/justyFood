@@ -1,10 +1,11 @@
 @extends('front.layouts.master')
 
 @section('content')
-
     <!-- start header search bar  -->
     <form action="{{ route('product.search') }}" method="get" id="search-form">
         @csrf
+        <input type="hidden" name="order_by" id="order_by" value="{{ request()->order_by }}">
+
         <div class="border-bottom border-top p-3 p-xl-0 search-bar search-bar-container">
             <div class="row g-3 g-xl-0">
                 <!-- search bar title -->
@@ -19,8 +20,7 @@
                     <div class="search-select-input has-icon has-icon-y position-relative search-bar-field">
                         <!-- Input -->
                         <input class="form-control" type="text" id="product-search-input" name="search_input"
-                            placeholder="Search.." value="{{ request('search_input') }}"
-                            autocomplete="off">
+                            placeholder="Search.." value="{{ request('search_input') }}" autocomplete="off">
 
                         <!-- Icon -->
                         <svg class="form-icon-start position-absolute top-50 bi bi-pin-map-fill"
@@ -42,7 +42,8 @@
                         <select class="input-select position-absolute top-50" name="distance" id="distanceDropdown">
                             <option value="" {{ request('distance') == '' ? 'selected' : '' }}>Select Distance
                             </option>
-                            <option value="whole_town" {{ request('distance') == 'whole_town' ? 'selected' : '' }}>whole town</option>
+                            <option value="whole_town" {{ request('distance') == 'whole_town' ? 'selected' : '' }}>whole
+                                town</option>
                             <option value="5" {{ request('distance') == '5' ? 'selected' : '' }}>+5 km</option>
                             <option value="10" {{ request('distance') == '10' ? 'selected' : '' }}>+10 km</option>
                             <option value="20" {{ request('distance') == '20' ? 'selected' : '' }}>+20 km</option>
@@ -157,9 +158,12 @@
                     <div class="dropdown align-items-center d-flex search-field w-100 search-bar-field">
                         <button class="btn btn-light dropdown-toggle w-100" type="button" id="categoryDropdown"
                             data-bs-toggle="dropdown" aria-expanded="false">
-                            All Categories
+                            Categories
                         </button>
                         <ul class="dropdown-menu w-100" aria-labelledby="categoryDropdown">
+                            <li class="dropdown-item">
+                                <a href="#" data-category-id="0">All categories</a>
+                            </li>
                             @foreach ($categories as $category)
                                 <li class="dropdown-item {{ $category->parentSubcategories->count() ? 'dropdown' : '' }}">
                                     <a class="{{ $category->parentSubcategories->count() ? 'dropdown-toggle' : '' }}"
@@ -343,60 +347,60 @@
                     <!-- Custom Dropdown JavaScript -->
                     <script>
                         document.addEventListener('DOMContentLoaded', function() {
-                            const categoryBtn = document.getElementById('categoryDropdownBtn');
-                            const categoryInput = document.getElementById('category_id');
-                            const subcategoryInput = document.getElementById('subcategory_id');
-                            const childSubcategoryInput = document.getElementById('child_subcategory_id');
+                            const categoryDropdown = document.getElementById('categoryDropdown');
 
                             // Handle category selection
-                            document.querySelectorAll('[data-category-id]').forEach(function(element) {
-                                element.addEventListener('click', function(event) {
+                            document.querySelectorAll('[data-category-id]').forEach(item => {
+                                item.addEventListener('click', function(event) {
                                     event.preventDefault();
                                     const categoryId = this.getAttribute('data-category-id');
                                     const categoryName = this.textContent;
 
-                                    // Update button text
-                                    categoryBtn.textContent = categoryName;
+                                    // Update dropdown button text
+                                    categoryDropdown.textContent = categoryName;
 
-                                    // Update hidden input
-                                    categoryInput.value = categoryId;
-
-                                    // Reset other hidden inputs
-                                    subcategoryInput.value = '';
-                                    childSubcategoryInput.value = '';
+                                    // If "All categories" is selected
+                                    if (categoryId === "0") {
+                                        document.getElementById('category_id').value = '';
+                                        document.getElementById('subcategory_id').value = '';
+                                        document.getElementById('child_subcategory_id').value = '';
+                                    } else {
+                                        // Update category ID and reset subcategories
+                                        document.getElementById('category_id').value = categoryId;
+                                        document.getElementById('subcategory_id').value = '';
+                                        document.getElementById('child_subcategory_id').value = '';
+                                    }
                                 });
                             });
 
                             // Handle subcategory selection
-                            document.querySelectorAll('[data-subcategory-id]').forEach(function(element) {
-                                element.addEventListener('click', function(event) {
+                            document.querySelectorAll('[data-subcategory-id]').forEach(item => {
+                                item.addEventListener('click', function(event) {
                                     event.preventDefault();
                                     const subcategoryId = this.getAttribute('data-subcategory-id');
                                     const subcategoryName = this.textContent;
 
-                                    // Update button text
-                                    categoryBtn.textContent = subcategoryName;
+                                    // Update dropdown button text
+                                    categoryDropdown.textContent = subcategoryName;
 
-                                    // Update hidden input
-                                    subcategoryInput.value = subcategoryId;
-
-                                    // Reset child subcategory input
-                                    childSubcategoryInput.value = '';
+                                    // Update subcategory ID and reset child subcategories
+                                    document.getElementById('subcategory_id').value = subcategoryId;
+                                    document.getElementById('child_subcategory_id').value = '';
                                 });
                             });
 
                             // Handle child subcategory selection
-                            document.querySelectorAll('[data-child-subcategory-id]').forEach(function(element) {
-                                element.addEventListener('click', function(event) {
+                            document.querySelectorAll('[data-child-subcategory-id]').forEach(item => {
+                                item.addEventListener('click', function(event) {
                                     event.preventDefault();
                                     const childSubcategoryId = this.getAttribute('data-child-subcategory-id');
                                     const childSubcategoryName = this.textContent;
 
-                                    // Update button text
-                                    categoryBtn.textContent = childSubcategoryName;
+                                    // Update dropdown button text
+                                    categoryDropdown.textContent = childSubcategoryName;
 
-                                    // Update hidden input
-                                    childSubcategoryInput.value = childSubcategoryId;
+                                    // Update child subcategory ID
+                                    document.getElementById('child_subcategory_id').value = childSubcategoryId;
                                 });
                             });
                         });
@@ -409,7 +413,8 @@
                         <!-- input -->
                         <input type="text" id="location-input-product" class="form-control search-input filter"
                             placeholder="Zip code or city" autocomplete="off"
-                            value="{{ request('location_name') ? request('location_name') . ' (' . request('location_zipcode') . ')' : '' }}" style="border-width: 1px 1px 1px 1px !important; border-radius: 10px;">
+                            value="{{ request('location_name') ? request('location_name') . ' (' . request('location_zipcode') . ')' : '' }}"
+                            style="border-width: 1px 1px 1px 1px !important; border-radius: 10px;">
                         <!-- icon -->
                         <svg class="form-icon-start position-absolute top-50 search-icon z-1 bi bi-geo-alt"
                             xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
@@ -600,17 +605,49 @@
                 });
             }
 
-            // Function to handle category checkbox selection like radio buttons
+            // Handle category checkbox selection
             $categoryFilters.on("change", ".category-checkbox", function() {
-                // Uncheck all other checkboxes except the current one
-                $(".category-checkbox").not(this).prop("checked", false);
+                const isAllCategories = $(this).attr("id") === "all-categories";
 
-                // Update the hidden category_id input with the selected category ID
-                const selectedCategoryId = $(this).val();
-                $categoryInput.val(selectedCategoryId);
+                if (isAllCategories) {
+                    // Clear all category inputs
+                    $(".category-checkbox").not(this).prop("checked", false);
+                    $categoryInput.val("");
+                    $subCategoryInput.val("");
+                    $childSubCategoryInput.val("");
+                } else {
+                    // Uncheck "All Categories" if another category is selected
+                    $("#all-categories").prop("checked", false);
 
-                // Submit the form to apply the filter (via AJAX or regular submit)
+                    // Update category inputs based on selected checkbox
+                    $categoryInput.val($(this).val());
+                    $subCategoryInput.val(""); // Reset subcategory
+                    $childSubCategoryInput.val(""); // Reset child subcategory
+                }
+
+                // Submit the form to apply the filter
                 $searchForm.submit();
+            });
+
+            // Initialize on page load
+            const currentCategoryId = "{{ request()->category_id }}";
+            const currentSubCategoryId = "{{ request()->subcategory_id }}";
+            const currentChildSubCategoryId = "{{ request()->child_subcategory_id }}";
+
+            if (currentCategoryId) {
+                $(`#category_${currentCategoryId}`).prop("checked", true);
+            } else if (currentSubCategoryId) {
+                $subCategoryInput.val(currentSubCategoryId);
+            } else if (currentChildSubCategoryId) {
+                $childSubCategoryInput.val(currentChildSubCategoryId);
+            } else {
+                $("#all-categories").prop("checked", true);
+            }
+
+            // Handle form submission for other filters
+            $searchForm.on("submit", function(e) {
+                e.preventDefault(); // Prevent the default form submission
+                submitFilters(); // Submit filters via AJAX
             });
 
             // Handle order by selection change
@@ -620,11 +657,6 @@
                 $searchForm.submit(); // Trigger form submission
             });
 
-            // Prepopulate the category filter based on the current category_id in the URL (if present)
-            const currentCategoryId = "{{ request()->category_id }}";
-            if (currentCategoryId) {
-                $(`#category_${currentCategoryId}`).prop("checked", true);
-            }
 
             // Handle order by selection change
             $orderBySelect.on("change", function() {
@@ -653,7 +685,7 @@
                 if (childSubCategoryId) {
                     $childSubCategoryInput.val(childSubCategoryId);
                     updateDropdownButtonText($(`[data-child-subcategory-id="${childSubCategoryId}"]`).text()
-                .trim());
+                        .trim());
                 } else if (subCategoryId) {
                     $subCategoryInput.val(subCategoryId);
                     updateDropdownButtonText($(`[data-subcategory-id="${subCategoryId}"]`).text().trim());
@@ -722,12 +754,13 @@
                             if (data.length > 0) {
                                 data.forEach(productName => {
                                     const listItem = $(
-                                        `<li><span>${productName}</span></li>`
-                                    ).on("click", function() {
-                                        $searchInput.val(productName);
-                                        $productSuggestionsList.hide();
-                                        submitFilters();
-                                    });
+                                        `<li><span>${productName}</span></li>`).on(
+                                        "click",
+                                        function() {
+                                            $searchInput.val(productName);
+                                            $productSuggestionsList.hide();
+                                            submitFilters();
+                                        });
                                     $productSuggestionsList.append(listItem);
                                 });
                                 $productSuggestionsList.show();
@@ -736,16 +769,22 @@
                             }
                         },
                     });
+                } else if (searchTerm.length === 0) {
+                    // If the input is cleared, submit the form
+                    $productSuggestionsList.hide();
+                    submitFilters();
                 } else {
                     $productSuggestionsList.hide();
                 }
             });
+
 
             // Handle location input with suggestions
             $locationInput.on("input", function() {
                 const searchTerm = $(this).val().trim();
 
                 if (searchTerm.length > 1) {
+                    // AJAX call for location suggestions (existing code)
                     $.ajax({
                         url: `/search-locations?term=${encodeURIComponent(searchTerm)}`,
                         method: "GET",
@@ -759,7 +798,7 @@
                                     ).on("click", function() {
                                         $locationInput.val(
                                             `${location.name} (${location.zipcode})`
-                                            );
+                                        );
                                         $locationNameInput.val(location.name);
                                         $locationZipcodeInput.val(location
                                             .zipcode);
@@ -775,10 +814,18 @@
                             }
                         },
                     });
+                } else if (searchTerm.length === 0) {
+                    // If the location input is cleared, reset filters
+                    $locationNameInput.val("");
+                    $locationZipcodeInput.val("");
+                    $distanceDropdown.val(""); // Reset distance dropdown
+                    $distanceDropdown.prop('disabled', true); // Disable distance dropdown
+                    submitFilters(); // Submit filters to remove location and distance
                 } else {
                     $locationSuggestionsList.hide();
                 }
             });
+
 
             // Hide suggestions when clicking outside
             $(document).on("click", function(e) {
@@ -808,9 +855,14 @@
                                     <p class="mb-0 small">Choose a category to filter by.</p>
                                 </div>
                                 <div id="category-filters">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input category-checkbox" type="checkbox" value=""
+                                            id="all-categories">
+                                        <label class="form-check-label" for="all-categories">All Categories<span
+                                                class="count fs-13 ms-1 text-muted">({{ $totalProductsCount }})</span></label>
+                                    </div>
                                     @foreach ($categories as $category)
                                         <div class="form-check mb-2">
-                                            <!-- Only one checkbox can be checked at a time -->
                                             <input class="form-check-input category-checkbox" type="checkbox"
                                                 value="{{ $category->id }}" id="category_{{ $category->id }}"
                                                 @if (request()->category_id == $category->id) checked @endif>
@@ -831,7 +883,7 @@
                                     <p class="mb-0 small">Sort products based on your preference.</p>
                                 </div>
                                 <select class="form-select" id="order-by">
-                                    <option class="selected">Select sort</option>
+                                    <option value="" disabled selected>Select sort</option>
                                     <option value="1" @if (request()->order_by == '1') selected @endif>Latest
                                     </option>
                                     <option value="5" @if (request()->order_by == '5') selected @endif>A-Z</option>
@@ -845,7 +897,6 @@
                 <form id="search-form" method="GET" action="{{ route('product.search') }}" style="display: none;">
                     <!-- Hidden Fields for Filters -->
                     <input type="hidden" name="category_id" id="category_id" value="{{ request()->category_id }}">
-                    <input type="hidden" name="order_by" id="order_by" value="{{ request()->order_by }}">
                     <!-- Add any other hidden fields here for additional filters like location, search term, etc. -->
                 </form>
 
