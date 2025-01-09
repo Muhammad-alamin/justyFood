@@ -88,21 +88,85 @@
     <div class="container">
         <div class="rounded-4 overflow-hidden">
             <div class="row gx-2 zoom-gallery">
-                <div class="col-md-12">
-                    <a class="d-block position-relative"
-                        href="{{ asset('images/products/' . $product->product_thumbnail_image) }}">
-                        <img class="img-fluid w-100"
-                            src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
-                            alt="{{ $product->product_name }}">
-                        <div class="position-absolute bottom-0 end-0 mb-3 me-3">
-                            <span class="align-items-center btn btn-light btn-sm d-flex d-md-none fw-semibold gap-2">
-                                <i class="fa-solid fa-expand"></i>
-                                <span> View photos</span>
-                            </span>
+                {{-- Additional Images --}}
+                @if (!empty($product->product_image))
+                    @php
+                        $images = json_decode($product->product_image);
+                    @endphp
+                    {{-- Main Product Thumbnail Image --}}
+                    @if (!empty($product->product_thumbnail_image))
+                        <div class="col-md-8">
+                            <a class="d-block position-relative"
+                                href="{{ asset('images/products/' . $product->product_thumbnail_image) }}">
+                                <img class="img-fluid w-100 thumbnail-image"
+                                    src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
+                                    alt="{{ $product->product_name }}">
+                                <div class="position-absolute bottom-0 end-0 mb-3 me-3">
+                                    <span
+                                        class="align-items-center btn btn-light btn-sm d-flex d-md-none fw-semibold gap-2">
+                                        <i class="fa-solid fa-expand"></i>
+                                        <span> View photos</span>
+                                    </span>
+                                </div>
+                            </a>
                         </div>
-                    </a>
-                </div>
+                    @endif
+                    <div class="col-md-4 d-none d-md-inline-block">
+                        {{-- Assuming additional images are stored in $product->product_image --}}
+                        @if ($images)
+                            @foreach ($images as $eachImage)
+                                <a class="d-block mb-2" href="{{ asset('images/products/' . $eachImage) }}">
+                                    <img class="img-fluid w-100 product-image"
+                                        src="{{ asset('images/products/' . $eachImage) }}" alt="Image Description">
+                                </a>
+                            @endforeach
+                        @endif
+                    </div>
+                @else
+                    @if (!empty($product->product_thumbnail_image))
+                        <div class="col-md-12">
+                            <a class="d-block position-relative"
+                                href="{{ asset('images/products/' . $product->product_thumbnail_image) }}">
+                                <img class="img-fluid w-100 thumbnail-image"
+                                    src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
+                                    alt="{{ $product->product_name }}">
+                                <div class="position-absolute bottom-0 end-0 mb-3 me-3">
+                                    <span class="align-items-center btn btn-dark btn-sm d-flex d-md-none fw-semibold gap-2">
+                                        <i class="fa-solid fa-expand"></i>
+                                        <span> View photos</span>
+                                    </span>
+                                </div>
+                            </a>
+                        </div>
+                    @endif
+                @endif
             </div>
+            <style>
+                .thumbnail-image {
+                    width: 100%;
+                    /* Fit width of the container */
+                    height: 550px;
+                    /* Fixed height */
+                    object-fit: cover;
+                    /* Ensures the image fills the area without distortion */
+                    border-radius: 10px;
+                }
+
+                .product-image {
+                    width: 100%;
+                    /* Fit width of the container */
+                    height: 273px;
+                    /* Fixed height */
+                    object-fit: cover;
+                    /* Ensures the image fills the area without distortion */
+                    border-radius: 10px;
+                }
+
+                .img-fluid {
+                    display: block;
+                    /* Ensures no inline gaps */
+                }
+            </style>
         </div>
         <div class="d-flex justify-content-end mt-2">
             <span class="small text-dark fw-semibold">Published:</span>
@@ -219,28 +283,64 @@
                                         <!-- end /. rating -->
                                     </div>
                                     <div class="fs-15">{{ $review->review }}</div>
-                                    <div class="row mt-3 g-2 review-image zoom-gallery">
-                                        @foreach (json_decode($review->rating_image) as $image)
-                                            <!-- Assuming it's stored as JSON -->
-                                            <div class="col-auto">
-                                                <a href="{{ asset('images/rating/images/' . $image) }}"
-                                                    class="galary-overlay-hover dark-overlay position-relative d-block overflow-hidden rounded-3">
-                                                    <img src="{{ asset('images/rating/images/' . $image) }}"
-                                                        alt="" class="img-fluid rounded-3 object-fit-cover"
-                                                        height="70" width="112">
-                                                    <div
-                                                        class="galary-hover-element h-100 position-absolute start-50 top-50 translate-middle w-100">
-                                                        <i
-                                                            class="fa-solid fa-expand text-white position-absolute top-50 start-50 translate-middle bg-primary rounded-1 p-2 lh-1"></i>
-                                                    </div>
-                                                </a>
-                                            </div>
-                                        @endforeach
+                                    <div class="row mt-3 g-2 review-image review-gallery">
+                                        @if (isset($review->rating_image))
+                                            @foreach (json_decode($review->rating_image) as $image)
+                                                <div class="col-auto">
+                                                    <a href="{{ asset('images/rating/images/' . $image) }}"
+                                                        target="_blank"
+                                                        class="galary-overlay-hover dark-overlay position-relative d-block overflow-hidden rounded-3 review-image-link">
+                                                        <img src="{{ asset('images/rating/images/' . $image) }}"
+                                                            alt="" class="img-fluid rounded-3 object-fit-cover"
+                                                            height="70" width="112">
+                                                        <div
+                                                            class="galary-hover-element h-100 position-absolute start-50 top-50 translate-middle w-100">
+                                                            <i
+                                                                class="fa-solid fa-expand text-white position-absolute top-50 start-50 translate-middle bg-primary rounded-1 p-2 lh-1"></i>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            @endforeach
+                                        @endif
                                     </div>
                                 </div>
                             </div>
                         @endforeach
                     </div>
+                    <script>
+                        $(document).ready(function() {
+                            $('.review-gallery').magnificPopup({
+                                delegate: 'a',
+                                type: 'image',
+                                closeOnContentClick: false,
+                                closeBtnInside: false,
+                                mainClass: 'mfp-with-zoom mfp-img-mobile',
+
+                                // If you enable allowHTMLInTemplate -
+                                // make sure your HTML attributes are sanitized if they can be created by a non-admin user
+                                allowHTMLInTemplate: true,
+                                image: {
+                                    verticalFit: true,
+                                    titleSrc: function(item) {
+                                        return item.el.attr('title') + ' &middot; <a class="image-source-link" href="' +
+                                            item.el.attr('data-source') + '" target="_blank">image source</a>';
+                                    }
+                                },
+
+                                gallery: {
+                                    enabled: true
+                                },
+                                zoom: {
+                                    enabled: true,
+                                    duration: 300, // don't foget to change the duration also in CSS
+                                    opener: function(element) {
+                                        return element.find('img');
+                                    }
+                                }
+
+                            });
+                        });
+                    </script>
                     <!-- end /. reviews section -->
                     <hr class="my-5">
                     <!-- Start Comment and Rating Form Section -->
@@ -611,4 +711,5 @@
         </div>
     </div>
     <!-- end /. listings carousel -->
+
 @endsection

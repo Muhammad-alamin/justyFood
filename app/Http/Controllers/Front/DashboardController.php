@@ -13,9 +13,23 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use PhpParser\Node\Stmt\Else_;
+use Chatify\Facades\ChatifyMessenger as Chatify;
+
 
 class DashboardController extends Controller
 {
+
+    public function chatbox($id)
+    {
+       
+        $messenger_color = Auth::user()->messenger_color;
+        return view('front.dashboard.chatbox', [
+            'id' => $id ?? 0,
+            'messengerColor' => $messenger_color ? $messenger_color : Chatify::getFallbackColor(),
+            'dark_mode' => Auth::user()->dark_mode < 1 ? 'light' : 'dark',
+        ]);
+    }
+
     public function index($id)
     {
         $decrypt_id = Crypt::decryptString($id);
@@ -52,9 +66,9 @@ class DashboardController extends Controller
         ELSE NULL
     END as formatted_month, COUNT(*) as total
 ")
-->where('user_id', $decrypt_id)
-->groupBy('formatted_month')
-->pluck('total', 'formatted_month');
+            ->where('user_id', $decrypt_id)
+            ->groupBy('formatted_month')
+            ->pluck('total', 'formatted_month');
 
 
 
@@ -75,18 +89,18 @@ class DashboardController extends Controller
         ]);
     }
 
-   public function  editProfile($id){
+    public function editProfile($id)
+    {
 
         $decrypt_id = decrypt($id);
 
         if ($decrypt_id) {
 
-            $data ['userId'] = User::where('id',$decrypt_id)->first();
-        }
-        else{
+            $data['userId'] = User::where('id', $decrypt_id)->first();
+        } else {
             return 'Something Went wrong';
         }
-        return view('front.dashboard.editProfile',$data);
+        return view('front.dashboard.editProfile', $data);
     }
 
     public function updateProfile(Request $request, $id)
@@ -119,13 +133,13 @@ class DashboardController extends Controller
             }
 
             // Handle profile picture upload
-            if ($request->hasFile('image')){
+            if ($request->hasFile('image')) {
 
                 $path = 'images/profile/';
                 $img = $request->file('image');
-                $file_name = rand(0000,9999).'-'.$img->getFilename().'.'.$img->getClientOriginalExtension();
+                $file_name = rand(0000, 9999) . '-' . $img->getFilename() . '.' . $img->getClientOriginalExtension();
                 // Image::make($img)->resize(100, 100)->save(public_path('images/profile/').$file_name);
-                $img->move($path,$file_name);
+                $img->move($path, $file_name);
 
                 $user->avatar = $file_name;
 
@@ -143,16 +157,18 @@ class DashboardController extends Controller
     }
 
 
-   public function orders(){
-       $user_id = Auth::user()->id;
+    public function orders()
+    {
+        $user_id = Auth::user()->id;
 
-       $data['orders'] = Order::with('order_details')->where('user_id',$user_id)->get();
+        $data['orders'] = Order::with('order_details')->where('user_id', $user_id)->get();
 
-       return view('front.customerInformation.orders',$data);
-   }
+        return view('front.customerInformation.orders', $data);
+    }
 
 
-    public function invoice($id) {
+    public function invoice($id)
+    {
         $order_id = Crypt::decryptString($id);
         // Fetch the order with its details and the associated product
         $data['invoices'] = Order::with(['order_details.product'])->find($order_id);
@@ -161,17 +177,19 @@ class DashboardController extends Controller
     }
 
 
-    public function invoicePrint($id){
+    public function invoicePrint($id)
+    {
         $order_id = Crypt::decryptString($id);
         $data['invoices'] = Order::with('order_details')->find($order_id);
-        return view('front.customerInformation.invoicePrint',$data);
+        return view('front.customerInformation.invoicePrint', $data);
     }
-   public function details($id){
-       $order_id = Crypt::decryptString($id);
+    public function details($id)
+    {
+        $order_id = Crypt::decryptString($id);
 
-       $data ['order'] = Order::with('order_details', 'billingAdd','shippingAdd')->find($order_id);
-       $data['orders'] = Order::where('id',$order_id)->first();
-//       $data['order'] = DB::table('orders')
+        $data['order'] = Order::with('order_details', 'billingAdd', 'shippingAdd')->find($order_id);
+        $data['orders'] = Order::where('id', $order_id)->first();
+        //       $data['order'] = DB::table('orders')
 //           ->join('order_details','orders.id', 'order_details.order_id')
 //           ->join('billing_addresses','orders.id', 'billing_addresses.order_id')
 //           ->join('shipping_addresses','orders.id', 'shipping_addresses.order_id')
@@ -179,54 +197,55 @@ class DashboardController extends Controller
 //           ->find($order_id,'DESC')
 //           ->get();
 
-       return view('front.customerInformation.orderDetails',$data);
-   }
+        return view('front.customerInformation.orderDetails', $data);
+    }
 
-   public function address(){
-       $user_id = Auth::user()->id;
+    public function address()
+    {
+        $user_id = Auth::user()->id;
 
-       if ($user_id){
-           $data['address'] = User::where('id','=',$user_id)->first();
+        if ($user_id) {
+            $data['address'] = User::where('id', '=', $user_id)->first();
 
-       }else{
-           'nothing data found';
-       }
-       return view('front.customerInformation.address',$data);
-   }
+        } else {
+            'nothing data found';
+        }
+        return view('front.customerInformation.address', $data);
+    }
 
-   public function edit($id){
-       $user_id = decrypt($id);
-       $data ['users'] = User::find($user_id);
-       return view('front.customerInformation.editAddress',$data);
-   }
+    public function edit($id)
+    {
+        $user_id = decrypt($id);
+        $data['users'] = User::find($user_id);
+        return view('front.customerInformation.editAddress', $data);
+    }
 
-   public function update(Request $request, $id){
-       if (auth()->user()->demo_id == 1) {
-           Toastr::error('Demo account are not change anything!', 'error', ["positionClass" => "toast-top-right"]);
-           return redirect()->route('customer.address');
-       }
-       else
-       {
-           $user_id = decrypt($id);
+    public function update(Request $request, $id)
+    {
+        if (auth()->user()->demo_id == 1) {
+            Toastr::error('Demo account are not change anything!', 'error', ["positionClass" => "toast-top-right"]);
+            return redirect()->route('customer.address');
+        } else {
+            $user_id = decrypt($id);
 
-           $cusAdd = User::find($user_id);
+            $cusAdd = User::find($user_id);
 
-           $cusAdd->name = $request->name;
-           $cusAdd->email = $request->email;
-           $cusAdd->mobile = $request->mobile;
-           $cusAdd->country = $request->country;
-           $cusAdd->address = $request->address;
-           $cusAdd->city = $request->city;
-           $cusAdd->state = $request->state;
-           $cusAdd->zip = $request->zip;
-           $cusAdd->status = 'Active';
-           $cusAdd->save();
+            $cusAdd->name = $request->name;
+            $cusAdd->email = $request->email;
+            $cusAdd->mobile = $request->mobile;
+            $cusAdd->country = $request->country;
+            $cusAdd->address = $request->address;
+            $cusAdd->city = $request->city;
+            $cusAdd->state = $request->state;
+            $cusAdd->zip = $request->zip;
+            $cusAdd->status = 'Active';
+            $cusAdd->save();
 
-           return redirect()->route('customer.address');
-       }
+            return redirect()->route('customer.address');
+        }
 
 
-   }
+    }
 
 
 

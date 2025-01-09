@@ -26,6 +26,7 @@ class ListingController extends Controller
         return view('front.dashboard.listing.index', compact('products'));
     }
 
+
     public function create()
     {
         $vendorId = auth()->id(); // Replace with the actual method to get the vendor's ID

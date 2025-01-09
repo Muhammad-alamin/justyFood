@@ -29,6 +29,8 @@
 <script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
 <script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script><!-- Custom script for this template -->
 
+<!-- Magnific Popup core JS file -->
+<script src="{{ asset('front/assets/magnific-popup/jquery.magnific-popup.js') }}"></script>
 
 <style>
     .text-success {
@@ -206,10 +208,10 @@
                     if (response.valid) {
                         // Update the price and store the applied coupon
                         finalPrice = response
-                        .discounted_price; // Update the final price with the new discount
+                            .discounted_price; // Update the final price with the new discount
                         appliedCoupon = couponCode; // Update the applied coupon code
                         $("#price").text(response.discounted_price.toFixed(
-                        2)); // Display the new discounted price
+                            2)); // Display the new discounted price
                         // Style the input box and display success message
                         $("#coupon-code").css("border-color", "green");
                         $("#coupon-message").text(response.message).css("color", "green");
@@ -218,7 +220,7 @@
                         finalPrice = originalPrice; // Revert to original price
                         appliedCoupon = ""; // Clear the applied coupon code
                         $("#price").text(originalPrice.toFixed(
-                        2)); // Reset the price to original
+                            2)); // Reset the price to original
                         $("#coupon-code").css("border-color", "red");
                         $("#coupon-message").text(response.message).css("color", "red");
                     }

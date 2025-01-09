@@ -1032,7 +1032,7 @@
 
                     <!-- Start Pagination -->
                     <nav class="justify-content-center mt-5 pagination align-items-center">
-                        {{ $products->links() }}
+                        {{ $products->links('vendor.pagination.custom') }}
                     </nav>
                     <!-- End Pagination -->
                 </div>

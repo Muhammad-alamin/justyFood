@@ -455,6 +455,9 @@ Route::middleware('auth','prevent-back-history')->group(function (){
     Route::post('front/listing/update/{id}', [ListingController::class,'update'])->name('front.addlisting.update');
     Route::get('front/listing/delete/{id}', [ListingController::class,'delete'])->name('front.addlisting.delete');
 
+    //customer chatbox
+    Route::get('/chatify/{id}', [\App\Http\Controllers\Front\DashboardController::class,'chatbox'])->name('customer.chatbox');
+
     //customer wishlist
     Route::get('front/customer/wishlist', [WishlistController::class, 'getWishlist'])->name('customer.wishlist.index');
     Route::delete('/wishlist/remove/{id}', [WishlistController::class, 'removeWishlistItem'])->name('customer.wishlist.remove');

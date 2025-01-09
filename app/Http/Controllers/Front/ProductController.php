@@ -101,7 +101,7 @@ class ProductController extends Controller
 
 
         // Execute the query to get the products
-        $products = $query->paginate(10); // Using pagination for better UX
+        $products = $query->paginate(8); // Using pagination for better UX
 
         // For AJAX request, return the results
         if ($request->ajax()) {
@@ -157,11 +157,24 @@ class ProductController extends Controller
         }
 
         // Fetch related products based on the category of the current product
-        $relatedProducts = Product::where('category_id', $product->category_id)
-            ->where('id', '!=', $d_id) // Exclude the current product
+        $relatedProducts = Product::with([
+            'ratings' => function ($query) {
+                $query->where('rating_status', 'Active');
+            }
+        ])
+            ->where('category_id', $product->category_id)
+            ->where('id', '!=', $d_id)
             ->where('product_status', 'Active')
-            ->take(4) // Limit the number of related products to display
+            ->take(4)
             ->get();
+
+        // Add average rating and review count to each product
+        foreach ($relatedProducts as $relatedProduct) {
+            $ratings = $relatedProduct->ratings; // Access related ratings
+            $relatedProduct->average_rating = $ratings->avg('rating') ?? 0;
+            $relatedProduct->reviews_count = $ratings->whereNotNull('review')->count();
+        }
+
         // Return data to the view
         return view('front.productDetails', compact('product', 'ratings', 'averageRating', 'totalRatings', 'totalReviews', 'ratingBreakdown', 'relatedProducts'));
     }
