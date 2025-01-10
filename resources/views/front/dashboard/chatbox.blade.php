@@ -6,63 +6,63 @@
         <div class="container-xxl">
             <div class="chat-container m-0 overflow-hidden position-relative rounded-4 row">
                 @include('Chatify::layouts.headLinks')
-                <div class="messenger">
-                    {{-- ----------------------Users/Groups lists side---------------------- --}}
+                <div class="messenger" style="width: 950px;">
+                    {{-- ----------------------Benutzer-/Gruppenlisten-Seite---------------------- --}}
                     <div class="messenger-listView {{ !!$id ? 'conversation-active' : '' }}">
-                        {{-- Header and search bar --}}
+                        {{-- Kopfzeile und Suchleiste --}}
                         <div class="m-header">
                             <nav>
                                 <a href="#"><i class="fas fa-inbox"></i> <span
-                                        class="messenger-headTitle">MESSAGES</span> </a>
-                                {{-- header buttons --}}
+                                        class="messenger-headTitle">NACHRICHTEN</span> </a>
+                                {{-- Kopfzeilen-Buttons --}}
                                 <nav class="m-header-right">
                                     <a href="#"><i class="fas fa-cog settings-btn"></i></a>
                                     <a href="#" class="listView-x"><i class="fas fa-times"></i></a>
                                 </nav>
                             </nav>
-                            {{-- Search input --}}
-                            <input type="text" class="messenger-search" placeholder="Search" />
+                            {{-- Suchfeld --}}
+                            <input type="text" class="messenger-search" placeholder="Suchen" />
                             {{-- Tabs --}}
                             {{-- <div class="messenger-listView-tabs">
                             <a href="#" class="active-tab" data-view="users">
-                                <span class="far fa-user"></span> Contacts</a>
+                                <span class="far fa-user"></span> Kontakte</a>
                         </div> --}}
                         </div>
-                        {{-- tabs and lists --}}
+                        {{-- Tabs und Listen --}}
                         <div class="m-body contacts-container">
-                            {{-- Lists [Users/Group] --}}
-                            {{-- ---------------- [ User Tab ] ---------------- --}}
+                            {{-- Listen [Benutzer/Gruppe] --}}
+                            {{-- ---------------- [ Benutzer-Tab ] ---------------- --}}
                             <div class="show messenger-tab users-tab app-scroll" data-view="users">
-                                {{-- Favorites --}}
+                                {{-- Favoriten --}}
                                 <div class="favorites-section">
-                                    <p class="messenger-title"><span>Favorites</span></p>
+                                    <p class="messenger-title"><span>Favoriten</span></p>
                                     <div class="messenger-favorites app-scroll-hidden"></div>
                                 </div>
-                                {{-- Saved Messages --}}
-                                <p class="messenger-title"><span>Your Space</span></p>
+                                {{-- Gespeicherte Nachrichten --}}
+                                <p class="messenger-title"><span>Ihr Bereich</span></p>
                                 {!! view('Chatify::layouts.listItem', ['get' => 'saved']) !!}
-                                {{-- Contact --}}
-                                <p class="messenger-title"><span>All Messages</span></p>
+                                {{-- Kontakte --}}
+                                <p class="messenger-title"><span>Alle Nachrichten</span></p>
                                 <div class="listOfContacts"
                                     style="width: 100%;height: calc(100% - 272px);position: relative;"></div>
                             </div>
-                            {{-- ---------------- [ Search Tab ] ---------------- --}}
+                            {{-- ---------------- [ Such-Tab ] ---------------- --}}
                             <div class="messenger-tab search-tab app-scroll" data-view="search">
-                                {{-- items --}}
-                                <p class="messenger-title"><span>Search</span></p>
+                                {{-- Einträge --}}
+                                <p class="messenger-title"><span>Suchen</span></p>
                                 <div class="search-records">
-                                    <p class="message-hint center-el"><span>Type to search..</span></p>
+                                    <p class="message-hint center-el"><span>Zum Suchen tippen..</span></p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    {{-- ----------------------Messaging side---------------------- --}}
+                    {{-- ----------------------Nachrichtenseite---------------------- --}}
                     <div class="messenger-messagingView">
-                        {{-- header title [conversation name] and buttons --}}
+                        {{-- Kopfzeile [Gesprächsname] und Buttons --}}
                         <div class="m-header m-header-messaging">
                             <nav class="chatify-d-flex chatify-justify-content-between chatify-align-items-center">
-                                {{-- header back button, avatar and user name --}}
+                                {{-- Kopfzeilen-Zurück-Button, Avatar und Benutzername --}}
                                 <div class="chatify-d-flex chatify-justify-content-between chatify-align-items-center">
                                     <a href="#" class="show-listView"><i class="fas fa-arrow-left"></i></a>
                                     <div class="avatar av-s header-avatar"
@@ -70,27 +70,27 @@
                                     </div>
                                     <a href="#" class="user-name">{{ config('chatify.name') }}</a>
                                 </div>
-                                {{-- header buttons --}}
+                                {{-- Kopfzeilen-Buttons --}}
                                 <nav class="m-header-right">
                                     <a href="#" class="add-to-favorite"><i class="fas fa-star"></i></a>
                                     <a href="/"><i class="fas fa-home"></i></a>
                                     <a href="#" class="show-infoSide"><i class="fas fa-info-circle"></i></a>
                                 </nav>
                             </nav>
-                            {{-- Internet connection --}}
+                            {{-- Internetverbindung --}}
                             <div class="internet-connection">
-                                <span class="ic-connected">Connected</span>
-                                <span class="ic-connecting">Connecting...</span>
-                                <span class="ic-noInternet">No internet access</span>
+                                <span class="ic-connected">Verbunden</span>
+                                <span class="ic-connecting">Verbindet...</span>
+                                <span class="ic-noInternet">Keine Internetverbindung</span>
                             </div>
                         </div>
 
-                        {{-- Messaging area --}}
+                        {{-- Nachrichtenbereich --}}
                         <div class="m-body messages-container app-scroll">
                             <div class="messages">
-                                <p class="message-hint center-el"><span>Please select a chat to start messaging</span></p>
+                                <p class="message-hint center-el"><span>Bitte wählen Sie einen Chat aus, um Nachrichten zu senden</span></p>
                             </div>
-                            {{-- Typing indicator --}}
+                            {{-- Eingabeanzeige --}}
                             <div class="typing-indicator">
                                 <div class="message-card typing">
                                     <div class="message">
@@ -104,14 +104,14 @@
                             </div>
 
                         </div>
-                        {{-- Send Message Form --}}
+                        {{-- Nachricht senden Formular --}}
                         @include('Chatify::layouts.sendForm')
                     </div>
-                    {{-- ---------------------- Info side ---------------------- --}}
+                    {{-- ---------------------- Info-Seite ---------------------- --}}
                     <div class="messenger-infoView app-scroll">
-                        {{-- nav actions --}}
+                        {{-- Navigationsaktionen --}}
                         <nav>
-                            <p>User Details</p>
+                            <p>Benutzerdetails</p>
                             <a href="#"><i class="fas fa-times"></i></a>
                         </nav>
                         {!! view('Chatify::layouts.info')->render() !!}
@@ -120,8 +120,8 @@
                 @include('Chatify::layouts.modals')
                 @include('Chatify::layouts.footerLinks')
                 <div class="chat-overlay"></div>
-            </div><!--/.chat container-->
+            </div><!--/.Chat-Container-->
         </div>
     </div>
-    <!--/.body content-->
+    <!--/.Body-Inhalt-->
 @endsection
