@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddMessengerColorToUsers extends Migration
+class AddNewcolumnToUsersTable extends Migration
 {
     /**
      * Run the migrations.
@@ -14,9 +14,10 @@ class AddMessengerColorToUsers extends Migration
     public function up()
     {
         Schema::table('users', function (Blueprint $table) {
-            if (!Schema::hasColumn('users', 'messenger_color')) {
-                $table->string('messenger_color')->nullable();
-            }
+            $table->text('header_image')->nullable()->after('avatar');
+            $table->longText('user_description')->nullable()->after('header_image');
+            $table->text('user_website')->nullable()->after('user_description');
+            $table->text('user_fb')->nullable()->after('user_website');
         });
     }
 
@@ -28,7 +29,7 @@ class AddMessengerColorToUsers extends Migration
     public function down()
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('messenger_color');
+            //
         });
     }
 }

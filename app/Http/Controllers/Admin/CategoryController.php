@@ -17,8 +17,8 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        $data ['categories'] = Category::all();
-        return view('admin.category.index',$data);
+        $data['categories'] = Category::all();
+        return view('admin.category.index', $data);
     }
 
     /**
@@ -39,57 +39,68 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        if (auth()->user()->demo_id == 1){
-            session()->flash('error', 'Demo account are not change anything! thanks');
+        if (auth()->user()->demo_id == 1) {
+            session()->flash('error', 'Demo accounts are not allowed to make changes.');
             return redirect()->route('category.index');
         }
-        else
-        {
-            $request->validate([
-                'name' => 'required',
-                'image' => 'mimes:jpeg,png'
-            ]);
 
-            $category = new Category();
+        $request->validate([
+            'name' => 'required',
+            'image' => 'mimes:jpeg,png|max:2048',
+            'icon' => 'mimes:jpeg,png|max:2048',
+        ]);
 
-            $category->category_name = $request->name;
-            $category->category_name_german = $request->category_name_german;
-            $category->category_name_italian = $request->category_name_italian;
-            $category->category_name_french = $request->category_name_french;
-            $category->category_name_spanish = $request->category_name_spanish;
+        $category = new Category();
 
-            // Handle meta fields
-            $category->meta_title = $request->meta_title;
-            $category->meta_description = $request->meta_description;
+        $category->category_name = $request->name;
+        $category->category_name_german = $request->category_name_german;
+        $category->category_name_italian = $request->category_name_italian;
+        $category->category_name_french = $request->category_name_french;
+        $category->category_name_spanish = $request->category_name_spanish;
 
-            if ($request->has('top_category'))
-            {
-                $category->top_category = $request->top_category;
+        // Handle meta fields
+        $category->meta_title = $request->meta_title;
+        $category->meta_description = $request->meta_description;
+
+        // Handle checkbox
+        $category->display_homepage = $request->has('display_homepage') ? 1 : 0;
+
+        // Handle image upload
+        if ($request->hasFile('image')) {
+            $path = 'images/category';
+            $img = $request->file('image');
+            $file_name = uniqid() . '.' . $img->getClientOriginalExtension();
+            $img->move($path, $file_name);
+
+            // Delete old image if exists
+            if ($category->category_image && file_exists($category->category_image)) {
+                unlink($category->category_image);
             }
-            if ($request->has('display_homepage'))
-            {
-                $category->display_homepage = $request->display_homepage;
-            }
 
-            if ($request->hasFile('image')){
-
-                $path = 'images/category';
-                $img = $request->file('image');
-                $file_name = rand(0000,9999).'-'.$img->getFilename().'.'.$img->getClientOriginalExtension();
-                $img->move($path,$file_name);
-
-                if ($category->category_image != null && file_exists($category->category_image)){
-                    unlink($category->category_image);
-                }
-
-                $category->category_image = $path .'/'. $file_name;
-
-            }
-            $category->save();
-            session()->flash('success', 'Category Added Successfully');
-            return redirect()->route('category.index');
+            $category->category_image = $path . '/' . $file_name;
         }
+
+        // Handle icon upload
+        if ($request->hasFile('icon')) {
+            $path = 'images/category/icon';
+            $icon = $request->file('icon');
+            $file_name = uniqid() . '.' . $icon->getClientOriginalExtension();
+            $icon->move($path, $file_name);
+
+            // Delete old icon if exists
+            if ($category->category_icon && file_exists($category->category_icon)) {
+                unlink($category->category_icon);
+            }
+
+            $category->category_icon = $path . '/' . $file_name;
+        }
+
+        $category->save();
+
+        session()->flash('success', 'Category added successfully.');
+        return redirect()->route('category.index');
     }
+
 
     /**
      * Display the specified resource.
@@ -111,8 +122,8 @@ class CategoryController extends Controller
     public function edit($id)
     {
         $d_id = decrypt($id);
-        $data ['category'] = Category::find($d_id);
-        return view('admin.category.edit',$data);
+        $data['category'] = Category::find($d_id);
+        return view('admin.category.edit', $data);
     }
 
     /**
@@ -124,60 +135,70 @@ class CategoryController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if (auth()->user()->demo_id == 1){
-            session()->flash('error', 'Demo account are not change anything! thanks');
+        if (auth()->user()->demo_id == 1) {
+            session()->flash('error', 'Demo accounts are not allowed to make changes.');
             return redirect()->route('category.index');
         }
-        else
-        {
-            $d_id = decrypt($id);
-            $request->validate([
-                'category_name' => 'required',
-                'image' => 'mimes:jpeg,png'
-            ]);
 
-            $category = Category::find($d_id);
-            $category->category_name = $request->category_name;
-            $category->category_name_german = $request->category_name_german;
-            $category->category_name_italian = $request->category_name_italian;
-            $category->category_name_french = $request->category_name_french;
-            $category->category_name_spanish = $request->category_name_spanish;
+        $d_id = decrypt($id);
 
+        $request->validate([
+            'category_name' => 'required',
+            'image' => 'mimes:jpeg,png|max:2048', // Optional max file size
+        ]);
 
-             // Handle meta fields
-            $category->meta_title = $request->meta_title;
-            $category->meta_description = $request->meta_description;
+        $category = Category::find($d_id);
 
-            if ($request->has('top_category'))
-            {
-                $category->top_category = $request->top_category;
+        // Update category details
+        $category->category_name = $request->category_name;
+        $category->category_name_german = $request->category_name_german;
+        $category->category_name_italian = $request->category_name_italian;
+        $category->category_name_french = $request->category_name_french;
+        $category->category_name_spanish = $request->category_name_spanish;
+
+        // Handle meta fields
+        $category->meta_title = $request->meta_title;
+        $category->meta_description = $request->meta_description;
+
+        // Handle checkbox: default to 0 if unchecked
+        $category->display_homepage = $request->has('display_homepage') ? 1 : 0;
+
+        // Handle image upload
+        if ($request->hasFile('image')) {
+            $path = 'images/category';
+            $img = $request->file('image');
+            $file_name = uniqid() . '.' . $img->getClientOriginalExtension();
+            $img->move($path, $file_name);
+
+            // Delete old image if it exists
+            if ($category->category_image && file_exists($category->category_image)) {
+                unlink($category->category_image);
             }
-            if ($request->has('display_homepage'))
-            {
-                $category->display_homepage = $request->display_homepage;
-            }
 
-            if ($request->hasFile('image'))
-            {
-
-                $path = 'images/category';
-                $img = $request->file('image');
-                $file_name = rand(0000,9999).'-'.$img->getFilename().'.'.$img->getClientOriginalExtension();
-                $img->move($path,$file_name);
-
-
-                if ($category->category_image != null && file_exists($category->category_image)){
-                    unlink($category->category_image);
-                }
-
-                $category->category_image = $path .'/'. $file_name;
-
-            }
-            $category->save();
-            session()->flash('success', 'Category Updated Successfully');
-            return redirect()->route('category.index');
+            $category->category_image = $path . '/' . $file_name;
         }
+
+        // Handle icon upload
+        if ($request->hasFile('icon')) {
+            $path = 'images/category/icon';
+            $icon = $request->file('icon');
+            $file_name = uniqid() . '.' . $icon->getClientOriginalExtension();
+            $icon->move($path, $file_name);
+
+            // Delete old icon if exists
+            if ($category->category_icon && file_exists($category->category_icon)) {
+                unlink($category->category_icon);
+            }
+
+            $category->category_icon = $path . '/' . $file_name;
+        }
+
+        $category->save();
+
+        session()->flash('success', 'Category updated successfully.');
+        return redirect()->route('category.index');
     }
+
 
     /**
      * Remove the specified resource from storage.
@@ -191,16 +212,14 @@ class CategoryController extends Controller
     }
     public function deleteCat($id)
     {
-        if (auth()->user()->demo_id == 1){
+        if (auth()->user()->demo_id == 1) {
             session()->flash('error', 'Demo account are not change anything! thanks');
             return redirect()->route('category.index');
-        }
-        else
-        {
+        } else {
             $d_id = decrypt($id);
-            $category=Category::find($d_id);
+            $category = Category::find($d_id);
 
-            if ($category->category_image != null && file_exists($category->category_image)){
+            if ($category->category_image != null && file_exists($category->category_image)) {
                 unlink($category->category_image);
             }
             Category::destroy($d_id);

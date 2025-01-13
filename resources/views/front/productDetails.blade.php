@@ -36,10 +36,15 @@
                             </div>
                         </li>
                     </ul>
-                    <ul class="fs-14 fw-medium list-inline list-separator mb-0 text-muted">
+                    <ul class="fs-14 fw-medium list-inline list-separator mb-0 text-muted" style="margin-bottom: 10px !important;">
                         {{-- <li class="list-inline-item">Published 7 hours ago</li> --}}
                         <li class="list-inline-item">Location: {{ $product->pro_location_name }},
                             ({{ $product->pro_zipcode }})</li>
+                    </ul>
+                    <ul class="fs-14 fw-medium list-inline list-separator mb-0 text-muted">
+                        @if (isset($product->custom_address))
+                            <li class="list-inline-item">Additional Address: ({{ $product->custom_address }}) </li>
+                        @endif
                     </ul>
                 </div>
                 <div class="col-lg-auto">
@@ -257,7 +262,7 @@
                         @foreach ($ratings as $review)
                             <div class="d-flex mb-4">
                                 <div class="flex-shrink-0">
-                                    <img src="{{ asset('images/profile/' . ($review->users->avatar ?? 'default-avatar.png')) }}"
+                                    <img src="{{ asset('storage/users-avatar/' . ($review->users->avatar ?? 'default-avatar.png')) }}"
                                         alt="..." height="70" width="70"
                                         class="object-fit-cover rounded-circle">
                                 </div>
@@ -482,52 +487,22 @@
                                 </a>
                                 <br>
                                 <br>
-                                <!-- Chat and Buy Now -->
-                                <ul class="d-flex flex-wrap gap-3 list-unstyled mb-0 social-icon">
-                                    <li>
-                                        <!-- Instagram -->
-                                        <a href="https://www.instagram.com/yourprofile/" target="_blank"
-                                            class="rounded-circle align-items-center d-flex fs-19 icon-wrap justify-content-center rounded-2 text-white inst"
-                                            style="background-color: #E1306C;">
-                                            <i class="fab fa-instagram"></i>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <!-- Twitter -->
-                                        <a href="https://twitter.com/intent/tweet?url={{ route('front.product.details', encrypt($product->id)) }}&text=Check out this amazing product!"
-                                            target="_blank"
-                                            class="rounded-circle align-items-center d-flex fs-19 icon-wrap justify-content-center rounded-2 text-white twi"
-                                            style="background-color: #1DA1F2;">
-                                            <i class="fab fa-twitter"></i>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <!-- YouTube -->
-                                        <a href="https://www.youtube.com/channel/yourchannelid" target="_blank"
-                                            class="rounded-circle align-items-center d-flex fs-19 icon-wrap justify-content-center rounded-2 text-white you"
-                                            style="background-color: #FF0000;">
-                                            <i class="fab fa-youtube"></i>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <!-- Facebook -->
-                                        <a href="https://www.facebook.com/sharer/sharer.php?u={{ route('front.product.details', encrypt($product->id)) }}"
-                                            target="_blank"
-                                            class="rounded-circle align-items-center d-flex fs-19 icon-wrap justify-content-center rounded-2 text-white fb"
-                                            style="background-color: #1877F2;">
-                                            <i class="fab fa-facebook-f"></i>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <!-- WhatsApp -->
-                                        <a href="https://api.whatsapp.com/send?text=Check out this amazing product! {{ route('front.product.details', encrypt($product->id)) }}"
-                                            target="_blank"
-                                            class="rounded-circle align-items-center d-flex fs-19 icon-wrap justify-content-center rounded-2 text-white whatsapp"
-                                            style="background-color: #25D366;">
-                                            <i class="fa-brands fa-whatsapp"></i>
-                                        </a>
-                                    </li>
-                                </ul>
+                                <!-- users website and facebook button -->
+                                @if (!empty($product->vendor->user_website))
+                                    <!-- Website Button -->
+                                    <a href="{{ $product->vendor->user_website }}" target="_blank"
+                                        class="btn btn-success w-100" style="margin-bottom: 10px;">
+                                        <i class="fa-solid fa-globe" style="margin-right: 5px;"></i> Visit Website
+                                    </a>
+                                @endif
+
+                                @if (!empty($product->vendor->user_fb))
+                                    <!-- Facebook Button -->
+                                    <a href="{{ $product->vendor->user_fb }}" target="_blank" class="btn btn-info w-100"
+                                        style="margin-bottom: 10px; ">
+                                        <i class="fab fa-facebook" style="margin-right: 5px;"></i> View Facebook
+                                    </a>
+                                @endif
                             @elseif ($product->vendor->role_as === 'vendor')
                                 <!-- Example: Adding vendor ID dynamically in the DOM -->
                                 <input type="hidden" id="vendor-id" value="{{ $product->vendor->id }}">

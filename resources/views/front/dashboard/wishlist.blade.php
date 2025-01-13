@@ -71,7 +71,7 @@
         @endforeach
 
         <nav class="justify-content-center mt-4 pagination align-items-center">
-            {{ $wishlistItems->links() }}
+            {{ $wishlistItems->links('vendor.pagination.custom') }}
         </nav>
     </div>
 </div>

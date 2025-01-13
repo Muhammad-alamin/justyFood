@@ -20,5 +20,9 @@
     <link href="{{asset('front/dashboard/assets/dist/css/app.min.css')}}" rel="stylesheet">
     <!-- Start Your Custom Style Now -->
     <link href="{{asset('front/dashboard/assets/dist/css/style.css')}}" rel="stylesheet">
+    <!-- Magnific Popup core CSS file -->
+    <link rel="stylesheet" href="{{ asset('front/assets/magnific-popup/magnific-popup.css') }}">
+    <link rel="stylesheet" href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css">
+
 
 </head>

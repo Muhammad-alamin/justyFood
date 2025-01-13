@@ -40,7 +40,7 @@
                                             <div class="row g-3 align-center">
                                                 <div class="col-lg-10">
                                                     <div class="form-group">
-                                                        <label class="form-label" for="default-06">Category Image Upload</label>
+                                                        <label class="form-label" for="default-06">Category Image Upload (Image size - width: 261px height: 391px)</label>
                                                         <div class="form-control-wrap">
                                                             <div class="custom-file">
                                                                 <input type="file" name="image" id="image" multiple class="custom-file-input" >
@@ -54,10 +54,13 @@
                                             <div class="row g-3 align-center">
                                                 <div class="col-lg-10">
                                                     <div class="form-group">
-                                                        <div class="form-check">
-                                                            <input type="checkbox" name="top_category" class="form-check-input" value="1" id="top_category">
-                                                            <label  for="top_category">Top category</label>
-                                                            @error('top_category')<i class="text-danger">{{$message}}</i>@enderror
+                                                        <label class="form-label" for="default-06">Category Icon Upload (Image size - width: 92px height: 105px [transparent])</label>
+                                                        <div class="form-control-wrap">
+                                                            <div class="custom-file">
+                                                                <input type="file" name="icon" id="icon" multiple class="custom-file-input" >
+                                                                <label class="custom-file-label" for="customFile">Choose file</label>
+                                                                @error('icon')<i class="text-danger">{{$message}}</i>@enderror
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>

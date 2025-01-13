@@ -235,7 +235,7 @@
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
                                     <div class="preview-container mt-2"></div>
-                                    <div class="form-text">Recommended to 350 x 350 px (png, jpg, jpeg).</div>
+                                    <div class="form-text">Recommended to 350 x 350 px (png, jpg, jpeg, webp).</div>
                                 </div>
 
                                 <!-- Multiple Image Upload -->
@@ -246,7 +246,7 @@
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
                                     <div class="gallery-preview-container mt-2"></div>
-                                    <div class="form-text">You can upload up to 2 images. Recommended size: 350 x 350 px (png, jpg, jpeg).</div>
+                                    <div class="form-text">You can upload up to 2 images. Recommended size: 350 x 350 px (png, jpg, jpeg, webp).</div>
                                 </div>
                             </div>
                         </div>

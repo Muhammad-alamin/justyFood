@@ -188,12 +188,10 @@
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
                                                             <div class="form-control-wrap">
-                                                                <label for="product_expires" class="form-label">Product Expiration Date</label>
-                                                                <input
-                                                                    type="date"
-                                                                    class="form-control"
-                                                                    name="product_expires"
-                                                                    id="product_expires"
+                                                                <label for="product_expires" class="form-label">Product
+                                                                    Expiration Date</label>
+                                                                <input type="date" class="form-control"
+                                                                    name="product_expires" id="product_expires"
                                                                     value="{{ old('product_expires', $product->product_expires) }}"
                                                                     placeholder="Enter expiration date">
                                                                 @error('product_expires')
@@ -206,17 +204,15 @@
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
                                                             <label for="pickup_start_time">Pickup Start Time</label>
-                                                            <input
-                                                                type="time"
-                                                                name="pickup_start_time"
+                                                            <input type="time" name="pickup_start_time"
                                                                 id="pickup_start_time"
                                                                 class="form-control @error('pickup_start_time') is-invalid @enderror"
                                                                 value="{{ old('pickup_start_time', $product->pickup_start_time) }}"
                                                                 required>
                                                             @error('pickup_start_time')
-                                                            <span class="invalid-feedback" role="alert">
-                                                                <strong>{{ $message }}</strong>
-                                                            </span>
+                                                                <span class="invalid-feedback" role="alert">
+                                                                    <strong>{{ $message }}</strong>
+                                                                </span>
                                                             @enderror
                                                         </div>
                                                     </div>
@@ -224,17 +220,14 @@
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
                                                             <label for="pickup_end_time">Pickup End Time</label>
-                                                            <input
-                                                                type="time"
-                                                                name="pickup_end_time"
-                                                                id="pickup_end_time"
+                                                            <input type="time" name="pickup_end_time" id="pickup_end_time"
                                                                 class="form-control @error('pickup_end_time') is-invalid @enderror"
                                                                 value="{{ old('pickup_end_time', $product->pickup_end_time) }}"
                                                                 required>
                                                             @error('pickup_end_time')
-                                                            <span class="invalid-feedback" role="alert">
-                                                                <strong>{{ $message }}</strong>
-                                                            </span>
+                                                                <span class="invalid-feedback" role="alert">
+                                                                    <strong>{{ $message }}</strong>
+                                                                </span>
                                                             @enderror
                                                         </div>
                                                     </div>
@@ -267,24 +260,62 @@
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
                                                             <label class="form-label" for="default-06">Upload Thumbnail
+                                                                (Recommended to 350 x 350 px (png, jpg, jpeg, webp).)
                                                                 Image</label>
                                                             <div class="form-control-wrap">
-                                                                <div class="custom-file">
-                                                                    <input type="file" name="thumbnail_image"
-                                                                        id="images" multiple class="custom-file-input">
-                                                                    <label class="custom-file-label" for="customFile"></label>
-                                                                    @error('thumbnail_image')
-                                                                        <i class="text-danger">{{ $message }}</i>
-                                                                    @enderror
-                                                                </div>
+                                                                <!-- Display the existing thumbnail image if available -->
+                                                                @if (!empty($product->product_thumbnail_image))
+                                                                    <div class="existing-thumbnail mt-2">
+                                                                        <img src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
+                                                                            alt="Current Thumbnail"
+                                                                            style="max-width: 100px; margin-bottom: 10px;">
+                                                                        <span class="text-muted d-block">Current
+                                                                            Thumbnail</span>
+                                                                    </div>
+                                                                @endif
+                                                                <input type="file" name="thumbnail_image"
+                                                                    class="form-control single-image-upload"
+                                                                    accept=".jpg, .png, image/jpeg, image/png"
+                                                                    style="height: 38px;">
+                                                                @error('thumbnail_image')
+                                                                    <i class="text-danger">{{ $message }}</i>
+                                                                @enderror
+                                                                <div class="preview-container mt-2"></div>
+
                                                             </div>
                                                         </div>
-                                                        @if (isset($product))
-                                                            <a href="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
-                                                                target="_blank"><img
-                                                                    src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
-                                                                    style="width: 80px;"></a>
-                                                        @endif
+                                                    </div>
+                                                    <div class="col-lg-6">
+                                                        <div class="form-group">
+                                                            <label class="form-label" for="default-06">Upload Gallery
+                                                                Images(Max 2) (Recommended to 350 x 350 px (png, jpg, jpeg,
+                                                                webp).)</label>
+                                                            <div class="form-control-wrap">
+                                                                <!-- Display the existing gallery images if available -->
+                                                                @if (!empty($product->product_image))
+                                                                    <div class="existing-gallery mt-2">
+                                                                        @foreach (json_decode($product->product_image, true) as $galleryImage)
+                                                                            <div class="image-preview"
+                                                                                style="display: inline-block; margin-right: 10px;">
+                                                                                <img src="{{ asset('images/products/' . $galleryImage) }}"
+                                                                                    alt="Gallery Image"
+                                                                                    style="max-width: 80px; margin-bottom: 5px;">
+                                                                                <span class="text-muted d-block">Current</span>
+                                                                            </div>
+                                                                        @endforeach
+                                                                    </div>
+                                                                @endif
+                                                                <input type="file" name="gallery_images[]"
+                                                                    class="form-control multiple-image-upload" multiple
+                                                                    accept=".jpg, .png, image/jpeg, image/png"
+                                                                    style="height: 38px;">
+                                                                @error('gallery_images')
+                                                                    <i class="text-danger">{{ $message }}</i>
+                                                                @enderror
+                                                                <div class="gallery-preview-container mt-2"></div>
+
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                     <br>
                                                     <br>
@@ -313,15 +344,12 @@
                                                             <div class="col-lg-3">
                                                                 <div class="form-group">
                                                                     <div class="form-control-wrap">
-                                                                        <label for="zipcode" class="form-label">Zip Code</label>
-                                                                        <input
-                                                                            type="text"
-                                                                            class="form-control"
-                                                                            name="zipcode"
-                                                                            id="zipcode"
+                                                                        <label for="zipcode" class="form-label">Zip
+                                                                            Code</label>
+                                                                        <input type="text" class="form-control"
+                                                                            name="zipcode" id="zipcode"
                                                                             value="{{ old('zipcode', $product->pro_zipcode ?? '') }}"
-                                                                            placeholder="Enter Zipcode"
-                                                                        >
+                                                                            placeholder="Enter Zipcode">
                                                                         @error('zipcode')
                                                                             <i class="text-danger">{{ $message }}</i>
                                                                         @enderror
@@ -332,24 +360,19 @@
                                                             <div class="col-lg-9">
                                                                 <div class="form-group">
                                                                     <div class="form-control-wrap">
-                                                                        <label for="location_name" class="form-label">Location Name</label>
+                                                                        <label for="location_name" class="form-label">Location
+                                                                            Name</label>
 
-                                                                        <input
-                                                                            type="text"
-                                                                            class="form-control"
-                                                                            name="location_name"
-                                                                            id="location_name"
+                                                                        <input type="text" class="form-control"
+                                                                            name="location_name" id="location_name"
                                                                             value="{{ old('location_name', $product->pro_location_name ?? '') }}"
-                                                                            placeholder="Location name"
-                                                                            readonly
-                                                                        >
+                                                                            placeholder="Location name" readonly>
 
-                                                                        <div class="form-control-wrap d-none" id="location_select_wrapper">
+                                                                        <div class="form-control-wrap d-none"
+                                                                            id="location_select_wrapper">
                                                                             <div class="form-control-select">
-                                                                                <select
-                                                                                    class="form-control"
-                                                                                    id="location_select"
-                                                                                    name="location_name">
+                                                                                <select class="form-control"
+                                                                                    id="location_select" name="location_name">
                                                                                     <!-- Dynamically added options -->
                                                                                 </select>
                                                                             </div>
@@ -365,30 +388,23 @@
                                                             <div class="col-lg-12">
                                                                 <div class="form-group">
                                                                     <div class="form-control-wrap">
-                                                                        <label for="custom_address" class="form-label">Street, No. (optional)</label>
-                                                                        <input
-                                                                            type="text"
-                                                                            class="form-control"
-                                                                            name="custom_address"
-                                                                            id="custom_address"
+                                                                        <label for="custom_address" class="form-label">Street,
+                                                                            No. (optional)</label>
+                                                                        <input type="text" class="form-control"
+                                                                            name="custom_address" id="custom_address"
                                                                             value="{{ old('custom_address', $product->custom_address ?? '') }}"
-                                                                            placeholder="Enter Street, No."
-
-                                                                        >
+                                                                            placeholder="Enter Street, No.">
                                                                         @error('custom_address')
                                                                             <i class="text-danger">{{ $message }}</i>
                                                                         @enderror
                                                                     </div>
                                                                 </div>
                                                                 <div class="custom-control custom-checkbox">
-                                                                    <input
-                                                                        type="checkbox"
-                                                                        class="custom-control-input"
-                                                                        name="customCheckforadress"
-                                                                        id="customCheckforadress"
-                                                                        {{ old('customCheckforadress') ? 'checked' : '' }}
-                                                                    >
-                                                                    <label class="custom-control-label" for="customCheckforadress">Show full address</label>
+                                                                    <input type="checkbox" class="custom-control-input"
+                                                                        name="customCheckforadress" id="customCheckforadress"
+                                                                        {{ old('customCheckforadress') ? 'checked' : '' }}>
+                                                                    <label class="custom-control-label"
+                                                                        for="customCheckforadress">Show full address</label>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -411,6 +427,112 @@
             </div>
         </div>
         <!-- content @e -->
+
+        <style>
+            .image-preview {
+                display: flex;
+                align-items: center;
+                margin-bottom: 10px;
+            }
+
+            .image-preview img {
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                padding: 5px;
+                background-color: #f8f9fa;
+            }
+        </style>
+
+        <script>
+            $(document).ready(function() {
+                // Single image upload
+                $('.single-image-upload').on('change', function(e) {
+                    var input = e.target;
+                    var container = $(input).next(); // Preview container
+
+                    // Clear previous preview
+                    container.html('');
+
+                    // Check if a file was selected
+                    if (input.files && input.files[0]) {
+                        var reader = new FileReader();
+                        reader.onload = function(e) {
+                            // Create preview and remove button
+                            var preview = $('<div>').addClass('image-preview');
+
+                            var img = $('<img>').attr('src', e.target.result)
+                                .css('max-width', '100px')
+                                .css('margin-right', '10px');
+
+                            var removeBtn = $('<button>').text('Remove')
+                                .addClass('btn btn-danger btn-sm')
+                                .css('margin-left', '10px')
+                                .on('click', function() {
+                                    $(input).val(''); // Clear the file input
+                                    container.html(''); // Clear the preview
+                                });
+
+                            preview.append(img).append(removeBtn);
+                            container.append(preview);
+                        };
+                        reader.readAsDataURL(input.files[0]);
+                    }
+                });
+
+                // Multiple image upload (limited to 2)
+                $('.multiple-image-upload').on('change', function(e) {
+                    var input = e.target;
+                    var container = $(input).next(); // Preview container
+
+                    // Clear previous previews
+                    container.html('');
+
+                    // Check if files were selected
+                    if (input.files && input.files.length > 0) {
+                        // Limit the number of files to 2
+                        if (input.files.length > 2) {
+                            alert('You can only upload a maximum of 2 images.');
+                            $(input).val(''); // Clear the file input
+                            return;
+                        }
+
+                        $.each(input.files, function(index, file) {
+                            var reader = new FileReader();
+                            reader.onload = function(e) {
+                                // Create preview and remove button
+                                var preview = $('<div>').addClass('image-preview')
+                                    .css('display', 'inline-block')
+                                    .css('margin-right', '10px');
+
+                                var img = $('<img>').attr('src', e.target.result)
+                                    .css('max-width', '80px')
+                                    .css('margin-bottom', '5px');
+
+                                var removeBtn = $('<button>').text('Remove')
+                                    .addClass('btn btn-danger btn-sm d-block mt-1')
+                                    .on('click', function() {
+                                        preview
+                                            .remove(); // Remove this image from the container
+
+                                        // Update file input (rebuild file list without this file)
+                                        var dataTransfer = new DataTransfer();
+                                        $.each(input.files, function(i, f) {
+                                            if (i !== index) {
+                                                dataTransfer.items.add(f);
+                                            }
+                                        });
+                                        input.files = dataTransfer.files;
+                                    });
+
+                                preview.append(img).append(removeBtn);
+                                container.append(preview);
+                            };
+                            reader.readAsDataURL(file);
+                        });
+                    }
+                });
+            });
+        </script>
 
     @endsection
     <script src="https://code.jquery.com/jquery-3.6.0.js" integrity="sha256-H+K7U5CnXl1h5ywQfKtSj8PCmoN9aaq30gDh27Xc0jk="

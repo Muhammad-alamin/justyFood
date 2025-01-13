@@ -38,73 +38,132 @@ use Illuminate\Support\Facades\Session;
 
 class HomeController extends Controller
 {
-    public function privecyPolicy(){
+    public function privecyPolicy()
+    {
         return view('front.corporation.privacypolicy');
     }
-    public function generalTermsCondition(){
+    public function generalTermsCondition()
+    {
         return view('front.corporation.generalTermsCondition');
     }
-    public function index(){
+    public function disclosure()
+    {
+        return view('front.corporation.disclosure');
+    }
+    public function faq()
+    {
+        return view('front.corporation.faq');
+    }
+    public function aboutus()
+    {
+        return view('front.corporation.aboutus');
+    }
+    public function blog()
+    {
+        return view('front.corporation.blog');
+    }
+    public function contactus()
+    {
+        return view('front.corporation.contactus');
+    }
+
+    public function seeallcategories()
+    {
+        // Fetch all categories
+        $categories = DB::table('categories')->get();
+
+        return view('front.allcategories', compact('categories'));
+    }
+
+
+    public function contactusStore(Request $request)
+    {
+        // Validate the request data
+        $request->validate([
+            'customer_name' => 'required|string|max:255',
+            'customer_email' => 'required|email',
+            'description' => 'required',
+        ]);
+
+        // Save the data into the `contact_us` table
+        ContactUs::create([
+            'customer_name' => $request->customer_name,
+            'customer_email' => $request->customer_email,
+            'description' => $request->description,
+        ]);
+
+        // Send email to admin
+        Mail::send('emails.contact', ['user' => $request], function ($message) {
+            $message->to('hello@justyfood.de')
+                ->subject('New Contact Form Submission');
+        });
+
+        Toastr::success('Your message has been sent successfully!', 'Success', ["positionClass" => "toast-top-right"]);
+
+        return redirect()->route('home');
+    }
+    public function index()
+    {
         // Fetch 8 categories for homepage display
         $homepageCategories = Category::where('display_homepage', 1) // Only categories marked to display on the homepage
-        ->orderBy('created_at', 'desc') // Optionally order by creation date
-        ->take(8) // Limit to 8 categories
-        ->get();
+            ->orderBy('created_at', 'desc') // Optionally order by creation date
+            ->take(8) // Limit to 8 categories
+            ->get();
 
         // Fetch products with quantity less than 3
         $lowStockProducts = Product::where('product_quantity', '<', 4)
-        ->orderBy('created_at', 'desc') // Sort as per your preference
-        ->get();
+            ->orderBy('created_at', 'desc') // Sort as per your preference
+            ->get();
 
         // Fetch products expiring in the next 3 days
         $threeDaysBeforeExpireProducts = Product::where('product_expires', '<=', Carbon::now()->addDays(3))
-        ->where('product_expires', '>=', Carbon::now()) // Ensure expiration is still in the future
-        ->orderBy('product_expires', 'asc') // Optional: Sort by expiration date
-        ->get();
+            ->where('product_expires', '>=', Carbon::now()) // Ensure expiration is still in the future
+            ->orderBy('product_expires', 'asc') // Optional: Sort by expiration date
+            ->get();
 
         // Fetch products where current time is between start_time and end_time
         $pickupAvailableProducts = Product::whereTime('pickup_start_time', '<=', Carbon::now()->toTimeString())
-        ->whereTime('pickup_end_time', '>=', Carbon::now()->toTimeString())
-        ->orderBy('pickup_start_time', 'asc')
-        ->get();
-         // Fetch the latest 6 products
+            ->whereTime('pickup_end_time', '>=', Carbon::now()->toTimeString())
+            ->orderBy('pickup_start_time', 'asc')
+            ->get();
+        // Fetch the latest 6 products
         $latestProducts = Product::orderBy('created_at', 'asc')
-        ->take(6)
-        ->get();
+            ->take(6)
+            ->get();
         $sliders = Slider::all();
         $categories = Category::with(['parentSubcategories.childSubcategories'])->get();
-        return view("front.home", compact('categories','sliders','homepageCategories', 'latestProducts','lowStockProducts','threeDaysBeforeExpireProducts','pickupAvailableProducts'));
+        return view("front.home", compact('categories', 'sliders', 'homepageCategories', 'latestProducts', 'lowStockProducts', 'threeDaysBeforeExpireProducts', 'pickupAvailableProducts'));
     }
 
     // Controller Method
-public function updateWishlist(Request $request)
-{
-    if ($request->ajax()) {
-        $data = $request->all();
+    public function updateWishlist(Request $request)
+    {
+        if ($request->ajax()) {
+            $data = $request->all();
 
-        $countWishlist = Wishlist::where(['user_id' => Auth::user()->id, 'w_product_id' => $data['product_id']])->count();
-        if ($countWishlist == 0) {
-            // Add product to wishlist
-            $wishlist = new Wishlist();
-            $wishlist->user_id = Auth::user()->id;
-            $wishlist->w_product_id = $data['product_id'];
-            $wishlist->save();
-            return response()->json(['status' => true, 'action' => 'add']);
-        } else {
-            // Remove product from wishlist
-            Wishlist::where(['user_id' => Auth::user()->id, 'w_product_id' => $data['product_id']])->delete();
-            return response()->json(['status' => true, 'action' => 'remove']);
+            $countWishlist = Wishlist::where(['user_id' => Auth::user()->id, 'w_product_id' => $data['product_id']])->count();
+            if ($countWishlist == 0) {
+                // Add product to wishlist
+                $wishlist = new Wishlist();
+                $wishlist->user_id = Auth::user()->id;
+                $wishlist->w_product_id = $data['product_id'];
+                $wishlist->save();
+                return response()->json(['status' => true, 'action' => 'add']);
+            } else {
+                // Remove product from wishlist
+                Wishlist::where(['user_id' => Auth::user()->id, 'w_product_id' => $data['product_id']])->delete();
+                return response()->json(['status' => true, 'action' => 'remove']);
+            }
         }
     }
-}
-public function getWishlistCount()
-{
-    $count = 0;
-    if (Auth::check()) {
-        $count = Wishlist::where('user_id', Auth::user()->id)->count();
+    public function getWishlistCount()
+    {
+        $count = 0;
+        if (Auth::check()) {
+            $count = Wishlist::where('user_id', Auth::user()->id)->count();
+        }
+        return response()->json(['count' => $count]);
     }
-    return response()->json(['count' => $count]);
-}
 
 
 
@@ -122,24 +181,24 @@ public function getWishlistCount()
     }
 
     public function searchZipcodeNames(Request $request)
-{
-    $searchTerm = $request->get('term');
+    {
+        $searchTerm = $request->get('term');
 
-    $locations = ZipCoordinate::where('zipcode', 'LIKE', '%' . $searchTerm . '%')
-        ->orWhere('name', 'LIKE', '%' . $searchTerm . '%')
-        ->take(10) // Limit the results
-        ->get(['zipcode', 'name']); // Fetch only the necessary fields
+        $locations = ZipCoordinate::where('zipcode', 'LIKE', '%' . $searchTerm . '%')
+            ->orWhere('name', 'LIKE', '%' . $searchTerm . '%')
+            ->take(10) // Limit the results
+            ->get(['zipcode', 'name']); // Fetch only the necessary fields
 
-    // Format the response as an array of objects
-    $formattedLocations = $locations->map(function ($location) {
-        return [
-            'zipcode' => $location->zipcode,
-            'name' => $location->name
-        ];
-    });
+        // Format the response as an array of objects
+        $formattedLocations = $locations->map(function ($location) {
+            return [
+                'zipcode' => $location->zipcode,
+                'name' => $location->name
+            ];
+        });
 
-    return response()->json($formattedLocations);
-}
+        return response()->json($formattedLocations);
+    }
     public function vendorDetails($id)
     {
         $d_id = decrypt($id);
@@ -206,31 +265,32 @@ public function getWishlistCount()
 
         //rating display
         $data['ratings'] = VendoRating::with('users')
-            ->where('vendor_id',$d_id)->orderBy('id','DESC')
+            ->where('vendor_id', $d_id)->orderBy('id', 'DESC')
             ->limit(6)->get();
 
         //All-rating display with modal
         $data['AllRatings'] = VendoRating::with('users')
-            ->where('vendor_id',$d_id)->orderBy('id','DESC')
+            ->where('vendor_id', $d_id)->orderBy('id', 'DESC')
             ->get();
         //get avarage rating of product
 
-        $ratingSum = VendoRating::where('vendor_id',$d_id)->sum('rating');
-        $ratingCount = VendoRating::where('vendor_id',$d_id)->count();
+        $ratingSum = VendoRating::where('vendor_id', $d_id)->sum('rating');
+        $ratingCount = VendoRating::where('vendor_id', $d_id)->count();
 
-        if ($ratingCount>0){
-            $avarageRating = round($ratingSum/$ratingCount,2);
-            $avarageStarRating = round($ratingSum/$ratingCount);
-        }else{
+        if ($ratingCount > 0) {
+            $avarageRating = round($ratingSum / $ratingCount, 2);
+            $avarageStarRating = round($ratingSum / $ratingCount);
+        } else {
             $avarageRating = 0;
             $avarageStarRating = 0;
         }
 
-        return view("front.vendorReview", $data, compact('vendor', 'totalProducts','avarageStarRating','avarageRating','ratingCount'));
+        return view("front.vendorReview", $data, compact('vendor', 'totalProducts', 'avarageStarRating', 'avarageRating', 'ratingCount'));
     }
 
 
-    public function allVendors(Request $request){
+    public function allVendors(Request $request)
+    {
         $categories = Category::orderBy('id', 'desc')->get();
 
         $query = User::orderByDesc('platinum_vendor')
@@ -261,15 +321,16 @@ public function getWishlistCount()
     }
 
 
-    public function vendorsByCategory(Request $request, $categoryId){
+    public function vendorsByCategory(Request $request, $categoryId)
+    {
         $d_id = decrypt($categoryId);
-        $supplier =  User::where('role_as' ,'=' ,'vendor')->orderBy('id', 'desc')->get();
+        $supplier = User::where('role_as', '=', 'vendor')->orderBy('id', 'desc')->get();
         $categories = Category::orderBy('id', 'desc')->get();
 
         $sort = $request->query('sort', 'default'); // default can be a placeholder for no specific sorting
 
         $vendorsQuery = User::join('products', 'users.id', '=', 'products.vendor_id')
-                            ->where('products.category_id', $d_id);
+            ->where('products.category_id', $d_id);
 
         if ($sort === 'platinum') {
             $vendorsQuery->where('users.platinum_vendor', 1);
@@ -285,38 +346,38 @@ public function getWishlistCount()
         // Paginate the results
         $vendors = $vendorsQuery->orderBy('users.id', 'desc')->paginate($perPage);
         $vendorsCount = $vendors->count();
-        return view('front.vendors', compact('vendors', 'categories','supplier','vendorsCount'));
+        return view('front.vendors', compact('vendors', 'categories', 'supplier', 'vendorsCount'));
     }
 
 
 
-    public function fetch_all_product(Request $request){
+    public function fetch_all_product(Request $request)
+    {
 
         $products = DB::table('products')
-                ->join('categories','products.category_id','categories.id')
-                ->join('parent_sub_categories','products.sub_category_id','parent_sub_categories.id')
-                ->join('users','products.vendor_id', 'users.id')
-                ->select('categories.*','parent_sub_categories.sub_cat_name','users.*','products.*')
-                ->paginate(9);
+            ->join('categories', 'products.category_id', 'categories.id')
+            ->join('parent_sub_categories', 'products.sub_category_id', 'parent_sub_categories.id')
+            ->join('users', 'products.vendor_id', 'users.id')
+            ->select('categories.*', 'parent_sub_categories.sub_cat_name', 'users.*', 'products.*')
+            ->paginate(9);
 
 
         //       $category_id = Crypt::decryptString($id);
 
         //        $category = Category::where('id',$id)->first();
 
-//         $data['sliders'] = Slider::all();
-        if ($request->get('sort')=='price_asc'){
-            $products = Product::orderBy('product_regular_price','asc')
-            ->paginate(9);
+        //         $data['sliders'] = Slider::all();
+        if ($request->get('sort') == 'price_asc') {
+            $products = Product::orderBy('product_regular_price', 'asc')
+                ->paginate(9);
 
-        }
-        elseif ($request->get('brandFilter')){
+        } elseif ($request->get('brandFilter')) {
             $checked = $_GET['brandFilter'];
 
-            $products =  Product::whereIn('vendor_id',$checked)
-            ->paginate(9);
+            $products = Product::whereIn('vendor_id', $checked)
+                ->paginate(9);
 
-//               //filter with name
+            //               //filter with name
 //               $singleBrand = Brand::where('brand_name',$checked)->get();
 //               $brandId = [];
 //
@@ -327,61 +388,57 @@ public function getWishlistCount()
 //               //End filter with name
 
 
-        }
-        elseif ($request->get('sort')=='price_desc'){
-            $products = Product::orderBy('product_regular_price','desc')
-            ->paginate(9);
-        }
-        elseif ($request->get('sort')=='latest'){
-            $products = Product::orderBy('created_at','desc')
-            ->paginate(9);
-        }
-        elseif( $request->min_price && $request->max_price){
+        } elseif ($request->get('sort') == 'price_desc') {
+            $products = Product::orderBy('product_regular_price', 'desc')
+                ->paginate(9);
+        } elseif ($request->get('sort') == 'latest') {
+            $products = Product::orderBy('created_at', 'desc')
+                ->paginate(9);
+        } elseif ($request->min_price && $request->max_price) {
             $min_price = $request->min_price;
             $max_price = $request->max_price;
-            $products = Product::whereBetween('product_regular_price', [$min_price,$max_price])
-                ->orderBy('product_regular_price','ASC')->paginate(9);
-        }
-        else{
+            $products = Product::whereBetween('product_regular_price', [$min_price, $max_price])
+                ->orderBy('product_regular_price', 'ASC')->paginate(9);
+        } else {
             $products = DB::table('products')
-                ->join('categories','products.category_id','categories.id')
-                ->join('parent_sub_categories','products.sub_category_id','parent_sub_categories.id')
-                ->join('users','products.vendor_id', 'users.id')
-                ->select('categories.*','parent_sub_categories.*','users.name','products.*')
+                ->join('categories', 'products.category_id', 'categories.id')
+                ->join('parent_sub_categories', 'products.sub_category_id', 'parent_sub_categories.id')
+                ->join('users', 'products.vendor_id', 'users.id')
+                ->select('categories.*', 'parent_sub_categories.*', 'users.name', 'products.*')
                 ->paginate(9);
         }
-//        $products = $products->paginate(12);
+        //        $products = $products->paginate(12);
 //             $categories = Category::where('types','=','product')->orderBy('id', 'desc')->get();
 //             $services = Category::where('types','=','service')->orderBy('id', 'desc')->get();
-        $brand =  User::where('role_as' ,'=' ,'vendor')->orderBy('id', 'desc')->get();
+        $brand = User::where('role_as', '=', 'vendor')->orderBy('id', 'desc')->get();
         $categories = Category::orderBy('id', 'desc')->get();
-        return view('front.product',compact('products','categories'))->with('brand',$brand);
+        return view('front.product', compact('products', 'categories'))->with('brand', $brand);
 
     }
 
-     public function fetch_category_product(Request $request, $categoryName){
+    public function fetch_category_product(Request $request, $categoryName)
+    {
 
-       // Convert hyphens back to spaces
-    $originalCategoryName = str_replace('-', ' ', $categoryName);
+        // Convert hyphens back to spaces
+        $originalCategoryName = str_replace('-', ' ', $categoryName);
 
-    // Fetch the category by name
-    $category = Category::where('category_name', $originalCategoryName)->first();
+        // Fetch the category by name
+        $category = Category::where('category_name', $originalCategoryName)->first();
 
-//       $category_id = Crypt::decryptString($id);
+        //       $category_id = Crypt::decryptString($id);
 
-    //    $category = Category::where('id',decrypt($id))->first();
+        //    $category = Category::where('id',decrypt($id))->first();
 
-           if ($request->get('sort')=='price_asc'){
-               $products = Product::where('category_id',$category->id)
-                    ->orderBy('product_regular_price','asc')->paginate(9);
+        if ($request->get('sort') == 'price_asc') {
+            $products = Product::where('category_id', $category->id)
+                ->orderBy('product_regular_price', 'asc')->paginate(9);
 
-           }
-           elseif ($request->get('brandFilter')){
-               $checked = $_GET['brandFilter'];
+        } elseif ($request->get('brandFilter')) {
+            $checked = $_GET['brandFilter'];
 
-               $products =  Product::whereIn('vendor_id',$checked)->paginate(9);
+            $products = Product::whereIn('vendor_id', $checked)->paginate(9);
 
-//               //filter with name
+            //               //filter with name
 //               $singleBrand = Brand::where('brand_name',$checked)->get();
 //               $brandId = [];
 //
@@ -392,125 +449,116 @@ public function getWishlistCount()
 //               //End filter with name
 
 
-           }
-
-           elseif ($request->get('sort')=='price_desc'){
-               $products = Product::where('category_id',$category->id)
-                   ->orderBy('product_regular_price','desc')->paginate(9);
-           }
-           elseif ($request->get('sort')=='latest'){
-               $products = Product::where('category_id',$category->id)
-                   ->orderBy('created_at','desc')->paginate(9);
-           }
-           elseif( $request->min_price && $request->max_price){
-                   $min_price = $request->min_price;
-                   $max_price = $request->max_price;
-                   $products = Product::where('category_id',$category->id)->whereBetween('product_regular_price', [$min_price,$max_price])
-                       ->orderBy('product_regular_price','ASC')->paginate(9);
-           }
-           else{
+        } elseif ($request->get('sort') == 'price_desc') {
+            $products = Product::where('category_id', $category->id)
+                ->orderBy('product_regular_price', 'desc')->paginate(9);
+        } elseif ($request->get('sort') == 'latest') {
+            $products = Product::where('category_id', $category->id)
+                ->orderBy('created_at', 'desc')->paginate(9);
+        } elseif ($request->min_price && $request->max_price) {
+            $min_price = $request->min_price;
+            $max_price = $request->max_price;
+            $products = Product::where('category_id', $category->id)->whereBetween('product_regular_price', [$min_price, $max_price])
+                ->orderBy('product_regular_price', 'ASC')->paginate(9);
+        } else {
             $products = DB::table('products')
-                ->join('categories','products.category_id','categories.id')
-                ->join('parent_sub_categories','products.sub_category_id','parent_sub_categories.id')
-                ->join('users','products.vendor_id', 'users.id')
-                ->select('categories.*','parent_sub_categories.*','users.name','products.*')
-                ->where('products.category_id',$category->id)
+                ->join('categories', 'products.category_id', 'categories.id')
+                ->join('parent_sub_categories', 'products.sub_category_id', 'parent_sub_categories.id')
+                ->join('users', 'products.vendor_id', 'users.id')
+                ->select('categories.*', 'parent_sub_categories.*', 'users.name', 'products.*')
+                ->where('products.category_id', $category->id)
                 ->paginate(9);
 
-           }
+        }
         //    $products = $products->paginate(12);
 //            $categories = Category::where('types','=','product')->orderBy('id', 'desc')->get();
-           $categories = Category::orderBy('id', 'desc')->get();
-           $brand =  User::where('role_as' ,'=' ,'vendor')->orderBy('id', 'desc')->get();
-           return view('front.product',compact('products','categories'))->with('brand',$brand);
+        $categories = Category::orderBy('id', 'desc')->get();
+        $brand = User::where('role_as', '=', 'vendor')->orderBy('id', 'desc')->get();
+        return view('front.product', compact('products', 'categories'))->with('brand', $brand);
 
     }
 
 
-    public function fetch_sub_category_product(Request $request, $categoryName, $subCategoryName){
-            //       $category_id = Crypt::decryptString($id);
+    public function fetch_sub_category_product(Request $request, $categoryName, $subCategoryName)
+    {
+        //       $category_id = Crypt::decryptString($id);
 
-           // Fetch the category by name
-            $category = Category::where('category_name', str_replace('-', ' ', $categoryName))->first();
+        // Fetch the category by name
+        $category = Category::where('category_name', str_replace('-', ' ', $categoryName))->first();
 
-            // Fetch the sub-category by name
-            $subCategory = ParentSubCategory::where('sub_cat_name', str_replace('-', ' ', $subCategoryName))
-                ->where('parent_category_id', $category->id)->first();
+        // Fetch the sub-category by name
+        $subCategory = ParentSubCategory::where('sub_cat_name', str_replace('-', ' ', $subCategoryName))
+            ->where('parent_category_id', $category->id)->first();
 
 
-            if ($request->get('sort')=='price_asc'){
-                $products = Product::where('sub_category_id',$category->id)
-                    ->orderBy('product_regular_price','asc')->paginate(9);
+        if ($request->get('sort') == 'price_asc') {
+            $products = Product::where('sub_category_id', $category->id)
+                ->orderBy('product_regular_price', 'asc')->paginate(9);
 
-            }
-            elseif ($request->get('brandFilter')){
-                $checked = $_GET['brandFilter'];
+        } elseif ($request->get('brandFilter')) {
+            $checked = $_GET['brandFilter'];
 
-                $products =  Product::whereIn('vendor_id',$checked)->paginate(9);
+            $products = Product::whereIn('vendor_id', $checked)->paginate(9);
 
-            }
-
-            elseif ($request->get('sort')=='price_desc'){
-                $products = Product::where('sub_category_id',$category->id)
-                    ->orderBy('product_regular_price','desc')->paginate(9);
-            }
-            elseif ($request->get('sort')=='latest'){
-                $products = Product::where('sub_category_id',$category->id)
-                    ->orderBy('created_at','desc')->paginate(9);
-            }
-            elseif( $request->min_price && $request->max_price){
-                    $min_price = $request->min_price;
-                    $max_price = $request->max_price;
-                    $products = Product::where('sub_category_id',$category->id)->whereBetween('product_regular_price', [$min_price,$max_price])
-                        ->orderBy('product_regular_price','ASC')->paginate(9);
-            }
-            else{
+        } elseif ($request->get('sort') == 'price_desc') {
+            $products = Product::where('sub_category_id', $category->id)
+                ->orderBy('product_regular_price', 'desc')->paginate(9);
+        } elseif ($request->get('sort') == 'latest') {
+            $products = Product::where('sub_category_id', $category->id)
+                ->orderBy('created_at', 'desc')->paginate(9);
+        } elseif ($request->min_price && $request->max_price) {
+            $min_price = $request->min_price;
+            $max_price = $request->max_price;
+            $products = Product::where('sub_category_id', $category->id)->whereBetween('product_regular_price', [$min_price, $max_price])
+                ->orderBy('product_regular_price', 'ASC')->paginate(9);
+        } else {
             $products = DB::table('products')
-                ->join('categories','products.category_id','categories.id')
-                ->join('parent_sub_categories','products.sub_category_id','parent_sub_categories.id')
-                ->join('users','products.vendor_id', 'users.id')
-                ->select('categories.*','parent_sub_categories.*','users.name','products.*')
-                ->where('products.sub_category_id',$subCategory->id)
+                ->join('categories', 'products.category_id', 'categories.id')
+                ->join('parent_sub_categories', 'products.sub_category_id', 'parent_sub_categories.id')
+                ->join('users', 'products.vendor_id', 'users.id')
+                ->select('categories.*', 'parent_sub_categories.*', 'users.name', 'products.*')
+                ->where('products.sub_category_id', $subCategory->id)
                 ->paginate(9);
 
-            }
+        }
 
         //    $products = $products->paginate(12);
-    //            $categories = Category::where('types','=','product')->orderBy('id', 'desc')->get();
-            $categories = Category::orderBy('id', 'desc')->get();
-            $brand =  User::where('role_as' ,'=' ,'vendor')->orderBy('id', 'desc')->get();
-            return view('front.product',compact('products','categories'))->with('brand',$brand);
+        //            $categories = Category::where('types','=','product')->orderBy('id', 'desc')->get();
+        $categories = Category::orderBy('id', 'desc')->get();
+        $brand = User::where('role_as', '=', 'vendor')->orderBy('id', 'desc')->get();
+        return view('front.product', compact('products', 'categories'))->with('brand', $brand);
 
     }
 
-    public function search(Request $request){
+    public function search(Request $request)
+    {
 
         $append = [];
 
-//        $products = Product::where('product_name', 'LIKE','%'.$searchingData.'%');
+        //        $products = Product::where('product_name', 'LIKE','%'.$searchingData.'%');
         $products = Product::orderBy('id', 'desc');
 
         if ($request->product_search != null) {
-            $products = $products->where(function($query) use($request) {
+            $products = $products->where(function ($query) use ($request) {
                 return $query->where('product_name', 'like', '%' . $request->product_search . '%');
             });
             $append['product_search'] = $request->product_search;
         }
-//       $searchingData = $request->input('product_search');
-       $products = $products->paginate(9)->appends($append);
-//        echo "<pre>";print_r($data);die;
+        //       $searchingData = $request->input('product_search');
+        $products = $products->paginate(9)->appends($append);
+        //        echo "<pre>";print_r($data);die;
         $categories = Category::orderBy('id', 'desc')->get();
         // $services = Category::where('types','=','service')->orderBy('id', 'desc')->get();
-        $brand =  User::where('role_as' ,'=' ,'vendor')->orderBy('id', 'desc')->get();
+        $brand = User::where('role_as', '=', 'vendor')->orderBy('id', 'desc')->get();
         return view('front.product', compact('products', 'categories', 'brand'));
-//        return view('front.product_search.view')->with('products',$products);
+        //        return view('front.product_search.view')->with('products',$products);
     }
 
     public function orderRequest()
     {
-        $data ['orderRequests'] =  OrderRequest::with(['category', 'subCategory', 'user','products'])
-        ->where('customer_id', auth()->user()->id)->get();
-        return view('front.customer.orderRequest',$data);
+        $data['orderRequests'] = OrderRequest::with(['category', 'subCategory', 'user', 'products'])
+            ->where('customer_id', auth()->user()->id)->get();
+        return view('front.customer.orderRequest', $data);
     }
 
 
@@ -526,13 +574,15 @@ public function getWishlistCount()
         return view('front.customer.invoice', compact('invoices', 'eachProductPrices'));
     }
 
-    public function invoicePrint($id){
+    public function invoicePrint($id)
+    {
         $d_id = decrypt($id);
         $data['invoices'] = Order::with('customer')->where('id', $d_id)->first();
-        return view('front.customer.invoicePrint',$data);
+        return view('front.customer.invoicePrint', $data);
     }
 
-    public function payNow($id){
+    public function payNow($id)
+    {
         $d_id = decrypt($id);
 
         $orderRequest = OrderRequest::with('products')->find($d_id);
@@ -561,12 +611,11 @@ public function getWishlistCount()
         $order->total_product_quantity = $orderRequest->total_product_quantity; // Assuming the total_product_quantity is available in $orderRequest
         $order->each_product_price = $orderRequest->each_product_price; // Assuming the each_product_price is available in $orderRequest
         $order->total_product_price = $orderRequest->total_product_price + $order->shipping_negotiate_amount; // Assuming the total_product_price is available in $orderRequest
-        if(isset($vendorPercentage)){
+        if (isset($vendorPercentage)) {
             $order->bran_commission_percentage = $vendorPercentage->percentage;
-            $order->vendor_profit = $orderRequest->total_product_price * $vendorPercentage->percentage/100;
+            $order->vendor_profit = $orderRequest->total_product_price * $vendorPercentage->percentage / 100;
 
-        }
-        else{
+        } else {
             $order->bran_commission_percentage = 0;
             $order->vendor_profit = 0;
 
@@ -587,7 +636,7 @@ public function getWishlistCount()
         $lineItems = [];
 
 
-        if(is_array(json_decode($order->product_name))){
+        if (is_array(json_decode($order->product_name))) {
 
             foreach ($totalQuantityArray as $productId => $quantity) {
                 // If product ID is null, use the product name as the key
@@ -618,22 +667,20 @@ public function getWishlistCount()
                 ];
             }
 
-        }
-        else
-        {
+        } else {
 
-        foreach ($totalQuantityArray as $attributeId => $quantity) {
-                    $lineItems[] = [
-                        'price_data' => [
-                            'currency' => 'usd',
-                            'product_data' => [
-                                'name' => $orderRequest->products->product_name,
-                            ],
-                            'unit_amount' => $eachPriceArray[$attributeId] * 100, // Amount in cents
+            foreach ($totalQuantityArray as $attributeId => $quantity) {
+                $lineItems[] = [
+                    'price_data' => [
+                        'currency' => 'usd',
+                        'product_data' => [
+                            'name' => $orderRequest->products->product_name,
                         ],
-                        'quantity' => $quantity,
-                    ];
-                }
+                        'unit_amount' => $eachPriceArray[$attributeId] * 100, // Amount in cents
+                    ],
+                    'quantity' => $quantity,
+                ];
+            }
 
         }
 
@@ -652,11 +699,11 @@ public function getWishlistCount()
                 ],
             ],
             'metadata' => [
-                'order_id' =>  $order->order_id,
+                'order_id' => $order->order_id,
             ],
             'payment_intent_data' => [
                 'metadata' => [
-                    'order_id' =>  $order->order_id,
+                    'order_id' => $order->order_id,
                 ]
             ],
             'mode' => 'payment',
@@ -691,7 +738,7 @@ public function getWishlistCount()
                 $orderRequest->save();
             }
 
-            if(is_array(json_decode($order->product_name))){
+            if (is_array(json_decode($order->product_name))) {
                 // Decrement quantities based on the order data
                 $totalProductQuantity = json_decode($order->total_product_quantity, true);
 
@@ -705,7 +752,7 @@ public function getWishlistCount()
                         $product->save();
                     }
                 }
-            }else{
+            } else {
                 // Decrement quantities based on the order data
                 $totalProductQuantity = json_decode($order->total_product_quantity, true);
 
@@ -737,11 +784,11 @@ public function getWishlistCount()
             $vendor_profit->profit_amount = $order->shipping_negotiate_amount + $adjusted_profit_amount;
             $vendor_profit->save();
 
-            Session::put('order_id',$order->order_id);
-            Session::put('status',$order->status);
-            Session::put('date',date('d/m/Y'));
-            Session::put('grand_total',$order['total_product_price']);
-            Session::put('payment_method','Card');
+            Session::put('order_id', $order->order_id);
+            Session::put('status', $order->status);
+            Session::put('date', date('d/m/Y'));
+            Session::put('grand_total', $order['total_product_price']);
+            Session::put('payment_method', 'Card');
 
             // Get the customer and vendor details
             $customer = User::find($order->customer_id);
@@ -764,10 +811,10 @@ public function getWishlistCount()
 
     public function orders()
     {
-        $data ['orders'] =  Order::with(['category', 'subCategory', 'customer','products'])
-        ->where('status','Paid')
-        ->where('customer_id', auth()->user()->id)->get();
-        return view('front.customer.userOrder',$data);
+        $data['orders'] = Order::with(['category', 'subCategory', 'customer', 'products'])
+            ->where('status', 'Paid')
+            ->where('customer_id', auth()->user()->id)->get();
+        return view('front.customer.userOrder', $data);
     }
 
     public function seeDetails($id)
@@ -787,15 +834,17 @@ public function getWishlistCount()
         return view('front.customer.myAccount');
     }
 
-    public  function rfq_index(){
+    public function rfq_index()
+    {
         // Retrieve all RFQs from the database
-        $rfqs = Rfq::where('customer_id',auth()->user()->id)->get();
+        $rfqs = Rfq::where('customer_id', auth()->user()->id)->get();
 
         // Pass the RFQs to the view
         return view('front.customer.userRfq', compact('rfqs'));
     }
 
-    public function rfq_store(Request $request){
+    public function rfq_store(Request $request)
+    {
         // dd($request);
         // Validate the form data
         $request->validate([
@@ -818,26 +867,26 @@ public function getWishlistCount()
         if ($request->hasFile('product_file_rfq')) {
             $path = 'images/rfq/';
             $file = $request->file('product_file_rfq');
-            $file_name = rand(0000,9999).'-'.$file->getFilename().'.'.$file->getClientOriginalExtension();
-            $file->move($path,$file_name);
+            $file_name = rand(0000, 9999) . '-' . $file->getFilename() . '.' . $file->getClientOriginalExtension();
+            $file->move($path, $file_name);
             $rfq->product_file_rfq = $file_name;
         }
         $rfq->save();
 
-            // Send email to all vendors
-            $vendors = User::where('role_as', 'vendor')->get();
-            foreach ($vendors as $vendor) {
-                Mail::to($vendor->email)->send(new RfqSellerNotification($rfq));
-            }
+        // Send email to all vendors
+        $vendors = User::where('role_as', 'vendor')->get();
+        foreach ($vendors as $vendor) {
+            Mail::to($vendor->email)->send(new RfqSellerNotification($rfq));
+        }
 
         Toastr::success('RFQ Submitted successfully', 'Success', ["positionClass" => "toast-top-right"]);
         return redirect()->route('front.rfq');
     }
 
-    public function rfq_edit( $rfq)
+    public function rfq_edit($rfq)
     {
         $d_id = decrypt($rfq);
-        $rfq = Rfq::where('id',$d_id)->first();
+        $rfq = Rfq::where('id', $d_id)->first();
         return view('front.customer.rfqEdit', compact('rfq'));
     }
 
@@ -865,10 +914,10 @@ public function getWishlistCount()
         if ($request->hasFile('product_file_rfq')) {
             $path = 'images/rfq/';
             $file = $request->file('product_file_rfq');
-            $file_name = rand(0000,9999).'-'.$file->getFilename().'.'.$file->getClientOriginalExtension();
-            $file->move($path,$file_name);
+            $file_name = rand(0000, 9999) . '-' . $file->getFilename() . '.' . $file->getClientOriginalExtension();
+            $file->move($path, $file_name);
 
-            if ($rfq->product_file_rfq != null && file_exists($rfq->product_file_rfq)){
+            if ($rfq->product_file_rfq != null && file_exists($rfq->product_file_rfq)) {
                 unlink($rfq->product_file_rfq);
             }
 
@@ -883,7 +932,7 @@ public function getWishlistCount()
     {
         $d_id = decrypt($id);
         $rfq = Rfq::findOrFail($d_id);
-        if ($rfq->product_file_rfq != null && file_exists($rfq->product_file_rfq)){
+        if ($rfq->product_file_rfq != null && file_exists($rfq->product_file_rfq)) {
             unlink($rfq->product_file_rfq);
         }
         Rfq::destroy($d_id);
@@ -891,9 +940,10 @@ public function getWishlistCount()
         return redirect()->route('front.rfq')->with('success', 'RFQ deleted successfully');
     }
 
-    public function rfq_bid_list($id){
+    public function rfq_bid_list($id)
+    {
         $d_id = decrypt($id);
-        $data['bids'] = BidRfq::with('rfq','customer','vendor','product')->where('rfq_id',$d_id)->paginate(8);
+        $data['bids'] = BidRfq::with('rfq', 'customer', 'vendor', 'product')->where('rfq_id', $d_id)->paginate(8);
         return view('front.customer.bidList', $data);
     }
 
@@ -901,8 +951,8 @@ public function getWishlistCount()
     public function editAccount($id)
     {
         $cus_id = decrypt($id);
-        $data ['userId'] = User::where('id',$cus_id)->first();
-        return view('front.customer.myAccount',$data);
+        $data['userId'] = User::where('id', $cus_id)->first();
+        return view('front.customer.myAccount', $data);
     }
 
     public function updateAccount(Request $request, $id)
@@ -910,14 +960,12 @@ public function getWishlistCount()
         if (auth()->user()->demo_id == 1) {
             Toastr::error('Demo account are not change anything!', 'error', ["positionClass" => "toast-top-right"]);
             return redirect()->back();
-        }
-        else
-        {
+        } else {
             $d_id = decrypt($id);
             $request->validate([
                 'username' => 'required|max:20',
-                'email' => 'required|unique:users,email,'.$d_id,
-                'mobile' => 'required|unique:users,mobile,'.$d_id,
+                'email' => 'required|unique:users,email,' . $d_id,
+                'mobile' => 'required|unique:users,mobile,' . $d_id,
             ]);
 
             $data = User::find($d_id);
@@ -929,21 +977,19 @@ public function getWishlistCount()
             $old_pass = $request->cur_password;
             $new_pass = $request->new_password;
             $confirm_pass = $request->conf_password;
-            if (Hash::check($old_pass, $db_pass)){
-                if ($new_pass == $confirm_pass){
+            if (Hash::check($old_pass, $db_pass)) {
+                if ($new_pass == $confirm_pass) {
                     $data->update([
                         'password' => Hash::make($request->new_password)
                     ]);
                     auth()->logout();
                     return redirect()->route('login');
-                }
-                else{
+                } else {
                     Toastr::error('New password and confirm password does not match', 'error', ["positionClass" => "toast-top-right"]);
                     return redirect()->back();
                 }
 
-            }
-            else{
+            } else {
                 Toastr::error('Old password not match', 'error', ["positionClass" => "toast-top-right"]);
                 return redirect()->back();
             }
@@ -971,7 +1017,8 @@ public function getWishlistCount()
         return view('front.contactUs');
     }
 
-    public function contactStore(Request $request){
+    public function contactStore(Request $request)
+    {
 
         $request->validate([
             'g-recaptcha-response' => 'required|captcha',
@@ -987,6 +1034,6 @@ public function getWishlistCount()
         session()->flash('success', 'Message Send Successfully');
         //  Toastr::success('Message sent successfully', 'Success', ["positionClass" => "toast-top-right"]);
         return redirect()->back();
-     }
+    }
 
 }

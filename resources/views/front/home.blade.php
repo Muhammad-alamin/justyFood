@@ -895,44 +895,55 @@
     <!-- end /. hero header (waves) -->
 
     <!-- start categories section -->
-    <div class="py-5 position-relative overflow-hidden bg-light">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-sm-10 col-md-10 col-lg-8 col-xl-7">
-                    <!-- start section header -->
-                    <div class="section-header text-center mb-5" data-aos="fade-down">
-                        <!-- start subtitle -->
-                        <div
-                            class="d-inline-block font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-primary">
-                            Brands</div>
-                        <!-- end /. subtitle -->
-                        <!-- start title -->
-                        <h2 class="display-6 fw-semibold mb-3 section-header__title text-capitalize">Popular Categories
-                        </h2>
-                        <!-- end /. title -->
-                        <!-- start description -->
-                        <div class="sub-title fs-16">Discover exciting categories. <span
-                                class="text-primary fw-semibold">Find what you’re looking for.</span></div>
-                        <!-- end /. description -->
-                    </div>
-                    <!-- end /. section header -->
+<div class="py-5 position-relative overflow-hidden bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-sm-10 col-md-10 col-lg-8 col-xl-7">
+                <!-- start section header -->
+                <div class="section-header text-center mb-5" data-aos="fade-down">
+                    <!-- start subtitle -->
+                    <div
+                        class="d-inline-block font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-primary">
+                        Brands</div>
+                    <!-- end /. subtitle -->
+                    <!-- start title -->
+                    <h2 class="display-6 fw-semibold mb-3 section-header__title text-capitalize">Popular Categories</h2>
+                    <!-- end /. title -->
+                    <!-- start description -->
+                    <div class="sub-title fs-16">Discover exciting categories. <span
+                            class="text-primary fw-semibold">Find what you’re looking for.</span></div>
+                    <!-- end /. description -->
                 </div>
-            </div>
-            <div class="row align-items-center justify-content-center g-2 g-sm-3 g-md-4">
-                @foreach ($homepageCategories as $category)
-                    <div class="col-sm-6 col-lg-4 col-xl-3">
-                        <a href="{{ route('product.search', ['category_id' => $category->id]) }}"
-                            class="border-0 card card-hover d-block overflow-hidden px-3 py-4 rounded-4">
-                            <div class="fs-18 fw-semibold">{{ $category->category_name }}</div>
-                            <img src="{{ asset($category->category_image) }}" class="bottom-0 end-0 position-absolute"
-                                alt="{{ $category->category_name }}" height="105">
-                        </a>
-                    </div>
-                @endforeach
+                <!-- end /. section header -->
             </div>
         </div>
+        <div class="row align-items-center justify-content-center g-2 g-sm-3 g-md-4">
+            @foreach ($homepageCategories as $category)
+                <div class="col-sm-6 col-lg-4 col-xl-3">
+                    <a href="{{ route('product.search', ['category_id' => $category->id]) }}"
+                        class="border-0 card card-hover d-block overflow-hidden px-3 py-4 rounded-4">
+                        <div class="fs-18 fw-semibold">{{ $category->category_name }}</div>
+                        <img src="{{ asset($category->category_icon) }}" class="bottom-0 end-0 position-absolute"
+                            alt="{{ $category->category_name }}" height="105">
+                    </a>
+                </div>
+            @endforeach
+        </div>
+
+        <!-- start see all categories button -->
+        <div class="text-center mt-5">
+            <a href="{{route('front.allcategories')}}" class="align-items-center fw-bold gap-2 justify-content-center justify-content-xl-end l-spacing-1 text-primary text-uppercase">
+                See All Categories
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-up-right" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0v-6z"></path>
+                </svg>
+            </a>
+        </div>
+        <!-- end see all categories button -->
     </div>
-    <!-- end /. categories section -->
+</div>
+<!-- end /. categories section -->
+
     <!-- start listing section -->
     <div class="py-5 bg-light rounded-4 mx-3 mt-3 bg-size-contain js-bg-image js-bg-image-lines"
         data-image-src="assets/images/lines.svg">

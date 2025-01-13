@@ -29,23 +29,24 @@ class ProductController extends Controller
      */
     public function index()
     {
-        $data ['products'] = DB::table('products')
-            ->join('categories','products.category_id', 'categories.id')
-            ->join('users','products.vendor_id', 'users.id')
-            ->select('categories.category_name','users.name','products.*')
-            ->orderBy('products.id','DESC')
+        $data['products'] = DB::table('products')
+            ->join('categories', 'products.category_id', 'categories.id')
+            ->join('users', 'products.vendor_id', 'users.id')
+            ->select('categories.category_name', 'users.name', 'products.*')
+            ->orderBy('products.id', 'DESC')
             ->get();
 
-        return view('vendor.product.index',$data);
+        return view('vendor.product.index', $data);
     }
 
-    public function details($id){
+    public function details($id)
+    {
         $d_id = decrypt($id);
         $product = DB::table('products')
-            ->join('categories','products.category_id', 'categories.id')
-            ->join('users','products.vendor_id', 'users.id')
-            ->select('categories.category_name','users.name','products.*')
-            ->where('products.id',$d_id)
+            ->join('categories', 'products.category_id', 'categories.id')
+            ->join('users', 'products.vendor_id', 'users.id')
+            ->select('categories.category_name', 'users.name', 'products.*')
+            ->where('products.id', $d_id)
             ->first();
         return view('vendor.product.details', compact('product'));
     }
@@ -60,9 +61,9 @@ class ProductController extends Controller
         $vendorId = auth()->id(); // Replace with the actual method to get the vendor's ID
         $paymentSettings = PaymentId::where('vendor_id', $vendorId)->first();
         $data['categories'] = Category::all();
-        $data ['users'] = User::all();
-        $data ['brands'] = Brand::all();
-        return view('vendor.product.create',$data ,compact('paymentSettings'));
+        $data['users'] = User::all();
+        $data['brands'] = Brand::all();
+        return view('vendor.product.create', $data, compact('paymentSettings'));
     }
 
 
@@ -99,7 +100,7 @@ class ProductController extends Controller
                 'location_name' => 'required',
                 'zipcode' => 'required',
                 'pickup_start_time' => 'required|date_format:H:i',
-                'pickup_end_time' => 'required|date_format:H:i|after:pickup_start_time',
+                'pickup_end_time' => 'required|date_format:H:i',
                 'product_expires' => 'nullable|date|after:today',
             ]);
 
@@ -160,6 +161,30 @@ class ProductController extends Controller
                 $data['product_thumbnail_image'] = $file_name;
             }
 
+            if ($request->hasFile('gallery_images')) {
+                $galleryImages = $request->file('gallery_images');
+                $imagePaths = []; // Store the image paths for database
+
+                foreach ($galleryImages as $image) {
+                    // Ensure the image is valid
+                    if ($image->isValid()) {
+                        $path = 'images/products/';
+                        $file_name = rand(1000, 9999) . '-' . $image->getClientOriginalName();
+
+                        // Move the image to the public directory
+                        $image->move(public_path($path), $file_name);
+
+                        // Add the image name to the array
+                        $imagePaths[] = $file_name;
+                    }
+                }
+
+                // Encode the array of image names into JSON
+                if (count($imagePaths) > 0) {
+                    $data['product_image'] = json_encode($imagePaths);
+                }
+            }
+
             // Insert product data into the database
             DB::table('products')->insert($data);
             session()->flash('success', 'Product Created Successfully');
@@ -193,7 +218,7 @@ class ProductController extends Controller
         $categories = Category::all();
         $parent_cat = ParentSubCategory::all();
         $child_cat = ChildSubCategory::all();
-        return view('vendor.product.edit',compact('product', 'categories', 'parent_cat', 'child_cat'));
+        return view('vendor.product.edit', compact('product', 'categories', 'parent_cat', 'child_cat'));
 
     }
 
@@ -220,8 +245,8 @@ class ProductController extends Controller
                 'product_status' => 'required',
                 'location_name' => 'required',
                 'zipcode' => 'required',
-                'pickup_start_time' => 'required|date_format:H:i',
-                'pickup_end_time' => 'required|date_format:H:i|after:pickup_start_time',
+                'pickup_start_time' => 'required',
+                'pickup_end_time' => 'required',
                 'product_expires' => 'nullable|date|after:today',
             ]);
 
@@ -280,9 +305,35 @@ class ProductController extends Controller
                 $product->product_thumbnail_image = $file_name;
 
                 // // Delete old thumbnail if it exists
-                if ($product->product_thumbnail_image != null && file_exists($product->product_thumbnail_image)){
+                if ($product->product_thumbnail_image != null && file_exists($product->product_thumbnail_image)) {
                     unlink($product->product_thumbnail_image);
                 }
+            }
+
+            $getProduct = [];
+            if ($request->hasFile('gallery_images')) {
+                $products = $request->file('gallery_images');
+
+                foreach ($products as $eachProduct) {
+                    $path = 'images/products/';
+                    $file_name = rand(0000, 9999) . '-' . $eachProduct->getClientOriginalName();
+                    $eachProduct->move($path, $file_name);
+                    //Image::make($eachProduct)->resize(500,370)->save($path.$file_name);
+
+                    $getProduct[] = $file_name;
+                }
+                $images = json_decode($product->product_image);
+                $path = 'images/products/';
+                if (isset($images)) {
+                    foreach ($images as $eachImage) {
+                        unlink($path . $eachImage);
+                    }
+                }
+
+                $singleProduct = json_encode($getProduct);
+
+                $product->product_image = $singleProduct;
+
             }
 
             // Update product in the database
@@ -306,47 +357,47 @@ class ProductController extends Controller
 
     }
 
-    public function delete($id){
+    public function delete($id)
+    {
         if (auth()->user()->demo_id == 1) {
             session()->flash('error', 'Demo account are not change anything! thanks');
             return redirect()->route('products.index');
-        }
-        else
-        {
+        } else {
             $d_id = decrypt($id);
             $product = Product::find($d_id);
-            if ($product->product_thumbnail_image != null && file_exists($product->product_thumbnail_image)){
+            if ($product->product_thumbnail_image != null && file_exists($product->product_thumbnail_image)) {
                 unlink($product->product_thumbnail_image);
             }
-                Product::destroy($d_id);
-                session()->flash('success', 'Food Deleted Successfully');
-                return redirect()->route('products.index');
+            Product::destroy($d_id);
+            session()->flash('success', 'Food Deleted Successfully');
+            return redirect()->route('products.index');
         }
     }
 
-    public function productList(){
-        $data ['products'] = DB::table('products')
-            ->join('categories','products.category_id', 'categories.id')
-            ->join('users','products.vendor_id', 'users.id')
-            ->select('categories.category_name','users.name','products.*')
-            ->orderBy('products.id','DESC')
+    public function productList()
+    {
+        $data['products'] = DB::table('products')
+            ->join('categories', 'products.category_id', 'categories.id')
+            ->join('users', 'products.vendor_id', 'users.id')
+            ->select('categories.category_name', 'users.name', 'products.*')
+            ->orderBy('products.id', 'DESC')
             ->get();
-        return view('vendor.stock.product',$data);
+        return view('vendor.stock.product', $data);
     }
 
-    public function stockEdit($id){
+    public function stockEdit($id)
+    {
         $product_id = Crypt::decryptString($id);
-        $data['product']= Product::find($product_id);
-        return view('vendor.stock.edit',$data);
+        $data['product'] = Product::find($product_id);
+        return view('vendor.stock.edit', $data);
     }
 
-    public function stockUpdate(Request $request, $id){
+    public function stockUpdate(Request $request, $id)
+    {
         if (auth()->user()->demo_id == 1) {
             session()->flash('error', 'Demo account are not change anything! thanks');
             return redirect()->route('stock.product');
-        }
-        else
-        {
+        } else {
             $request->validate([
                 'product_quantity' => 'required',
             ]);

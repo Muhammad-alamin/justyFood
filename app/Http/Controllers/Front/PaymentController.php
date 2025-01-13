@@ -46,7 +46,7 @@ class PaymentController extends Controller
             "value" => $price,
         ],
         "description" => "Abc Product",
-        "redirectUrl" => route('payment.success'),
+        "redirectUrl" => route('order.success'),
         "splits" => [
             [
                 "amount" => [
