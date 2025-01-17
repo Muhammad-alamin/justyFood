@@ -117,8 +117,6 @@ class DashboardController extends Controller
             $request->validate([
                 'name' => 'required|string|max:255',
                 'email' => 'required|email|max:255|unique:users,email,' . $userId,
-                'mobile' => 'required|string|max:20',
-                'address' => 'required|string|max:255',
             ]);
 
             // Update user data

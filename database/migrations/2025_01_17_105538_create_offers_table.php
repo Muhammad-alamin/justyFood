@@ -21,6 +21,7 @@ class CreateOffersTable extends Migration
             $table->string('offer_quantity')->nullable();
             $table->longText('offer_note')->nullable();
             $table->string('offer_status')->nullable();
+            $table->string('offer_code')->nullable();
             $table->string('confirmation_code')->nullable();
             $table->timestamps();
         });

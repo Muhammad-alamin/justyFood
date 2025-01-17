@@ -21,6 +21,7 @@
                             <tr>
                                 <th>SL.</th>
                                 <th>Customer</th>
+                                <th>Offer Code</th>
                                 <th>Product</th>
                                 <th>Quantity</th>
                                 <th>Note</th>
@@ -38,6 +39,7 @@
                                             ({{ $offer->customer->email ?? 'N/A' }}) <br>
                                         </div>
                                     </td>
+                                    <td>{{ $offer->offer_code ?? 'N/A' }}</td> <!-- Display Offer Code -->
                                     <td>{{ $offer->product->product_name ?? 'N/A' }}</td>
                                     <td>{{ $offer->offer_quantity }}</td>
                                     <td>{{ Str::limit($offer->offer_note, 50) }}</td>

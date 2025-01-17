@@ -3,10 +3,13 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
+use App\Mail\OfferCreated;
 use App\Models\Offer;
+use App\Models\OfferCounter;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Mail;
 
 class OfferController extends Controller
 {
@@ -83,6 +86,19 @@ class OfferController extends Controller
             'offer_note' => 'required|string|max:4000',
         ]);
 
+        // Get the current counter value
+        $offerCounter = OfferCounter::first();
+        if (!$offerCounter) {
+            $offerCounter = new OfferCounter();
+            $offerCounter->save();
+        }
+
+        // Increment the counter
+        $offerCounter->increment('counter');
+
+        // Generate offer_code based on incremented counter
+        $offerCode = $offerCounter->counter;
+
         // Create a new offer record
         $offer = new Offer();
         $offer->food_owner_id = auth()->id(); // Assuming the food owner is the currently authenticated user
@@ -91,12 +107,21 @@ class OfferController extends Controller
         $offer->offer_quantity = $request->offer_quantity;
         $offer->offer_note = $request->offer_note;
         $offer->offer_status = 'Pending'; // Default status
+        $offer->offer_code = $offerCode; // Set the dynamic offer code
         $offer->save();
+
+        // Get customer and food owner details
+        $customer = $offer->customer;
+        $foodOwner = auth()->user();
+
+        // Send email notification with offer_code
+        Mail::to($customer->email)->send(new OfferCreated($customer, $foodOwner, $offer, $offerCode));
 
         // Redirect back with a success message
         return redirect()->route('front.offer.index')
             ->with('success', 'Offer created successfully!');
     }
+
 
     public function update(Request $request, $id)
     {
