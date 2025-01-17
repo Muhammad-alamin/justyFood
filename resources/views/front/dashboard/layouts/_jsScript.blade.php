@@ -32,6 +32,8 @@
 <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
 <script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
 <script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+
 
 <!-- Page Scripts(used by all page) -->
 {{-- <script>
@@ -284,4 +286,8 @@
             }
         });
     });
+
 </script>
+
+
+

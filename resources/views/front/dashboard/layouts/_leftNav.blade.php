@@ -2,9 +2,9 @@
 <nav class="sidebar">
     <div class="sidebar-header">
         <a href="{{ route('home') }}" class="sidebar-brand">
-            <img class="sidebar-brand_icon" src="assets/dist/img/mini-logo.png" alt="">
-            <span class="sidebar-brand_text">List<span>On</span></span>
-        </a>
+                    <img class="sidebar-brand_icon" src="{{ asset('front/assets/images/logoicon.png') }}" alt="">
+                    <span class="sidebar-brand_text">Justy<span>food</span></span>
+                </a>
     </div>
     <!--/.sidebar header-->
     <div class="sidebar-body">
@@ -60,6 +60,23 @@
                         </svg>
                         <span class="ms-2">orders</span>
                     </a>
+                </li>
+                <li class="">
+                    <a class="has-arrow material-ripple" href="#" aria-expanded="false">
+                        <div class="material-ink animate"
+                            style="height: 283px; width: 283px; top: -119.5px; left: 126.5px;"></div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-journal-bookmark-fill" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M6 1h6v7a.5.5 0 0 1-.757.429L9 7.083 6.757 8.43A.5.5 0 0 1 6 8z"></path>
+                                <path d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2"></path>
+                                <path d="M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0V8h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0v.5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1z"></path>
+                            </svg>
+                        <span class="ms-2">Make a Offer</span>
+                    </a>
+                    <ul class="nav-second-level mm-collapse" style="height: 0px;">
+                        <li><a href="{{ route('front.offer.create') }}">Create offer</a></li>
+                        <li><a href="{{ route('front.offer.index') }}">List of offer</a></li>
+                        <li><a href="{{ route('front.offer.get') }}">Get offer</a></li>
+                    </ul>
                 </li>
                 <li>
                     <a href="{{ URL('/chatify/'.auth()->user()->id) }}">

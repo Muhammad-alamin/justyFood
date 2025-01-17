@@ -23,6 +23,6 @@
     <!-- Magnific Popup core CSS file -->
     <link rel="stylesheet" href="{{ asset('front/assets/magnific-popup/magnific-popup.css') }}">
     <link rel="stylesheet" href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css">
-
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
 
 </head>

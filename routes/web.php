@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\CouponsController;
 use App\Http\Controllers\Admin\MainPageSeoController;
 use App\Http\Controllers\Admin\WithdrawController;
 use App\Http\Controllers\Dashboard\ListingController;
+use App\Http\Controllers\Dashboard\OfferController;
 use App\Http\Controllers\Dashboard\RatingController;
 use App\Http\Controllers\Dashboard\WishlistController;
 use App\Http\Controllers\Front\CheckoutController;
@@ -466,6 +467,17 @@ Route::middleware('auth', 'prevent-back-history')->group(function () {
     Route::get('front/listing/edit/{id}', [ListingController::class, 'edit'])->name('front.addlisting.edit');
     Route::post('front/listing/update/{id}', [ListingController::class, 'update'])->name('front.addlisting.update');
     Route::get('front/listing/delete/{id}', [ListingController::class, 'delete'])->name('front.addlisting.delete');
+
+    //create offer
+    Route::get('front/offer/create', [OfferController::class, 'create'])->name('front.offer.create');
+    Route::post('front/offer/store', [OfferController::class, 'store'])->name('front.offer.store');
+    Route::get('front/offer/index', [OfferController::class, 'index'])->name('front.offer.index');
+    Route::get('front/offer/get', [OfferController::class, 'get'])->name('front.offer.get');
+    Route::get('front/offer/edit/{id}', [OfferController::class, 'edit'])->name('front.offer.edit');
+    Route::put('front/offer/update/{id}', [OfferController::class, 'update'])->name('front.offer.update');
+    Route::post('front/offer/status/{id}', [OfferController::class, 'statusUpdate'])->name('front.offer.statusUpdate');
+    Route::delete('/offer/{id}', [OfferController::class, 'destroy'])->name('front.offer.destroy');
+
 
     //customer chatbox
     Route::get('/chatify/{id}', [\App\Http\Controllers\Front\DashboardController::class, 'chatbox'])->name('customer.chatbox');

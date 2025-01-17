@@ -2,9 +2,25 @@
 <nav class="navbar navbar-expand-lg navbar-light sticky-top">
     <div class="container">
         <a class="navbar-brand m-0" href="{{ route('home') }}">
-            <img class="logo-white" src="{{ asset('front/assets/images/logodark.png') }}" alt="">
-            <img class="logo-dark" src="{{ asset('front/assets/images/logowhite.png') }}" alt="">
+            <span class="logo-container">
+                <img class="logo-white" src="{{ asset('front/assets/images/logodark.png') }}" alt="">
+                <img class="logo-dark" src="{{ asset('front/assets/images/logowhite.png') }}" alt="">
+            </span>
         </a>
+        <style>
+            .logo-container {
+                display: inline-block;
+                /* Ensures proper width adjustment */
+                width: 190px;
+                height: 53px;
+            }
+
+            .logo-container img {
+                width: auto;
+                /* Maintains the aspect ratio */
+                height: 100%;
+            }
+        </style>
         <div class="d-flex order-lg-2">
             <!-- start button -->
             @if (\Illuminate\Support\Facades\Auth::check())
@@ -97,7 +113,8 @@
             </button>
             <!-- end /. button -->
             <!-- start button -->
-            <a href="{{route('front.addlisting.create')}}" class="btn btn-primary d-none d-sm-flex fw-medium gap-2 hstack rounded-5">
+            <a href="{{ route('front.addlisting.create') }}"
+                class="btn btn-primary d-none d-sm-flex fw-medium gap-2 hstack rounded-5">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
                     class="bi bi-plus-circle" viewBox="0 0 16 16">
                     <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
@@ -126,13 +143,13 @@
                     <a class="nav-link" href="{{ route('home') }}">Home</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{route('seller.create')}}">Become a seller</a>
+                    <a class="nav-link" href="{{ route('seller.create') }}">Become a seller</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{route('front.blog')}}">Blogs</a>
+                    <a class="nav-link" href="{{ route('front.blog') }}">Blogs</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{route('front.aboutus')}}">About us</a>
+                    <a class="nav-link" href="{{ route('front.aboutus') }}">About us</a>
                 </li>
             </ul>
             <div class="d-sm-none">

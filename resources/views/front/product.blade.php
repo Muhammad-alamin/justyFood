@@ -1007,7 +1007,8 @@
 
                                             <!-- Price -->
                                             <div class="d-flex flex-wrap gap-3 mt-auto z-1">
-                                                @if ($product->product_discount_price)
+                                                @if (!empty($product->product_regular_price))
+                                                    @if ($product->product_discount_price)
                                                     <span class="text-success fw-semibold">
                                                         €{{ number_format($product->product_discount_price, 2) }}
                                                     </span>
@@ -1019,6 +1020,7 @@
                                                         €{{ number_format($product->product_regular_price, 2) }}
                                                     </span>
                                                 @endif
+                                            @endif
                                             </div>
                                         </div>
                                     </div>

@@ -18,8 +18,8 @@ class BrandCommissionController extends Controller
      */
     public function index()
     {
-        $data ['brandListCommission'] = BrandCommission::with('brand','user')->get();
-        return view('admin.brand_commission.index',$data);
+        $data['brandListCommission'] = BrandCommission::with('brand', 'user')->get();
+        return view('admin.brand_commission.index', $data);
     }
 
     /**
@@ -29,13 +29,14 @@ class BrandCommissionController extends Controller
      */
     public function create()
     {
-        $data['users'] = User::where('role_as','=','vendor')->where('status','=','Active')->get();
+        $data['users'] = User::where('role_as', '=', 'vendor')->where('status', '=', 'Active')->get();
 
-        return view('admin.brand_commission.create',$data);
+        return view('admin.brand_commission.create', $data);
     }
 
-    public function getBrand($id){
-        $brand = Brand::where('user_id',$id)->get();
+    public function getBrand($id)
+    {
+        $brand = Brand::where('user_id', $id)->get();
         return response()->json($brand);
     }
 
@@ -47,25 +48,37 @@ class BrandCommissionController extends Controller
      */
     public function store(Request $request)
     {
-        if (auth()->user()->demo_id == 1){
-            session()->flash('error', 'Demo account ar not change anything! thanks');
+        if (auth()->user()->demo_id == 1) {
+            session()->flash('error', 'Demo accounts cannot change anything! Thanks.');
             return redirect()->route('brand-commission.index');
-        }
-        else{
+        } else {
+            // Validate the request data
             $request->validate([
-                'percentage' => 'required'
+                'vendor_id' => 'required|exists:users,id',
+                'percentage' => 'required|numeric|min:0|max:100', // Optional: Validate percentage range
             ]);
 
+            // Check if a commission for this vendor already exists
+            $existingCommission = BrandCommission::where('vendor_id', $request->vendor_id)->first();
+
+            if ($existingCommission) {
+                session()->flash('error', 'A commission for this vendor already exists.');
+                return redirect()->route('brand-commission.index');
+            }
+
+            // Create a new commission
             $brandCommission = new BrandCommission();
-            $brandCommission->brand_id = $request->brand_id;
+            $brandCommission->brand_id = $request->brand_id; // Assuming 'brand_id' is optional
             $brandCommission->vendor_id = $request->vendor_id;
             $brandCommission->percentage = $request->percentage;
 
             $brandCommission->save();
+
             session()->flash('success', 'Commission Set Successfully');
             return redirect()->route('brand-commission.index');
         }
     }
+
 
     /**
      * Display the specified resource.
@@ -86,9 +99,9 @@ class BrandCommissionController extends Controller
      */
     public function edit($id)
     {
-        $d_id  = decrypt($id);
-        $data ['brandListCommission'] = BrandCommission::with('brand','user')->find($d_id);
-        return view('admin.brand_commission.edit',$data);
+        $d_id = decrypt($id);
+        $data['brandListCommission'] = BrandCommission::with('brand', 'user')->find($d_id);
+        return view('admin.brand_commission.edit', $data);
     }
 
     /**
@@ -100,16 +113,15 @@ class BrandCommissionController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if (auth()->user()->demo_id == 1){
+        if (auth()->user()->demo_id == 1) {
             session()->flash('error', 'Demo account are not change anything! thanks');
             return redirect()->route('brand-commission.index');
-        }
-        else{
+        } else {
             $request->validate([
                 'percentage' => 'required'
             ]);
 
-            $d_id  = decrypt($id);
+            $d_id = decrypt($id);
             $brandCommission = BrandCommission::find($d_id);
             $brandCommission->percentage = $request->percentage;
 
@@ -127,19 +139,18 @@ class BrandCommissionController extends Controller
      */
     public function destroy($id)
     {
-//        BrandCommission::destroy($id);
+        //        BrandCommission::destroy($id);
 //
 //        return redirect()->route('brand-commission.index');
     }
 
     public function deleteBrandCommissionList($id)
     {
-        if (auth()->user()->demo_id == 1){
+        if (auth()->user()->demo_id == 1) {
             session()->flash('error', 'Demo account are not change anything! thanks');
             return redirect()->route('brand-commission.index');
-        }
-        else{
-            $d_id  = decrypt($id);
+        } else {
+            $d_id = decrypt($id);
             BrandCommission::destroy($d_id);
             session()->flash('success', 'Commission deleted Successfully');
             return redirect()->route('brand-commission.index');
