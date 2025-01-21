@@ -21,16 +21,34 @@
             <form action="{{route('profile.image.store')}}" method="post" enctype="multipart/form-data">
                 @csrf
                 @method('put')
-                <div class="input-group mb-3 px-2 py-2 rounded-pill bg-white shadow-sm">
-                    <input id="upload" type="file" onchange="readURL(this);" name="image" class="form-control border-0">
-                    <div class="input-group-append">
-                        <label for="upload" class="btn btn-light m-0 rounded-pill px-4"> <i class="far fa-file-upload mr-2 text-muted"></i><small class="text-uppercase font-weight-bold text-muted">Choose file</small></label>
+                <!-- Existing Profile Image Display -->
+                    @if (!empty(auth()->user()->avatar))
+                    <div class="existing-profile-image text-center mb-3">
+                        <img src="{{ asset('images/profile/' . auth()->user()->avatar) }}" alt="Current Profile Image" class="img-fluid rounded-circle shadow-sm" style="max-width: 150px;">
+                        <span class="text-muted d-block">Current Profile Image</span>
                     </div>
+                @endif
+
+                <!-- Upload Section -->
+                <div class="d-flex align-items-center justify-content-between mb-3 px-2 py-2 rounded-pill bg-white shadow-sm">
+                    <!-- Hidden File Input -->
+                    <input id="upload" type="file" onchange="readURL(this);" name="image" class="form-control border-0" accept=".jpg, .png, image/jpeg, image/png" style="display: none;">
+
+                    <!-- Placeholder for File Name -->
+                    <span id="file-chosen" class="text-muted">No file chosen</span>
+
+                    <!-- Label (Custom Button) -->
+                    <label for="upload" class="btn btn-light m-0 rounded-pill px-4">
+                        <small class="text-uppercase font-weight-bold text-muted">Choose file</small>
+                    </label>
                 </div>
 
-                <!-- Uploaded image area-->
-                <p class="font-italic text-white text-center"></p>
-                <div class="image-area mt-4"><img id="imageResult" src="#" alt="" class="img-fluid rounded shadow-sm mx-auto d-block"></div>
+                <!-- Image Preview -->
+                <div class="image-area text-center mt-3" style="display: none;">
+                    <img id="imageResult" src="#" alt="" class="img-fluid rounded-circle shadow-sm mx-auto d-block" style="max-width: 150px;">
+                </div>
+                <br>
+                <!-- Upload Button -->
                 <div class="col-lg-4 mx-auto">
                     <div class="form-group">
                         <button class="btn btn-md btn-primary btn-block">Upload</button>
@@ -40,4 +58,48 @@
         </div>
     </div>
 </div>
+
+
+<!-- Styles -->
+<style>
+    .existing-profile-image img {
+        border: 2px solid #ddd;
+        padding: 5px;
+        background-color: #f8f9fa;
+    }
+    .image-area img {
+        border: 2px solid #ddd;
+        padding: 5px;
+        background-color: #f8f9fa;
+    }
+</style>
+
+<!-- JavaScript for Image Preview -->
+<script>
+    function readURL(input) {
+        const fileChosen = document.getElementById('file-chosen');
+        const imageResult = document.getElementById('imageResult');
+        const imageArea = document.querySelector('.image-area');
+
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                // Display the chosen image
+                imageResult.src = e.target.result;
+                imageResult.style.display = 'block';
+                imageArea.style.display = 'block'; // Make the image-area visible
+            };
+            reader.readAsDataURL(input.files[0]);
+
+            // Update file name display
+            fileChosen.textContent = input.files[0].name;
+        } else {
+            // Reset preview and file name if no file is selected
+            imageResult.src = '#';
+            imageResult.style.display = 'none';
+            imageArea.style.display = 'none'; // Hide the image-area
+            fileChosen.textContent = 'No file chosen';
+        }
+    }
+</script>
 @endsection

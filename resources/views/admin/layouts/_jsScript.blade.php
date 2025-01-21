@@ -18,78 +18,94 @@
 
 <script>
     $(document).ready(function() {
-        // Initial Theme Check on Page Load
-        const storedTheme = localStorage.getItem('theme');
-        if (storedTheme === 'dark') {
-            enableDarkMode();
-            updateDarkSwitchIcon(true);
-        } else {
-            disableDarkMode();
-            updateDarkSwitchIcon(false);
-        }
-
-        $(".dark-switch").on("click", function(e) {
-            e.preventDefault(); // Prevent link navigation
-
-            const body = $("body");
-            const currentTheme = body.hasClass('dark-mode') ? 'dark' : 'light';
-            const csrfToken = $('meta[name="csrf-token"]').attr('content'); // Get csrf token
-
-
-            $.ajax({
-                url: '/admin/toggle-theme',
-                type: 'POST',
-                contentType: 'application/json',
-                data: JSON.stringify({ current_theme: currentTheme,  _token: csrfToken }), // Include CSRF token
-                dataType: 'json',  // Expect JSON response
-                success: function(response) {
-                    if (response && response.new_theme) {
-
-                        localStorage.setItem('theme', response.new_theme);
-                        if(response.new_theme === 'dark'){
-                            enableDarkMode();
-                            updateDarkSwitchIcon(true);
-                        } else {
-                            disableDarkMode();
-                            updateDarkSwitchIcon(false);
-                        }
-
-                    } else {
-                        console.error("Invalid response from server.");
-                    }
-                     reflow();
-                },
-                error: function(xhr, status, error) {
-                    console.error("AJAX request failed:", status, error);
-                }
-            });
-        });
-
-        function enableDarkMode() {
-            const body = $("body");
-            body.removeClass("light-mode").addClass("dark-mode").attr("theme", "dark");
-        }
-
-        function disableDarkMode() {
-            const body = $("body");
-            body.removeClass("dark-mode").addClass("light-mode").attr("theme", "light");
-        }
-
-        function updateDarkSwitchIcon(isDarkMode) {
-             const icon = $(".dark-switch em");
-            if (isDarkMode) {
-                icon.removeClass("ni-moon").addClass("ni-sun");
-            } else {
-                 icon.removeClass("ni-sun").addClass("ni-moon");
-           }
-       }
-
-       // Helper function to trigger reflow
-        function reflow(){
-            const body = $("body")[0];
-            void body.offsetWidth;
+         // Initial Theme Check on Page Load
+         const storedTheme = localStorage.getItem('theme');
+         if (storedTheme === 'dark') {
+             enableDarkMode();
+             updateDarkSwitchIcon(true);
+              updateLogo(true)
+         } else {
+             disableDarkMode();
+             updateDarkSwitchIcon(false);
+              updateLogo(false)
          }
-    });
+
+          $(".dark-switch").on("click", function(e) {
+              e.preventDefault(); // Prevent link navigation
+
+             const body = $("body");
+             const currentTheme = body.hasClass('dark-mode') ? 'dark' : 'light';
+             const csrfToken = $('meta[name="csrf-token"]').attr('content'); // Get csrf token
+
+
+             $.ajax({
+                 url: '/admin/toggle-theme',
+                 type: 'POST',
+                 contentType: 'application/json',
+                 data: JSON.stringify({ current_theme: currentTheme,  _token: csrfToken }), // Include CSRF token
+                 dataType: 'json',  // Expect JSON response
+                 success: function(response) {
+                      if (response && response.new_theme) {
+
+                         localStorage.setItem('theme', response.new_theme);
+                         if(response.new_theme === 'dark'){
+                             enableDarkMode();
+                             updateDarkSwitchIcon(true);
+                              updateLogo(true)
+                         } else {
+                             disableDarkMode();
+                              updateDarkSwitchIcon(false);
+                              updateLogo(false)
+                         }
+
+                     } else {
+                         console.error("Invalid response from server.");
+                     }
+                     reflow();
+                 },
+                 error: function(xhr, status, error) {
+                     console.error("AJAX request failed:", status, error);
+                 }
+             });
+          });
+
+         function enableDarkMode() {
+             const body = $("body");
+             body.removeClass("light-mode").addClass("dark-mode").attr("theme", "dark");
+          }
+
+         function disableDarkMode() {
+              const body = $("body");
+             body.removeClass("dark-mode").addClass("light-mode").attr("theme", "light");
+         }
+
+         function updateDarkSwitchIcon(isDarkMode) {
+             const icon = $(".dark-switch em");
+             if (isDarkMode) {
+                 icon.removeClass("ni-moon").addClass("ni-sun");
+             } else {
+                  icon.removeClass("ni-sun").addClass("ni-moon");
+              }
+          }
+        function updateLogo(isDarkMode) {
+              const logoContainer = $('.logo-container');
+             const logoDark = logoContainer.find('.logo-dark');
+             const logoWhite = logoContainer.find('.logo-white');
+             if(isDarkMode){
+                 logoDark.addClass("d-none")
+                  logoWhite.removeClass("d-none")
+             } else {
+                   logoDark.removeClass("d-none")
+                   logoWhite.addClass("d-none")
+             }
+         }
+
+          // Helper function to trigger reflow
+         function reflow(){
+             const body = $("body")[0];
+             void body.offsetWidth;
+         }
+     });
     </script>
 
 <script type="text/javascript">

@@ -2,23 +2,10 @@
     <div class="nk-sidebar-main is-light">
         <div class="nk-sidebar-inner" data-simplebar>
             <div class="nk-menu-content menu-active" data-content="navDashboards">
-                <a href="{{route('admin.dashboard')}}"><img src="{{asset('assets/admin_logo1.png')}}" class="logo"></a>
-                <style>
-                    .logo-container {
-                        position: relative;
-                        height: 100px;
-                    }
-
-                    .logo {
-                        width: 150px;
-                        margin-top: 20px;
-                        height: auto;
-                        position: relative;
-                        top: 50%;
-                        left: 50%;
-                        transform: translate(-50%, -50%);
-                    }
-                </style>
+                <div class="logo-container">
+                    <img  class="logo-dark" src="{{ asset('front/assets/images/logowhite.png') }}" data-logo="{{ asset('front/assets/images/logowhite.png') }}" alt="Light Logo">
+                    <img  class="logo-white d-none" src="{{ asset('front/assets/images/logodark.png') }}" data-logo="{{ asset('front/assets/images/logodark.png') }}" alt="Dark Logo">
+                 </div>
                 <ul class="nk-menu">
                     <li class="nk-menu-item">
                         <a href="{{route('admin.dashboard')}}" class="nk-menu-link @if(request()->routeIs('admin.dashboard'))  active @endif">

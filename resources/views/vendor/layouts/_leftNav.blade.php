@@ -4,23 +4,10 @@
         <br>
         <div class="nk-sidebar-brand">
             <a href="javascript:void(0)" class="logo-link nk-sidebar-logo">
-                <a href="{{route('admin.dashboard')}}"><img src="{{asset('assets/admin_logo1.png')}}" class="logo"></a>
-                <style>
-                    .logo-container {
-                        position: relative;
-                        height: 100px;
-                    }
-
-                    .logo {
-                        width: 150px;
-                        margin-top: 100px;
-                        height: auto;
-                        position: relative;
-                        top: 50%;
-                        left: 50%;
-                        transform: translate(-50%, -50%);
-                    }
-                </style>
+                <div class="logo-container">
+                    <img  class="logo-dark" src="{{ asset('front/assets/images/logowhite.png') }}" data-logo="{{ asset('front/assets/images/logowhite.png') }}" alt="Light Logo">
+                    <img  class="logo-white d-none" src="{{ asset('front/assets/images/logodark.png') }}" data-logo="{{ asset('front/assets/images/logodark.png') }}" alt="Dark Logo">
+                 </div>
             </a>
         </div>
         <div class="nk-menu-trigger mr-n2">

@@ -5,10 +5,10 @@
                     <a href="#" class="nk-nav-toggle nk-quick-nav-icon" data-target="sidebarMenu"><em class="icon ni ni-menu"></em></a>
                 </div>
                 <div class="nk-header-brand d-xl-none">
-                    <a href="javascript:void(0)" class="logo-link">
-                        {{-- <img class="logo-light logo-img" src="{{asset('assets/vendor_logo.png')}}" srcset="{{asset('assets/vendor_logo.png')}} 2x" alt="logo">
-                        <img class="logo-dark logo-img" src="{{asset('assets/vendor_logo.png')}}" srcset="{{asset('assets/vendor_logo.png')}} 2x" alt="logo-dark"> --}}
-                    </a>
+                    <div class="logo-container">
+                        <img  class="logo-dark" src="{{ asset('front/assets/images/logowhite.png') }}" data-logo="{{ asset('front/assets/images/logowhite.png') }}" alt="Light Logo">
+                        <img  class="logo-white d-none" src="{{ asset('front/assets/images/logodark.png') }}" data-logo="{{ asset('front/assets/images/logodark.png') }}" alt="Dark Logo">
+                     </div>
                 </div><!-- .nk-header-brand -->
                 <div class="nk-header-tools">
                     <ul class="nk-quick-nav">
