@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="{{asset('front/dashboard/assets/plugins/jquery-fancyfileuploader/fancy-file-uploader/fancy_fileupload.css')}}">
     <!-- Third party Styles(used by this page) -->
     <link href="{{asset('front/dashboard/assets/plugins/toastr/toastr.css')}}" rel="stylesheet">
+    
     <link href="{{asset('front/dashboard/assets/plugins/datatables/dataTables.bootstrap5.min.css')}}" rel="stylesheet">
     <!-- App css -->
     <link href="{{asset('front/dashboard/assets/dist/css/app.min.css')}}" rel="stylesheet">

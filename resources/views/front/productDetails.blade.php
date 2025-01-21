@@ -444,14 +444,12 @@
                                 @if ($product->vendor)
                                     <li><i class="fa-solid fa-user fs-13 me-2"></i>Name: {{ $product->vendor->name }}</li>
                                     <li><i class="fa-solid fa-location-dot fs-13 me-2"></i>Address:
-                                        {{ $product->vendor->address }},
-                                        {{ $product->vendor->city }}, {{ $product->vendor->state }} -
-                                        {{ $product->vendor->zip }}</li>
+                                        @if ($product->vendor->address) {{ $product->vendor->address }}@else N/A @endif </li>
                                     @if ($product->vendor->role_as === null)
                                         <li><i class="fa-solid fa-envelope fs-13 me-2"></i>Email:
                                             {{ $product->vendor->email }}</li>
                                         <li><i class="fa-solid fa-phone fs-13 me-2"></i>Phone:
-                                            {{ $product->vendor->mobile }}</li>
+                                            @if ($product->vendor->mobile) {{ $product->vendor->mobile }}@else N/A @endif </li>
                                     @endif
                                 @else
                                     <li><i class="fa-solid fa-user fs-13 me-2"></i>Vendor: Information not available</li>
@@ -485,8 +483,7 @@
                                     class="btn btn-dark w-100" style="margin-bottom: 10px;">
                                     <i class="fa-solid fa-envelope" style="margin-right: 5px;"></i> Send Message
                                 </a>
-                                <br>
-                                <br>
+                            @elseif ($product->vendor->role_as === 'vendor')
                                 <!-- users website and facebook button -->
                                 @if (!empty($product->vendor->user_website))
                                     <!-- Website Button -->
@@ -503,7 +500,8 @@
                                         <i class="fab fa-facebook" style="margin-right: 5px;"></i> View Facebook
                                     </a>
                                 @endif
-                            @elseif ($product->vendor->role_as === 'vendor')
+                                <br>
+                                <br>
                                 <!-- Example: Adding vendor ID dynamically in the DOM -->
                                 <input type="hidden" id="vendor-id" value="{{ $product->vendor->id }}">
                                 <button type="button" id="buy-now" class="btn btn-primary w-100">

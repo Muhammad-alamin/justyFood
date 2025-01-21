@@ -1,7 +1,9 @@
 
 @include('vendor.layouts._head')
 
-<body class="nk-body bg-lighter npc-general has-sidebar ">
+<body class="nk-body npc-general has-sidebar no-touch nk-nio-theme {{ session('theme') === 'dark' ? 'dark-mode' : 'light-mode' }}" theme="{{ session('theme') ?? 'light' }}">
+
+
 <div class="nk-app-root">
     <!-- main @s -->
     <div class="nk-main ">
@@ -19,6 +21,7 @@
     <!-- main @e -->
 </div>
 <!-- app-root @e -->
+
 @include('vendor.layouts._jsScript')
 </body>
 

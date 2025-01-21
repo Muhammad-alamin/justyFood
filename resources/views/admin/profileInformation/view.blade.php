@@ -43,7 +43,7 @@
                                             <a class="nav-link active" href="javascript:void(0)"><em class="icon ni ni-user-circle"></em><span>Personal</span></a>
                                         </li>
                                         <li class="nav-item">
-                                            <a class="nav-link" href="{{route('profile.image.upload')}}"><em class="icon ni ni-repeat"></em><span>Image Upload</span></a>
+                                            <a class="nav-link" href="{{route('profile.image.upload')}}"><em class="icon ni ni-repeat"></em><span>Profile Picture for a new profile</span></a>
                                         </li>
                                     </ul><!-- .nav-tabs -->
                                     <div class="card-inner">

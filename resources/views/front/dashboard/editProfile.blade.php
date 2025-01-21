@@ -14,7 +14,7 @@
                         <div class="profile-cover-img-wrapper">
                             <img class="profile-cover-img"
                                 src="{{ asset('images/user-header-image/' . auth()->user()->header_image) }}"
-                                alt="Image Description">
+                                alt="">
                             <div class="end-0 me-3 mt-3 position-absolute top-0">
                                 <button type="button" id="uploadHeaderButton"
                                     class="align-items-center btn btn-light btn-sm d-flex fw-medium gap-2">
@@ -43,7 +43,7 @@
                         <!-- Start Image -->
                         <img class="bg-white p-1 position-relative profile-cover-avatar rounded-circle shadow"
                             src="{{ asset('storage/users-avatar/' . auth()->user()->avatar) }}"
-                            alt="{{ auth()->user()->name }}">
+                            alt="">
                         <!-- /. End Image -->
 
                         <!-- Start Title -->
@@ -114,10 +114,10 @@
                             <div class="col-sm-6 col-lg-4">
                                 <!-- start form group -->
                                 <div class="form-group">
-                                    <label class="required fw-medium mb-2">Phone</label>
+                                    <label class=" fw-medium mb-2">Phone</label>
                                     <input type="number" class="form-control" name="mobile"
                                         value="{{ old('mobile', auth()->user()->mobile ?? null) }}"
-                                        placeholder="(123) 456 - 789" required>
+                                        placeholder="(123) 456 - 789">
                                 </div>
                                 <!-- end /. form group -->
                             </div>
@@ -134,7 +134,7 @@
                             <div class="col-lg-6">
                                 <!-- start form group -->
                                 <div class="form-group">
-                                    <label class="required fw-medium mb-2">Address</label>
+                                    <label class=" fw-medium mb-2">Address</label>
                                     <input type="text" class="form-control" name="address"
                                         value="{{ old('address', auth()->user()->address ?? null) }}"
                                         placeholder="Please enter your valid address.">
@@ -145,15 +145,15 @@
                                 <!-- start form group -->
                                 <!-- Add file input for profile picture -->
                                 <div class="form-group">
-                                    <label class="required fw-medium mb-2">Profile Picture</label>
-                                    <input type="file" class="form-control" id="image" name="image">
+                                    <label class=" fw-medium mb-2">Profile Picture for a new profile</label>
+                                    <input type="file" class="form-control" id="image" name="image" placeholder="profile picture for a new profile">
                                 </div>
                                 <!-- end /. form group -->
                             </div>
                             <div class="col-12">
                                 <!-- start form group -->
                                 <div class="form-group">
-                                    <label class="required fw-medium mb-2">Description</label>
+                                    <label class=" fw-medium mb-2">Description</label>
                                     <textarea class="form-control" name="description" rows="7" placeholder="Please enter up to 4000 characters.">{{ old('user_description', auth()->user()->user_description ?? '') }}</textarea>
                                 </div>
                                 <!-- end /. form group -->
@@ -161,7 +161,7 @@
                             <div class="col-sm-12">
                                 <hr>
                             </div>
-                            <div class="col-sm-6 col-md-12 col-lg-6">
+                            {{-- <div class="col-sm-6 col-md-12 col-lg-6">
                                 <!-- start form group -->
                                 <div class="form-group">
                                     <label class="fw-medium mb-2">Facebook link<span
@@ -182,7 +182,7 @@
                                         placeholder="https://website.com">
                                 </div>
                                 <!-- end /. form group -->
-                            </div>
+                            </div> --}}
                         </div>
                     </div>
                 </div>

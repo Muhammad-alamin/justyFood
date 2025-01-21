@@ -61,7 +61,7 @@
                         <span class="ms-2">orders</span>
                     </a>
                 </li>
-                <li class="">
+                {{-- <li class="">
                     <a class="has-arrow material-ripple" href="#" aria-expanded="false">
                         <div class="material-ink animate"
                             style="height: 283px; width: 283px; top: -119.5px; left: 126.5px;"></div>
@@ -77,7 +77,7 @@
                         <li><a href="{{ route('front.offer.index') }}">List of offer</a></li>
                         <li><a href="{{ route('front.offer.get') }}">Get offer</a></li>
                     </ul>
-                </li>
+                </li> --}}
                 <li>
                     <a href="{{ URL('/chatify/'.auth()->user()->id) }}">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"

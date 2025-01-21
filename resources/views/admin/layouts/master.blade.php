@@ -1,7 +1,7 @@
 
 @include('admin.layouts._head')
 
-<body class="nk-body bg-lighter npc-general has-sidebar ">
+<body class="nk-body bg-lighter npc-general has-sidebar {{ session('theme') === 'dark' ? 'dark-mode' : 'light-mode' }}" theme="{{ session('theme') ?? 'light' }}">
 <div class="nk-app-root">
     <!-- main @s -->
     <div class="nk-main ">

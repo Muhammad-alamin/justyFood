@@ -19,8 +19,8 @@ class ProductController extends Controller
 {
     public function search(Request $request)
     {
-        // Initialize the query
-        $query = Product::query();
+        // Initialize the query and exclude products with quantity 0
+        $query = Product::where('product_quantity', '>', 0);
 
         // Filter by category if a specific category is selected
         if ($request->filled('category_id') && $request->category_id != '0') {
@@ -112,7 +112,7 @@ class ProductController extends Controller
         }
 
         // Calculate total product count
-        $totalProductsCount = Product::count();
+        $totalProductsCount = Product::where('product_quantity', '>', 0)->count();
 
         // Non-AJAX request fallback
         return view('front.product', [
@@ -143,20 +143,18 @@ class ProductController extends Controller
             ->get();
 
         // Calculate average rating and count
-        $averageRating = $ratings->avg('rating') ?? 0; // Default to 0 if no ratings
+        $averageRating = $ratings->avg('rating') ?? 0;
         $totalRatings = $ratings->count();
-
-        // Count reviews (ratings with non-empty reviews)
         $totalReviews = $ratings->whereNotNull('review')->count();
 
-        // Calculate rating breakdown (percentage for each star level)
+        // Calculate rating breakdown
         $ratingBreakdown = [];
         for ($i = 1; $i <= 5; $i++) {
             $count = $ratings->where('rating', $i)->count();
             $ratingBreakdown[$i] = $totalRatings > 0 ? ($count / $totalRatings) * 100 : 0;
         }
 
-        // Fetch related products based on the category of the current product
+        // Fetch related products
         $relatedProducts = Product::with([
             'ratings' => function ($query) {
                 $query->where('rating_status', 'Active');
@@ -165,19 +163,24 @@ class ProductController extends Controller
             ->where('category_id', $product->category_id)
             ->where('id', '!=', $d_id)
             ->where('product_status', 'Active')
+            ->has('ratings') // Fetch only related products with ratings
             ->take(4)
             ->get();
 
         // Add average rating and review count to each product
         foreach ($relatedProducts as $relatedProduct) {
-            $ratings = $relatedProduct->ratings; // Access related ratings
-            $relatedProduct->average_rating = $ratings->avg('rating') ?? 0;
-            $relatedProduct->reviews_count = $ratings->whereNotNull('review')->count();
+            $relatedRatings = $relatedProduct->ratings;
+
+            if ($relatedRatings->isNotEmpty()) {
+                $relatedProduct->average_rating = $relatedRatings->avg('rating');
+                $relatedProduct->reviews_count = $relatedRatings->whereNotNull('review')->count();
+            } else {
+                $relatedProduct->average_rating = 0;
+                $relatedProduct->reviews_count = 0;
+            }
         }
 
         // Return data to the view
         return view('front.productDetails', compact('product', 'ratings', 'averageRating', 'totalRatings', 'totalReviews', 'ratingBreakdown', 'relatedProducts'));
     }
-
-
 }

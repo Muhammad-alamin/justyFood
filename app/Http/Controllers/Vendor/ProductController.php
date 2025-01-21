@@ -77,14 +77,14 @@ class ProductController extends Controller
     public function store(Request $request)
     {
         $vendorId = auth()->id(); // Get the authenticated vendor's ID
-        $paymentSettings = PaymentId::where('vendor_id', $vendorId)->first();
+        // $paymentSettings = PaymentId::where('vendor_id', $vendorId)->first();
 
-        // Check if payment is unapproved
-        if (!$paymentSettings || $paymentSettings->payment_approval === 'Unapproved') {
-            return redirect()->back()->withErrors([
-                'payment' => 'Please configure and get your payment ID approved before uploading products.',
-            ]);
-        }
+        // // Check if payment is unapproved
+        // if (!$paymentSettings || $paymentSettings->payment_approval === 'Unapproved') {
+        //     return redirect()->back()->withErrors([
+        //         'payment' => 'Please configure and get your payment ID approved before uploading products.',
+        //     ]);
+        // }
 
         if (auth()->user()->demo_id == 1) {
             session()->flash('error', 'Demo account cannot change anything! Thanks.');
@@ -172,7 +172,7 @@ class ProductController extends Controller
                         $file_name = rand(1000, 9999) . '-' . $image->getClientOriginalName();
 
                         // Move the image to the public directory
-                        $image->move(public_path($path), $file_name);
+                        $image->move($path, $file_name);
 
                         // Add the image name to the array
                         $imagePaths[] = $file_name;

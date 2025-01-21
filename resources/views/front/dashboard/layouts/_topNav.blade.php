@@ -46,10 +46,15 @@
                     aria-expanded="false">
                     <div class="profile-element d-flex align-items-center flex-shrink-0 p-0 text-start">
                         <div class="avatar online">
-                            <img src="{{ Str::startsWith(auth()->user()->avatar, ['http://', 'https://'])
+                            @if (isset(auth()->user()->avatar))
+                                <img src="{{ Str::startsWith(auth()->user()->avatar, ['http://', 'https://'])
                                 ? auth()->user()->avatar
                                 : asset('storage/users-avatar/' . auth()->user()->avatar) }}"
                                 class="img-fluid rounded-circle" alt="">
+                            @else
+                                <img src="{{ asset('front/assets/images/no_images.jpg') }}"
+                                class="img-fluid rounded-circle" alt="">
+                            @endif
                         </div>
 
                         <div class="profile-text">

@@ -143,7 +143,7 @@
                     <a class="nav-link" href="{{ route('home') }}">Home</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('seller.create') }}">Become a seller</a>
+                    <a class="nav-link" href="{{ route('seller.create') }}">Register as a business</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('front.blog') }}">Blogs</a>

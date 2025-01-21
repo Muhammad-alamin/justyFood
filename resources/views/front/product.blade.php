@@ -23,14 +23,10 @@
                             placeholder="Search.." value="{{ request('search_input') }}" autocomplete="off">
 
                         <!-- Icon -->
-                        <svg class="form-icon-start position-absolute top-50 bi bi-pin-map-fill"
-                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
-                            viewBox="0 0 16 16">
-                            <path fill-rule="evenodd"
-                                d="M3.1 11.2a.5.5 0 0 1 .4-.2H6a.5.5 0 1 1 0 1H3.75L1.5 15h13l-2.25-3H10a.5.5 0 0 1 0-1h2.5a.5.5 0 0 1 .4.2l3 4a.5.5 0 0 1-.4.8H.5a.5.5 0 0 1-.4-.8l3-4z" />
-                            <path fill-rule="evenodd"
-                                d="M4 4a4 4 0 1 1 4.5 3.969V13.5a.5.5 0 0 1-1 0V7.97A4 4 0 0 1 4 3.999z" />
-                        </svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="form-icon-start position-absolute top-50 bi bi-search" viewBox="0 0 16 16">
+                            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                          </svg>
+
                         <!-- icon -->
                         <svg class="form-icon-end position-absolute top-50 bi bi-crosshair"
                             xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#9b9b9b"
@@ -88,8 +84,8 @@
                             top: 100%;
                             left: 0;
                             z-index: 1000;
-                            background: #fff;
-                            color: #000;
+                            /* background: #fff; */
+                            /* color: #000; */
                             list-style: none;
                             padding: 0;
                             margin: 0;
@@ -154,6 +150,69 @@
                     </script>
                 </div>
                 <div class="col-md-2 col-lg-2 col-xl-2">
+                    <!-- Start Search Select -->
+                    <div class="search-select has-icon position-relative">
+                        <select class="form-select" id="categorySelect" name="category_id">
+                            <option value="" >All Categories</option>
+                            @foreach ($categories as $category)
+                                <option value="{{ $category->id }}" {{ request('category_id') == $category->id ? 'selected' : '' }}>
+                                    {{ $category->category_name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <!-- /.End Search Select -->
+                </div>
+                <style>
+
+                    /* Dropdown Button Styling */
+                    #categorySelect {
+                        margin-top: 10px;
+                        border: none;
+                    }
+
+                    /* Responsive Adjustments */
+                    @media (max-width: 768px) {
+
+                        #categorySelect {
+                            padding: 12px 20px;
+                            font-size: 16px;
+                            border: var(--bs-border-width) solid var(--bs-border-color);
+                            border-radius: 10;
+                        }
+                    }
+                </style>
+                <script>
+                    $(document).ready(function () {
+                        const $categorySelect = $("#categorySelect");
+
+                        if ($categorySelect.length) {
+                            console.log("Category dropdown found");
+
+                            $categorySelect.on("change", function () {
+                                const selectedCategoryId = $(this).val();
+
+                                const currentUrl = new URL(window.location.href);
+
+                                if (selectedCategoryId === "") {
+                                    currentUrl.searchParams.delete("category_id");
+                                } else {
+                                    currentUrl.searchParams.set("category_id", selectedCategoryId);
+                                }
+
+                                window.location.href = currentUrl.toString();
+                            });
+
+                            // Initialize dropdown with current category
+                            const urlParams = new URLSearchParams(window.location.search);
+                            const categoryId = urlParams.get("category_id") || "";
+                            $categorySelect.val(categoryId);
+                        } else {
+                            console.error("Category dropdown not found");
+                        }
+                    });
+                </script>
+                {{-- <div class="col-md-2 col-lg-2 col-xl-2">
                     <!-- Custom Styled Dropdown -->
                     <div class="dropdown align-items-center d-flex search-field w-100 search-bar-field">
                         <button class="btn btn-light dropdown-toggle w-100" type="button" id="categoryDropdown"
@@ -405,7 +464,7 @@
                             });
                         });
                     </script>
-                </div>
+                </div> --}}
 
 
                 <div class="col-md-2 col-lg-2 col-xl-5">
@@ -443,7 +502,7 @@
                         left: 0;
                         z-index: 1000;
                         border: 1px solid #d3d3d3;
-                        background: #fff;
+                        /* background: #fff; */
                         list-style: none;
                         padding: 0;
                         margin: 0;
@@ -561,7 +620,7 @@
 
     <script>
         $(document).ready(function() {
-            const $categoryInput = $("#category_id");
+            const $categoryInput = $("#categorySelect");
             const $subCategoryInput = $("#subcategory_id");
             const $childSubCategoryInput = $("#child_subcategory_id");
             const $distanceDropdown = $("#distanceDropdown");

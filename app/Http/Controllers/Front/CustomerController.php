@@ -42,39 +42,39 @@ class CustomerController extends Controller
      */
 
 
-     public function store(Request $request)
-     {
-         $request->validate([
-             'username' => 'required|max:20',
-             'email' => 'required|unique:users|email',
-             'password' => [
-                 'required',
-                 'confirmed',
-                 'min:8',
-                 'regex:/[A-Z]/',
-                 'regex:/[a-z]/',
-                 'regex:/[0-9]/',
-                 'regex:/[@$!%*?&#]/',
-             ],
-         ]);
+    public function store(Request $request)
+    {
+        $request->validate([
+            'username' => 'required|max:20',
+            'email' => 'required|unique:users|email',
+            'password' => [
+                'required',
+                'confirmed',
+                'min:8',
+                'regex:/[A-Z]/',
+                'regex:/[a-z]/',
+                'regex:/[0-9]/',
+                'regex:/[@$!%*?&#]/',
+            ],
+        ]);
 
-         // Create new user
-         $user = new User();
-         $user->name = $request->username;
-         $user->email = $request->email;
-         $user->password = Hash::make($request->password);
-         $user->status = 'Active';
-         $user->save();
+        // Create new user
+        $user = new User();
+        $user->name = $request->username;
+        $user->email = $request->email;
+        $user->password = Hash::make($request->password);
+        $user->status = 'Active';
+        $user->save();
 
-          // Log the user in
+        // Log the user in
         Auth::login($user);
-         // Send registration email
-         Mail::to($user->email)->send(new UserRegistered($user));
+        // Send registration email
+        Mail::to($user->email)->send(new UserRegistered($user));
 
-         // Redirect to the user's dashboard
-         return redirect()->route('customer.dashboard', [
-                'id' => \Illuminate\Support\Facades\Crypt::encryptString(\Illuminate\Support\Facades\Auth::user()->id)
-            ]);
+        // Redirect to the user's dashboard
+        return redirect()->route('customer.dashboard', [
+            'id' => \Illuminate\Support\Facades\Crypt::encryptString(\Illuminate\Support\Facades\Auth::user()->id)
+        ]);
     }
 
 
@@ -112,10 +112,12 @@ class CustomerController extends Controller
     public function update(Request $request, $id)
     {
         if (auth()->user()->demo_id == 1) {
-            Toastr::error('Demo account are not change anything!', 'error', ["positionClass" => "toast-top-right"]);
-            return redirect()->back();
+            // Set session message for demo account restriction
+            return redirect()->back()->with('error', 'Demo account cannot make changes!');
         } else {
             $d_id = decrypt($id);
+
+            // Validate the request
             $request->validate([
                 'username' => 'required|max:20',
                 'email' => 'required|unique:users,email,' . $d_id,
@@ -127,31 +129,32 @@ class CustomerController extends Controller
             $data->mobile = $request->mobile;
             $data->email = $request->email;
 
+            // Password change logic
             $db_pass = auth()->user()->password;
             $old_pass = $request->cur_password;
             $new_pass = $request->new_password;
             $confirm_pass = $request->conf_password;
+
             if (Hash::check($old_pass, $db_pass)) {
                 if ($new_pass == $confirm_pass) {
                     $data->update([
                         'password' => Hash::make($request->new_password)
                     ]);
                     auth()->logout();
-                    return redirect()->route('login');
+                    return redirect()->route('login')->with('success', 'Password updated successfully. Please log in again.');
                 } else {
-                    Toastr::error('Neues Passwort und Bestätigungspasswort stimmen nicht überein.', 'error', ["positionClass" => "toast-top-right"]);
-                    return redirect()->back();
+                    return redirect()->back()->with('error', 'New password and confirmation password do not match.');
                 }
-
             } else {
-                Toastr::error('Altes Passwort stimmt nicht überein.', 'error', ["positionClass" => "toast-top-right"]);
-                return redirect()->back();
+                return redirect()->back()->with('error', 'Old password does not match.');
             }
+
+            // Save updated user information
             $data->save();
-            Toastr::success('Informationen erfolgreich aktualisiert', 'Success', ["positionClass" => "toast-top-right"]);
-            return redirect()->back();
+            return redirect()->back()->with('success', 'Information updated successfully.');
         }
     }
+
 
     /**
      * Remove the specified resource from storage.

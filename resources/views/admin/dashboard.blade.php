@@ -114,39 +114,40 @@ background: linear-gradient(to right, #FAFFD1, #A1FFCE); /* W3C, IE 10+/ Edge, F
                             </div>
                             <div class="col-xxl-4">
                                 <div class="row g-gs">
-                                    <div class="col-xxl-4 col-lg-6">
-                                        <div class="card h-100">
-                                            <div class="nk-ecwg nk-ecwg5">
-                                                <div class="card-inner">
-                                                    <div class="card-title-group align-start pb-3 g-2">
-                                                        <div class="card-title">
-                                                            <h6 class="title">Monthly Report</h6>
-                                                        </div>
-                                                        <div class="card-tools">
-                                                            <em class="card-hint icon ni ni-help" data-toggle="tooltip" data-placement="left" title="Users of this month"></em>
-                                                        </div>
-                                                    </div>
-                                                    <div class="">
-                                                        <div id="chart_div"></div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div><!-- .card -->
-                                    </div>
                                     <div class="col-xxl-12 col-md-6">
                                         <div class="card">
                                             <div class="nk-ecwg nk-ecwg3">
                                                 <div class="card-inner pb-0">
                                                     <div class="card-title-group">
                                                         <div class="card-title">
-                                                            <h6 class="title">Order Status</h6>
+                                                            <h6 class="title">Monthly Report</h6>
                                                         </div>
                                                     </div>
-                                                    <div class="data">
+                                                    <div id="monthly_orders_chart"></div>
+                                                    {{-- <div class="data">
                                                         <div class="data-group">
                                                             <span id="donutchart" style="width: 400px; height: 300px;"></span>
                                                         </div>
+                                                    </div> --}}
+                                                </div><!-- .card-inner -->
+                                            </div><!-- .nk-ecwg -->
+                                        </div><!-- .card -->
+                                    </div><!-- .col -->
+                                    <div class="col-xxl-12 col-md-6">
+                                        <div class="card">
+                                            <div class="nk-ecwg nk-ecwg3">
+                                                <div class="card-inner pb-0" style="height: 414px;">
+                                                    <div class="card-title-group">
+                                                        <div class="card-title">
+                                                            <h6 class="title">Order Status</h6>
+                                                        </div>
                                                     </div>
+                                                    <div id="status_chart"></div>
+                                                    {{-- <div class="data">
+                                                        <div class="data-group">
+                                                            <span id="donutchart" style="width: 400px; height: 300px;"></span>
+                                                        </div>
+                                                    </div> --}}
                                                 </div><!-- .card-inner -->
                                             </div><!-- .nk-ecwg -->
                                         </div><!-- .card -->
@@ -162,7 +163,8 @@ background: linear-gradient(to right, #FAFFD1, #A1FFCE); /* W3C, IE 10+/ Edge, F
                                                     <h6 class="title">Yearly Sales</h6>
                                                 </div>
                                             </div>
-                                            <div id="area_chart" style="width: 100%; height: 300px;"></div>
+                                            <div id="chart"></div>
+                                            {{-- <div id="area_chart" style="width: 100%; height: 300px;"></div> --}}
                                         </div><!-- .card-inner -->
                                     </div>
                                 </div><!-- .card -->
@@ -281,69 +283,143 @@ background: linear-gradient(to right, #FAFFD1, #A1FFCE); /* W3C, IE 10+/ Edge, F
         </div>
     </div>
     <!-- content @e -->
-    <script type="text/javascript">
-        google.charts.load("current", {packages:["corechart"]});
-        google.charts.setOnLoadCallback(drawChart);
-        function drawChart() {
-            var data = google.visualization.arrayToDataTable([
-                ['Task', 'Hours per Day'],
-                <?php echo $chartData ?>
-            ]);
 
-            var options = {
-                title: 'Total order Status Report',
-                is3D: true,
-            };
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 
-            var chart = new google.visualization.PieChart(document.getElementById('donutchart'));
-            chart.draw(data, options);
+<!--Monthly order chart data -->
+<script>
+    var monthlyCategories = {!! $monthly_categories !!};
+    var monthlyData = {!! $monthly_orders !!};
+
+
+    var options = {
+        series: [{
+            name: 'Orders',
+            data: monthlyData,
+        }],
+        chart: {
+            type: 'bar',
+            height: 350
+        },
+        plotOptions: {
+            bar: {
+                horizontal: false,
+                columnWidth: '55%',
+                borderRadius: 5,
+                borderRadiusApplication: 'end'
+            },
+        },
+        dataLabels: {
+            enabled: false
+        },
+        stroke: {
+            show: true,
+            width: 2,
+            colors: ['transparent']
+        },
+        xaxis: {
+            categories: monthlyCategories,
+            title: {
+                text: 'Month'
+            }
+        },
+        yaxis: {
+            title: {
+                text: 'Number of Orders'
+            }
+        },
+        fill: {
+            opacity: 1
+        },
+        tooltip: {
+            y: {
+                formatter: function (val) {
+                    return val + " Orders"
+                }
+            }
         }
+    };
 
-        //column chart
+    var chart = new ApexCharts(document.querySelector("#monthly_orders_chart"), options);
+    chart.render();
+</script>
 
-        google.charts.load('current', {'packages':['corechart']});
-        google.charts.setOnLoadCallback(drawVisualization);
+<!--status chart data -->
+<script>
+    var pieChartLabels = {!! $pieChartLabels !!};
+    var pieChartData = {!! $pieChartData !!};
+    var options = {
+        series: pieChartData,
+        chart: {
+            width: 380,
+            type: 'pie',
+        },
+        labels: pieChartLabels,
+        responsive: [{
+            breakpoint: 480,
+            options: {
+                chart: {
+                    width: 200
+                },
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }]
+    };
 
-        function drawVisualization() {
-            // Some raw data (not necessarily accurate)
-            var data = google.visualization.arrayToDataTable([
-                ['Month', 'orders'],
-                <?php echo $monthly_orders ?>
-            ]);
+    var chart = new ApexCharts(document.querySelector("#status_chart"), options);
+    chart.render();
+</script>
+<!--yearly chart data -->
+<script>
+    var yearlyCategories = {!! $yearly_categories !!};
+    var yearlyData = {!! $yearly_orders !!};
 
-            var options = {
-                title : 'Monthly Orders Report',
-                vAxis: {title: 'Orders'},
-                hAxis: {title: 'Month'},
-                seriesType: 'bars',
-                series: {5: {type: 'line'}}
-            };
+    var options = {
+        series: [{
+            name: "Orders",
+            data: yearlyData
+        }],
+        chart: {
+            type: 'area',
+            height: 350,
+            zoom: {
+                enabled: false
+            }
+        },
+        dataLabels: {
+            enabled: false
+        },
+        stroke: {
+            curve: 'straight'
+        },
 
-            var chart = new google.visualization.ComboChart(document.getElementById('chart_div'));
-            chart.draw(data, options);
+        title: {
+            text: 'Yearly Orders Report',
+            align: 'left'
+        },
+        subtitle: {
+            text: 'Order Trends',
+            align: 'left'
+        },
+         labels: yearlyCategories,
+        xaxis: {
+            type: 'datetime',
+        },
+        yaxis: {
+           title: {
+            text: 'Number of Orders'
+           },
+            opposite: true
+        },
+        legend: {
+            horizontalAlign: 'left'
         }
-    </script>
+    };
 
-    <script>
-        //Area chart
+    var chart = new ApexCharts(document.querySelector("#chart"), options);
+    chart.render();
+</script>
 
-        google.charts.load('current', {'packages':['corechart']});
-        google.charts.setOnLoadCallback(drawChart);
-
-        function drawChart() {
-            var data = google.visualization.arrayToDataTable([
-                ['Year', 'Orders'],
-                <?php echo $yearly_orders ?>
-            ]);
-
-            var options = {
-                title: 'Yearly Orders Report',
-                hAxis: {title: 'Year',  titleTextStyle: {color: '#333'}},
-                vAxis: {minValue: 0}
-            };
-
-            var chart = new google.visualization.AreaChart(document.getElementById('area_chart'));
-            chart.draw(data, options);
-        }
-    </script>
 @endsection

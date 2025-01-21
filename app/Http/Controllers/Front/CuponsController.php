@@ -110,12 +110,13 @@ class CuponsController extends Controller
             $productPrice = $request->product_price;
 
 
-            $today = Carbon::now()->format('d-m-Y'); // '31-05-2025' format
+            // Get today's date in Y-m-d format
+            $today = Carbon::now()->format('Y-m-d');
 
             // Find the coupon
             $coupon = Cupon::where('coupon_code', $couponCode)
                 ->where('status', 1)
-                ->whereDate('expiry_date', '>=', $today)
+                ->whereDate(DB::raw("STR_TO_DATE(expiry_date, '%d-%m-%Y')"), '>=', $today)
                 ->first();
 
             if ($coupon) {

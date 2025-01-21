@@ -8,22 +8,27 @@ use App\Http\Controllers\Admin\SliderController;
 use App\Http\Controllers\Admin\CouponsController;
 use App\Http\Controllers\Admin\MainPageSeoController;
 use App\Http\Controllers\Admin\WithdrawController;
+use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\DashboardController;
+
+
+use App\Http\Controllers\BaseController;
 use App\Http\Controllers\Dashboard\ListingController;
 use App\Http\Controllers\Dashboard\OfferController;
 use App\Http\Controllers\Dashboard\RatingController;
 use App\Http\Controllers\Dashboard\WishlistController;
-use App\Http\Controllers\Front\CheckoutController;
+
 use App\Http\Controllers\Front\CuponsController;
-use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Front\CustomerController;
+use App\Http\Controllers\Front\HomeController;
 use App\Http\Controllers\LoginWithGoogleController;
 use App\Http\Controllers\RegisterSellerController;
+
+use Illuminate\Support\Facades\Route;
+
+use App\Http\Controllers\Vendor\ZipCoordinateController;
 use App\Http\Controllers\Vendor\ProductController;
 use App\Http\Controllers\Vendor\VendorPaymentController;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Front\HomeController;
-use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Vendor\ZipCoordinateController;
 
 
 /*
@@ -65,20 +70,7 @@ Route::middleware(['auth', 'admin', 'prevent-back-history'])->group(function () 
     Route::post('admin/mainPage_seo/store', [MainPageSeoController::class, 'store'])->name('admin.mainPage_seo.store');
     Route::put('admin/mainPage_seo/update/{id}', [MainPageSeoController::class, 'update'])->name('admin.mainPage_seo.update');
 
-    //customer Message
-    Route::get('admin/customer-message', 'Admin\CustomerMessageController@index')->name('admin.customerMessage');
-    Route::get('admin/send-message/customer/{id}', 'Admin\CustomerMessageController@show')->name('admin.sendMessage.customer');
-    Route::get('admin/message/details/{id}', 'Admin\CustomerMessageController@details')->name('admin.customerMessage.details');
-    //    Route::get('customer/delete/{id}','Admin\CustomerMessageController@delete')->name('delete.customer.message');
-    Route::post('admin/customer-send-email', 'Admin\CustomerMessageController@sendEmail')->name('admin.customer.send.message');
-
-    //backup Controller
-    Route::resource('backups', 'Admin\BackupController');
-    Route::get('backups/download/{file_name}', 'Admin\BackupController@download')->name('backups.download');
-    Route::post('backups/clean', 'Admin\BackupController@clean')->name('backups.clean');
-
-    //Cache clear
-    Route::post('admin/cache-clear', 'Admin\CacheController@cacheclear')->name('admin.cacheClear');
+    Route::post('/admin/toggle-theme', [DashboardController::class, 'adminToggleTheme']);
 
     //Admin login
     Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
@@ -89,10 +81,6 @@ Route::middleware(['auth', 'admin', 'prevent-back-history'])->group(function () 
     Route::get('admin/profile-info/edit/{id}', [DashboardController::class, 'editProInfo'])->name('profile.information.edit');
     Route::put('admin/profile-info/update/{id}', [DashboardController::class, 'updateProInfo'])->name('profile.information.update');
     Route::put('admin/profile-image/store', [DashboardController::class, 'proImageStore'])->name('profile.image.store');
-
-    // user
-    Route::resource('user', 'Admin\UserController');
-    Route::get('admin/vendor/delete/{id}', 'Admin\UserController@delete')->name('admin.vendor.delete');
 
     //Slider
     Route::resource('admin/slider', SliderController::class);
@@ -124,128 +112,9 @@ Route::middleware(['auth', 'admin', 'prevent-back-history'])->group(function () 
     //ajax child category data fetch
     Route::get('/get/child_sub_cat-list/{id}', [ChildSubcategoryController::class, 'getChildSubCat']);
 
-    // Route::resource('admin/parent-sub-category', 'Admin\ParentSubCategoryController');
-    // Route::get('admin/parent-sub-category/delete/{id}', 'Admin\ParentSubCategoryController@deleteParentSubCat')->name('admin.parent-sub-category.delete');
-
-    // //child-sub-Category
-    // Route::resource('admin/child-sub-category', 'Admin\ChildSubCategoryController');
-    // Route::get('admin/child-sub-category/delete/{id}', 'Admin\ChildSubCategoryController@deleteChildSubCat')->name('admin.child-sub-category.delete');
-
-
-    //professional category route
-    Route::get('admin/professional_category/create', 'Admin\ProfessionalCategoryController@create')->name('admin.professional_category.create');
-    Route::post('admin/professional_category/store', 'Admin\ProfessionalCategoryController@store')->name('admin.professional_category.store');
-    Route::get('admin/professional_category/list', 'Admin\ProfessionalCategoryController@index')->name('admin.professional_category.index');
-    Route::get('admin/professional_category/edit/{id}', 'Admin\ProfessionalCategoryController@edit')->name('admin.professional_category.edit');
-    Route::post('admin/professional_category/update/{id}', 'Admin\ProfessionalCategoryController@update')->name('admin.professional_category.update');
-    Route::get('admin/professional_category/delete/{id}', 'Admin\ProfessionalCategoryController@delete')->name('admin.professional_category.delete');
-
-    //professional category product route
-    Route::get('admin/professional_category_product/create', 'Admin\ProfessionalCategoryProductController@create')->name('admin.professional_category_product.create');
-    Route::post('admin/professional_category_product/store', 'Admin\ProfessionalCategoryProductController@store')->name('admin.professional_category_product.store');
-    Route::get('admin/professional_category_product/list', 'Admin\ProfessionalCategoryProductController@index')->name('admin.professional_category_product.index');
-    Route::get('admin/professional_category_product/edit/{id}', 'Admin\ProfessionalCategoryProductController@edit')->name('admin.professional_category_product.edit');
-    Route::post('admin/professional_category_product/update/{id}', 'Admin\ProfessionalCategoryProductController@update')->name('admin.professional_category_product.update');
-    Route::get('admin/professional_category_product/delete/{id}', 'Admin\ProfessionalCategoryProductController@delete')->name('admin.professional_category_product.delete');
-
-    //Advertisement-banner
-    Route::resource('advertisement-banner', 'Admin\BannerController');
-    Route::get('advertisement-banner/delete/{id}', 'Admin\BannerController@deleteBanner')->name('advertisement-banner.delete');
-
     //brand_commission
     Route::resource('brand-commission', BrandCommissionController::class);
     Route::get('admin/brand-commission/delete/{id}', [BrandCommissionController::class, 'deleteBrandCommissionList'])->name('admin.brandCommission.delete');
-
-    Route::get('/get/user-list/{id}', 'Admin\BrandCommissionController@getBrand');
-
-    //delivery_charge
-    Route::resource('delivery_charge', 'Admin\DeliveryChargeController');
-    Route::get('admin/delivery_charge/delete/{id}', 'Admin\DeliveryChargeController@delete')->name('admin.delivery_charge.delete');
-
-    //vat
-    Route::get('admin/vat/create', 'Admin\VatController@create')->name('admin.vat.create');
-    Route::post('admin/vat/store', 'Admin\VatController@store')->name('admin.vat.store');
-    Route::get('admin/vat/list', 'Admin\VatController@index')->name('admin.vat.index');
-    Route::get('admin/vat/edit/{id}', 'Admin\VatController@edit')->name('admin.vat.edit');
-    Route::post('admin/vat/update/{id}', 'Admin\VatController@update')->name('admin.vat.update');
-    Route::get('admin/vat/delete/{id}', 'Admin\VatController@delete')->name('admin.vat.delete');
-
-
-    //Sub Category
-    Route::resource('sub-category', 'Admin\SubCategoryController');
-
-    //Campaign
-    Route::resource('campaign', 'Admin\CampaignController');
-    Route::get('admin/campaign/delete/{id}', 'Admin\CampaignController@delete')->name('admin.campaign.delete');
-
-
-    //brands
-    Route::resource('admin/Brand', 'Admin\CreateBrandController');
-    Route::get('admin/Brand/destroy/{id}', 'Admin\CreateBrandController@delete')->name('admin.brand.delete');
-
-    //Create new products
-    Route::get('admin/products/create', 'Admin\CreateProductController@create')->name('admin.products.create');
-    Route::post('admin/products/store', 'Admin\CreateProductController@store')->name('admin.products.store');
-    Route::get('admin/products/list', 'Admin\CreateProductController@index')->name('admin.products.index');
-    Route::get('admin/products/edit/{id}', 'Admin\CreateProductController@edit')->name('admin.products.edit');
-    Route::post('admin/products/update/{id}', 'Admin\CreateProductController@update')->name('admin.products.update');
-    Route::get('admin/Products/delete/{id}', 'Admin\CreateProductController@delete')->name('admin.products.delete');
-    Route::get('admin/Products/details/{id}', 'Admin\CreateProductController@details')->name('admin.product.details');
-
-    //subscriber view
-    Route::get('subscriber', 'Admin\SubscriberController@index')->name('admin.subscriber');
-    Route::get('send-message/subscriber/{id}', 'Admin\SubscriberController@show')->name('sendMessage.subscriber');
-    Route::get('subscriber/delete/{id}', 'Admin\SubscriberController@delete')->name('delete.subscriber');
-    Route::post('subscribe-send-email', 'Admin\SubscriberController@sendEmail')->name('subscriber.send.message');
-
-    //brands approval
-    Route::get('brand/approval', 'Admin\BrandController@index')->name('admin.brand.approval');
-    Route::get('brand/edit/{id}', 'Admin\BrandController@edit')->name('admin.brand.edit');
-    Route::put('brand/update/{id}', 'Admin\BrandController@update')->name('admin.brand.update');
-    Route::get('brand/delete/{id}', 'Admin\BrandController@delete')->name('admin.brand.destroy');
-
-    //products
-    Route::get('product/approval', 'Admin\ProductController@index')->name('admin.product.approval');
-    Route::get('product/edit/{id}', 'Admin\ProductController@edit')->name('admin.product.edit');
-    Route::put('product/update/{id}', 'Admin\ProductController@update')->name('admin.product.update');
-    Route::get('admin/products/delete/{id}', 'Admin\ProductController@delete')->name('admin.product.delete');
-    Route::get('admin/products/details/{id}', 'Admin\ProductController@details')->name('admin.product.details');
-
-    //attributes
-    Route::match(['get', 'post'], '/admin/add/attributes/{id}', 'Admin\AttributesController@addAttributes')->name('admin.add.attributes');
-    Route::get('/admin/delete/attributes/{id}', 'Admin\AttributesController@deleteAttribute')->name('admin.delete.attributes');
-    Route::get('/admin/edit/attributes/{id}', 'Admin\AttributesController@editAttribute')->name('admin.edit.attributes');
-    Route::put('/admin/update/attributes/{id}', 'Admin\AttributesController@update')->name('admin.update.attribute');
-
-    //stock Update
-    Route::get('admin/stock/product/', 'Admin\CreateProductController@productList')->name('admin.stock.product');
-    Route::get('admin/stock/edit/{id}', 'Admin\CreateProductController@stockEdit')->name('admin.stock.edit');
-    Route::put('admin/stock/update/{id}', 'Admin\CreateProductController@stockUpdate')->name('admin.stock.update');
-
-    //User Management
-
-    // Add new user on admin panel
-    Route::get('admin/create-new-user', 'Admin\UserManageController@addUser')->name('admin.new.user');
-    Route::post('admin/new-user-store', 'Admin\UserManageController@store')->name('admin.store.user');
-    Route::get('admin/user-list', 'Admin\UserManageController@userList')->name('admin.userList');
-    Route::get('admin/edit/user/{id}', 'Admin\UserManageController@editUser')->name('admin.editUser');
-    Route::put('admin/update/user/{id}', 'Admin\UserManageController@updateUser')->name('admin.updateUser');
-    Route::get('admin/delete/user/{id}', 'Admin\UserManageController@deleteUser')->name('admin.deleteUser');
-
-    //customer manage
-    Route::get('admin/customer/list', 'Admin\UserManageController@customerList')->name('admin.customerList');
-    Route::get('admin/edit/customer/{id}', 'Admin\UserManageController@editCustomer')->name('admin.editCustomer');
-    Route::put('admin/update/customer/{id}', 'Admin\UserManageController@updateCustomer')->name('admin.updateCustomer');
-    Route::get('admin/delete/customer/{id}', 'Admin\UserManageController@deleteCustomer')->name('admin.deleteCustomer');
-    Route::get('send-message/customer/{id}', 'Admin\UserManageController@description')->name('sendMessage.customer');
-    Route::post('customer-send-email', 'Admin\UserManageController@sendEmail')->name('customer.send.message');
-
-
-    //seller manage
-    Route::get('admin/seller/list', 'Admin\UserManageController@sellerList')->name('admin.sellerList');
-    Route::get('admin/edit/seller/{id}', 'Admin\UserManageController@editSeller')->name('admin.editSeller');
-    Route::put('admin/update/seller/{id}', 'Admin\UserManageController@updateSeller')->name('admin.updateSeller');
-    Route::get('admin/delete/seller/{id}', 'Admin\UserManageController@deleteSeller')->name('admin.deleteSeller');
 
     //Coupons Route
     Route::match(['get', 'post'], '/admin/add-coupon', [CouponsController::class, 'addCoupon'])->name('add-coupon');
@@ -254,12 +123,6 @@ Route::middleware(['auth', 'admin', 'prevent-back-history'])->group(function () 
     Route::get('/admin/delete-coupon/{id}', [CouponsController::class, 'deleteCoupon'])->name('delete-coupon');
     Route::post('/admin/update-coupon-status', [CouponsController::class, 'updateStatus'])->name('update-coupon-status');
 
-    //customer Rating route
-    Route::get('rating/approval', 'Admin\RatingController@index')->name('admin.rating.approval');
-    Route::get('rating/edit/{id}', 'Admin\RatingController@edit')->name('admin.rating.edit');
-    Route::get('rating/details/{id}', 'Admin\RatingController@details')->name('admin.rating.details');
-    Route::put('rating/update/{id}', 'Admin\RatingController@update')->name('admin.rating.update');
-    Route::get('rating/delete/{id}', 'Admin\RatingController@delete')->name('admin.rating.delete');
 
     //orderlist
     Route::get('admin/order-list', [OrderController::class, 'index'])->name('order.index');
@@ -294,23 +157,12 @@ Route::middleware(['auth', 'admin', 'prevent-back-history'])->group(function () 
 //vendor route
 Route::middleware(['auth', 'vendor', 'prevent-back-history'])->group(function () {
 
-
     Route::get('vendor/payment/create', [VendorPaymentController::class, 'create'])->name('vendor.payment.create');
     Route::post('vendor/payment/store', [VendorPaymentController::class, 'store'])->name('vendor.payment.store');
     Route::put('vendor/payment/update/{id}', [VendorPaymentController::class, 'update'])->name('vendor.payment.update');
 
-    //Seller Message
-    Route::get('customer-message', 'Vendor\CustomerMessageController@index')->name('vendor.customerMessage');
-    Route::get('send-message/customer/{id}', 'Vendor\CustomerMessageController@show')->name('sendMessage.customer');
-    Route::get('message/details/{id}', 'Vendor\CustomerMessageController@details')->name('customerMessage.details');
-    //    Route::get('customer/delete/{id}','Admin\CustomerMessageController@delete')->name('delete.customer.message');
-    Route::post('customer-send-email', 'Vendor\CustomerMessageController@sendEmail')->name('customer.send.message');
+    Route::post('/toggle-theme', [\App\Http\Controllers\Vendor\DashboardController::class, 'toggleTheme']);
 
-    //Cache clear
-    Route::post('vendor/cache-clear', 'Vendor\CacheController@cacheclear')->name('vendor.cacheClear');
-
-
-    Route::resource('vendor/information', 'Vendor\InformationController');
     Route::get('vendor/dashboard', [\App\Http\Controllers\Vendor\DashboardController::class, 'index'])->name('vendor.dashboard');
 
     //admin Profile Information
@@ -320,17 +172,7 @@ Route::middleware(['auth', 'vendor', 'prevent-back-history'])->group(function ()
     Route::put('vendor/profile-info/update/{id}', [\App\Http\Controllers\Vendor\DashboardController::class, 'updateProInfo'])->name('vendor.profile.information.update');
     Route::put('vendor/profile-image/store', [\App\Http\Controllers\Vendor\DashboardController::class, 'proImageStore'])->name('vendor.profile.image.store');
 
-    //brands
-    Route::resource('brand', 'Vendor\BrandController');
-    Route::get('vendor/brand/delete/{id}', 'Vendor\BrandController@delete')->name('vendor.brand.delete');
 
-
-    //Campaign
-    Route::get('vendor-campaign-list', 'Vendor\CampaignController@list')->name('vendor.campaign.list');
-    Route::get('all-products', 'Vendor\CampaignController@allProducts')->name('vendor.campaign.allProduct');
-    Route::get('add/campaign/{id}', 'Vendor\CampaignController@addcampaign')->name('vendor.add.campaign');
-    Route::post('add/product/campaign/store', 'Vendor\CampaignController@addProductcampaign')->name('addProduct.campaign');
-    Route::get('campaign/product/list', 'Vendor\CampaignController@campaignProList')->name('campaign.product.list');
 
     //products
     Route::resource('vendor/products', ProductController::class);
@@ -347,17 +189,6 @@ Route::middleware(['auth', 'vendor', 'prevent-back-history'])->group(function ()
     //ajax child category data fetch
     Route::get('/vendor/get/child_sub_cat-list/{id}', [\App\Http\Controllers\Vendor\ChildSubcategoryController::class, 'getChildSubCat']);
 
-    //attributes
-    Route::match(['get', 'post'], '/add/attributes/{id}', 'Vendor\AttributesController@addAttributes')->name('add.attributes');
-    Route::get('/delete/attributes/{id}', 'Vendor\AttributesController@deleteAttribute')->name('delete.attributes');
-    Route::get('/edit/attributes/{id}', 'Vendor\AttributesController@editAttribute')->name('edit.attributes');
-    Route::put('/update/attributes/{id}', 'Vendor\AttributesController@update')->name('update.attribute');
-
-    //    //Gallery Image
-//    Route::match(['get','post'], '/add/gallery-image/{id}','Vendor\GalleryImageController@addimage')->name('add.image');
-//    Route::get('/delete/gallery-image/{id}','Vendor\GalleryImageController@deleteimage')->name('delete.image');
-//    Route::get('/edit/gallery-image/{id}','Vendor\GalleryImageController@editimage')->name('edit.image');
-//    Route::put('/update/gallery-image/{id}','Vendor\GalleryImageController@update')->name('update.image');
 
     //stock Update
     Route::get('stock/product/', [ProductController::class, 'productList'])->name('stock.product');
@@ -429,8 +260,6 @@ Route::resource('customer', CustomerController::class);
 Route::post('/update-wish-list', [HomeController::class, 'updateWishlist']);
 Route::get('/wishlist-count', [HomeController::class, 'getWishlistCount'])->name('wishlist.count');
 Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist');
-//checkout route
-Route::match(['get', 'post'], '/checkout', [CheckoutController::class, 'index'])->name('checkout');
 
 Route::post('/apply-coupon', [\App\Http\Controllers\Front\CuponsController::class, 'applyCoupon'])->name('apply.coupon');
 
@@ -445,8 +274,6 @@ Route::get('/check-auth', function () {
     return response()->json(['authenticated' => Auth::check()]);
 });
 
-//front contact
-Route::get('contact-us', 'Front\ContactUsController@contactus')->name('front.contactUs');
 
 
 
@@ -509,18 +336,5 @@ Route::middleware('auth', 'prevent-back-history')->group(function () {
     //ajax child category data fetch
     Route::get('/vendor/get/child_sub_cat-list/{id}', [\App\Http\Controllers\Vendor\ChildSubcategoryController::class, 'getChildSubCat']);
 
-    Route::get('/orders', 'Front\DashboardController@orders')->name('customer.orders');
-    Route::get('/orders/details/{id}', 'Front\DashboardController@details')->name('customer.orders.details');
-    Route::get('/address', 'Front\DashboardController@address')->name('customer.address');
-    Route::get('/edit-address/{id}', 'Front\DashboardController@edit')->name('customer.edit.address');
-    Route::post('/address/update/{id}', 'Front\DashboardController@update')->name('customer.address.update');
-    Route::post('/get-vat-rate', 'Front\CheckoutController@getVatRate');
-
-
-    //front Invoice
-    Route::get('front/invoice/{id}', 'Front\DashboardController@invoice')->name('front.invoice')->middleware('localization');
-
-    //front Invoice print
-    Route::get('front/print/{id}', 'Front\DashboardController@invoicePrint')->name('front.invoice-print')->middleware('localization');
 
 });

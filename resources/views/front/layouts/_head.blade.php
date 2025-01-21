@@ -17,7 +17,7 @@
     <link href="{{ asset('front/assets/plugins/select2/select2.min.css') }}" rel="stylesheet">
     <link href="{{ asset('front/assets/plugins/select2-bootstrap-5/select2-bootstrap-5-theme.min.css') }}"
         rel="stylesheet">
-    <link rel="stylesheet" href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css">
+    {{-- <link rel="stylesheet" href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css"> --}}
 
     <!-- Custom style for this template -->
     <link href="{{ asset('front/assets/css/style.css') }}" rel="stylesheet">
@@ -30,5 +30,10 @@
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <!-- Magnific Popup core CSS file -->
     <link rel="stylesheet" href="{{ asset('front/assets/magnific-popup/magnific-popup.css') }}">
+
+    <link rel="stylesheet" href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+    <link href="{{asset('front/dashboard/assets/plugins/toastr/toastr.css')}}" rel="stylesheet">
+
 
 </head>

@@ -3,70 +3,110 @@
 namespace App\Http\Controllers\Front;
 
 use App\Http\Controllers\Controller;
+use App\Models\ChMessage;
+use App\Models\Order;
+use App\Models\OrderDetails;
+use App\Models\Product;
 use App\Models\Rating;
 use App\Models\VendoRating;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Shadcn\UI\Components\Toast;
+
+
 
 class RatingController extends Controller
 {
     public function addRating(Request $request)
-   {
+{
+    if ($request->isMethod('post')) {
+        $data = $request->all();
 
-       if ($request->isMethod('post'))
-       {
-           $data = $request->all();
-//           dd($data);
-           //echo "<pre>";print_r($userCart);die;
+        // Check if user is logged in
+        if (!Auth::check()) {
+            return redirect()->back()->with('error', 'Login to rate this product');
+        }
 
-           if (!Auth::check()) {
-               Toastr::error('Login to rate this product', 'Error', ["positionClass" => "toast-top-right"]);
-               return redirect()->back();
-           }
-           $ratingCount = Rating::where(['user_id' => Auth::user()->id, 'product_id' => $data['pro_id']])->count();
-           if ($ratingCount > 0) {
-               Toastr::error('Your Rating already exist for this product', 'Error', ["positionClass" => "toast-top-right"]);
-               return redirect()->back();
-           }
-           else {
-                   $rating = new Rating();
-                   $rating->rating = $data['rating'];
-                   $rating->user_id = Auth::user()->id;
-                   $rating->product_id = $data['pro_id'];
-                   $rating->review = $data['review'];
-                   $rating->rating_status = 'Active';
-                   $rating->rating_approval = 'Approved';
+        // Check if the user has already rated this product
+        $ratingCount = Rating::where(['user_id' => Auth::user()->id, 'product_id' => $data['pro_id']])->count();
+        if ($ratingCount > 0) {
+            return redirect()->back()->with('error', 'Your Rating already exists for this product');
+        }
 
-                   $getProduct=[];
-                   if($request->hasFile('image'))
-                   {
-                       $products = $request->file('image');
+        // Retrieve product details to get vendor ID
+        $product = Product::find($data['pro_id']);
+        if (!$product) {
+            return redirect()->back()->with('error', 'Product not found');
+        }
 
-                       foreach ( $products as $eachProduct) {
-                           $path = 'images/rating/images/';
-                           $file_name = rand(0000,9999).'-'.$eachProduct->getClientOriginalName();
-                           $eachProduct->move($path,$file_name);
-//                       \Intervention\Image\Facades\Image::make($eachProduct)->resize(500,370)->save(public_path($path).$file_name);
+        $vendorId = $product->vendor_id;
 
-                           $getProduct[] = $file_name;
+        // Retrieve the order details if the product was purchased
+        $orderDetails = OrderDetails::where([
+            'user_id' => Auth::user()->id,
+            'product_id' => $data['pro_id']
+        ])->first();
 
-                       }
+        $purchaseDate = null;
+        $paidStatus = false;
 
-                       $singleProduct = json_encode($getProduct);
+        if ($orderDetails) {
+            $order = Order::where('id', $orderDetails->order_id)->first();
+            if ($order && $order->status === 'Paid') {
+                $paidStatus = true;
+                $purchaseDate = Carbon::parse($order->order_date);
+            }
+        }
 
-                       $rating->rating_image = $singleProduct;
+        // Check if the user and seller exchanged at least two messages
+        $messageCount = ChMessage::where(function ($query) use ($vendorId) {
+            $query->where('from_id', Auth::user()->id)
+                ->where('to_id', $vendorId);
+        })->orWhere(function ($query) use ($vendorId) {
+            $query->where('from_id', $vendorId)
+                ->where('to_id', Auth::user()->id);
+        })->count();
 
-                   }
+        $messageInteraction = $messageCount >= 2;
 
-                   $rating->save();
-                   Toastr::success('Thanks for rating this product', 'Success', ["positionClass" => "toast-top-right"]);
-                   return redirect()->back();
+        // Verify that at least one condition is met and the evaluation period has not expired
+        if ((!$paidStatus && !$messageInteraction) || ($purchaseDate && Carbon::now()->diffInDays($purchaseDate) > 30)) {
+            return redirect()->back()->with('info', 'You need to either purchase this product or exchange at least two messages with the seller within 30 days to rate this product.');
+        }
 
-               }
-       }
+        // Proceed with saving the rating
+        $rating = new Rating();
+        $rating->rating = $data['rating'];
+        $rating->user_id = Auth::user()->id;
+        $rating->product_id = $data['pro_id'];
+        $rating->review = $data['review'];
+        $rating->rating_status = 'Active';
+        $rating->rating_approval = 'Approved';
 
-   }
+        // Handle image upload
+        if ($request->hasFile('image')) {
+            $products = $request->file('image');
+            $getProduct = [];
+
+            foreach ($products as $eachProduct) {
+                $path = 'images/rating/images/';
+                $file_name = rand(0000, 9999) . '-' . $eachProduct->getClientOriginalName();
+                $eachProduct->move($path, $file_name);
+                $getProduct[] = $file_name;
+            }
+
+            $rating->rating_image = json_encode($getProduct);
+        }
+
+        $rating->save();
+
+        return redirect()->back()->with('success', 'Thanks for rating this product');
+    }
+}
+
+
 
 
 }

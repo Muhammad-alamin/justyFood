@@ -105,7 +105,7 @@ class ListingController extends Controller
             $path = 'images/products/';
             $img = $request->file('thumbnail_image');
             $file_name = rand(1000, 9999) . '-' . $img->getClientOriginalName();
-            $img->move(public_path($path), $file_name);
+            $img->move($path, $file_name);
             $data['product_thumbnail_image'] = $file_name;
         }
 
@@ -120,7 +120,7 @@ class ListingController extends Controller
                     $file_name = rand(1000, 9999) . '-' . $image->getClientOriginalName();
 
                     // Move the image to the public directory
-                    $image->move(public_path($path), $file_name);
+                    $image->move($path, $file_name);
 
                     // Add the image name to the array
                     $imagePaths[] = $file_name;
@@ -219,7 +219,7 @@ class ListingController extends Controller
             $path = 'images/products/';
             $img = $request->file('thumbnail_image');
             $file_name = rand(1000, 9999) . '-' . $img->getClientOriginalName();
-            $img->move(public_path($path), $file_name);
+            $img->move($path, $file_name);
             $product->product_thumbnail_image = $file_name;
         }
 
@@ -298,10 +298,10 @@ class ListingController extends Controller
         }
 
         // Delete the thumbnail image from the storage if it exists
-        if ($product->product_thumbnail_image && file_exists(public_path('images/products/' . $product->product_thumbnail_image))) {
-            unlink(public_path('images/products/' . $product->product_thumbnail_image));
-        }
 
+        if ($product->product_thumbnail_image != null && file_exists($product->product_thumbnail_image)) {
+            unlink($product->product_thumbnail_image);
+        }
         $images = json_decode($product->product_image);
         $path = 'images/products/';
 

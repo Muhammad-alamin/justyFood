@@ -94,46 +94,46 @@
                             </div>
                             <div class="col-xxl-4">
                                 <div class="row g-gs">
-                                    <div class="col-xxl-4 col-lg-6">
-                                        <div class="card h-100">
-                                            <div class="nk-ecwg nk-ecwg5">
-                                                <div class="card-inner">
-                                                    <div class="card-title-group align-start pb-3 g-2">
-                                                        <div class="card-title">
-                                                            <h6 class="title">Monthly Report</h6>
-                                                        </div>
-                                                        <div class="card-tools">
-                                                            <em class="card-hint icon ni ni-help" data-toggle="tooltip" data-placement="left" title="Users of this month"></em>
-                                                        </div>
-                                                    </div>
-                                                    <div class="">
-                                                        <div id="chart_div"></div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div><!-- .card -->
-                                    </div>
                                     <div class="col-xxl-12 col-md-6">
                                         <div class="card">
                                             <div class="nk-ecwg nk-ecwg3">
                                                 <div class="card-inner pb-0">
                                                     <div class="card-title-group">
                                                         <div class="card-title">
-                                                            <h6 class="title">Order Status</h6>
+                                                            <h6 class="title">Monthly Report</h6>
                                                         </div>
                                                     </div>
-                                                    <div class="data">
+                                                    <div id="monthly_orders_chart"></div>
+                                                    {{-- <div class="data">
                                                         <div class="data-group">
                                                             <span id="donutchart" style="width: 400px; height: 300px;"></span>
                                                         </div>
+                                                    </div> --}}
+                                                </div><!-- .card-inner -->
+                                            </div><!-- .nk-ecwg -->
+                                        </div><!-- .card -->
+                                    </div><!-- .col -->
+                                    <div class="col-xxl-12 col-md-6">
+                                        <div class="card">
+                                            <div class="nk-ecwg nk-ecwg3">
+                                                <div class="card-inner pb-0" style="height: 414px;">
+                                                    <div class="card-title-group">
+                                                        <div class="card-title">
+                                                            <h6 class="title">Order Status</h6>
+                                                        </div>
                                                     </div>
+                                                    <div id="status_chart"></div>
+                                                    {{-- <div class="data">
+                                                        <div class="data-group">
+                                                            <span id="donutchart" style="width: 400px; height: 300px;"></span>
+                                                        </div>
+                                                    </div> --}}
                                                 </div><!-- .card-inner -->
                                             </div><!-- .nk-ecwg -->
                                         </div><!-- .card -->
                                     </div><!-- .col -->
                                 </div><!-- .row -->
                             </div><!-- .col -->
-
                             <div class="col-xxl-8" style="padding-top: 30px">
                                 <div class="card card-full">
                                     <div class="nk-ecwg nk-ecwg8 h-100">
@@ -143,7 +143,8 @@
                                                     <h6 class="title">Yearly Sales</h6>
                                                 </div>
                                             </div>
-                                            <div id="area_chart" style="width: 100%; height: 300px;"></div>
+                                            <div id="yearly_orders_chart"></div>
+                                            {{-- <div id="area_chart" style="width: 100%; height: 300px;"></div> --}}
                                         </div><!-- .card-inner -->
                                     </div>
                                 </div><!-- .card -->
@@ -165,7 +166,6 @@
                                                 <tr class="nk-tb-item nk-tb-head">
                                                     <th class="nk-tb-col"><span class="sub-text">Product name</span></th>
                                                     <th class="nk-tb-col tb-col-mb"><span class="sub-text">Stock</span></th>
-                                                    <th class="nk-tb-col tb-col-md"><span class="sub-text">Brand name</span></th>
                                                     <th class="nk-tb-col tb-col-lg"><span class="sub-text">Price</span></th>
                                                     <th class="nk-tb-col tb-col-lg"><span class="sub-text">Category name</span></th>
                                                     <th class="nk-tb-col tb-col-lg"><span class="sub-text">Quantity</span></th>
@@ -177,7 +177,7 @@
                                                 </thead>
                                                 <tbody>
                                                 @foreach($products as $key=>$product )
-                                                    @if($product->user_id == auth()->user()->id)
+                                                    @if($product->vendor_id == auth()->user()->id)
                                                         <tr class="nk-tb-item">
                                                             <td class="nk-tb-col">
                                                                 <div class="user-card">
@@ -193,9 +193,6 @@
                                                                     <span class="tb-status text-danger">Stock Out</span>
                                                                 @endif
                                                             </td>
-                                                            <td class="nk-tb-col tb-col-md">
-                                                                <span>{{$product->brand_name}}</span>
-                                                            </td>
                                                             <td class="nk-tb-col tb-col-lg" data-order="Email Verified - Kyc Unverified">
                                                                 <span>{{$product->product_regular_price}}</span>
                                                             </td>
@@ -206,7 +203,7 @@
                                                                 <span>{{$product->product_quantity}}</span>
                                                             </td>
                                                             <td class="nk-tb-col tb-col-lg">
-                                                                <img src="{{asset($product->product_thumbnail_image)}}" class="img-fluid" alt="" style="height: 20px; width: 20px;">
+                                                                <img src="{{asset('images/products/' . $product->product_thumbnail_image)}}" class="img-fluid" alt="" style="height: 20px; width: 20px;">
                                                             </td>
                                                             <td class="nk-tb-col tb-col-md">
                                                                 @if($product->product_approval == 'Approved')
@@ -265,69 +262,142 @@
     <!-- content @e -->
 
 
-    <script type="text/javascript">
-        google.charts.load("current", {packages:["corechart"]});
-        google.charts.setOnLoadCallback(drawChart);
-        function drawChart() {
-            var data = google.visualization.arrayToDataTable([
-                ['Task', 'Hours per Day'],
-                <?php echo $chartData ?>
-            ]);
+    <!-- Include ApexCharts -->
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 
-            var options = {
-                title: 'Total order Status Report',
-                is3D: true,
-            };
+<!-- Monthly Order Chart -->
+<script>
+    var monthlyCategories = {!! $monthly_categories !!};
+    var monthlyData = {!! $monthly_orders !!};
 
-            var chart = new google.visualization.PieChart(document.getElementById('donutchart'));
-            chart.draw(data, options);
+    var options = {
+        series: [{
+            name: 'Orders',
+            data: monthlyData,
+        }],
+        chart: {
+            type: 'bar',
+            height: 350
+        },
+        plotOptions: {
+            bar: {
+                horizontal: false,
+                columnWidth: '55%',
+                borderRadius: 5,
+                borderRadiusApplication: 'end'
+            },
+        },
+        dataLabels: {
+            enabled: false
+        },
+        stroke: {
+            show: true,
+            width: 2,
+            colors: ['transparent']
+        },
+        xaxis: {
+            categories: monthlyCategories,
+            title: {
+                text: 'Month'
+            }
+        },
+        yaxis: {
+            title: {
+                text: 'Number of Orders'
+            }
+        },
+        fill: {
+            opacity: 1
+        },
+        tooltip: {
+            y: {
+                formatter: function (val) {
+                    return val + " Orders"
+                }
+            }
         }
+    };
 
-        //column chart
+    var chart = new ApexCharts(document.querySelector("#monthly_orders_chart"), options);
+    chart.render();
+</script>
 
-        google.charts.load('current', {'packages':['corechart']});
-        google.charts.setOnLoadCallback(drawVisualization);
+<!-- Order Status Pie Chart -->
+<script>
+     var pieChartLabels = {!! $pieChartLabels !!};
+    var pieChartData = {!! $pieChartData !!};
+    var options = {
+        series: pieChartData,
+        chart: {
+            width: 380,
+            type: 'pie',
+        },
+        labels: pieChartLabels,
+        responsive: [{
+            breakpoint: 480,
+            options: {
+                chart: {
+                    width: 200
+                },
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }]
+    };
 
-        function drawVisualization() {
-            // Some raw data (not necessarily accurate)
-            var data = google.visualization.arrayToDataTable([
-                ['Month', 'orders'],
-                <?php echo $monthly_orders ?>
-            ]);
+    var chart = new ApexCharts(document.querySelector("#status_chart"), options);
+    chart.render();
+</script>
 
-            var options = {
-                title : 'Monthly Orders Report',
-                vAxis: {title: 'Orders'},
-                hAxis: {title: 'Month'},
-                seriesType: 'bars',
-                series: {5: {type: 'line'}}
-            };
+<!-- Yearly Order Area Chart -->
+<script>
+    var yearlyCategories = {!! $yearly_categories !!};
+    var yearlyData = {!! $yearly_orders !!};
 
-            var chart = new google.visualization.ComboChart(document.getElementById('chart_div'));
-            chart.draw(data, options);
+   var options = {
+        series: [{
+            name: "Orders",
+            data: yearlyData
+        }],
+        chart: {
+            type: 'area',
+            height: 350,
+            zoom: {
+                enabled: false
+            }
+        },
+        dataLabels: {
+            enabled: false
+        },
+        stroke: {
+            curve: 'straight'
+        },
+
+        title: {
+            text: 'Yearly Orders Report',
+            align: 'left'
+        },
+        subtitle: {
+            text: 'Order Trends',
+            align: 'left'
+        },
+         labels: yearlyCategories,
+        xaxis: {
+            type: 'datetime',
+        },
+        yaxis: {
+           title: {
+            text: 'Number of Orders'
+           },
+            opposite: true
+        },
+        legend: {
+            horizontalAlign: 'left'
         }
-    </script>
+    };
 
-    <script>
-        //Area chart
-
-        google.charts.load('current', {'packages':['corechart']});
-        google.charts.setOnLoadCallback(drawChart);
-
-        function drawChart() {
-            var data = google.visualization.arrayToDataTable([
-                ['Year', 'Orders'],
-                <?php echo $yearly_orders ?>
-            ]);
-
-            var options = {
-                title: 'Yearly Orders Report',
-                hAxis: {title: 'Year',  titleTextStyle: {color: '#333'}},
-                vAxis: {minValue: 0}
-            };
-
-            var chart = new google.visualization.AreaChart(document.getElementById('area_chart'));
-            chart.draw(data, options);
-        }
-    </script>
+    var chart = new ApexCharts(document.querySelector("#yearly_orders_chart"), options);
+    chart.render();
+</script>
 @endsection

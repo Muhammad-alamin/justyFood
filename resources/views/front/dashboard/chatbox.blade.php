@@ -1,12 +1,47 @@
 @extends('front.dashboard.layouts.master')
 @section('content')
+<style>
+    /* Default styling for larger screens */
+    .body-content {
+        width: 950px !important;
+    }
+
+    /* Specific width for 425px screens */
+    @media (max-width: 425px) and (min-width: 376px) {
+        .body-content {
+            width: 425px !important;
+        }
+    }
+
+    /* Specific width for 375px screens */
+    @media (max-width: 375px) and (min-width: 321px) {
+        .body-content {
+            width: 375px !important;
+        }
+    }
+
+    /* Specific width for 320px screens */
+    @media (max-width: 320px) {
+        .body-content {
+            width: 320px !important;
+        }
+    }
+
+    /* Tablet screens (768px to 1024px) */
+    @media (max-width: 1024px) and (min-width: 426px) {
+        .body-content {
+            width: 700px !important;
+        }
+    }
+</style>
+
     <div class="body-content">
         <div class="decoration blur-2"></div>
         <div class="decoration blur-3"></div>
         <div class="container-xxl">
             <div class="chat-container m-0 overflow-hidden position-relative rounded-4 row">
                 @include('Chatify::layouts.headLinks')
-                <div class="messenger" style="width: 950px;">
+                <div class="messenger">
                     {{-- ----------------------Benutzer-/Gruppenlisten-Seite---------------------- --}}
                     <div class="messenger-listView {{ !!$id ? 'conversation-active' : '' }}">
                         {{-- Kopfzeile und Suchleiste --}}

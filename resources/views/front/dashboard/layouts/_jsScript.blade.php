@@ -34,7 +34,27 @@
 <script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
 
+<script>
+    @if (session('success'))
+        toastr.options = {
+            closeButton: true,
+            progressBar: true,
+            showMethod: 'slideDown',
+            timeOut: 5000
+        };
+        toastr.success("{{ session('success') }}", "Success");
+    @endif
 
+    @if (session('error'))
+        toastr.options = {
+            closeButton: true,
+            progressBar: true,
+            showMethod: 'slideDown',
+            timeOut: 5000
+        };
+        toastr.error("{{ session('error') }}", "Error");
+    @endif
+</script>
 <!-- Page Scripts(used by all page) -->
 {{-- <script>
     /*-------------------------------------------

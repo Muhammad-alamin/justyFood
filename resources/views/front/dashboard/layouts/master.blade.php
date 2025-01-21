@@ -34,7 +34,7 @@
         <!--/.wrapper-->
     </div>
     @include('front.dashboard.layouts._jsScript')
-    {!! Toastr::message() !!}
+    {{-- {!! Toastr::message() !!} --}}
 </body>
 
 </html>

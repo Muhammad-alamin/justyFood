@@ -16,7 +16,7 @@
                                             <div class="card-head">
                                                 <h5 class="card-title">Create Food</h5>
                                             </div>
-                                            <!-- Warning Message -->
+                                            {{-- <!-- Warning Message -->
                                             @if ($paymentSettings && $paymentSettings->payment_approval === 'Unapproved')
                                                 <div class="alert alert-warning">
                                                     <strong>Notice:</strong> Your payment ID is currently
@@ -25,7 +25,7 @@
                                                         href="{{ route('vendor.payment.create') }}" target="_blank">click here
                                                         to config.</a>
                                                 </div>
-                                            @endif
+                                            @endif --}}
                                             <form action="{{ route('products.store') }}" method="post" class="gy-3"
                                                 enctype="multipart/form-data">
                                                 @csrf

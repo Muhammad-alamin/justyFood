@@ -112,7 +112,7 @@ class RatingController extends Controller
                 $fileName = uniqid() . '-' . $image->getClientOriginalName();
 
                 // Save file to the specified path
-                $image->move(public_path($path), $fileName);
+                $image->move($path, $fileName);
 
                 $uploadedImages[] = $fileName;
             }

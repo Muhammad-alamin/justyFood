@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c3fecc2a07175f064f24c613bd86cb38",
+    "content-hash": "7b19aa71467944f6c638604c8cd1ccd4",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -6220,6 +6220,49 @@
                 "source": "https://github.com/tijsverkoyen/CssToInlineStyles/tree/v2.2.7"
             },
             "time": "2023-12-08T13:03:43+00:00"
+        },
+        {
+            "name": "u/i",
+            "version": "v0.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/lunover/ui.git",
+                "reference": "51a104654ef6e1e1e276805d0ed4661a40d1f11f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/lunover/ui/zipball/51a104654ef6e1e1e276805d0ed4661a40d1f11f",
+                "reference": "51a104654ef6e1e1e276805d0ed4661a40d1f11f",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.4"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^9.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "U\\I\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Raju Shrestha",
+                    "email": "raju@lunover.com"
+                }
+            ],
+            "description": "A PHP UI components manager inspired by shadcn/ui, providing reusable components for plain HTML and Laravel Blade projects with Tailwind CSS integration",
+            "support": {
+                "issues": "https://github.com/lunover/ui/issues",
+                "source": "https://github.com/lunover/ui/tree/v0.0.1"
+            },
+            "time": "2024-12-18T14:22:51+00:00"
         },
         {
             "name": "vlucas/phpdotenv",
