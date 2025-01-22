@@ -54,7 +54,7 @@ class WishlistController extends Controller
         $wishlist = Wishlist::findOrFail($id);
         $wishlist->delete();
 
-        return response()->json(['message' => 'Item removed successfully']);
+        return response()->json(['message' => 'Artikel erfolgreich entfernt']);
     }
 
 }

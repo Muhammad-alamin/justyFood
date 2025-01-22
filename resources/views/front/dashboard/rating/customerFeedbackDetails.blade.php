@@ -7,13 +7,13 @@
         <div class="container-xxl">
             <!-- start reviews section -->
             <div class="mb-4">
-                <h4 class="fw-semibold fs-3 mb-4">Latest Property <span class="font-caveat text-primary">Reviews</span></h4>
+                <h4 class="fw-semibold fs-3 mb-4">Neueste <span class="font-caveat text-primary">Bewertungen</span></h4>
                 <div class="border p-4 mb-5 rounded-4">
                     <div class="row g-4 align-items-center">
                         <div class="col-sm-auto">
                             <div class="rating-block text-center" style="background-color: transparent;">
                                 <!-- Start Title -->
-                                <h5 class="font-caveat fs-4 mb-4">Average customer rating</h5>
+                                <h5 class="font-caveat fs-4 mb-4">Durchschnittliche Kundenbewertung</h5>
                                 <!-- End Title -->
 
                                 <!-- Start Rating Point -->
@@ -34,15 +34,15 @@
                                 </div>
                                 <!-- End Rating Point -->
 
-                                <span class="fs-13">{{ $totalRatings }} Ratings &amp;</span><br>
-                                <span class="fs-13">{{ $totalReviews }} Reviews</span>
+                                <span class="fs-13">{{ $totalRatings }} Bewertungen &</span><br>
+                                <span class="fs-13">{{ $totalReviews }} Rezensionen</span>
                             </div>
                         </div>
 
                         <div class="col">
                             <div class="rating-position">
                                 <!-- Start Title -->
-                                <h5 class="font-caveat fs-4 mb-4">Rating breakdown</h5>
+                                <h5 class="font-caveat fs-4 mb-4">Aufschlüsselung der Bewertungen</h5>
                                 <!-- End Title -->
 
                                 @foreach ($ratingBreakdown as $stars => $percentage)
@@ -76,7 +76,7 @@
                 @foreach ($ratings as $review)
                     <div class="d-flex mb-4">
                         <div class="flex-shrink-0">
-                            <img src="{{ asset('images/profile/' . ($review->users->avatar ?? 'default-avatar.png')) }}"
+                            <img src="{{ asset('storage/users-avatar/' . ($review->users->avatar ?? 'default-avatar.png')) }}"
                                 alt="..." height="70" width="70" class="object-fit-cover rounded-circle">
                         </div>
                         <div class="flex-grow-1 ms-3">
@@ -84,7 +84,7 @@
                                 <div>
                                     <h4 class="fs-18 mb-0">{{ $review->users->name }}</h4>
                                     <div class="comment-datetime fs-12 text-muted">
-                                        {{ \Carbon\Carbon::parse($review->created_at)->format('d M Y \a\t h:i a') }}
+                                        {{ \Carbon\Carbon::parse($review->created_at)->format('d. M Y \u\m h:i a') }}
                                     </div>
                                 </div>
                                 <!-- start rating -->
@@ -139,7 +139,7 @@
                         image: {
                             verticalFit: true,
                             titleSrc: function(item) {
-                                return item.el.attr('title') + ' &middot; <a class="image-source-link" href="' +
+                                return item.el.attr('title') + ' · <a class="image-source-link" href="' +
                                     item.el.attr('data-source') + '" target="_blank">image source</a>';
                             }
                         },

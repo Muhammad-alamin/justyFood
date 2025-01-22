@@ -9,7 +9,7 @@
     <meta name="csrf-token" content="{{csrf_token()}}">
     <meta name="description" content="A powerful and conceptual apps base dashboard template that especially build for developers and programmers.">
     <!-- Fav Icon  -->
-    <link rel="shortcut icon" href="{{asset('assets/favicon.png')}}">
+    <link rel="shortcut icon" href="{{asset('front/assets/images/favicon.png')}}">
     <!-- Page Title  -->
     <title>Justy Food | Admin Panel</title>
     <!-- StyleSheets  -->

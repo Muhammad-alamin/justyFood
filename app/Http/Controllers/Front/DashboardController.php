@@ -15,11 +15,26 @@ use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use PhpParser\Node\Stmt\Else_;
 use Chatify\Facades\ChatifyMessenger as Chatify;
+use Illuminate\Support\Facades\Session;
+
 
 
 class DashboardController extends Controller
 {
 
+    public function frontToggleTheme(Request $request)
+    {
+        $request->validate([
+             'current_theme' => 'required|in:dark,light',
+        ]);
+
+        $currentTheme = $request->input('current_theme');
+        $newTheme = ($currentTheme === 'dark') ? 'light' : 'dark';
+
+        Session::put('theme', $newTheme);
+
+        return response()->json(['new_theme' => $newTheme]);
+    }
     public function chatbox($id = null)
     {
 

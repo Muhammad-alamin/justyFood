@@ -280,6 +280,8 @@ Route::get('/check-auth', function () {
 //Customer Account information
 Route::middleware('auth', 'prevent-back-history')->group(function () {
 
+    Route::post('/front/toggle-theme', [\App\Http\Controllers\Front\DashboardController::class, 'frontToggleTheme']);
+
     //user profile header image upload
     Route::post('/user/upload-header-image', [\App\Http\Controllers\Front\DashboardController::class, 'uploadHeaderImage'])->name('user.upload.header.image');
 

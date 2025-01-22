@@ -19,15 +19,18 @@ class ProductController extends Controller
 {
     public function search(Request $request)
     {
-        // Initialize the query and exclude products with quantity 0
-        $query = Product::where('product_quantity', '>', 0);
+        // Initialize the query
+        $query = Product::query();
+
+        // Exclude products with product_quantity = 0 and product_status = 'Inactive'
+        $query->where(function ($q) {
+            $q->where('product_quantity', '>', 0)
+                ->orWhereNull('product_quantity');
+        })->where('product_status', '!=', 'Inactive');
 
         // Filter by category if a specific category is selected
         if ($request->filled('category_id') && $request->category_id != '0') {
             $query->where('category_id', $request->category_id);
-        } elseif ($request->filled('category_id') && $request->category_id == '') {
-            // If 'All Categories' is selected, show all products
-            $query->whereNotNull('id'); // This effectively means show all products
         }
 
         // Filter by sub-category
@@ -77,11 +80,11 @@ class ProductController extends Controller
             if ($location) {
                 // Using Haversine Formula for distance calculation
                 $query->selectRaw("products.*,
-                    (6371 * acos(
-                        cos(radians(?)) * cos(radians(zip_coordinates.lat)) *
-                        cos(radians(zip_coordinates.lon) - radians(?)) +
-                        sin(radians(?)) * sin(radians(zip_coordinates.lat))
-                    )) AS distance", [$location->lat, $location->lon, $location->lat])
+                (6371 * acos(
+                    cos(radians(?)) * cos(radians(zip_coordinates.lat)) *
+                    cos(radians(zip_coordinates.lon) - radians(?)) +
+                    sin(radians(?)) * sin(radians(zip_coordinates.lat))
+                )) AS distance", [$location->lat, $location->lon, $location->lat])
                     ->join('zip_coordinates', 'products.zip_coordinate_id', '=', 'zip_coordinates.id')
                     ->having('distance', '<=', $distance);
             }
@@ -99,9 +102,9 @@ class ProductController extends Controller
             $query->withoutGlobalScope('zipCoordinate'); // Reset location-related filters
         }
 
-
         // Execute the query to get the products
-        $products = $query->paginate(8); // Using pagination for better UX
+        $products = $query->paginate(8)->appends($request->except('page')); // Append all query parameters except 'page'
+
 
         // For AJAX request, return the results
         if ($request->ajax()) {
@@ -112,18 +115,32 @@ class ProductController extends Controller
         }
 
         // Calculate total product count
-        $totalProductsCount = Product::where('product_quantity', '>', 0)->count();
+        $totalProductsCount = Product::where(function ($q) {
+            $q->where('product_quantity', '>', 0)
+                ->orWhereNull('product_quantity');
+        })->where('product_status', '!=', 'Inactive')->count();
+
+        // Get category-wise product count
+        $categories = Category::withCount([
+            'products as products_count' => function ($q) {
+                $q->where(function ($q) {
+                    $q->where('product_quantity', '>', 0)
+                        ->orWhereNull('product_quantity');
+                })->where('product_status', '!=', 'Inactive');
+            }
+        ])->get();
 
         // Non-AJAX request fallback
         return view('front.product', [
             'products' => $products,
-            'categories' => Category::withCount('products')->get(),
+            'categories' => $categories, // Pass filtered categories with count
             'subCategories' => ParentSubCategory::all(),
             'childSubCategories' => ChildSubCategory::all(),
             'totalProductsCount' => $totalProductsCount, // Pass total count here
             'request' => $request, // Pass the request object
         ]);
     }
+
 
 
     public function productDetails(Request $request, $id)

@@ -3,9 +3,9 @@
         <div class="copy">©
             <script>
                 document.write(new Date().getFullYear());
-            </script> JustyFood - All Rights Reserved
+            </script> JustyFood - Alle Rechte vorbehalten
         </div>
-        <div class="credit">Developed by: <a href="https://www.fiverr.com/sellers/alamin5230/">Muhammad Alamin</a> 🌺💚
+        <div class="credit">Entwickelt von: <a href="https://www.fiverr.com/sellers/alamin5230/">Muhammad Alamin</a> 🌺💚
         </div>
     </div>
 </footer>

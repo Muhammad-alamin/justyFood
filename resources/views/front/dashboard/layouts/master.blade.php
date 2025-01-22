@@ -5,7 +5,7 @@
 
 <body class="fixed sidebar-mini">
     <!-- Start preloader -->
-    <!-- <div class="page-loader page-loader-active">
+    {{-- <!-- <div class="page-loader page-loader-active">
         <div class="page-loader-content">
             <div class="page-loader-logo">
                 <img src="assets/dist/img/logo.png" alt="Logo">
@@ -15,7 +15,7 @@
                 <div class="page-loader-percent">0%</div>
             </div>
         </div>
-    </div> -->
+    </div> --> --}}
     <!-- End /. preloader -->
     <div class="wrapper">
         @include('front.dashboard.layouts._leftNav')
@@ -35,6 +35,7 @@
     </div>
     @include('front.dashboard.layouts._jsScript')
     {{-- {!! Toastr::message() !!} --}}
+
 </body>
 
 </html>

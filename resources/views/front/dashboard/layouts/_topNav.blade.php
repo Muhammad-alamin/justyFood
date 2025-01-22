@@ -2,7 +2,7 @@
 <nav class="navbar-custom-menu navbar navbar-expand-xl m-0 navbar-transfarent">
     <div class="sidebar-toggle">
         <div class="sidebar-toggle-icon" id="sidebarCollapse">
-            sidebar toggle<span></span>
+            Seitenleiste umschalten<span></span>
         </div>
     </div>
     <!--/.sidebar toggle icon-->
@@ -10,7 +10,7 @@
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
         <!-- Toggler -->
         <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse"
-            aria-expanded="true" aria-label="Toggle navigation"><span></span> <span></span></button>
+            aria-expanded="true" aria-label="Navigation umschalten"><span></span> <span></span></button>
     </div>
     <div class="navbar-icon d-flex">
         <ul class="navbar-nav flex-row align-items-center">
@@ -83,7 +83,7 @@
                             <path
                                 d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664z" />
                         </svg>
-                        My Profile</a>
+                        Mein Profil</a>
                     <a href="{{ route('logout') }}" class="dropdown-item"
                         onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
@@ -93,7 +93,7 @@
                             <path fill-rule="evenodd"
                                 d="M11.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H1.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3z" />
                         </svg>
-                        Sign Out
+                        Abmelden
                     </a>
                     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                         @csrf

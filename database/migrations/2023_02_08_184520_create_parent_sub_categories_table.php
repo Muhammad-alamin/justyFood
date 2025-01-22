@@ -16,7 +16,7 @@ class CreateParentSubCategoriesTable extends Migration
         Schema::create('parent_sub_categories', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('parent_category_id')->nullable();
-            $table->foreign('parent_category_id')->references('id')->on('categories')->nullable();
+            $table->foreign('parent_category_id')->references('id')->on('categories')->nullable()->onDelete('cascade');
             $table->string('sub_cat_name')->nullable();
             $table->timestamps();
         });

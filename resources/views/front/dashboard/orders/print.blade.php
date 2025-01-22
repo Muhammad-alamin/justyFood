@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
 
 <head>
     <!-- Required meta tags -->
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{csrf_token()}}">
 
-    <title>JustFood - Online Food Market</title>
+    <title>JustFood - Online-Lebensmittelmarkt</title>
     <!-- App favicon -->
     <link rel="shortcut icon" href="{{asset('front/dashboard/assets/dist/img/favicon.png')}}">
     <!-- Global Styles(used by all pages) -->
@@ -56,18 +56,18 @@
                                                 {{ $user->country }}<br>
                                             @endif
                                             @if($user->phone)
-                                                <abbr title="Phone">P:</abbr> {{ $user->phone }}<br>
+                                                <abbr title="Telefon">T:</abbr> {{ $user->phone }}<br>
                                             @endif
                                         </address>
                                     </div>
 
                                     <!-- Order Information -->
                                     <div class="col-sm-6 text-end">
-                                        <h1 class="h3">Invoice #{{ $order->invoice_id }}</h1>
-                                        <div>Issued: {{ \Carbon\Carbon::parse($order->order_date)->format('F d, Y') }}</div>
+                                        <h1 class="h3">Rechnung #{{ $order->invoice_id }}</h1>
+                                        <div>Ausgestellt: {{ \Carbon\Carbon::parse($order->order_date)->format('d. F Y') }}</div>
                                         <address>
-                                            <strong>Order Status: </strong>{{ ucfirst($order->status) }}<br>
-                                            <strong>Payment Method: </strong>{{ ucfirst($order->payment_method) }}<br>
+                                            <strong>Bestellstatus: </strong>{{ ucfirst($order->status) }}<br>
+                                            <strong>Zahlungsmethode: </strong>{{ ucfirst($order->payment_method) }}<br>
                                         </address>
                                     </div>
                                 </div>
@@ -77,10 +77,10 @@
                                     <table class="table table-striped table-nowrap">
                                         <thead>
                                             <tr>
-                                                <th>Item List</th>
-                                                <th>Quantity</th>
-                                                <th>Unit Price</th>
-                                                <th>Total Price</th>
+                                                <th>Artikelliste</th>
+                                                <th>Menge</th>
+                                                <th>Einzelpreis</th>
+                                                <th>Gesamtpreis</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -89,13 +89,13 @@
                                                     <td>
                                                         <div><strong>{{ $item->product_name }}</strong></div>
                                                         @if($item->product_code)
-                                                            <small>Product Code: {{ $item->product_code }}</small><br>
+                                                            <small>Produktcode: {{ $item->product_code }}</small><br>
                                                         @endif
                                                         @if($item->product_color)
-                                                            <small>Color: {{ $item->product_color }}</small><br>
+                                                            <small>Farbe: {{ $item->product_color }}</small><br>
                                                         @endif
                                                         @if($item->product_size)
-                                                            <small>Size: {{ $item->product_size }}</small><br>
+                                                            <small>Größe: {{ $item->product_size }}</small><br>
                                                         @endif
                                                     </td>
                                                     <td>{{ $item->product_qty }}</td>
@@ -110,18 +110,18 @@
                                 <!-- Order Summary -->
                                 <div class="row">
                                     <div class="col-sm-8">
-                                        <p><strong>Thank you very much for choosing us. It was a pleasure to have worked with you.</strong></p>
+                                        <p><strong>Vielen Dank, dass Sie sich für uns entschieden haben. Es war uns eine Freude, mit Ihnen zusammenzuarbeiten.</strong></p>
                                     </div>
                                     <div class="col-sm-4">
                                         <ul class="list-unstyled text-end">
                                             <li>
-                                                <strong>Sub - Total amount:</strong> ${{ number_format($order->product_price, 2) }}
+                                                <strong>Zwischensumme:</strong> ${{ number_format($order->product_price, 2) }}
                                             </li>
                                             <li>
-                                                <strong>Coupon Discount:</strong> ${{ number_format($order->coupon_amount, 2) }}
+                                                <strong>Coupon-Rabatt:</strong> ${{ number_format($order->coupon_amount, 2) }}
                                             </li>
                                             <li>
-                                                <strong>Grand Total:</strong> ${{ number_format($order->grand_total, 2) }}
+                                                <strong>Gesamtsumme:</strong> ${{ number_format($order->grand_total, 2) }}
                                             </li>
                                         </ul>
                                     </div>

@@ -69,7 +69,6 @@ class ListingController extends Controller
             'product_name' => 'required|string|max:255',
             'category_id' => 'required|integer',
             'product_code' => 'required|string|max:255',
-            'product_quantity' => 'required|integer',
             'product_status' => 'required|string|in:Active,Inactive',
             'pickup_start_time' => 'required|date_format:H:i',
             'pickup_end_time' => 'required|date_format:H:i',
@@ -89,7 +88,7 @@ class ListingController extends Controller
             'sub_cat_id' => $request->parent_sub_cat,
             'child_sub_cat_id' => $request->child_sub_cat,
             'product_code' => $request->product_code,
-            'product_quantity' => $request->product_quantity,
+            'product_quantity' => null,
             'product_status' => $request->product_status,
             'pickup_start_time' => $request->pickup_start_time,
             'pickup_end_time' => $request->pickup_end_time,
@@ -146,11 +145,11 @@ class ListingController extends Controller
                 $data['pro_lat'] = $location->lat;
                 $data['pro_lon'] = $location->lon;
             } else {
-                session()->flash('error', 'Selected location is not valid.');
+                session()->flash('error', 'Der ausgewählte Standort ist ungültig.');
                 return redirect()->back()->withInput();
             }
         } else {
-            session()->flash('error', 'No locations found for the given zipcode.');
+            session()->flash('error', 'Für die angegebene Postleitzahl wurden keine Standorte gefunden.');
             return redirect()->back()->withInput();
         }
 
@@ -162,7 +161,7 @@ class ListingController extends Controller
         DB::table('products')->insert($data);
 
         // Return a success message and redirect
-        session()->flash('success', 'Product Created Successfully');
+        session()->flash('success', 'Produkt erfolgreich erstellt');
         return redirect()->route('front.addlisting.index');
     }
 
@@ -183,7 +182,6 @@ class ListingController extends Controller
             'product_name' => 'required|string|max:255',
             'category_id' => 'required|integer',
             'product_code' => 'required|string|max:255',
-            'product_quantity' => 'required|integer',
             'product_status' => 'required|string|in:Active,Inactive',
             'pickup_start_time' => 'required',
             'pickup_end_time' => 'required',
@@ -201,7 +199,7 @@ class ListingController extends Controller
         $product->sub_cat_id = $request->parent_sub_cat;
         $product->child_sub_cat_id = $request->child_sub_cat;
         $product->product_code = $request->product_code;
-        $product->product_quantity = $request->product_quantity;
+        $product->product_quantity = null;
         $product->product_status = $request->product_status;
         $product->pickup_start_time = $request->pickup_start_time;
         $product->pickup_end_time = $request->pickup_end_time;
@@ -260,11 +258,11 @@ class ListingController extends Controller
                 $product->pro_lat = $location->lat;
                 $product->pro_lon = $location->lon;
             } else {
-                session()->flash('error', 'Selected location is not valid.');
+                session()->flash('error', 'Der ausgewählte Standort ist ungültig.');
                 return redirect()->back()->withInput();
             }
         } else {
-            session()->flash('error', 'No locations found for the given zipcode.');
+            session()->flash('error', 'Für die angegebene Postleitzahl wurden keine Standorte gefunden.');
             return redirect()->back()->withInput();
         }
 
@@ -279,7 +277,7 @@ class ListingController extends Controller
         $product->save();
 
         // Return success message and redirect
-        session()->flash('success', 'Product updated successfully');
+        session()->flash('success', 'Produkt erfolgreich aktualisiert');
         return redirect()->route('front.addlisting.index');
     }
 
@@ -293,7 +291,7 @@ class ListingController extends Controller
 
         // Check if the user is the owner of the product (optional, depending on your authorization logic)
         if ($product->vendor_id != auth()->id()) {
-            session()->flash('error', 'You are not authorized to delete this product.');
+            session()->flash('error', 'Sie sind nicht berechtigt, dieses Produkt zu löschen.');
             return redirect()->route('front.addlisting.index');
         }
 
@@ -312,7 +310,7 @@ class ListingController extends Controller
         $product->delete();
 
         // Return a success message and redirect
-        session()->flash('success', 'Product deleted successfully.');
+        session()->flash('success', 'Produkt erfolgreich gelöscht.');
         return redirect()->route('front.addlisting.index');
     }
 

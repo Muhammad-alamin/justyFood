@@ -2998,7 +2998,8 @@ hr {
 .input-select {
     border: 0;
     right: 48px;
-    background: transparent;
+    /* background: transparent; */
+    
 }
 
 [dir=rtl] .input-select {

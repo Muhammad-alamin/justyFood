@@ -99,7 +99,7 @@
                         }
 
                         #product-suggestions-list li:hover {
-                            background-color: #f0f0f0;
+                            background-color: #99c8ff;
                         }
                     </style>
                     <script>
@@ -523,7 +523,7 @@
                     }
 
                     #location-suggestions-product li:hover {
-                        background-color: #f0f0f0;
+                        background-color: #99c8ff;
                     }
 
                     #location-suggestions-product li span {
@@ -927,8 +927,7 @@
                                                 @if (request()->category_id == $category->id) checked @endif>
                                             <label class="form-check-label" for="category_{{ $category->id }}">
                                                 {{ $category->category_name }}
-                                                <span
-                                                    class="count fs-13 ms-1 text-muted">({{ $category->products_count }})</span>
+                                                <span class="count fs-13 ms-1 text-muted">({{ $category->products_count }})</span>
                                             </label>
                                         </div>
                                     @endforeach

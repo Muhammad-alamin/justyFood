@@ -113,6 +113,19 @@
             </button>
             <!-- end /. button -->
             <!-- start button -->
+            @if (auth()->check() && auth()->user()->role_as === 'vendor')
+            <a href="{{ route('products.create') }}"
+                class="btn btn-primary d-none d-sm-flex fw-medium gap-2 hstack rounded-5">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                    class="bi bi-plus-circle" viewBox="0 0 16 16">
+                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
+                    <path
+                        d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z" />
+                </svg>
+                <div class="vr d-none d-sm-inline-block"></div>
+                <span class="d-none d-sm-inline-block">Add Listing</span>
+            </a>
+            @elseif(auth()->check() && auth()->user()->role_as === 'admin')
             <a href="{{ route('front.addlisting.create') }}"
                 class="btn btn-primary d-none d-sm-flex fw-medium gap-2 hstack rounded-5">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
@@ -124,6 +137,19 @@
                 <div class="vr d-none d-sm-inline-block"></div>
                 <span class="d-none d-sm-inline-block">Add Listing</span>
             </a>
+            @else
+            <a href="{{ route('front.addlisting.create') }}"
+                class="btn btn-primary d-none d-sm-flex fw-medium gap-2 hstack rounded-5">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                    class="bi bi-plus-circle" viewBox="0 0 16 16">
+                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
+                    <path
+                        d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z" />
+                </svg>
+                <div class="vr d-none d-sm-inline-block"></div>
+                <span class="d-none d-sm-inline-block">Add Listing</span>
+            </a>
+            @endif
             <!-- end /. button -->
             <!-- start navbar toggle button -->
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"

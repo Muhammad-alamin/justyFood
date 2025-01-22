@@ -25,7 +25,7 @@
     <!-- Existing Profile Image Display -->
     @if (!empty(auth()->user()->avatar))
         <div class="existing-profile-image text-center mb-3">
-            <img src="{{ asset('images/profile/' . auth()->user()->avatar) }}" alt="Current Profile Image" class="img-fluid rounded-circle shadow-sm" style="max-width: 150px;">
+            <img src="{{ asset('storage/users-avatar/' . auth()->user()->avatar) }}" alt="Current Profile Image" class="img-fluid rounded-circle shadow-sm" style="max-width: 150px;">
             <span class="text-muted d-block">Current Profile Image</span>
         </div>
     @endif

@@ -11,11 +11,8 @@
         <!-- end /. background header carousel -->
         <div class="inner-header position-relative z-2">
             <div class="container">
-                <h1 class="display-1 fw-bold hero-header_title text-capitalize text-white text-center mb-5">Spot Flavors
-                    <span class="font-caveat text-span">Near</span> You.
-                </h1>
-                <div class="lead mb-4 mb-sm-5 text-center text-white">You'll get comprehensive results based on the provided
-                    location.</div>
+                <h1 class="display-1 fw-bold hero-header_title text-capitalize text-white text-center mb-5">We're Here to Help You<br class="d-none d-lg-block"> <span class="font-caveat text-span">Navigate</span> While Traveling</h1>
+                <div class="lead mb-4 mb-sm-5 text-center text-white">You'll get comprehensive results based on the provided location.</div>
                 <div class="row justify-content-center">
                     <div class="col-lg-10">
                         <!-- start search content -->
@@ -153,62 +150,69 @@
                                                 d="M4.5 1a1 1 0 0 0-.894.553L0 8l3.606 6.447a1 1 0 0 0 .894.553h7a1 1 0 0 0 .894-.553L16 8l-3.606-6.447A1 1 0 0 0 11.5 1h-7zM2.06 8l2.72-4.853L8 3.894l3.22-1.747L13.94 8l-2.72 4.853L8 12.106l-3.22 1.747L2.06 8z" />
                                         </svg>
                                     </div>
-                                    <button class="btn btn-light dropdown-toggle w-100" type="button" id="categoryDropdown"
-                                        data-bs-toggle="dropdown" aria-expanded="false">
-                                        Categories
-                                    </button>
-                                    <ul class="dropdown-menu w-100" aria-labelledby="categoryDropdown">
-                                        <li class="dropdown-item">
-                                            <a href="#" data-category-id="0">All categories</a>
-                                        </li>
-                                        @foreach ($categories as $category)
-                                            <li
-                                                class="dropdown-item
-                                            {{ $category->parentSubcategories->count() ? 'dropdown' : '' }}">
-                                                <a class="{{ $category->parentSubcategories->count() ? 'dropdown-toggle' : '' }}"
-                                                    href="#" role="button"
-                                                    data-bs-toggle="{{ $category->parentSubcategories->count() ? 'dropdown' : '' }}"
-                                                    data-category-id="{{ $category->id }}">
+                                    <!-- Start Search Select -->
+                                    <div class="search-select has-icon position-relative">
+                                        <select class="form-select" id="categorySelect" name="category_id">
+                                            <option value="" >All Categories</option>
+                                            @foreach ($categories as $category)
+                                                <option value="{{ $category->id }}" {{ request('category_id') == $category->id ? 'selected' : '' }}>
                                                     {{ $category->category_name }}
-                                                </a>
-                                                @if ($category->parentSubcategories->count())
-                                                    <ul class="dropdown-menu">
-                                                        @foreach ($category->parentSubcategories as $subCategory)
-                                                            <li
-                                                                class="dropdown-item {{ $subCategory->childSubcategories->count() ? 'dropdown' : '' }}">
-                                                                <a class="{{ $subCategory->childSubcategories->count() ? 'dropdown-toggle' : '' }}"
-                                                                    href="#" role="button"
-                                                                    data-bs-toggle="{{ $subCategory->childSubcategories->count() ? 'dropdown' : '' }}"
-                                                                    data-subcategory-id="{{ $subCategory->id }}">
-                                                                    {{ $subCategory->sub_cat_name }}
-                                                                </a>
-                                                                @if ($subCategory->childSubcategories->count())
-                                                                    <ul class="dropdown-menu">
-                                                                        @foreach ($subCategory->childSubcategories as $childSubCategory)
-                                                                            <li>
-                                                                                <a class="dropdown-item" href="#"
-                                                                                    data-child-subcategory-id="{{ $childSubCategory->id }}">
-                                                                                    {{ $childSubCategory->child_sub_cat_name }}
-                                                                                </a>
-                                                                            </li>
-                                                                        @endforeach
-                                                                    </ul>
-                                                                @endif
-                                                            </li>
-                                                        @endforeach
-                                                    </ul>
-                                                @endif
-                                            </li>
-                                        @endforeach
-                                    </ul>
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <!-- /.End Search Select -->
                                 </div>
 
+                                <style>
 
-                                <!-- Hidden Inputs to Store Selected IDs -->
-                                <input type="hidden" name="category_id" id="category_id" value="">
-                                <input type="hidden" name="subcategory_id" id="subcategory_id" value="">
-                                <input type="hidden" name="child_subcategory_id" id="child_subcategory_id" value="">
-                                <!-- category bar style css & js -->
+                                    /* Dropdown Button Styling */
+                                    #categorySelect {
+                                        margin-top: 10px;
+                                        border: none;
+                                    }
+
+                                    /* Responsive Adjustments */
+                                    /* @media (max-width: 768px) {
+
+                                        #categorySelect {
+                                            padding: 12px 20px;
+                                            font-size: 16px;
+                                            border: var(--bs-border-width) solid var(--bs-border-color);
+                                            border-radius: 10;
+                                        }
+                                    } */
+                                </style>
+                                {{-- <script>
+                                    $(document).ready(function () {
+                                        const $categorySelect = $("#categorySelect");
+
+                                        if ($categorySelect.length) {
+                                            console.log("Category dropdown found");
+
+                                            $categorySelect.on("change", function () {
+                                                const selectedCategoryId = $(this).val();
+
+                                                const currentUrl = new URL(window.location.href);
+
+                                                if (selectedCategoryId === "") {
+                                                    currentUrl.searchParams.delete("category_id");
+                                                } else {
+                                                    currentUrl.searchParams.set("category_id", selectedCategoryId);
+                                                }
+
+                                                window.location.href = currentUrl.toString();
+                                            });
+
+                                            // Initialize dropdown with current category
+                                            const urlParams = new URLSearchParams(window.location.search);
+                                            const categoryId = urlParams.get("category_id") || "";
+                                            $categorySelect.val(categoryId);
+                                        } else {
+                                            console.error("Category dropdown not found");
+                                        }
+                                    });
+                                </script> --}}
 
                                 <style>
                                     .btn-light {
@@ -342,67 +346,6 @@
                                     }
                                 </style>
 
-                                <script>
-                                    document.addEventListener('DOMContentLoaded', function() {
-                                        const categoryDropdown = document.getElementById('categoryDropdown');
-
-                                        // Handle category selection
-                                        document.querySelectorAll('[data-category-id]').forEach(item => {
-                                            item.addEventListener('click', function(event) {
-                                                event.preventDefault();
-                                                const categoryId = this.getAttribute('data-category-id');
-                                                const categoryName = this.textContent;
-
-                                                // Update dropdown button text
-                                                categoryDropdown.textContent = categoryName;
-
-                                                // If "All categories" is selected
-                                                if (categoryId === "0") {
-                                                    document.getElementById('category_id').value = '';
-                                                    document.getElementById('subcategory_id').value = '';
-                                                    document.getElementById('child_subcategory_id').value = '';
-                                                } else {
-                                                    // Update category ID and reset subcategories
-                                                    document.getElementById('category_id').value = categoryId;
-                                                    document.getElementById('subcategory_id').value = '';
-                                                    document.getElementById('child_subcategory_id').value = '';
-                                                }
-                                            });
-                                        });
-
-                                        // Handle subcategory selection
-                                        document.querySelectorAll('[data-subcategory-id]').forEach(item => {
-                                            item.addEventListener('click', function(event) {
-                                                event.preventDefault();
-                                                const subcategoryId = this.getAttribute('data-subcategory-id');
-                                                const subcategoryName = this.textContent;
-
-                                                // Update dropdown button text
-                                                categoryDropdown.textContent = subcategoryName;
-
-                                                // Update subcategory ID and reset child subcategories
-                                                document.getElementById('subcategory_id').value = subcategoryId;
-                                                document.getElementById('child_subcategory_id').value = '';
-                                            });
-                                        });
-
-                                        // Handle child subcategory selection
-                                        document.querySelectorAll('[data-child-subcategory-id]').forEach(item => {
-                                            item.addEventListener('click', function(event) {
-                                                event.preventDefault();
-                                                const childSubcategoryId = this.getAttribute('data-child-subcategory-id');
-                                                const childSubcategoryName = this.textContent;
-
-                                                // Update dropdown button text
-                                                categoryDropdown.textContent = childSubcategoryName;
-
-                                                // Update child subcategory ID
-                                                document.getElementById('child_subcategory_id').value = childSubcategoryId;
-                                            });
-                                        });
-                                    });
-                                </script>
-
                                 <div class="vertical-divider"></div>
 
                                 <div class="align-items-center d-flex search-field w-100 position-relative">
@@ -435,6 +378,7 @@
                                         z-index: 1000;
                                         border: 1px solid #d3d3d3;
                                         background: #fff;
+                                        color:#000;
                                         list-style: none;
                                         padding: 0;
                                         margin: 0;

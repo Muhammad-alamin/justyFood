@@ -443,13 +443,17 @@
                                 <!-- Vendor Address -->
                                 @if ($product->vendor)
                                     <li><i class="fa-solid fa-user fs-13 me-2"></i>Name: {{ $product->vendor->name }}</li>
+                                    @if ($product->vendor->address)
                                     <li><i class="fa-solid fa-location-dot fs-13 me-2"></i>Address:
-                                        @if ($product->vendor->address) {{ $product->vendor->address }}@else N/A @endif </li>
+                                         {{ $product->vendor->address }}</li>
+                                    @endif
                                     @if ($product->vendor->role_as === null)
                                         <li><i class="fa-solid fa-envelope fs-13 me-2"></i>Email:
                                             {{ $product->vendor->email }}</li>
+                                            @if ($product->vendor->mobile)
                                         <li><i class="fa-solid fa-phone fs-13 me-2"></i>Phone:
-                                            @if ($product->vendor->mobile) {{ $product->vendor->mobile }}@else N/A @endif </li>
+                                             {{ $product->vendor->mobile }}</li>
+                                             @endif
                                     @endif
                                 @else
                                     <li><i class="fa-solid fa-user fs-13 me-2"></i>Vendor: Information not available</li>
@@ -479,7 +483,7 @@
                             @if ($product->vendor->role_as === null)
                                 <br>
                                 <!-- Chat and Buy Now -->
-                                <a href="{{ URL('/chatify/' . $product->vendor->id) }}" target="_blank"
+                                <a href="{{ URL('/chatify/' . $product->vendor->id) }}"
                                     class="btn btn-dark w-100" style="margin-bottom: 10px;">
                                     <i class="fa-solid fa-envelope" style="margin-right: 5px;"></i> Send Message
                                 </a>
@@ -487,7 +491,7 @@
                                 <!-- users website and facebook button -->
                                 @if (!empty($product->vendor->user_website))
                                     <!-- Website Button -->
-                                    <a href="{{ $product->vendor->user_website }}" target="_blank"
+                                    <a href="{{ $product->vendor->user_website }}"
                                         class="btn btn-success w-100" style="margin-bottom: 10px;">
                                         <i class="fa-solid fa-globe" style="margin-right: 5px;"></i> Visit Website
                                     </a>
@@ -495,7 +499,7 @@
 
                                 @if (!empty($product->vendor->user_fb))
                                     <!-- Facebook Button -->
-                                    <a href="{{ $product->vendor->user_fb }}" target="_blank" class="btn btn-info w-100"
+                                    <a href="{{ $product->vendor->user_fb }}"  class="btn btn-info w-100"
                                         style="margin-bottom: 10px; ">
                                         <i class="fab fa-facebook" style="margin-right: 5px;"></i> View Facebook
                                     </a>

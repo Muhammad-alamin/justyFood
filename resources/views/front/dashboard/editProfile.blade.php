@@ -25,7 +25,7 @@
                                             d="M1.5 2A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2zm13 1a.5.5 0 0 1 .5.5v6l-3.775-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12v.54A.505.505 0 0 1 1 12.5v-9a.5.5 0 0 1 .5-.5z">
                                         </path>
                                     </svg>
-                                    Upload header
+                                    Header hochladen
                                 </button>
                                 <input type="file" id="headerImage" name="header_image" style="display: none;"
                                     accept="image/*">
@@ -70,7 +70,7 @@
                                     <path
                                         d="M2 11h1v1H2zm2 0h1v1H4zm-2 2h1v1H2zm2 0h1v1H4zm4-4h1v1H8zm2 0h1v1h-1zm-2 2h1v1H8zm2 0h1v1h-1zm2-2h1v1h-1zm0 2h1v1h-1zM8 7h1v1H8zm2 0h1v1h-1zm2 0h1v1h-1zM8 5h1v1H8zm2 0h1v1h-1zm2 0h1v1h-1zm0-2h1v1h-1z" />
                                 </svg>
-                                <span>{{ auth()->user()->mobile ?? 'Not Specified' }}</span>
+                                <span>{{ auth()->user()->mobile ?? 'Nicht angegeben' }}</span>
                             </li>
                             <li class="list-inline-item">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
@@ -79,7 +79,7 @@
                                         d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A31.493 31.493 0 0 1 8 14.58a31.481 31.481 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10" />
                                     <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4m0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
                                 </svg>
-                                <a href="#">{{ auth()->user()->address ?? 'Location Unknown' }}</a>
+                                <a href="#">{{ auth()->user()->address ?? 'Standort unbekannt' }}</a>
                             </li>
                             <li class="list-inline-item">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
@@ -89,7 +89,7 @@
                                     <path
                                         d="M2.5 4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H3a.5.5 0 0 1-.5-.5zM8 8a.5.5 0 0 1 .5.5V10H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V11H6a.5.5 0 0 1 0-1h1.5V8.5A.5.5 0 0 1 8 8" />
                                 </svg>
-                                <span>Joined {{ auth()->user()->created_at->format('M Y') }}</span>
+                                <span>Beigetreten {{ auth()->user()->created_at->format('M Y') }}</span>
                             </li>
                         </ul>
                     </div>
@@ -114,7 +114,7 @@
                             <div class="col-sm-6 col-lg-4">
                                 <!-- start form group -->
                                 <div class="form-group">
-                                    <label class=" fw-medium mb-2">Phone</label>
+                                    <label class=" fw-medium mb-2">Telefon</label>
                                     <input type="number" class="form-control" name="mobile"
                                         value="{{ old('mobile', auth()->user()->mobile ?? null) }}"
                                         placeholder="(123) 456 - 789">
@@ -124,7 +124,7 @@
                             <div class="col-lg-4">
                                 <!-- start form group -->
                                 <div class="form-group">
-                                    <label class="required fw-medium mb-2">Email Address</label>
+                                    <label class="required fw-medium mb-2">E-Mail-Adresse</label>
                                     <input type="email" class="form-control" name="email"
                                         value="{{ old('email', auth()->user()->email ?? null) }}"
                                         placeholder="example@email.com" required>
@@ -134,10 +134,10 @@
                             <div class="col-lg-6">
                                 <!-- start form group -->
                                 <div class="form-group">
-                                    <label class=" fw-medium mb-2">Address</label>
+                                    <label class=" fw-medium mb-2">Adresse</label>
                                     <input type="text" class="form-control" name="address"
                                         value="{{ old('address', auth()->user()->address ?? null) }}"
-                                        placeholder="Please enter your valid address.">
+                                        placeholder="Bitte geben Sie Ihre gültige Adresse ein.">
                                 </div>
                                 <!-- end /. form group -->
                             </div>
@@ -145,26 +145,26 @@
                                 <!-- start form group -->
                                 <!-- Add file input for profile picture -->
                                 <div class="form-group">
-                                    <label class=" fw-medium mb-2">Profile Picture for a new profile</label>
-                                    <input type="file" class="form-control" id="image" name="image" placeholder="profile picture for a new profile">
+                                    <label class=" fw-medium mb-2">Profilbild für ein neues Profil</label>
+                                    <input type="file" class="form-control" id="image" name="image" placeholder="Profilbild für ein neues Profil">
                                 </div>
                                 <!-- end /. form group -->
                             </div>
                             <div class="col-12">
                                 <!-- start form group -->
                                 <div class="form-group">
-                                    <label class=" fw-medium mb-2">Description</label>
-                                    <textarea class="form-control" name="description" rows="7" placeholder="Please enter up to 4000 characters.">{{ old('user_description', auth()->user()->user_description ?? '') }}</textarea>
+                                    <label class=" fw-medium mb-2">Beschreibung</label>
+                                    <textarea class="form-control" name="description" rows="7" placeholder="Bitte geben Sie bis zu 4000 Zeichen ein.">{{ old('user_description', auth()->user()->user_description ?? '') }}</textarea>
                                 </div>
                                 <!-- end /. form group -->
                             </div>
                             <div class="col-sm-12">
                                 <hr>
                             </div>
-                            {{-- <div class="col-sm-6 col-md-12 col-lg-6">
+                           {{-- <div class="col-sm-6 col-md-12 col-lg-6">
                                 <!-- start form group -->
                                 <div class="form-group">
-                                    <label class="fw-medium mb-2">Facebook link<span
+                                    <label class="fw-medium mb-2">Facebook-Link<span
                                             class="fs-13 ms-1 text-muted">(optional)</span></label>
                                     <input type="text" name="facebook" class="form-control"
                                         value="{{ old('user_fb', auth()->user()->user_fb ?? '') }}"
@@ -175,7 +175,7 @@
                             <div class="col-sm-6 col-md-12 col-lg-6">
                                 <!-- start form group -->
                                 <div class="form-group">
-                                    <label class="fw-medium mb-2">Website link<span
+                                    <label class="fw-medium mb-2">Website-Link<span
                                             class="fs-13 ms-1 text-muted">(optional)</span></label>
                                     <input type="text" name="website" class="form-control"
                                         value="{{ old('user_website', auth()->user()->user_website ?? '') }}"
@@ -188,14 +188,14 @@
                 </div>
                 <div class="card mb-4">
                     <div class="card-header position-relative">
-                        <h6 class="fs-17 fw-semi-bold mb-0">Change Password</h6>
+                        <h6 class="fs-17 fw-semi-bold mb-0">Passwort ändern</h6>
                     </div>
                     <div class="card-body">
                         <div class="row g-4">
                             <div class="col-sm-6">
                                 <!-- start form group -->
                                 <div class="">
-                                    <label class="required fw-medium mb-2">Current Password</label>
+                                    <label class="required fw-medium mb-2">Aktuelles Passwort</label>
                                     <input type="password" name="cur_password" class="form-control">
                                 </div>
                                 <!-- end /. form group -->
@@ -203,7 +203,7 @@
                             <div class="col-sm-6">
                                 <!-- start form group -->
                                 <div class="">
-                                    <label class="required fw-medium mb-2">New Password</label>
+                                    <label class="required fw-medium mb-2">Neues Passwort</label>
                                     <input type="password" name="new_password" class="form-control">
                                 </div>
                                 <!-- end /. form group -->
@@ -211,7 +211,7 @@
                             <div class="col-sm-12">
                                 <!-- start form group -->
                                 <div class="">
-                                    <label class="required fw-medium mb-2">Confirm Password</label>
+                                    <label class="required fw-medium mb-2">Passwort bestätigen</label>
                                     <input type="password" name="conf_password" class="form-control">
                                 </div>
                                 <!-- end /. form group -->
@@ -220,7 +220,7 @@
                     </div>
                 </div>
                 <button type="submit" class="btn btn-primary hstack gap-2">
-                    <span>Update Info</span>
+                    <span>Informationen aktualisieren</span>
                 </button>
         </div>
 

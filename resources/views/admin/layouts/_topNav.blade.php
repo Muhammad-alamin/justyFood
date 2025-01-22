@@ -27,7 +27,7 @@
                             <a href="#" class="dropdown-toggle mr-n1" data-toggle="dropdown">
                                 <div class="user-toggle">
                                     <div class="user-avatar sm">
-                                        <img src="{{asset('images/profile/'.auth()->user()->avatar)}}">
+                                        <img src="{{asset('storage/users-avatar/'.auth()->user()->avatar)}}">
                                     </div>
                                     <div class="user-info d-none d-xl-block">
                                         @if(auth()->user()->role_as == 'admin')
@@ -47,7 +47,7 @@
                                 <div class="dropdown-inner user-card-wrap bg-lighter d-none d-md-block">
                                     <div class="user-card">
                                         <div class="user-avatar">
-                                            <img src="{{asset('images/profile/'.auth()->user()->avatar)}}">
+                                            <img src="{{asset('storage/users-avatar/'.auth()->user()->avatar)}}">
                                         </div>
                                         <div class="user-info">
                                             <span class="lead-text">{{ Auth::user()->name }}</span>

@@ -7,12 +7,12 @@
         <div class="container-xxl">
             <div class="card">
                 <div class="card-header position-relative">
-                    <h6 class="fs-17 fw-semi-bold my-1">Customer Feedback</h6>
+                    <h6 class="fs-17 fw-semi-bold my-1">Kundenfeedback</h6>
                 </div>
                 <div class="card-body">
                     @if ($ratings->isEmpty())
                         <div class="text-center py-4">
-                            <p class="mb-0 fs-5 text-muted">No ratings found for your products.</p>
+                            <p class="mb-0 fs-5 text-muted">Keine Bewertungen für Ihre Produkte gefunden.</p>
                         </div>
                     @else
                         <div class="table-responsive">
@@ -20,10 +20,10 @@
                                 <thead class="table-light">
                                     <tr>
                                         <th scope="col">#</th>
-                                        <th scope="col">Product Name</th>
-                                        <th scope="col">Average Rating</th>
-                                        <th scope="col">Total Ratings</th>
-                                        <th scope="col">Actions</th>
+                                        <th scope="col">Produktname</th>
+                                        <th scope="col">Durchschnittliche Bewertung</th>
+                                        <th scope="col">Gesamtbewertungen</th>
+                                        <th scope="col">Aktionen</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -47,7 +47,7 @@
                                                         <path
                                                             d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0" />
                                                     </svg>
-                                                    View
+                                                    Ansehen
                                                 </a>
                                             </td>
                                         </tr>

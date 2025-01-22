@@ -11,27 +11,27 @@ use Illuminate\Http\Request;
 class RatingController extends Controller
 {
     public function customerFeedback()
-{
-    // Get the authenticated vendor's ID
-    $vendorId = Auth::id();
+    {
+        // Get the authenticated vendor's ID
+        $vendorId = Auth::id();
 
-    // Fetch ratings for the vendor's products
-    $ratings = DB::table('ratings')
-        ->join('products', 'ratings.product_id', '=', 'products.id')
-        ->select(
-            'products.id as product_id',
-            'products.product_name',
-            DB::raw('AVG(ratings.rating) as average_rating'),
-            DB::raw('COUNT(ratings.id) as total_ratings'),
-            DB::raw('GROUP_CONCAT(ratings.review SEPARATOR "|") as reviews') // Optional: to group reviews for display
-        )
-        ->where('products.vendor_id', $vendorId)
-        ->groupBy('products.id', 'products.product_name')
-        ->get();
+        // Fetch ratings for the vendor's products
+        $ratings = DB::table('ratings')
+            ->join('products', 'ratings.product_id', '=', 'products.id')
+            ->select(
+                'products.id as product_id',
+                'products.product_name',
+                DB::raw('AVG(ratings.rating) as average_rating'),
+                DB::raw('COUNT(ratings.id) as total_ratings'),
+                DB::raw('GROUP_CONCAT(ratings.review SEPARATOR "|") as reviews') // Optional: to group reviews for display
+            )
+            ->where('products.vendor_id', $vendorId)
+            ->groupBy('products.id', 'products.product_name')
+            ->get();
 
-    // Pass data to the view
-    return view('front.dashboard.rating.customerFeedback', compact('ratings'));
-}
+        // Pass data to the view
+        return view('front.dashboard.rating.customerFeedback', compact('ratings'));
+    }
 
 
     public function getProductRatingsDetails($id)
@@ -122,7 +122,7 @@ class RatingController extends Controller
             $rating->save();
         }
 
-        return redirect()->route('customer.ratings.index')->with('success', 'Review updated successfully.');
+        return redirect()->route('your.ratings.index')->with('success', 'Bewertung erfolgreich aktualisiert.');
     }
 
 
@@ -133,6 +133,6 @@ class RatingController extends Controller
         $rating = Rating::findOrFail($d_id);
         $rating->delete();
 
-        return redirect()->route('customer.ratings.index')->with('success', 'Review deleted successfully.');
+        return redirect()->route('your.ratings.index')->with('success', 'Bewertung erfolgreich gelöscht.');
     }
 }

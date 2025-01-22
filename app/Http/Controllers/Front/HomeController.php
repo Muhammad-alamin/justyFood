@@ -112,30 +112,45 @@ class HomeController extends Controller
             ->take(8) // Limit to 8 categories
             ->get();
 
-        // Fetch products with quantity less than 3 and not zero
+        // Fetch products with quantity less than 3 and not zero, excluding inactive products
         $lowStockProducts = Product::where('product_quantity', '>', 0)
             ->where('product_quantity', '<', 4)
+            ->where('product_status', '!=', 'Inactive') // Exclude inactive products
             ->orderBy('created_at', 'desc') // Sort as per your preference
             ->get();
 
-        // Fetch products expiring in the next 3 days and not zero quantity
-        $threeDaysBeforeExpireProducts = Product::where('product_quantity', '>', 0)
+        // Fetch products expiring in the next 3 days with non-zero or null quantity, excluding inactive products
+        $threeDaysBeforeExpireProducts = Product::where(function ($query) {
+            $query->where('product_quantity', '>', 0)
+                ->orWhereNull('product_quantity'); // Check for NULL values
+        })
             ->where('product_expires', '<=', Carbon::now()->addDays(3))
             ->where('product_expires', '>=', Carbon::now()) // Ensure expiration is still in the future
+            ->where('product_status', '!=', 'Inactive') // Exclude inactive products
             ->orderBy('product_expires', 'desc') // Optional: Sort by expiration date
             ->get();
 
-        // Fetch products where current time is between start_time and end_time and not zero quantity
-        $pickupAvailableProducts = Product::where('product_quantity', '>', 0)
+        // Fetch products where current time is between start_time and end_time with non-zero or null quantity, excluding inactive products
+        $pickupAvailableProducts = Product::where(function ($query) {
+            $query->where('product_quantity', '>', 0)
+                ->orWhereNull('product_quantity'); // Check for NULL values
+        })
             ->whereTime('pickup_start_time', '<=', Carbon::now()->toTimeString())
             ->whereTime('pickup_end_time', '>=', Carbon::now()->toTimeString())
+            ->where('product_status', '!=', 'Inactive') // Exclude inactive products
             ->orderBy('pickup_start_time', 'desc')
             ->get();
 
-        // Fetch the latest 6 products, excluding zero quantity
-        $latestProducts = Product::where('product_quantity', '>', 0)
+        // Fetch the latest 6 products with non-zero or null quantity, excluding inactive products
+        $latestProducts = Product::where(function ($query) {
+            $query->where('product_quantity', '>', 0)
+                ->orWhereNull('product_quantity'); // Check for NULL values
+        })
+            ->where('product_status', '!=', 'Inactive') // Exclude inactive products
             ->orderBy('created_at', 'desc')
             ->get();
+
+
 
         $sliders = Slider::all();
         $categories = Category::with(['parentSubcategories.childSubcategories'])->get();
@@ -181,11 +196,17 @@ class HomeController extends Controller
         $searchTerm = $request->get('term');
 
         $products = Product::where('product_name', 'LIKE', '%' . $searchTerm . '%')
+            ->where(function ($query) {
+                $query->whereNull('product_quantity') // Include products with NULL quantity
+                    ->orWhere('product_quantity', '>', 0); // Exclude products with 0 quantity
+            })
+            ->where('product_status', '!=', 'Inactive') // Exclude products with status Inactive
             ->take(10) // Limit results
             ->pluck('product_name'); // Retrieve only product names
 
         return response()->json($products);
     }
+
 
     public function searchZipcodeNames(Request $request)
     {

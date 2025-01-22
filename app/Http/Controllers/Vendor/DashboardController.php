@@ -196,7 +196,7 @@ class DashboardController extends Controller
 
             if ($request->hasFile('image')) {
 
-                $path = 'images/profile/';
+                $path = 'storage/users-avatar/';
                 $img = $request->file('image');
                 $file_name = rand(0000, 9999) . '-' . $img->getFilename() . '.' . $img->getClientOriginalExtension();
                 // Image::make($img)->resize(100, 100)->save(public_path('images/profile/').$file_name);

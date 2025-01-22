@@ -16,9 +16,9 @@ class CreateProductsTable extends Migration
         Schema::create('products', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('category_id');
-            $table->foreign('category_id')->references('id')->on('categories');
+            $table->foreign('category_id')->references('id')->on('categories')->onDelete('cascade');
             $table->unsignedBigInteger('user_id');
-            $table->foreign('user_id')->references('id')->on('users');
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->unsignedBigInteger('brand_id');
             $table->foreign('brand_id')->references('id')->on('brands');
             $table->string('product_name',255);
@@ -32,7 +32,7 @@ class CreateProductsTable extends Migration
             $table->string('video')->nullable();
             $table->float('product_regular_price',9,2)->nullable();
             $table->float('product_discount_price',9,2)->nullable();
-            $table->integer('product_quantity')->default(0);
+            $table->integer('product_quantity')->default(0)->nullable();
             $table->integer('product_stock')->nullable();
             $table->integer('product_discount_percent')->nullable();
             $table->integer('product_discount_amount')->nullable();

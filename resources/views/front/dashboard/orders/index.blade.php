@@ -9,8 +9,8 @@
             <div class="card-header position-relative">
                 <div class="d-flex justify-content-between align-items-center flex-wrap">
                     <div>
-                        <h6 class="fs-17 fw-semi-bold my-1">Orders</h6>
-                        <p class="mb-0">Here all of the Orders!</p>
+                        <h6 class="fs-17 fw-semi-bold my-1">Bestellungen</h6>
+                        <p class="mb-0">Hier sind alle Bestellungen!</p>
                     </div>
                 </div>
             </div>
@@ -19,12 +19,12 @@
                     <table class="table table-striped table-borderless">
                         <thead>
                             <tr>
-                                <th>SL.</th>
-                                <th>Order ID</th>
-                                <th>Full Name</th>
+                                <th>Nr.</th>
+                                <th>Bestell-ID</th>
+                                <th>Vollständiger Name</th>
                                 <th>Status</th>
-                                <th>Grand Total</th>
-                                <th>Action</th>
+                                <th>Gesamtsumme</th>
+                                <th>Aktion</th>
                             </tr>
                         </thead>
                         <tbody>

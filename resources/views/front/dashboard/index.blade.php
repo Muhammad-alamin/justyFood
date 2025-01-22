@@ -9,12 +9,12 @@
             <div class="header-banner-context">
                 <h3 class="align-items-center d-flex fs-5 gap-2 text-white mb-3">
                     <img src="assets/dist/img/dashboard-icon.png" alt="" width="35">
-                    Dashboard Overview
+                    Dashboard Übersicht
                 </h3>
                 <div class="content-text fs-14 opacity-75 text-white">
-                    Welcome to your dashboard! Here, you can manage your orders, track your progress, and explore analytics to make informed decisions. Your business insights are just a click away.
+                    Willkommen in Ihrem Dashboard! Hier können Sie Ihre Bestellungen verwalten, Ihren Fortschritt verfolgen und Analysen durchführen, um fundierte Entscheidungen zu treffen. Ihre Geschäftseinblicke sind nur einen Klick entfernt.
                 </div>
-                <button class="content-button btn btn-light mt-3">Explore Dashboard</button>
+                <button class="content-button btn btn-light mt-3">Dashboard erkunden</button>
             </div>
             <img class="content-wrapper-img" src="assets/dist/img/dashboard-graphic.png" alt="" width="180">
         </div>
@@ -25,7 +25,7 @@
                 <div class="card flex-column flex-fill p-4 position-relative shadow w-100 widget-card">
                     <div class="d-flex">
                         <div class="flex-grow-1 ms-3">
-                            <div class="fs-14 text-muted">Total Bookmarked</div>
+                            <div class="fs-14 text-muted">Insgesamt gespeichert</div>
                             <h3 class="fw-semi-bold mb-0">{{ $wishlistCount }}</h3>
                         </div>
                         <div class="flex-shrink-0">
@@ -38,7 +38,7 @@
                 <div class="card flex-column flex-fill p-4 position-relative shadow w-100 widget-card">
                     <div class="d-flex">
                         <div class="flex-grow-1 ms-3">
-                            <div class="fs-14 text-muted">Total Orders</div>
+                            <div class="fs-14 text-muted">Gesamte Bestellungen</div>
                             <h3 class="fw-semi-bold mb-0">{{ $orderCount }}</h3>
                         </div>
                         <div class="flex-shrink-0">
@@ -51,7 +51,7 @@
                 <div class="card flex-column flex-fill p-4 position-relative shadow w-100 widget-card">
                     <div class="d-flex">
                         <div class="flex-grow-1 ms-3">
-                            <div class="fs-14 text-muted">Total Listings</div>
+                            <div class="fs-14 text-muted">Gesamte Angebote</div>
                             <h3 class="fw-semi-bold mb-0">{{ $listingCount }}</h3>
                         </div>
                         <div class="flex-shrink-0">
@@ -65,7 +65,7 @@
         <!-- Start statistics -->
         <div class="card mb-3">
             <div class="card-header position-relative">
-                <h6 class="fs-17 fw-semi-bold my-1">Monthly Order Statistics</h6>
+                <h6 class="fs-17 fw-semi-bold my-1">Monatliche Bestellstatistik</h6>
             </div>
             <div class="card-body">
                 <div id="charts"></div>
@@ -93,7 +93,7 @@
             // ApexCharts configuration options
             var options = {
                 series: [{
-                    name: 'Orders',
+                    name: 'Bestellungen',
                     data: orderTotals // Data for the orders
                 }],
                 chart: {
@@ -110,11 +110,11 @@
                     curve: 'smooth' // Smoothing the area curve
                 },
                 title: {
-                    text: 'Monthly Order Statistics', // Dynamic chart title
+                    text: 'Monatliche Bestellstatistik', // Dynamic chart title
                     align: 'left'
                 },
                 subtitle: {
-                    text: 'Order Movements over Time', // Dynamic subtitle
+                    text: 'Bestellbewegungen im Zeitverlauf', // Dynamic subtitle
                     align: 'left'
                 },
                 labels: orderMonths, // Display month names on the x-axis
