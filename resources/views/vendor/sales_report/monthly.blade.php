@@ -2,7 +2,6 @@
 
 @section('content')
 
-
     <!-- content @s -->
     <div class="nk-content ">
 
@@ -13,7 +12,7 @@
                         <div class="nk-block nk-block-lg">
                             <div class="nk-block-head">
                                 <div class="nk-block-head-content">
-                                    <h4 class="nk-block-title">Monthly Report</h4>
+                                    <h4 class="nk-block-title">Monatsbericht</h4>
                                     <div class="nk-block-des">
                                     </div>
                                 </div>
@@ -25,24 +24,24 @@
                                         <div class="row">
                                             <div class="col-md-5 mb-2">
                                                 <select class="form-control" name="monthly_report" id="monthly_report">
-                                                    <option selected="" disabled="" >Select Month</option>
-                                                        <option  value="January">January</option>
-                                                        <option  value="February">February</option>
-                                                        <option  value="March">March</option>
+                                                    <option selected="" disabled="" >Monat auswählen</option>
+                                                        <option  value="January">Januar</option>
+                                                        <option  value="February">Februar</option>
+                                                        <option  value="March">März</option>
                                                         <option  value="April">April</option>
-                                                        <option  value="May">May</option>
-                                                        <option  value="June">June</option>
-                                                        <option  value="July">July</option>
+                                                        <option  value="May">Mai</option>
+                                                        <option  value="June">Juni</option>
+                                                        <option  value="July">Juli</option>
                                                         <option  value="August">August</option>
                                                         <option  value="September">September</option>
-                                                        <option  value="October">October</option>
+                                                        <option  value="October">Oktober</option>
                                                         <option  value="November">November</option>
-                                                        <option  value="December">December</option>
+                                                        <option  value="December">Dezember</option>
                                                 </select>
                                             </div>
                                             <div class="col-md-5 mb-2">
                                                 <select class="form-control" name="yearly_report" id="yearly_report">
-                                                    <option selected="" disabled="" >Select Year</option>
+                                                    <option selected="" disabled="" >Jahr auswählen</option>
                                                     <option  value="2017">2017</option>
                                                     <option  value="2018">2018</option>
                                                     <option  value="2019">2019</option>
@@ -70,7 +69,7 @@
                                                 </select>
                                             </div>
                                             <div class="col-md-2 col-lg-2 mb-2">
-                                                <button type="submit" class="form-control btn btn-primary text-center">Search</button>
+                                                <button type="submit" class="form-control btn btn-primary text-center">Suche</button>
                                             </div>
                                         </div>
                                     </form>
@@ -81,12 +80,12 @@
                                     <table class="datatable-init nk-tb-list nk-tb-ulist" data-auto-responsive="false">
                                         <thead>
                                         <tr class="nk-tb-item nk-tb-head">
-                                            <th class="nk-tb-col"><span class="sub-text">Order id</span></th>
-                                            <th class="nk-tb-col tb-col-mb"><span class="sub-text">Customer name</span></th>
-                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">Address</span></th>
-                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Phone</span></th>
+                                            <th class="nk-tb-col"><span class="sub-text">Bestell-ID</span></th>
+                                            <th class="nk-tb-col tb-col-mb"><span class="sub-text">Kundenname</span></th>
+                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">Adresse</span></th>
+                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Telefonnummer</span></th>
                                             <th class="nk-tb-col tb-col-lg"><span class="sub-text">Status</span></th>
-                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Price</span></th>
+                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Preis</span></th>
                                             <th class="nk-tb-col nk-tb-col-tools text-right">
                                             </th>
                                         </tr>

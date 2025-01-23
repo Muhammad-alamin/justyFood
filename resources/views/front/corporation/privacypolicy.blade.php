@@ -13,11 +13,10 @@
                             Datenschutzerklärung</div>
                         <!-- end /. section header sub title -->
                         <!-- start section header -->
-                        <h2 class="display-4 fw-semibold mb-3 section-header__title text-capitalize">Privacy Policy</h2>
+                        <h2 class="display-4 fw-semibold mb-3 section-header__title text-capitalize">Datenschutzrichtlinie</h2>
                         <!-- end /. section header title -->
                         <!-- start description -->
-                        <div class="sub-title fs-16">Protecting your personal data is very important to us. Learn about our
-                            data handling practices below.</div>
+                        <div class="sub-title fs-16">Der Schutz Ihrer persönlichen Daten ist uns sehr wichtig. Erfahren Sie mehr über unsere Datenverarbeitungspraktiken weiter unten.</div>
                         <!-- end /. section header sub title -->
                     </div>
                     <!-- end /. section header -->

@@ -20,7 +20,7 @@
                                     <div class="card-body">
                                         <div class="row align-items-center">
                                             <div class="col mr-2">
-                                                <div class="text-xs font-weight-bold text-uppercase mb-1">Today Sale</div>
+                                                <div class="text-xs font-weight-bold text-uppercase mb-1">Heutiger Verkauf</div>
                                                 <div class="h5 mb-0 font-weight-bold text-gray-800">£ {{number_format($today_sale)}}</div>
                                                 {{-- <span class="text-success mr-2">including delivery charge</span> --}}
                                                 <div class="mt-2 mb-0 text-muted text-xs">
@@ -40,7 +40,7 @@
                                     <div class="card-body">
                                         <div class="row align-items-center">
                                             <div class="col mr-2">
-                                                <div class="text-xs font-weight-bold text-uppercase mb-1">Today Orders</div>
+                                                <div class="text-xs font-weight-bold text-uppercase mb-1">Heutige Bestellungen</div>
                                                 <div class="h5 mb-0 font-weight-bold text-gray-800">{{$today_orders}}</div>
                                                 <div class="mt-2 mb-0 text-muted text-xs">
                                                     <span class="text-success mr-2"><i class="fa fa-arrow-up"></i></span>
@@ -59,7 +59,7 @@
                                     <div class="card-body">
                                         <div class="row align-items-center">
                                             <div class="col mr-2">
-                                                <div class="text-xs font-weight-bold text-uppercase mb-1">Active Campaign</div>
+                                                <div class="text-xs font-weight-bold text-uppercase mb-1">Aktive Kampagne</div>
                                                         <div class="h5 mb-0 font-weight-bold text-gray-800" style="color: green">{{$active_campaign}}</div>
                                                 <div class="mt-2 mb-0 text-muted text-xs">
                                                     <span class="text-success mr-2"><i class="fa fa-arrow-up"></i></span>
@@ -78,7 +78,7 @@
                                     <div class="card-body">
                                         <div class="row align-items-center">
                                             <div class="col mr-2">
-                                                <div class="text-xs font-weight-bold text-uppercase mb-1">Stock Out Product</div>
+                                                <div class="text-xs font-weight-bold text-uppercase mb-1">Nicht vorrätiges Produkt</div>
                                                 <div class="h5 mb-0 font-weight-bold text-gray-800" style="color: red">{{$stockOut_pro}}</div>
                                                 <div class="mt-2 mb-0 text-muted text-xs">
                                                     <span class="text-success mr-2"><i class="fa fa-arrow-up"></i></span>
@@ -100,7 +100,7 @@
                                                 <div class="card-inner pb-0">
                                                     <div class="card-title-group">
                                                         <div class="card-title">
-                                                            <h6 class="title">Monthly Report</h6>
+                                                            <h6 class="title">Monatsbericht</h6>
                                                         </div>
                                                     </div>
                                                     <div id="monthly_orders_chart"></div>
@@ -119,7 +119,7 @@
                                                 <div class="card-inner pb-0" style="height: 414px;">
                                                     <div class="card-title-group">
                                                         <div class="card-title">
-                                                            <h6 class="title">Order Status</h6>
+                                                            <h6 class="title">Bestellstatus</h6>
                                                         </div>
                                                     </div>
                                                     <div id="status_chart"></div>
@@ -140,7 +140,7 @@
                                         <div class="card-inner">
                                             <div class="card-title-group mb-3">
                                                 <div class="card-title">
-                                                    <h6 class="title">Yearly Sales</h6>
+                                                    <h6 class="title">Jahresumsatz</h6>
                                                 </div>
                                             </div>
                                             <div id="yearly_orders_chart"></div>
@@ -155,7 +155,7 @@
                                     <div class="card-inner">
                                         <div class="card-title-group">
                                             <div class="card-title">
-                                                <h6 class="title">Stock out product list</h6>
+                                                <h6 class="title">Liste der nicht vorrätigen Produkte</h6>
                                             </div>
                                         </div>
                                     </div>
@@ -164,13 +164,13 @@
                                             <table class="datatable-init nk-tb-list nk-tb-ulist" data-auto-responsive="false">
                                                 <thead>
                                                 <tr class="nk-tb-item nk-tb-head">
-                                                    <th class="nk-tb-col"><span class="sub-text">Product name</span></th>
-                                                    <th class="nk-tb-col tb-col-mb"><span class="sub-text">Stock</span></th>
-                                                    <th class="nk-tb-col tb-col-lg"><span class="sub-text">Price</span></th>
-                                                    <th class="nk-tb-col tb-col-lg"><span class="sub-text">Category name</span></th>
-                                                    <th class="nk-tb-col tb-col-lg"><span class="sub-text">Quantity</span></th>
-                                                    <th class="nk-tb-col tb-col-lg"><span class="sub-text">Image</span></th>
-                                                    <th class="nk-tb-col tb-col-md"><span class="sub-text">Approval</span></th>
+                                                    <th class="nk-tb-col"><span class="sub-text">Produktname</span></th>
+                                                    <th class="nk-tb-col tb-col-mb"><span class="sub-text">Bestand</span></th>
+                                                    <th class="nk-tb-col tb-col-lg"><span class="sub-text">Preis</span></th>
+                                                    <th class="nk-tb-col tb-col-lg"><span class="sub-text">Kategoriename</span></th>
+                                                    <th class="nk-tb-col tb-col-lg"><span class="sub-text">Menge</span></th>
+                                                    <th class="nk-tb-col tb-col-lg"><span class="sub-text">Bild</span></th>
+                                                    <th class="nk-tb-col tb-col-md"><span class="sub-text">Genehmigung</span></th>
                                                     <th class="nk-tb-col nk-tb-col-tools text-right">
                                                     </th>
                                                 </tr>
@@ -188,9 +188,9 @@
                                                             </td>
                                                             <td class="nk-tb-col tb-col-mb" data-order="35040.34">
                                                                 @if($product->product_quantity >= 1)
-                                                                    <span class="tb-status text-success">Available</span>
+                                                                    <span class="tb-status text-success">Verfügbar</span>
                                                                 @else
-                                                                    <span class="tb-status text-danger">Stock Out</span>
+                                                                    <span class="tb-status text-danger">Nicht vorrätig</span>
                                                                 @endif
                                                             </td>
                                                             <td class="nk-tb-col tb-col-lg" data-order="Email Verified - Kyc Unverified">
@@ -220,8 +220,8 @@
                                                                                 <a href="#" class="dropdown-toggle btn btn-icon btn-trigger" data-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
                                                                                 <div class="dropdown-menu dropdown-menu-right">
                                                                                     <ul class="link-list-opt no-bdr">
-                                                                                        <li><a href="#" class="disabled"><em class="icon ni ni-eye"></em><span>View Product</span></a></li>
-                                                                                        <li><a href="{{route('stock.update',\Illuminate\Support\Facades\Crypt::encryptString($product->id))}}" class="disabled"><em class="icon ni ni-edit"></em><span>Stock Update</span></a></li>
+                                                                                        <li><a href="#" class="disabled"><em class="icon ni ni-eye"></em><span>Produkt anzeigen</span></a></li>
+                                                                                        <li><a href="{{route('stock.update',\Illuminate\Support\Facades\Crypt::encryptString($product->id))}}" class="disabled"><em class="icon ni ni-edit"></em><span>Bestand aktualisieren</span></a></li>
                                                                                     </ul>
                                                                                 </div>
                                                                             </div>
@@ -236,7 +236,7 @@
                                                                                 <a href="#" class="dropdown-toggle btn btn-icon btn-trigger" data-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
                                                                                 <div class="dropdown-menu dropdown-menu-right">
                                                                                     <ul class="link-list-opt no-bdr">
-                                                                                        <li><a href="{{route('stock.edit',\Illuminate\Support\Facades\Crypt::encryptString($product->id))}}" ><em class="icon ni ni-edit"></em><span>Stock Update</span></a></li>
+                                                                                        <li><a href="{{route('stock.edit',\Illuminate\Support\Facades\Crypt::encryptString($product->id))}}" ><em class="icon ni ni-edit"></em><span>Bestand aktualisieren</span></a></li>
                                                                                     </ul>
                                                                                 </div>
                                                                             </div>
@@ -298,12 +298,12 @@
         xaxis: {
             categories: monthlyCategories,
             title: {
-                text: 'Month'
+                text: 'Monat'
             }
         },
         yaxis: {
             title: {
-                text: 'Number of Orders'
+                text: 'Anzahl der Bestellungen'
             }
         },
         fill: {
@@ -312,7 +312,7 @@
         tooltip: {
             y: {
                 formatter: function (val) {
-                    return val + " Orders"
+                    return val + " Bestellungen"
                 }
             }
         }
@@ -375,11 +375,11 @@
         },
 
         title: {
-            text: 'Yearly Orders Report',
+            text: 'Jährlicher Bestellbericht',
             align: 'left'
         },
         subtitle: {
-            text: 'Order Trends',
+            text: 'Bestelltrends',
             align: 'left'
         },
          labels: yearlyCategories,
@@ -388,7 +388,7 @@
         },
         yaxis: {
            title: {
-            text: 'Number of Orders'
+            text: 'Anzahl der Bestellungen'
            },
             opposite: true
         },

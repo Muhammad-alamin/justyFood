@@ -28,11 +28,12 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
     integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
     crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
-<script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script><!-- Custom script for this template -->
+{{-- <script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
+<script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script><!-- Custom script for this template --> --}}
 
 <!-- Magnific Popup core JS file -->
 <script src="{{ asset('front/assets/magnific-popup/jquery.magnific-popup.js') }}"></script>
+<script src="{{ asset('vendor/flasher/flasher.min.js') }}"></script>
 
 
 <script>
@@ -145,36 +146,47 @@
 
 <script>
     $(".updateWishlist").click(function() {
-        var product_id = $(this).data('pro_id'); // Get product ID from the button's data attribute
+   var product_id = $(this).data('pro_id');
 
-        $.ajax({
-            type: 'post',
-            url: '/update-wish-list', // The route for updating the wishlist
-            data: {
-                "_token": "{{ csrf_token() }}",
-                'product_id': product_id
-            },
-            success: function(resp) {
-                if (resp.action == 'add') {
-                    // Update the heart icon to filled when added to wishlist
-                    $('a[data-pro_id=' + product_id + '] i').removeClass('fa-regular fa-heart')
-                        .addClass('fa-solid fa-heart');
-                    toastr["success"]("Product added to wishlist");
-                } else if (resp.action == 'remove') {
-                    // Update the heart icon to empty when removed from wishlist
-                    $('a[data-pro_id=' + product_id + '] i').removeClass('fa-solid fa-heart')
-                        .addClass('fa-regular fa-heart');
-                    toastr["error"]("Product removed from wishlist");
-                }
+   $.ajax({
+       type: 'post',
+       url: '/update-wish-list',
+       data: {
+           "_token": "{{ csrf_token() }}",
+           'product_id': product_id
+       },
+       success: function(resp) {
+         if (resp.action == 'add') {
+             $('a[data-pro_id=' + product_id + '] i').removeClass('fa-regular fa-heart')
+                 .addClass('fa-solid fa-heart');
+         } else if (resp.action == 'remove') {
+             $('a[data-pro_id=' + product_id + '] i').removeClass('fa-solid fa-heart')
+                 .addClass('fa-regular fa-heart');
+         } else if (resp.action == 'error') {
+              console.error('Error updating wishlist');
+         }
 
-                // Dynamically update the wishlist count
-                updateWishlistCount();
-            },
-            error: function() {
-                alert('Error in wishlist operation');
-            }
-        });
-    });
+         if (resp.status === true && resp.message) {
+              if(resp.type === 'success'){
+                 flasher.success(resp.message);
+              }
+             if(resp.type === 'error'){
+               flasher.error(resp.message);
+              }
+
+         }
+
+         if(resp.status === true){
+            // Dynamically update the wishlist count
+             updateWishlistCount();
+         }
+
+       },
+       error: function() {
+           alert('Error in wishlist operation');
+       }
+   });
+});
 
     function updateWishlistCount() {
         $.ajax({
@@ -193,124 +205,119 @@
 
 
     $(document).ready(function() {
+     let finalPrice = null; // Global variable to store the final price after applying the coupon
+     let appliedCoupon = ""; // Variable to store the currently applied coupon code
+     const originalPrice = parseFloat($("#price").text()); // Store the original product price
 
-let finalPrice = null; // Global variable to store the final price after applying the coupon
-let appliedCoupon = ""; // Variable to store the currently applied coupon code
-const originalPrice = parseFloat($("#price").text()); // Store the original product price
+     // Toggle the coupon input box
+     $("#apply-coupon-link").click(function() {
+         $("#apply-coupon-link").hide(); // Hide the "Apply Coupon" link
+         $("#coupon-box").slideDown(); // Show the input box
+     });
 
-// Toggle the coupon input box
-$("#apply-coupon-link").click(function() {
-    $("#apply-coupon-link").hide(); // Hide the "Apply Coupon" link
-    $("#coupon-box").slideDown(); // Show the input box
-});
+     // Handle coupon code input
+     $("#coupon-code").on("blur keyup", function(event) {
+         // Check if Enter key is pressed (key code 13) or if input field lost focus
+         if (event.type === "keyup" && event.keyCode !== 13) return; // Ignore non-Enter key presses
 
-// Handle coupon code input
-$("#coupon-code").on("blur keyup", function(event) {
-    // Check if Enter key is pressed (key code 13) or if input field lost focus
-    if (event.type === "keyup" && event.keyCode !== 13) return; // Ignore non-Enter key presses
+         const couponCode = $(this).val().trim();
 
-    const couponCode = $(this).val().trim();
+         if (couponCode === "") {
+             flasher.error("Geben Sie einen Gutscheincode ein");
+             return;
+         }
 
-    if (couponCode === "") {
-        toastr.error("Please enter a coupon code", "Error");
-        return;
-    }
+         if (couponCode === appliedCoupon) {
+             flasher.error("Gutschein bereits eingelöst!");
+             return;
+         }
 
-    if (couponCode === appliedCoupon) {
-        toastr.error("Coupon already applied!", "Error");
-        return;
-    }
+         // AJAX request to validate the coupon
+         $.ajax({
+             type: "POST",
+             url: "/apply-coupon",
+             data: {
+                 "_token": "{{ csrf_token() }}",
+                 "coupon_code": couponCode,
+                 "product_price": originalPrice // Always send the original price
+             },
+             success: function(response) {
+                 if (response.valid) {
+                     // Update the price and store the applied coupon
+                     finalPrice = response.discounted_price; // Update the final price with the new discount
+                     appliedCoupon = couponCode; // Update the applied coupon code
+                     $("#price").text(response.discounted_price.toFixed(2)); // Display the new discounted price
+                     flasher.success(response.message); // Show success message using Flasher
+                 } else {
+                     // Invalid coupon - reset price and show error
+                     finalPrice = originalPrice; // Revert to original price
+                     appliedCoupon = ""; // Clear the applied coupon code
+                     $("#price").text(originalPrice.toFixed(2)); // Reset the price to original
+                     flasher.error(response.message); // Show error message using Flasher
+                 }
+             },
+             error: function() {
+                flasher.error("Bei der Validierung des Coupons ist ein Fehler aufgetreten.");//Display error message using Flasher
+             }
+         });
+     });
 
-    // AJAX request to validate the coupon
-    $.ajax({
-        type: "POST",
-        url: "/apply-coupon",
-        data: {
-            "_token": "{{ csrf_token() }}",
-            "coupon_code": couponCode,
-            "product_price": originalPrice // Always send the original price
-        },
-        success: function(response) {
-            if (response.valid) {
-                // Update the price and store the applied coupon
-                finalPrice = response
-                    .discounted_price; // Update the final price with the new discount
-                appliedCoupon = couponCode; // Update the applied coupon code
-                $("#price").text(response.discounted_price.toFixed(
-                    2)); // Display the new discounted price
-                    toastr.success(response.message, "Success"); // Show success message in Toastr
-            } else {
-                // Invalid coupon - reset price and show error
-                finalPrice = originalPrice; // Revert to original price
-                appliedCoupon = ""; // Clear the applied coupon code
-                $("#price").text(originalPrice.toFixed(
-                    2)); // Reset the price to original
-                    toastr.error(response.message, "Error"); // Show error message in Toastr
-            }
-        },
-        error: function() {
-            toastr.error("An error occurred while validating the coupon.", "Error");
-        }
-    });
-});
+     // Handle "Buy Now" button click
+     $("#buy-now").click(function() {
+         const couponCode = $("#coupon-code").val().trim(); // Get the coupon code if entered
+         const priceToUse = finalPrice !== null ? finalPrice : originalPrice;
 
-// Handle "Buy Now" button click
-$("#buy-now").click(function() {
-    const couponCode = $("#coupon-code").val().trim(); // Get the coupon code if entered
-    const priceToUse = finalPrice !== null ? finalPrice : originalPrice;
+         // Show loading indicator
+         $("#loading-indicator").show();
 
-    // Show loading indicator
-    $("#loading-indicator").show();
+         // AJAX request to check if user is authenticated
+         $.ajax({
+             type: "GET",
+             url: "/check-auth", // A route to check if the user is authenticated
+             success: function(response) {
+                 if (!response.authenticated) {
+                     // Redirect to login if not authenticated
+                      window.location.href = "/login";
+                 } else {
+                     // Proceed to initiate payment
+                     initiatePayment(priceToUse, couponCode);
+                 }
+             },
+             error: function(xhr, status, error) {
+                 console.error("Error checking authentication:", xhr.responseText);
+                  flasher.error("Fehler bei der Überprüfung der Authentifizierung. Bitte versuchen Sie es erneut."); // Show error message using Flasher
+                 // Hide loading indicator in case of an error
+                 $("#loading-indicator").hide();
+             }
+         });
+     });
 
-    // AJAX request to check if user is authenticated
-    $.ajax({
-        type: "GET",
-        url: "/check-auth", // A route to check if the user is authenticated
-        success: function(response) {
-            if (!response.authenticated) {
-                // Redirect to login if not authenticated
-                window.location.href = "/login";
-            } else {
-                // Proceed to initiate payment
-                initiatePayment(priceToUse, couponCode);
-            }
-        },
-        error: function(xhr, status, error) {
-            console.error("Error checking authentication:", xhr.responseText);
-            toastr.error("Error checking authentication. Please try again.", "Error");
-            // Hide loading indicator in case of an error
-            $("#loading-indicator").hide();
-        }
-    });
-});
+     // Function to initiate payment
+     function initiatePayment(price, couponCode) {
+         const vendorId = $("#vendor-id").val(); // Dynamically fetch vendor ID
 
-// Function to initiate payment
-function initiatePayment(price, couponCode) {
-    const vendorId = $("#vendor-id").val(); // Dynamically fetch vendor ID
-
-    $.ajax({
-        type: "POST",
-        url: "/initiate-payment",
-        data: {
-            "_token": "{{ csrf_token() }}",
-            "price": price,
-            "coupon_code": couponCode,
-            "vendor_id": vendorId // Pass vendor ID
-        },
-        success: function(response) {
-            // Redirect to Mollie payment page
-            window.location.href = response.payment_url;
-        },
-        error: function(xhr, status, error) {
-            console.error("Error initiating payment:", xhr.responseText);
-            toastr.error("Error processing the payment. Please try again.", "Error");
-            // Hide loading indicator in case of an error
-            $("#loading-indicator").hide();
-        }
-    });
-}
-
-});
+         $.ajax({
+             type: "POST",
+             url: "/initiate-payment",
+             data: {
+                 "_token": "{{ csrf_token() }}",
+                 "price": price,
+                 "coupon_code": couponCode,
+                 "vendor_id": vendorId // Pass vendor ID
+             },
+             success: function(response) {
+                 // Redirect to Mollie payment page
+                 window.location.href = response.payment_url;
+             },
+             error: function(xhr, status, error) {
+                 console.error("Error initiating payment:", xhr.responseText);
+                 flasher.error("Fehler bei der Verarbeitung der Zahlung. Bitte versuchen Sie es erneut."); // Show error message using Flasher
+                 // Hide loading indicator in case of an error
+                 $("#loading-indicator").hide();
+             }
+         });
+     }
+ });
 </script>
 
 <!-- add listing javascript -->
@@ -349,7 +356,7 @@ function initiatePayment(price, couponCode) {
                     if (response.status === 'multiple') {
                         // Populate select box with multiple locations
                         $('#location_select').html(
-                            '<option selected disabled>Select a location</option>');
+                            '<option selected disabled>Wählen Sie einen Standort aus</option>');
                         $.each(response.locations, function(index, location) {
                             $('#location_select').append(
                                 `<option value="${location.name}">${location.name}</option>`
@@ -402,7 +409,7 @@ function initiatePayment(price, couponCode) {
 
                             // Populate select box with multiple locations
                             $('#location_select').append(
-                                '<option selected disabled>Select a location</option>');
+                                '<option selected disabled>Wählen Sie einen Standort aus</option>');
                             $.each(response.locations, function(index, location) {
                                 $('#location_select').append(
                                     `<option value="${location.name}">${location.name}</option>`
@@ -460,7 +467,7 @@ function initiatePayment(price, couponCode) {
         function loadParentSubcategories(category_id, selectedParentSubCatId = null) {
             $("#parentSubCategorySelect").empty().attr('disabled', 'disabled');
             $("#parentSubCategorySelect").append(
-                '<option value="" selected disabled>Select Subcategory</option>');
+                '<option value="" selected disabled>Unterkategorie auswählen</option>');
 
             if (category_id) {
                 $.ajax({
@@ -499,7 +506,7 @@ function initiatePayment(price, couponCode) {
         function loadChildSubcategories(parent_sub_cat_id, selectedChildSubCatId = null) {
             $("#childSubCategorySelect").empty().attr('disabled', 'disabled');
             $("#childSubCategorySelect").append(
-                '<option value="" selected disabled>Select Child Subcategory</option>');
+                '<option value="" selected disabled>Wählen Sie die untergeordnete Unterkategorie aus</option>');
 
             if (parent_sub_cat_id) {
                 $.ajax({
@@ -539,10 +546,10 @@ function initiatePayment(price, couponCode) {
             // Reset parent and child subcategory dropdowns
             $("#parentSubCategorySelect").empty().attr('disabled', 'disabled');
             $("#parentSubCategorySelect").append(
-                '<option value="" selected disabled>Select Subcategory</option>');
+                '<option value="" selected disabled>Unterkategorie auswählen</option>');
             $("#childSubCategorySelect").empty().attr('disabled', 'disabled');
             $("#childSubCategorySelect").append(
-                '<option value="" selected disabled>Select Child Subcategory</option>');
+                '<option value="" selected disabled>Wählen Sie die untergeordnete Unterkategorie aus</option>');
 
             if (category_id) {
                 loadParentSubcategories(category_id);
@@ -556,7 +563,7 @@ function initiatePayment(price, couponCode) {
             // Reset child subcategory dropdown
             $("#childSubCategorySelect").empty().attr('disabled', 'disabled');
             $("#childSubCategorySelect").append(
-                '<option value="" selected disabled>Select Child Subcategory</option>');
+                '<option value="" selected disabled>Wählen Sie die untergeordnete Unterkategorie aus</option>');
 
             if (parent_sub_cat_id) {
                 loadChildSubcategories(parent_sub_cat_id);

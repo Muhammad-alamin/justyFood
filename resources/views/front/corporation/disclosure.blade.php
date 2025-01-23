@@ -13,10 +13,10 @@
                             Impressum</div>
                         <!-- end /. section header sub title -->
                         <!-- start section header -->
-                        <h2 class="display-4 fw-semibold mb-3 section-header__title text-capitalize">Leagal Disclosure</h2>
+                        <h2 class="display-4 fw-semibold mb-3 section-header__title text-capitalize">Rechtliche Hinweise</h2>
                         <!-- end /. section header title -->
                         <!-- start description -->
-                        <div class="sub-title fs-16">Find all the necessary legal and regulatory information regarding our platform below.</div>
+                        <div class="sub-title fs-16">Hier finden Sie alle notwendigen rechtlichen und regulatorischen Informationen zu unserer Plattform.</div>
                         <!-- end /. section header sub title -->
                     </div>
                     <!-- end /. section header -->

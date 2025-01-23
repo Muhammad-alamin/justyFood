@@ -33,11 +33,11 @@ class VendorPaymentController extends Controller
         ]);
 
         // Notify admin via email
-        Mail::raw("A new payment ID has been added by vendor ID: {$vendorId}", function ($message) {
-            $message->to('admin@example.com')->subject('New Payment ID Added');
+        Mail::raw("Eine neue Zahlungs-ID wurde vom Anbieter ID hinzugefügt: {$vendorId}", function ($message) {
+            $message->to('admin@example.com')->subject('Neue Zahlungs-ID hinzugefügt');
         });
 
-        session()->flash('success', 'Payment ID added successfully. Waiting for admin approval.');
+        session()->flash('success', 'Zahlungs-ID erfolgreich hinzugefügt. Warten auf Genehmigung durch den Administrator.');
         return redirect()->back();
     }
 
@@ -54,7 +54,7 @@ class VendorPaymentController extends Controller
             'payment_approval' => 'unapproved',
         ]);
 
-        session()->flash('success', 'Payment ID updated successfully. Waiting for admin approval.');
+        session()->flash('success', 'Zahlungs-ID erfolgreich aktualisiert. Warten auf Genehmigung durch den Administrator.');
         return redirect()->back();
     }
 }

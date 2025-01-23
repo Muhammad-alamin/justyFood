@@ -11,7 +11,7 @@
     <!-- Fav Icon  -->
     <link rel="shortcut icon" href="{{asset('front/assets/images/favicon.png')}}">
     <!-- Page Title  -->
-    <title>JustyFood | Seller Panel</title>
+    <title>JustyFood | Verkäufer Panel</title>
     <!-- StyleSheets  -->
     <link rel="stylesheet" href="{{asset('seller/assets/css/dashlite.css')}}">
 

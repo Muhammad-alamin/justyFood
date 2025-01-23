@@ -31,7 +31,7 @@ class ZipCoordinateController extends Controller
             // No locations found
             return response()->json([
                 'status' => 'not_found',
-                'message' => 'No locations found for this zip code.',
+                'message' => 'Für diese Postleitzahl wurden keine Standorte gefunden.',
             ]);
         }
     }

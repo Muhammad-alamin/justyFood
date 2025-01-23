@@ -69,7 +69,7 @@ class ChildSubcategoryController extends Controller
         }
 
          $category->save();
-         session()->flash('success', 'Child Sub Category Created Successfully');
+         session()->flash('success', 'Kind-Unterkategorie erfolgreich erstellt');
          return redirect()->route('admin.child-sub-category.list');
     }
 
@@ -112,7 +112,7 @@ class ChildSubcategoryController extends Controller
             }
 
         $category->save();
-        session()->flash('success', 'Child Sub Category Updated Successfully');
+        session()->flash('success', 'Kind-Unterkategorie erfolgreich aktualisiert');
          return redirect()->route('admin.child-sub-category.list');
     }
 
@@ -120,7 +120,7 @@ class ChildSubcategoryController extends Controller
         $d_id = decrypt($id);
 
         ChildSubCategory::destroy($d_id);
-        session()->flash('success', 'Sub Category deleted Successfully');
+        session()->flash('success', 'Unterkategorie erfolgreich gelöscht');
         return redirect()->route('admin.child-sub-category.list');
     }
 }

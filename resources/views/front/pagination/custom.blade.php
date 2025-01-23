@@ -5,12 +5,12 @@
     <ul class="pagination">
         @if ($paginator->onFirstPage())
             <li class="prev disabled">
-                    <i class="w-icon-long-arrow-left"></i>Prev
+                    <i class="w-icon-long-arrow-left"></i>Zurück
             </li>
         @else
             <li class="">
                 <a href="{{ $paginator->previousPageUrl() }}" aria-label="Previous" >
-                    <i class="w-icon-long-arrow-left"></i>Prev
+                    <i class="w-icon-long-arrow-left"></i>Zurück
                 </a>
             </li>
         @endif
@@ -40,12 +40,12 @@
             @if ($paginator->hasMorePages())
                 <li class="next">
                     <a href="{{ $paginator->nextPageUrl() }}" aria-label="Next">
-                        Next<i class="w-icon-long-arrow-right"></i>
+                        Weiter<i class="w-icon-long-arrow-right"></i>
                     </a>
                 </li>
             @else
                 <li class="next disabled">
-                        Next<i class="w-icon-long-arrow-right"></i>
+                        Weiter<i class="w-icon-long-arrow-right"></i>
                 </li>
             @endif
     </ul>

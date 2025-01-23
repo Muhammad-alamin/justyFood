@@ -8,7 +8,7 @@
             <div class="nk-content-inner">
                 <div class="nk-content-body">
                     @if(session('success'))
-                        <div class="alert alert-success">Order Status Changed Successfully</div>
+                        <div class="alert alert-success">Bestellstatus erfolgreich geändert</div>
                     @endif
                     <br>
                     <div class="nk-block-head nk-block-head-sm">
@@ -24,7 +24,7 @@
                                     <div class="toggle-expand-content" data-content="pageMenu">
                                         <ul class="nk-block-tools g-3">
                                             {{-- <li class="nk-block-tools-opt"><a href="#" class="btn btn-primary"><em class="icon ni ni-reports"></em><span>Export File</span></a></li> --}}
-                                            <li class="nk-block-tools-opt"><a href="{{route('vendor.invoice',\Illuminate\Support\Facades\Crypt::encryptString($order->id))}}" class="btn btn-primary"><em class="icon ni ni-reports"></em><span>Generate Invoice</span></a></li>
+                                            <li class="nk-block-tools-opt"><a href="{{route('vendor.invoice',\Illuminate\Support\Facades\Crypt::encryptString($order->id))}}" class="btn btn-primary"><em class="icon ni ni-reports"></em><span>Rechnung erstellen</span></a></li>
                                         </ul>
                                     </div>
                                 </div>
@@ -34,10 +34,10 @@
                         <br>
                         <div class="nk-block-between g-3">
                             <div class="nk-block-head-content">
-                                <h3 class="nk-block-title page-title">Order / <strong class="text-primary small">Details</strong></h3>
+                                <h3 class="nk-block-title page-title">Bestellung / <strong class="text-primary small">Details</strong></h3>
                             </div>
                             <div class="nk-block-head-content">
-                                <a href="{{route('vendor.order.index')}}" class="btn btn-outline-light bg-white d-none d-sm-inline-flex"><em class="icon ni ni-arrow-left"></em><span>Back</span></a>
+                                <a href="{{route('vendor.order.index')}}" class="btn btn-outline-light bg-white d-none d-sm-inline-flex"><em class="icon ni ni-arrow-left"></em><span>Zurück</span></a>
                                 <a href="{{route('vendor.order.index')}}" class="btn btn-icon btn-outline-light bg-white d-inline-flex d-sm-none"><em class="icon ni ni-arrow-left"></em></a>
                             </div>
                         </div>
@@ -54,19 +54,19 @@
                                     <div class="card-inner">
                                         <div class="nk-block">
                                             <div class="nk-block-head">
-                                                <h5 class="title">Order Details</h5>
+                                                <h5 class="title">Bestelldetails</h5>
                                                 <p></p>
                                             </div><!-- .nk-block-head -->
                                             <div class="profile-ud-list">
                                                 <div class="profile-ud-item">
                                                     <div class="profile-ud wider">
-                                                        <span class="profile-ud-label">Order Id</span>
+                                                        <span class="profile-ud-label">Bestell-ID</span>
                                                         <span class="profile-ud-value">{{$order->order_id}}</span>
                                                     </div>
                                                 </div>
                                                 <div class="profile-ud-item">
                                                     <div class="profile-ud wider">
-                                                        <span class="profile-ud-label">Total amount</span>
+                                                        <span class="profile-ud-label">Gesamtbetrag</span>
                                                         <span class="profile-ud-value">{{ number_format($order->grand_total,2) }}</span>
                                                     </div>
                                                 </div>
@@ -95,31 +95,31 @@
                                     <div class="card-inner">
                                         <div class="nk-block">
                                             <div class="nk-block-head">
-                                                <h5 class="title">Customer Details</h5>
+                                                <h5 class="title">Kundendetails</h5>
                                                 <p></p>
                                             </div><!-- .nk-block-head -->
                                             <div class="profile-ud-list">
                                                 <div class="profile-ud-item">
                                                     <div class="profile-ud wider">
-                                                        <span class="profile-ud-label">Customer Name</span>
+                                                        <span class="profile-ud-label">Kundenname</span>
                                                         <span class="profile-ud-value">{{$order->full_name}}</span>
                                                     </div>
                                                 </div>
                                                 <div class="profile-ud-item">
                                                     <div class="profile-ud wider">
-                                                        <span class="profile-ud-label">Address</span>
+                                                        <span class="profile-ud-label">Adresse</span>
                                                         <span class="profile-ud-value">{{$order->address}}</span>
                                                     </div>
                                                 </div>
                                                 <div class="profile-ud-item">
                                                     <div class="profile-ud wider">
-                                                        <span class="profile-ud-label">Email</span>
+                                                        <span class="profile-ud-label">E-Mail</span>
                                                         <span class="profile-ud-value">{{$order->user_email}}</span>
                                                     </div>
                                                 </div>
                                                 <div class="profile-ud-item">
                                                     <div class="profile-ud wider">
-                                                        <span class="profile-ud-label">Phone no</span>
+                                                        <span class="profile-ud-label">Telefonnummer</span>
                                                         <span class="profile-ud-value">{{$order->phone}}</span>
                                                     </div>
                                                 </div>
@@ -145,11 +145,11 @@
                             <table class="table table-hover text-nowrap">
                                 <thead>
                                 <tr>
-                                    <th>Product name</th>
-                                    <th>Price</th>
-                                    <th>Quantity</th>
-                                    <th>Sub total</th>
-                                    <th>Profit</th>
+                                    <th>Produktname</th>
+                                    <th>Preis</th>
+                                    <th>Menge</th>
+                                    <th>Zwischensumme</th>
+                                    <th>Gewinn</th>
 
                                 </tr>
                                 </thead>
@@ -164,7 +164,7 @@
                                         @if(isset($order_deatail->brandCommission->percentage))
                                             <td>£ {{ number_format($totalProPrice * $order_deatail->brandCommission->percentage/100,2)}}</td>
                                         @else
-                                            <td class="text-danger">Commission not set</td>
+                                            <td class="text-danger">Provision nicht festgelegt</td>
                                         @endif
                                     </tr>
                                 @endforeach

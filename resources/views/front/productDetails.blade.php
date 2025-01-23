@@ -30,7 +30,7 @@
                                     <span class="fs-6 fw-semibold me-1">
                                         ({{ number_format($averageRating, 1) }}) <!-- Dynamic average rating -->
                                     </span>
-                                    <small>{{ $totalRatings }} reviews</small> <!-- Dynamic total reviews -->
+                                    <small>{{ $totalRatings }} Bewertungen</small> <!-- Dynamic total reviews -->
                                 </span>
                                 <!-- End Counter Text -->
                             </div>
@@ -38,12 +38,12 @@
                     </ul>
                     <ul class="fs-14 fw-medium list-inline list-separator mb-0 text-muted" style="margin-bottom: 10px !important;">
                         {{-- <li class="list-inline-item">Published 7 hours ago</li> --}}
-                        <li class="list-inline-item">Location: {{ $product->pro_location_name }},
+                        <li class="list-inline-item">Standort: {{ $product->pro_location_name }},
                             ({{ $product->pro_zipcode }})</li>
                     </ul>
                     <ul class="fs-14 fw-medium list-inline list-separator mb-0 text-muted">
                         @if (isset($product->custom_address))
-                            <li class="list-inline-item">Additional Address: ({{ $product->custom_address }}) </li>
+                            <li class="list-inline-item">Zusätzliche Adresse: ({{ $product->custom_address }}) </li>
                         @endif
                     </ul>
                 </div>
@@ -62,10 +62,10 @@
                                 @if ($isInWishlist) checked @endif>
                             <label class="form-check-label" for="jobBookmarkCheck{{ $product->id }}">
                                 <span class="form-check-bookmark-default">
-                                    <i class="fa-regular fa-heart me-1"></i> Save this listing
+                                    <i class="fa-regular fa-heart me-1"></i> Dieses Angebot speichern
                                 </span>
                                 <span class="form-check-bookmark-active">
-                                    <i class="fa-solid fa-heart me-1"></i> Saved
+                                    <i class="fa-solid fa-heart me-1"></i> Gespeichert
                                 </span>
                             </label>
                         </div>
@@ -74,10 +74,10 @@
                             <input class="form-check-input" type="checkbox" disabled>
                             <label class="form-check-label" for="jobBookmarkCheck">
                                 <span class="form-check-bookmark-default">
-                                    <i class="fa-regular fa-heart me-1"></i> Save this listing
+                                    <i class="fa-regular fa-heart me-1"></i> Dieses Angebot speichern
                                 </span>
                                 <span class="form-check-bookmark-active">
-                                    <i class="fa-solid fa-heart me-1"></i> Saved
+                                    <i class="fa-solid fa-heart me-1"></i> Gespeichert
                                 </span>
                             </label>
                         </div>
@@ -89,604 +89,604 @@
         </div>
     </div>
     <!-- end /. details header -->
-    <!-- satart gallery -->
-    <div class="container">
-        <div class="rounded-4 overflow-hidden">
-            <div class="row gx-2 zoom-gallery">
-                {{-- Additional Images --}}
-                @if (!empty($product->product_image))
-                    @php
-                        $images = json_decode($product->product_image);
-                    @endphp
-                    {{-- Main Product Thumbnail Image --}}
-                    @if (!empty($product->product_thumbnail_image))
-                        <div class="col-md-8">
-                            <a class="d-block position-relative"
-                                href="{{ asset('images/products/' . $product->product_thumbnail_image) }}">
-                                <img class="img-fluid w-100 thumbnail-image"
-                                    src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
-                                    alt="{{ $product->product_name }}">
-                                <div class="position-absolute bottom-0 end-0 mb-3 me-3">
-                                    <span
-                                        class="align-items-center btn btn-light btn-sm d-flex d-md-none fw-semibold gap-2">
-                                        <i class="fa-solid fa-expand"></i>
-                                        <span> View photos</span>
-                                    </span>
-                                </div>
-                            </a>
-                        </div>
-                    @endif
-                    <div class="col-md-4 d-none d-md-inline-block">
-                        {{-- Assuming additional images are stored in $product->product_image --}}
-                        @if ($images)
-                            @foreach ($images as $eachImage)
-                                <a class="d-block mb-2" href="{{ asset('images/products/' . $eachImage) }}">
-                                    <img class="img-fluid w-100 product-image"
-                                        src="{{ asset('images/products/' . $eachImage) }}" alt="Image Description">
-                                </a>
-                            @endforeach
-                        @endif
-                    </div>
-                @else
-                    @if (!empty($product->product_thumbnail_image))
-                        <div class="col-md-12">
-                            <a class="d-block position-relative"
-                                href="{{ asset('images/products/' . $product->product_thumbnail_image) }}">
-                                <img class="img-fluid w-100 thumbnail-image"
-                                    src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
-                                    alt="{{ $product->product_name }}">
-                                <div class="position-absolute bottom-0 end-0 mb-3 me-3">
-                                    <span class="align-items-center btn btn-dark btn-sm d-flex d-md-none fw-semibold gap-2">
-                                        <i class="fa-solid fa-expand"></i>
-                                        <span> View photos</span>
-                                    </span>
-                                </div>
-                            </a>
-                        </div>
-                    @endif
-                @endif
-            </div>
-            <style>
-                .thumbnail-image {
-                    width: 100%;
-                    /* Fit width of the container */
-                    height: 550px;
-                    /* Fixed height */
-                    object-fit: cover;
-                    /* Ensures the image fills the area without distortion */
-                    border-radius: 10px;
-                }
-
-                .product-image {
-                    width: 100%;
-                    /* Fit width of the container */
-                    height: 273px;
-                    /* Fixed height */
-                    object-fit: cover;
-                    /* Ensures the image fills the area without distortion */
-                    border-radius: 10px;
-                }
-
-                .img-fluid {
-                    display: block;
-                    /* Ensures no inline gaps */
-                }
-            </style>
-        </div>
-        <div class="d-flex justify-content-end mt-2">
-            <span class="small text-dark fw-semibold">Published:</span>
-            <span class="small ms-1 text-muted">{{ $product->created_at->format('d M Y') }}</span>
-        </div>
-    </div>
-    <!-- end /. gallery -->
-    <!-- start listing details -->
-    <div class="py-5">
+        <!-- satart gallery -->
         <div class="container">
-            <div class="row">
-                <div class="col-lg-8 content">
-                    <div class="mb-4">
-                        <h4 class="fw-semibold fs-3 mb-4">Listing <span class="font-caveat text-primary">Details</span></h4>
-                        <p>{!! $product->product_description !!}</p>
-                    </div>
-                    <hr class="my-5">
-                    <!-- start reviews section -->
-                    <div class="mb-4">
-                        <h4 class="fw-semibold fs-3 mb-4">Latest Property <span
-                                class="font-caveat text-primary">Reviews</span></h4>
-                        <div class="border p-4 mb-5 rounded-4">
-                            <div class="row g-4 align-items-center">
-                                <div class="col-sm-auto">
-                                    <div class="rating-block text-center">
-                                        <!-- Start Title -->
-                                        <h5 class="font-caveat fs-4 mb-4">Average user rating</h5>
-                                        <!-- End Title -->
-
-                                        <!-- Start Rating Point -->
-                                        <div class="rating-point position-relative ml-auto mr-auto">
-                                            <!-- Start Svg Icon -->
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"
-                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".5"
-                                                stroke-linecap="round" stroke-linejoin="round"
-                                                class="feather feather-star text-primary">
-                                                <polygon
-                                                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
-                                                </polygon>
-                                            </svg>
-                                            <!-- End Svg Icon -->
-                                            <h3 class="position-absolute mb-0 fs-18 text-primary">
-                                                {{ number_format($averageRating, 1) }}
-                                            </h3>
-                                        </div>
-                                        <!-- End Rating Point -->
-
-                                        <span class="fs-13">{{ $totalRatings }} Ratings &amp;</span><br>
-                                        <span class="fs-13">{{ $totalReviews }} Reviews</span>
+            <div class="rounded-4 overflow-hidden">
+                <div class="row gx-2 zoom-gallery">
+                    {{-- Additional Images --}}
+                    @if (!empty($product->product_image))
+                        @php
+                            $images = json_decode($product->product_image);
+                        @endphp
+                        {{-- Main Product Thumbnail Image --}}
+                        @if (!empty($product->product_thumbnail_image))
+                            <div class="col-md-8">
+                                <a class="d-block position-relative"
+                                    href="{{ asset('images/products/' . $product->product_thumbnail_image) }}">
+                                    <img class="img-fluid w-100 thumbnail-image"
+                                        src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
+                                        alt="{{ $product->product_name }}">
+                                    <div class="position-absolute bottom-0 end-0 mb-3 me-3">
+                                        <span
+                                            class="align-items-center btn btn-light btn-sm d-flex d-md-none fw-semibold gap-2">
+                                            <i class="fa-solid fa-expand"></i>
+                                            <span> Fotos ansehen</span>
+                                        </span>
                                     </div>
-                                </div>
-
-                                <div class="col">
-                                    <div class="rating-position">
-                                        <!-- Start Title -->
-                                        <h5 class="font-caveat fs-4 mb-4">Rating breakdown</h5>
-                                        <!-- End Title -->
-
-                                        @foreach ($ratingBreakdown as $stars => $percentage)
-                                            <div class="align-items-center d-flex mb-2 rating-dimension gap-2">
-                                                <!-- Start Rating Quantity -->
-                                                <div class="d-flex align-items-center gap-2">
-                                                    <span
-                                                        class="fs-14 fw-semibold rating-points">{{ $stars }}</span>
-                                                    <div class="d-flex align-items-center text-primary rating-stars">
-                                                        @for ($i = 1; $i <= 5; $i++)
-                                                            <i
-                                                                class="{{ $i <= $stars ? 'fa-star-icon' : 'fa-star-icon none' }}"></i>
-                                                        @endfor
-                                                    </div>
-                                                </div>
-                                                <!-- End Rating Quantity -->
-
-                                                <!-- Start Progress -->
-                                                <div class="progress flex-grow-1 me-2">
-                                                    <div class="progress-bar {{ $percentage > 70 ? 'bg-primary' : ($percentage > 40 ? 'bg-warning' : 'text-bg-danger') }}"
-                                                        role="progressbar" style="width: {{ $percentage }}%"
-                                                        aria-valuenow="{{ $percentage }}" aria-valuemin="0"
-                                                        aria-valuemax="100"></div>
-                                                </div>
-                                                <!-- End Progress -->
-                                            </div>
-                                        @endforeach
-                                    </div>
-                                </div>
+                                </a>
                             </div>
+                        @endif
+                        <div class="col-md-4 d-none d-md-inline-block">
+                            {{-- Assuming additional images are stored in $product->product_image --}}
+                            @if ($images)
+                                @foreach ($images as $eachImage)
+                                    <a class="d-block mb-2" href="{{ asset('images/products/' . $eachImage) }}">
+                                        <img class="img-fluid w-100 product-image"
+                                            src="{{ asset('images/products/' . $eachImage) }}" alt="Image Description">
+                                    </a>
+                                @endforeach
+                            @endif
                         </div>
-                        @foreach ($ratings as $review)
-                            <div class="d-flex mb-4">
-                                <div class="flex-shrink-0">
-                                    <img src="{{ asset('storage/users-avatar/' . ($review->users->avatar ?? 'default-avatar.png')) }}"
-                                        alt="..." height="70" width="70"
-                                        class="object-fit-cover rounded-circle">
-                                </div>
-                                <div class="flex-grow-1 ms-3">
-                                    <div class="comment-header d-flex flex-wrap gap-2 mb-3">
-                                        <div>
-                                            <h4 class="fs-18 mb-0">{{ $review->users->name }}</h4>
-                                            <div class="comment-datetime fs-12 text-muted">
-                                                {{ \Carbon\Carbon::parse($review->created_at)->format('d M Y \a\t h:i a') }}
-                                            </div>
-                                        </div>
-                                        <!-- start rating -->
-                                        <div class="d-flex align-items-center gap-2 ms-auto">
-                                            <div class="d-flex align-items-center text-primary rating-stars">
-                                                @for ($i = 1; $i <= 5; $i++)
-                                                    <i
-                                                        class="fa-star-icon {{ $review->rating >= $i ? '' : ($review->rating >= $i - 0.5 ? 'half' : 'none') }}"></i>
-                                                @endfor
-                                            </div>
-                                            <span
-                                                class="fs-14 fw-semibold rating-points">{{ number_format($review->rating, 1) }}/5</span>
-                                        </div>
-                                        <!-- end /. rating -->
+                    @else
+                        @if (!empty($product->product_thumbnail_image))
+                            <div class="col-md-12">
+                                <a class="d-block position-relative"
+                                    href="{{ asset('images/products/' . $product->product_thumbnail_image) }}">
+                                    <img class="img-fluid w-100 thumbnail-image"
+                                        src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
+                                        alt="{{ $product->product_name }}">
+                                    <div class="position-absolute bottom-0 end-0 mb-3 me-3">
+                                        <span class="align-items-center btn btn-dark btn-sm d-flex d-md-none fw-semibold gap-2">
+                                            <i class="fa-solid fa-expand"></i>
+                                            <span> Fotos ansehen</span>
+                                        </span>
                                     </div>
-                                    <div class="fs-15">{{ $review->review }}</div>
-                                    <div class="row mt-3 g-2 review-image review-gallery">
-                                        @if (isset($review->rating_image))
-                                            @foreach (json_decode($review->rating_image) as $image)
-                                                <div class="col-auto">
-                                                    <a href="{{ asset('images/rating/images/' . $image) }}"
-                                                        target="_blank"
-                                                        class="galary-overlay-hover dark-overlay position-relative d-block overflow-hidden rounded-3 review-image-link">
-                                                        <img src="{{ asset('images/rating/images/' . $image) }}"
-                                                            alt="" class="img-fluid rounded-3 object-fit-cover"
-                                                            height="70" width="112">
-                                                        <div
-                                                            class="galary-hover-element h-100 position-absolute start-50 top-50 translate-middle w-100">
-                                                            <i
-                                                                class="fa-solid fa-expand text-white position-absolute top-50 start-50 translate-middle bg-primary rounded-1 p-2 lh-1"></i>
+                                </a>
+                            </div>
+                        @endif
+                    @endif
+                </div>
+                <style>
+                    .thumbnail-image {
+                        width: 100%;
+                        /* Fit width of the container */
+                        height: 550px;
+                        /* Fixed height */
+                        object-fit: cover;
+                        /* Ensures the image fills the area without distortion */
+                        border-radius: 10px;
+                    }
+
+                    .product-image {
+                        width: 100%;
+                        /* Fit width of the container */
+                        height: 273px;
+                        /* Fixed height */
+                        object-fit: cover;
+                        /* Ensures the image fills the area without distortion */
+                        border-radius: 10px;
+                    }
+
+                    .img-fluid {
+                        display: block;
+                        /* Ensures no inline gaps */
+                    }
+                </style>
+            </div>
+            <div class="d-flex justify-content-end mt-2">
+                <span class="small text-dark fw-semibold">Veröffentlicht:</span>
+                <span class="small ms-1 text-muted">{{ $product->created_at->format('d M Y') }}</span>
+            </div>
+        </div>
+        <!-- end /. gallery -->
+        <!-- start listing details -->
+        <div class="py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 content">
+                        <div class="mb-4">
+                            <h4 class="fw-semibold fs-3 mb-4">Angebots-<span class="font-caveat text-primary">Details</span></h4>
+                            <p>{!! $product->product_description !!}</p>
+                        </div>
+                        <hr class="my-5">
+                        <!-- start reviews section -->
+                        <div class="mb-4">
+                            <h4 class="fw-semibold fs-3 mb-4">Neueste <span
+                                    class="font-caveat text-primary">Bewertungen</span></h4>
+                            <div class="border p-4 mb-5 rounded-4">
+                                <div class="row g-4 align-items-center">
+                                    <div class="col-sm-auto">
+                                        <div class="rating-block text-center">
+                                            <!-- Start Title -->
+                                            <h5 class="font-caveat fs-4 mb-4">Durchschnittliche Benutzerbewertung</h5>
+                                            <!-- End Title -->
+
+                                            <!-- Start Rating Point -->
+                                            <div class="rating-point position-relative ml-auto mr-auto">
+                                                <!-- Start Svg Icon -->
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".5"
+                                                    stroke-linecap="round" stroke-linejoin="round"
+                                                    class="feather feather-star text-primary">
+                                                    <polygon
+                                                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                                    </polygon>
+                                                </svg>
+                                                <!-- End Svg Icon -->
+                                                <h3 class="position-absolute mb-0 fs-18 text-primary">
+                                                    {{ number_format($averageRating, 1) }}
+                                                </h3>
+                                            </div>
+                                            <!-- End Rating Point -->
+
+                                            <span class="fs-13">{{ $totalRatings }} Bewertungen &</span><br>
+                                            <span class="fs-13">{{ $totalReviews }} Rezensionen</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="col">
+                                        <div class="rating-position">
+                                            <!-- Start Title -->
+                                            <h5 class="font-caveat fs-4 mb-4">Aufschlüsselung der Bewertungen</h5>
+                                            <!-- End Title -->
+
+                                            @foreach ($ratingBreakdown as $stars => $percentage)
+                                                <div class="align-items-center d-flex mb-2 rating-dimension gap-2">
+                                                    <!-- Start Rating Quantity -->
+                                                    <div class="d-flex align-items-center gap-2">
+                                                        <span
+                                                            class="fs-14 fw-semibold rating-points">{{ $stars }}</span>
+                                                        <div class="d-flex align-items-center text-primary rating-stars">
+                                                            @for ($i = 1; $i <= 5; $i++)
+                                                                <i
+                                                                    class="{{ $i <= $stars ? 'fa-star-icon' : 'fa-star-icon none' }}"></i>
+                                                            @endfor
                                                         </div>
-                                                    </a>
+                                                    </div>
+                                                    <!-- End Rating Quantity -->
+
+                                                    <!-- Start Progress -->
+                                                    <div class="progress flex-grow-1 me-2">
+                                                        <div class="progress-bar {{ $percentage > 70 ? 'bg-primary' : ($percentage > 40 ? 'bg-warning' : 'text-bg-danger') }}"
+                                                            role="progressbar" style="width: {{ $percentage }}%"
+                                                            aria-valuenow="{{ $percentage }}" aria-valuemin="0"
+                                                            aria-valuemax="100"></div>
+                                                    </div>
+                                                    <!-- End Progress -->
                                                 </div>
                                             @endforeach
-                                        @endif
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        @endforeach
-                    </div>
-                    <script>
-                        $(document).ready(function() {
-                            $('.review-gallery').magnificPopup({
-                                delegate: 'a',
-                                type: 'image',
-                                closeOnContentClick: false,
-                                closeBtnInside: false,
-                                mainClass: 'mfp-with-zoom mfp-img-mobile',
+                            @foreach ($ratings as $review)
+                                <div class="d-flex mb-4">
+                                    <div class="flex-shrink-0">
+                                        <img src="{{ asset('storage/users-avatar/' . ($review->users->avatar ?? 'default-avatar.png')) }}"
+                                            alt="..." height="70" width="70"
+                                            class="object-fit-cover rounded-circle">
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <div class="comment-header d-flex flex-wrap gap-2 mb-3">
+                                            <div>
+                                                <h4 class="fs-18 mb-0">{{ $review->users->name }}</h4>
+                                                <div class="comment-datetime fs-12 text-muted">
+                                                    {{ \Carbon\Carbon::parse($review->created_at)->format('d M Y \a\t h:i a') }}
+                                                </div>
+                                            </div>
+                                            <!-- start rating -->
+                                            <div class="d-flex align-items-center gap-2 ms-auto">
+                                                <div class="d-flex align-items-center text-primary rating-stars">
+                                                    @for ($i = 1; $i <= 5; $i++)
+                                                        <i
+                                                            class="fa-star-icon {{ $review->rating >= $i ? '' : ($review->rating >= $i - 0.5 ? 'half' : 'none') }}"></i>
+                                                    @endfor
+                                                </div>
+                                                <span
+                                                    class="fs-14 fw-semibold rating-points">{{ number_format($review->rating, 1) }}/5</span>
+                                            </div>
+                                            <!-- end /. rating -->
+                                        </div>
+                                        <div class="fs-15">{{ $review->review }}</div>
+                                        <div class="row mt-3 g-2 review-image review-gallery">
+                                            @if (isset($review->rating_image))
+                                                @foreach (json_decode($review->rating_image) as $image)
+                                                    <div class="col-auto">
+                                                        <a href="{{ asset('images/rating/images/' . $image) }}"
+                                                            target="_blank"
+                                                            class="galary-overlay-hover dark-overlay position-relative d-block overflow-hidden rounded-3 review-image-link">
+                                                            <img src="{{ asset('images/rating/images/' . $image) }}"
+                                                                alt="" class="img-fluid rounded-3 object-fit-cover"
+                                                                height="70" width="112">
+                                                            <div
+                                                                class="galary-hover-element h-100 position-absolute start-50 top-50 translate-middle w-100">
+                                                                <i
+                                                                    class="fa-solid fa-expand text-white position-absolute top-50 start-50 translate-middle bg-primary rounded-1 p-2 lh-1"></i>
+                                                            </div>
+                                                        </a>
+                                                    </div>
+                                                @endforeach
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                        <script>
+                            $(document).ready(function() {
+                                $('.review-gallery').magnificPopup({
+                                    delegate: 'a',
+                                    type: 'image',
+                                    closeOnContentClick: false,
+                                    closeBtnInside: false,
+                                    mainClass: 'mfp-with-zoom mfp-img-mobile',
 
-                                // If you enable allowHTMLInTemplate -
-                                // make sure your HTML attributes are sanitized if they can be created by a non-admin user
-                                allowHTMLInTemplate: true,
-                                image: {
-                                    verticalFit: true,
-                                    titleSrc: function(item) {
-                                        return item.el.attr('title') + ' &middot; <a class="image-source-link" href="' +
-                                            item.el.attr('data-source') + '" target="_blank">image source</a>';
+                                    // If you enable allowHTMLInTemplate -
+                                    // make sure your HTML attributes are sanitized if they can be created by a non-admin user
+                                    allowHTMLInTemplate: true,
+                                    image: {
+                                        verticalFit: true,
+                                        titleSrc: function(item) {
+                                            return item.el.attr('title') + ' · <a class="image-source-link" href="' +
+                                                item.el.attr('data-source') + '" target="_blank">image source</a>';
+                                        }
+                                    },
+
+                                    gallery: {
+                                        enabled: true
+                                    },
+                                    zoom: {
+                                        enabled: true,
+                                        duration: 300, // don't foget to change the duration also in CSS
+                                        opener: function(element) {
+                                            return element.find('img');
+                                        }
                                     }
-                                },
 
-                                gallery: {
-                                    enabled: true
-                                },
-                                zoom: {
-                                    enabled: true,
-                                    duration: 300, // don't foget to change the duration also in CSS
-                                    opener: function(element) {
-                                        return element.find('img');
-                                    }
-                                }
-
+                                });
                             });
-                        });
-                    </script>
-                    <!-- end /. reviews section -->
-                    <hr class="my-5">
-                    <!-- Start Comment and Rating Form Section -->
+                        </script>
+                        <!-- end /. reviews section -->
+                        <hr class="my-5">
+                        <!-- Start Comment and Rating Form Section -->
 
-                    <style>
-                        .star-rating {
-                            display: flex;
-                            flex-direction: row-reverse;
-                            /* Reverse the visual order */
-                            justify-content: flex-end;
-                        }
+                        <style>
+                            .star-rating {
+                                display: flex;
+                                flex-direction: row-reverse;
+                                /* Reverse the visual order */
+                                justify-content: flex-end;
+                            }
 
-                        .star-rating input[type="radio"] {
-                            display: none;
-                            /* Hide radio buttons */
-                        }
+                            .star-rating input[type="radio"] {
+                                display: none;
+                                /* Hide radio buttons */
+                            }
 
-                        .star-rating label.star {
-                            font-size: 24px;
-                            color: grey;
-                            cursor: pointer;
-                            margin-right: 5px;
-                        }
+                            .star-rating label.star {
+                                font-size: 24px;
+                                color: grey;
+                                cursor: pointer;
+                                margin-right: 5px;
+                            }
 
-                        .star-rating input[type="radio"]:checked~label.star,
-                        .star-rating label.star:hover,
-                        .star-rating label.star:hover~label.star {
-                            /* Highlight the current star and all previous stars */
-                            color: orange;
-                        }
-                    </style>
-                    <div class="mb-4 mb-lg-0">
-                        <h4 class="fw-semibold fs-3 mb-4">Leave a <span class="font-caveat text-primary">Rating</span>
-                        </h4>
-                        <form action="{{ route('rating.store') }}" method="POST" class="row g-4"
-                            enctype="multipart/form-data">
-                            @csrf
-                            <input type="hidden" name="pro_id" value="{{ $product->id }}">
+                            .star-rating input[type="radio"]:checked~label.star,
+                            .star-rating label.star:hover,
+                            .star-rating label.star:hover~label.star {
+                                /* Highlight the current star and all previous stars */
+                                color: orange;
+                            }
+                        </style>
+                        <div class="mb-4 mb-lg-0">
+                            <h4 class="fw-semibold fs-3 mb-4">Hinterlassen Sie eine <span class="font-caveat text-primary">Bewertung</span>
+                            </h4>
+                            <form action="{{ route('rating.store') }}" method="POST" class="row g-4"
+                                enctype="multipart/form-data">
+                                @csrf
+                                <input type="hidden" name="pro_id" value="{{ $product->id }}">
 
-                            <!-- Rating Section -->
-                            <div class="col-sm-12">
-                                <label class="required fw-medium mb-2">Rate the Product</label>
-                                <div class="rating-container">
-                                    <div class="star-rating">
-                                        <input type="radio" id="5-stars" name="rating" value="5" required>
-                                        <label for="5-stars" class="star">&#9733;</label>
+                                <!-- Rating Section -->
+                                <div class="col-sm-12">
+                                    <label class="required fw-medium mb-2">Produkt bewerten</label>
+                                    <div class="rating-container">
+                                        <div class="star-rating">
+                                            <input type="radio" id="5-stars" name="rating" value="5" required>
+                                            <label for="5-stars" class="star">★</label>
 
-                                        <input type="radio" id="4-stars" name="rating" value="4">
-                                        <label for="4-stars" class="star">&#9733;</label>
+                                            <input type="radio" id="4-stars" name="rating" value="4">
+                                            <label for="4-stars" class="star">★</label>
 
-                                        <input type="radio" id="3-stars" name="rating" value="3">
-                                        <label for="3-stars" class="star">&#9733;</label>
+                                            <input type="radio" id="3-stars" name="rating" value="3">
+                                            <label for="3-stars" class="star">★</label>
 
-                                        <input type="radio" id="2-stars" name="rating" value="2">
-                                        <label for="2-stars" class="star">&#9733;</label>
+                                            <input type="radio" id="2-stars" name="rating" value="2">
+                                            <label for="2-stars" class="star">★</label>
 
-                                        <input type="radio" id="1-star" name="rating" value="1">
-                                        <label for="1-star" class="star">&#9733;</label>
+                                            <input type="radio" id="1-star" name="rating" value="1">
+                                            <label for="1-star" class="star">★</label>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
 
-                            <!-- Review Textarea -->
-                            <div class="col-sm-12">
-                                <div class="">
-                                    <label class="required fw-medium mb-2">Comment</label>
-                                    <textarea class="form-control" rows="7" placeholder="Write your review here" name="review" required></textarea>
+                                <!-- Review Textarea -->
+                                <div class="col-sm-12">
+                                    <div class="">
+                                        <label class="required fw-medium mb-2">Kommentar</label>
+                                        <textarea class="form-control" rows="7" placeholder="Schreiben Sie hier Ihre Bewertung" name="review" required></textarea>
+                                    </div>
                                 </div>
-                            </div>
 
-                            <!-- Image Upload -->
-                            <div class="col-sm-12">
-                                <label class="fw-medium mb-2">Upload Images (Optional)</label>
-                                <input type="file" name="image[]" multiple class="form-control"
-                                    accept=".jpg,.jpeg,.png" style="height: 35px; !important">
-                            </div>
+                                <!-- Image Upload -->
+                                <div class="col-sm-12">
+                                    <label class="fw-medium mb-2">Bilder hochladen (Optional)</label>
+                                    <input type="file" name="image[]" multiple class="form-control"
+                                        accept=".jpg,.jpeg,.png" style="height: 35px; !important">
+                                </div>
 
-                            <!-- Submit Button -->
-                            <div class="col-sm-12 text-end">
-                                <button type="submit" class="btn btn-primary">Submit</button>
-                            </div>
-                        </form>
+                                <!-- Submit Button -->
+                                <div class="col-sm-12 text-end">
+                                    <button type="submit" class="btn btn-primary">Senden</button>
+                                </div>
+                            </form>
+                        </div>
+                        <!-- End Comment and Rating Form Section -->
+
                     </div>
-                    <!-- End Comment and Rating Form Section -->
-
-                </div>
-                <div class="col-lg-4 ps-xxl-5 sidebar">
-                    <div class="border mb-4 p-4 rounded-4">
-                        <h4 class="fw-semibold mb-4">Provider <span class="font-caveat text-primary">information</span>
-                        </h4>
-                        <hr class="my-5" style="margin-top: 0px !important; margin-bottom: 0px !important;">
-                        <div class="col-sm-12">
-                            <!-- Product Details -->
-                            <ul class="d-flex flex-column fs-14 gap-2 list-unstyled mb-1 mt-4 text-muted">
-                                <!-- Vendor Address -->
-                                @if ($product->vendor)
-                                    <li><i class="fa-solid fa-user fs-13 me-2"></i>Name: {{ $product->vendor->name }}</li>
-                                    @if ($product->vendor->address)
-                                    <li><i class="fa-solid fa-location-dot fs-13 me-2"></i>Address:
-                                         {{ $product->vendor->address }}</li>
-                                    @endif
-                                    @if ($product->vendor->role_as === null)
-                                        <li><i class="fa-solid fa-envelope fs-13 me-2"></i>Email:
-                                            {{ $product->vendor->email }}</li>
-                                            @if ($product->vendor->mobile)
-                                        <li><i class="fa-solid fa-phone fs-13 me-2"></i>Phone:
-                                             {{ $product->vendor->mobile }}</li>
-                                             @endif
-                                    @endif
-                                @else
-                                    <li><i class="fa-solid fa-user fs-13 me-2"></i>Vendor: Information not available</li>
-                                @endif
-                            </ul>
-
-                            @if ($product->vendor->role_as === 'vendor')
-                                <!-- Product Price Section -->
-                                <div class="row g-0">
-                                    <div class="col-sm-6 ps-0 py-3">
-                                        @if ($product->product_discount_price)
-                                            <p id="product-price" class="fs-5 fw-bold fw-medium mb-0 text-primary">
-                                                €<span id="price">{{ $product->product_discount_price }}</span>
-                                                <del class="text-muted fs-6">€{{ $product->product_regular_price }}</del>
-                                            </p>
-                                        @else
-                                            <p id="product-price" class="fs-5 fw-bold fw-medium mb-0 text-primary">
-                                                €<span id="price">{{ $product->product_regular_price }}</span>
-                                            </p>
+                    <div class="col-lg-4 ps-xxl-5 sidebar">
+                        <div class="border mb-4 p-4 rounded-4">
+                            <h4 class="fw-semibold mb-4">Anbieter-<span class="font-caveat text-primary">Informationen</span>
+                            </h4>
+                            <hr class="my-5" style="margin-top: 0px !important; margin-bottom: 0px !important;">
+                            <div class="col-sm-12">
+                                <!-- Product Details -->
+                                <ul class="d-flex flex-column fs-14 gap-2 list-unstyled mb-1 mt-4 text-muted">
+                                    <!-- Vendor Address -->
+                                    @if ($product->vendor)
+                                        <li><i class="fa-solid fa-user fs-13 me-2"></i>Name: {{ $product->vendor->name }}</li>
+                                        @if ($product->vendor->address)
+                                        <li><i class="fa-solid fa-location-dot fs-13 me-2"></i>Adresse:
+                                             {{ $product->vendor->address }}</li>
                                         @endif
+                                        @if ($product->vendor->role_as === null)
+                                            <li><i class="fa-solid fa-envelope fs-13 me-2"></i>Email:
+                                                {{ $product->vendor->email }}</li>
+                                                @if ($product->vendor->mobile)
+                                            <li><i class="fa-solid fa-phone fs-13 me-2"></i>Telefon:
+                                                 {{ $product->vendor->mobile }}</li>
+                                                 @endif
+                                        @endif
+                                    @else
+                                        <li><i class="fa-solid fa-user fs-13 me-2"></i>Anbieter: Keine Informationen verfügbar</li>
+                                    @endif
+                                </ul>
+
+                                @if ($product->vendor->role_as === 'vendor')
+                                    <!-- Product Price Section -->
+                                    <div class="row g-0">
+                                        <div class="col-sm-6 ps-0 py-3">
+                                            @if ($product->product_discount_price)
+                                                <p id="product-price" class="fs-5 fw-bold fw-medium mb-0 text-primary">
+                                                    €<span id="price">{{ $product->product_discount_price }}</span>
+                                                    <del class="text-muted fs-6">€{{ $product->product_regular_price }}</del>
+                                                </p>
+                                            @else
+                                                <p id="product-price" class="fs-5 fw-bold fw-medium mb-0 text-primary">
+                                                    €<span id="price">{{ $product->product_regular_price }}</span>
+                                                </p>
+                                            @endif
+                                        </div>
                                     </div>
-                                </div>
-                            @endif
-                        </div>
-
-                        <div class="col-sm-12">
-                            @if ($product->vendor->role_as === null)
-                                <br>
-                                <!-- Chat and Buy Now -->
-                                <a href="{{ URL('/chatify/' . $product->vendor->id) }}"
-                                    class="btn btn-dark w-100" style="margin-bottom: 10px;">
-                                    <i class="fa-solid fa-envelope" style="margin-right: 5px;"></i> Send Message
-                                </a>
-                            @elseif ($product->vendor->role_as === 'vendor')
-                                <!-- users website and facebook button -->
-                                @if (!empty($product->vendor->user_website))
-                                    <!-- Website Button -->
-                                    <a href="{{ $product->vendor->user_website }}"
-                                        class="btn btn-success w-100" style="margin-bottom: 10px;">
-                                        <i class="fa-solid fa-globe" style="margin-right: 5px;"></i> Visit Website
-                                    </a>
                                 @endif
+                            </div>
 
-                                @if (!empty($product->vendor->user_fb))
-                                    <!-- Facebook Button -->
-                                    <a href="{{ $product->vendor->user_fb }}"  class="btn btn-info w-100"
-                                        style="margin-bottom: 10px; ">
-                                        <i class="fab fa-facebook" style="margin-right: 5px;"></i> View Facebook
+                            <div class="col-sm-12">
+                                @if ($product->vendor->role_as === null)
+                                    <br>
+                                    <!-- Chat and Buy Now -->
+                                    <a href="{{ URL('/chatify/' . $product->vendor->id) }}"
+                                        class="btn btn-dark w-100" style="margin-bottom: 10px;">
+                                        <i class="fa-solid fa-envelope" style="margin-right: 5px;"></i> Nachricht senden
                                     </a>
-                                @endif
-                                <br>
-                                <br>
-                                <!-- Example: Adding vendor ID dynamically in the DOM -->
-                                <input type="hidden" id="vendor-id" value="{{ $product->vendor->id }}">
-                                <button type="button" id="buy-now" class="btn btn-primary w-100">
-                                    <i class="fa-solid fa-bag-shopping" style="margin-right: 5px;"></i> Buy Now
-                                    <span id="loading-indicator" class="spinner-border spinner-border-sm text-light ms-2"
-                                        style="display: none;" role="status" aria-hidden="true"></span>
-                                </button>
+                                @elseif ($product->vendor->role_as === 'vendor')
+                                    <!-- users website and facebook button -->
+                                    @if (!empty($product->vendor->user_website))
+                                        <!-- Website Button -->
+                                        <a href="{{ $product->vendor->user_website }}"
+                                            class="btn btn-success w-100" style="margin-bottom: 10px;">
+                                            <i class="fa-solid fa-globe" style="margin-right: 5px;"></i> Webseite besuchen
+                                        </a>
+                                    @endif
 
-                                <!-- Apply Coupon Section -->
-                                <div class="small text-center mt-2">
-                                    <a href="javascript:void(0)" id="apply-coupon-link">Apply Coupon?</a>
-                                </div>
-                                <div id="coupon-box" class="mt-3" style="display: none;">
-                                    <input type="text" id="coupon-code" class="form-control"
-                                        placeholder="Enter Coupon Code">
-                                    <small id="coupon-message" class="text-muted"></small>
-                                </div>
-                            @endif
-                        </div>
-                    </div>
-                    <!-- start opening hours -->
-                    <div class="border p-4 rounded-4">
-                        <div class="align-items-center d-flex justify-content-between mb-4">
-                            <h4 class="w-semibold mb-0">Pickup <span class="font-caveat text-primary">Time</span></h4>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor"
-                                class="bi bi-clock" viewBox="0 0 16 16">
-                                <path
-                                    d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z">
-                                </path>
-                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"></path>
-                            </svg>
-                        </div>
-                        <div class="align-items-center d-flex justify-content-between mb-3">
-                            {{-- <span class="fw-semibold">Monday</span> --}}
-                            <span class="fw-semibold">
-                                @if ($product->pickup_start_time && $product->pickup_end_time)
-                                    {{ \Carbon\Carbon::parse($product->pickup_start_time)->format('g:i a') }} -
-                                    {{ \Carbon\Carbon::parse($product->pickup_end_time)->format('g:i a') }}
-                                @else
-                                    Pickup time not available
-                                @endif
-                            </span>
-                        </div>
-                    </div>
-                    <!-- end /. opening hours -->
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- end /. listing details -->
-    <!-- start listings carousel -->
-    <div class="py-5 position-relative overflow-hidden">
-        <div class="container py-4">
-            <div class="row justify-content-center">
-                <div class="col-sm-10 col-md-10 col-lg-8 col-xl-7">
-                    <!-- start section header -->
-                    <div class="section-header text-center mb-5" data-aos="fade-down">
-                        <!-- start subtitle -->
-                        <div
-                            class="d-inline-block font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-primary">
-                            Similar Listings</div>
-                        <!-- end /. subtitle -->
-                        <!-- start title -->
-                        <h2 class="display-5 fw-semibold mb-3 section-header__title text-capitalize">Similar Listings you
-                            may like</h2>
-                        <!-- end /. title -->
-                        <!-- start description -->
-                        <div class="sub-title fs-16">Discover exciting categories. <span
-                                class="text-primary fw-semibold">Find what you’re looking for.</span></div>
-                        <!-- end /. description -->
-                    </div>
-                    <!-- end /. section header -->
-                </div>
-            </div>
-            <div class="listings-carousel owl-carousel owl-theme owl-nav-bottom">
-                <!-- start listing card -->
-                @foreach ($relatedProducts as $relatedProduct)
-                    <div class="card rounded-3 w-100 flex-fill overflow-hidden">
-                        <!-- start card link -->
-                        <a href="{{ route('front.product.details', encrypt($relatedProduct->id)) }}"
-                            class="stretched-link"></a>
-                        <!-- end /. card link -->
+                                    @if (!empty($product->vendor->user_fb))
+                                        <!-- Facebook Button -->
+                                        <a href="{{ $product->vendor->user_fb }}"  class="btn btn-info w-100"
+                                            style="margin-bottom: 10px; ">
+                                            <i class="fab fa-facebook" style="margin-right: 5px;"></i> Facebook ansehen
+                                        </a>
+                                    @endif
+                                    <br>
+                                    <br>
+                                    <!-- Example: Adding vendor ID dynamically in the DOM -->
+                                    <input type="hidden" id="vendor-id" value="{{ $product->vendor->id }}">
+                                    <button type="button" id="buy-now" class="btn btn-primary w-100">
+                                        <i class="fa-solid fa-bag-shopping" style="margin-right: 5px;"></i> Jetzt kaufen
+                                        <span id="loading-indicator" class="spinner-border spinner-border-sm text-light ms-2"
+                                            style="display: none;" role="status" aria-hidden="true"></span>
+                                    </button>
 
-                        <!-- start card image wrap -->
-                        <div class="card-img-wrap card-image-hover overflow-hidden">
-                            <img src="{{ asset('images/products/' . $relatedProduct->product_thumbnail_image) }}"
-                                alt="{{ $relatedProduct->product_name }}" class="img-fluid">
-                            <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
-                                @if (Auth::check())
-                                    @php
-                                        $countWishlist = \App\Models\Wishlist::where([
-                                            'user_id' => auth()->user()->id,
-                                            'w_product_id' => $relatedProduct->id,
-                                        ])->count();
-                                    @endphp
-                                    <!-- Dynamic Wishlist Button -->
-                                    <a href="javascript:void(0)"
-                                        class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle updateWishlist"
-                                        data-pro_id="{{ $relatedProduct->id }}" data-bs-toggle="tooltip"
-                                        data-bs-placement="top" data-bs-title="Bookmark">
-                                        <!-- Check if product is in wishlist and set correct icon class -->
-                                        <i
-                                            class="fa-heart @if ($countWishlist > 0) fa-solid @else fa-regular @endif"></i>
-                                    </a>
-                                @else
-                                    <!-- If the user is not logged in, show empty heart and redirect to login -->
-                                    <a href="javascript:void(0)"
-                                        class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle userLogin"
-                                        data-bs-toggle="tooltip" data-bs-placement="top"
-                                        data-bs-title="Login to Bookmark">
-                                        <i class="fa-regular fa-heart me-1"></i>
-                                    </a>
+                                    <!-- Apply Coupon Section -->
+                                    <div class="small text-center mt-2">
+                                        <a href="javascript:void(0)" id="apply-coupon-link">Gutschein einlösen?</a>
+                                    </div>
+                                    <div id="coupon-box" class="mt-3" style="display: none;">
+                                        <input type="text" id="coupon-code" class="form-control"
+                                            placeholder="Gutscheincode eingeben">
+                                        <small id="coupon-message" class="text-muted"></small>
+                                    </div>
                                 @endif
                             </div>
                         </div>
-                        <!-- end /. card image wrap -->
-
-                        <div class="d-flex flex-column h-100 position-relative p-4">
-                            <div
-                                class="align-items-center bg-primary d-flex justify-content-center position-absolute rounded-circle text-white">
+                        <!-- start opening hours -->
+                        <div class="border p-4 rounded-4">
+                            <div class="align-items-center d-flex justify-content-between mb-4">
+                                <h4 class="w-semibold mb-0">Abhol-<span class="font-caveat text-primary">Zeit</span></h4>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor"
+                                    class="bi bi-clock" viewBox="0 0 16 16">
+                                    <path
+                                        d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z">
+                                    </path>
+                                    <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"></path>
+                                </svg>
                             </div>
-                            <div class="align-items-center d-flex flex-wrap gap-1 text-primary card-start">
-                                <!-- start ratings -->
-                                <i class="fa-solid fa-star"></i>
-                                <!-- end /. ratings -->
-                                <!-- start ratings counter text -->
-                                <span class="fw-medium text-primary">
-                                    <span class="fs-5 fw-semibold me-1">
-                                        {{ number_format($relatedProduct->average_rating, 1) }}
-                                    </span>
-                                    ({{ $relatedProduct->reviews_count }} reviews)
+                            <div class="align-items-center d-flex justify-content-between mb-3">
+                                {{-- <span class="fw-semibold">Monday</span> --}}
+                                <span class="fw-semibold">
+                                    @if ($product->pickup_start_time && $product->pickup_end_time)
+                                        {{ \Carbon\Carbon::parse($product->pickup_start_time)->format('g:i a') }} -
+                                        {{ \Carbon\Carbon::parse($product->pickup_end_time)->format('g:i a') }}
+                                    @else
+                                        Abholzeit nicht verfügbar
+                                    @endif
                                 </span>
-                                <!-- end /. ratings counter text -->
                             </div>
-                            <!-- start card title -->
-                            <h4 class="fs-5 fw-semibold mb-0">{{ $relatedProduct->product_name }}</h4>
-                            <p class="location">{{ $relatedProduct->pro_location_name }} &
-                                ({{ $relatedProduct->pro_zipcode }})</p>
-                            <!-- end /. card title -->
                         </div>
+                        <!-- end /. opening hours -->
                     </div>
-                @endforeach
-                <!-- end /. listing card -->
+                </div>
             </div>
-            <style>
-                /* Ensuring card's height is consistent */
-                .listings-carousel .card {
-                    display: flex;
-                    flex-direction: column;
-                    height: 100%;
-                }
-
-                /* Ensuring the card's content stays within the same height */
-                .listings-carousel .card-img-wrap {
-                    position: relative;
-                    overflow: hidden;
-                    height: 200px;
-                    /* Fixed height for images */
-                }
-
-                /* Ensuring text doesn't overflow in the location */
-                .listings-carousel .card .location {
-                    white-space: nowrap;
-                    /* Prevents the location text from wrapping */
-                    overflow: hidden;
-                    text-overflow: ellipsis;
-                    /* Shows "..." if the location is too long */
-                    width: 100%;
-                    /* Makes sure it takes full available space */
-                }
-
-                /* Make sure all the card content fills the available space equally */
-                .listings-carousel .card .d-flex.flex-column {
-                    flex-grow: 1;
-                    display: flex;
-                    justify-content: space-between;
-                    /* This makes sure the content is spaced evenly */
-                }
-            </style>
         </div>
-    </div>
-    <!-- end /. listings carousel -->
+        <!-- end /. listing details -->
+        <!-- start listings carousel -->
+        <div class="py-5 position-relative overflow-hidden">
+            <div class="container py-4">
+                <div class="row justify-content-center">
+                    <div class="col-sm-10 col-md-10 col-lg-8 col-xl-7">
+                        <!-- start section header -->
+                        <div class="section-header text-center mb-5" data-aos="fade-down">
+                            <!-- start subtitle -->
+                            <div
+                                class="d-inline-block font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-primary">
+                                Ähnliche Angebote</div>
+                            <!-- end /. subtitle -->
+                            <!-- start title -->
+                            <h2 class="display-5 fw-semibold mb-3 section-header__title text-capitalize">Ähnliche Angebote,
+                                die Ihnen gefallen könnten</h2>
+                            <!-- end /. title -->
+                            <!-- start description -->
+                            <div class="sub-title fs-16">Entdecken Sie spannende Kategorien. <span
+                                    class="text-primary fw-semibold">Finden Sie, was Sie suchen.</span></div>
+                            <!-- end /. description -->
+                        </div>
+                        <!-- end /. section header -->
+                    </div>
+                </div>
+                <div class="listings-carousel owl-carousel owl-theme owl-nav-bottom">
+                    <!-- start listing card -->
+                    @foreach ($relatedProducts as $relatedProduct)
+                        <div class="card rounded-3 w-100 flex-fill overflow-hidden">
+                            <!-- start card link -->
+                            <a href="{{ route('front.product.details', encrypt($relatedProduct->id)) }}"
+                                class="stretched-link"></a>
+                            <!-- end /. card link -->
+
+                            <!-- start card image wrap -->
+                            <div class="card-img-wrap card-image-hover overflow-hidden">
+                                <img src="{{ asset('images/products/' . $relatedProduct->product_thumbnail_image) }}"
+                                    alt="{{ $relatedProduct->product_name }}" class="img-fluid">
+                                <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
+                                    @if (Auth::check())
+                                        @php
+                                            $countWishlist = \App\Models\Wishlist::where([
+                                                'user_id' => auth()->user()->id,
+                                                'w_product_id' => $relatedProduct->id,
+                                            ])->count();
+                                        @endphp
+                                        <!-- Dynamic Wishlist Button -->
+                                        <a href="javascript:void(0)"
+                                            class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle updateWishlist"
+                                            data-pro_id="{{ $relatedProduct->id }}" data-bs-toggle="tooltip"
+                                            data-bs-placement="top" data-bs-title="Lesezeichen setzen">
+                                            <!-- Check if product is in wishlist and set correct icon class -->
+                                            <i
+                                                class="fa-heart @if ($countWishlist > 0) fa-solid @else fa-regular @endif"></i>
+                                        </a>
+                                    @else
+                                        <!-- If the user is not logged in, show empty heart and redirect to login -->
+                                        <a href="javascript:void(0)"
+                                            class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle userLogin"
+                                            data-bs-toggle="tooltip" data-bs-placement="top"
+                                            data-bs-title="Anmelden, um ein Lesezeichen zu setzen">
+                                            <i class="fa-regular fa-heart me-1"></i>
+                                        </a>
+                                    @endif
+                                </div>
+                            </div>
+                            <!-- end /. card image wrap -->
+
+                            <div class="d-flex flex-column h-100 position-relative p-4">
+                                <div
+                                    class="align-items-center bg-primary d-flex justify-content-center position-absolute rounded-circle text-white">
+                                </div>
+                                <div class="align-items-center d-flex flex-wrap gap-1 text-primary card-start">
+                                    <!-- start ratings -->
+                                    <i class="fa-solid fa-star"></i>
+                                    <!-- end /. ratings -->
+                                    <!-- start ratings counter text -->
+                                    <span class="fw-medium text-primary">
+                                        <span class="fs-5 fw-semibold me-1">
+                                            {{ number_format($relatedProduct->average_rating, 1) }}
+                                        </span>
+                                        ({{ $relatedProduct->reviews_count }} Bewertungen)
+                                    </span>
+                                    <!-- end /. ratings counter text -->
+                                </div>
+                                <!-- start card title -->
+                                <h4 class="fs-5 fw-semibold mb-0">{{ $relatedProduct->product_name }}</h4>
+                                <p class="location">{{ $relatedProduct->pro_location_name }} &
+                                    ({{ $relatedProduct->pro_zipcode }})</p>
+                                <!-- end /. card title -->
+                            </div>
+                        </div>
+                    @endforeach
+                    <!-- end /. listing card -->
+                </div>
+                <style>
+                    /* Ensuring card's height is consistent */
+                    .listings-carousel .card {
+                        display: flex;
+                        flex-direction: column;
+                        height: 100%;
+                    }
+
+                    /* Ensuring the card's content stays within the same height */
+                    .listings-carousel .card-img-wrap {
+                        position: relative;
+                        overflow: hidden;
+                        height: 200px;
+                        /* Fixed height for images */
+                    }
+
+                    /* Ensuring text doesn't overflow in the location */
+                    .listings-carousel .card .location {
+                        white-space: nowrap;
+                        /* Prevents the location text from wrapping */
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        /* Shows "..." if the location is too long */
+                        width: 100%;
+                        /* Makes sure it takes full available space */
+                    }
+
+                    /* Make sure all the card content fills the available space equally */
+                    .listings-carousel .card .d-flex.flex-column {
+                        flex-grow: 1;
+                        display: flex;
+                        justify-content: space-between;
+                        /* This makes sure the content is spaced evenly */
+                    }
+                </style>
+            </div>
+        </div>
+        <!-- end /. listings carousel -->
 
 @endsection

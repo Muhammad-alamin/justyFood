@@ -24,8 +24,8 @@
                                                 <div class="col-lg-10">
                                                     <div class="form-group">
                                                         <div class="form-control-wrap">
-                                                            <label for="product_stock" class="form-label">Product Quantity</label>
-                                                            <input type="text" class="form-control" name="product_quantity" id="product_quantity" value="{{old('product_quantity', isset($product)?$product->product_quantity:null)}}" placeholder="Enter Product Quantity">
+                                                            <label for="product_stock" class="form-label">Produktmenge</label>
+                                                            <input type="text" class="form-control" name="product_quantity" id="product_quantity" value="{{old('product_quantity', isset($product)?$product->product_quantity:null)}}" placeholder="Produktmenge eingeben">
                                                             @error('product_quantity')<i class="text-danger">{{$message}}</i>@enderror
                                                         </div>
                                                     </div>
@@ -34,7 +34,7 @@
                                             <div class="row g-3">
                                                 <div class="col-lg-10">
                                                     <div class="form-group mt-2">
-                                                        <button type="submit" class="btn btn-lg btn-primary">Update</button>
+                                                        <button type="submit" class="btn btn-lg btn-primary">Aktualisieren</button>
                                                     </div>
                                                 </div>
                                             </div>

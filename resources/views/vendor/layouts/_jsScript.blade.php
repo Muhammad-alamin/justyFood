@@ -163,7 +163,7 @@ $(document).ready(function() {
         function loadParentSubcategories(category_id, selectedParentSubCatId = null) {
             $("#parent_sub_cat").empty().attr('disabled', 'disabled');
             $("#parent_sub_cat").append(
-                '<option value="" selected disabled>Select Subcategory</option>');
+                '<option value="" selected disabled>Unterkategorie auswählen</option>');
 
             if (category_id) {
                 $.ajax({
@@ -201,7 +201,7 @@ $(document).ready(function() {
         function loadChildSubcategories(parent_sub_cat_id, selectedChildSubCatId = null) {
             $("#child_sub_cat").empty().attr('disabled', 'disabled');
             $("#child_sub_cat").append(
-                '<option value="" selected disabled>Select Child Subcategory</option>');
+                '<option value="" selected disabled>Wählen Sie die untergeordnete Unterkategorie aus</option>');
 
             if (parent_sub_cat_id) {
                 $.ajax({
@@ -244,7 +244,7 @@ $(document).ready(function() {
                 '<option value="" selected disabled>Select Subcategory</option>');
             $("#child_sub_cat").empty().attr('disabled', 'disabled');
             $("#child_sub_cat").append(
-                '<option value="" selected disabled>Select Child Subcategory</option>');
+                '<option value="" selected disabled>Wählen Sie die untergeordnete Unterkategorie aus</option>');
 
             if (category_id) {
                 loadParentSubcategories(category_id);
@@ -258,7 +258,7 @@ $(document).ready(function() {
             // Reset child subcategory dropdown
             $("#child_sub_cat").empty().attr('disabled', 'disabled');
             $("#child_sub_cat").append(
-                '<option value="" selected disabled>Select Child Subcategory</option>');
+                '<option value="" selected disabled>Wählen Sie die untergeordnete Unterkategorie aus</option>');
 
 
             if (parent_sub_cat_id) {
@@ -374,7 +374,7 @@ $(document).ready(function() {
 
                             // Populate select box with multiple locations
                             $('#location_select').append(
-                                '<option selected disabled>Select a location</option>');
+                                '<option selected disabled>Wählen Sie einen Standort aus</option>');
                             $.each(response.locations, function(index, location) {
                                 $('#location_select').append(
                                     `<option value="${location.name}">${location.name}</option>`

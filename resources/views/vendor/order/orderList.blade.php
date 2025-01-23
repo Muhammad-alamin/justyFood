@@ -2,10 +2,8 @@
 
 @section('content')
 
-
     <!-- content @s -->
     <div class="nk-content ">
-
         <div class="container-fluid">
             <div class="nk-content-inner">
                 <div class="nk-content-body">
@@ -13,7 +11,7 @@
                         <div class="nk-block nk-block-lg">
                             <div class="nk-block-head">
                                 <div class="nk-block-head-content">
-                                    <h4 class="nk-block-title">Order List</h4>
+                                    <h4 class="nk-block-title">Bestellliste</h4>
                                     <div class="nk-block-des">
                                     </div>
                                 </div>
@@ -24,12 +22,12 @@
                                     <table class="datatable-init nk-tb-list nk-tb-ulist" data-auto-responsive="false">
                                         <thead>
                                         <tr class="nk-tb-item nk-tb-head">
-                                            <th class="nk-tb-col"><span class="sub-text">Order id</span></th>
-                                            <th class="nk-tb-col tb-col-mb"><span class="sub-text">Customer name</span></th>
-                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">Address</span></th>
-                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Phone</span></th>
+                                            <th class="nk-tb-col"><span class="sub-text">Bestell-ID</span></th>
+                                            <th class="nk-tb-col tb-col-mb"><span class="sub-text">Kundenname</span></th>
+                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">Adresse</span></th>
+                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Telefonnummer</span></th>
                                             <th class="nk-tb-col tb-col-lg"><span class="sub-text">Status</span></th>
-                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Price</span></th>
+                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Preis</span></th>
                                             <th class="nk-tb-col nk-tb-col-tools text-right">
                                             </th>
                                         </tr>

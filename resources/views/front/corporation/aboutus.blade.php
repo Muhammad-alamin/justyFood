@@ -1,30 +1,30 @@
 @extends('front.layouts.master')
 @section('content')
-    <!-- start page header -->
-    <section class="dark-overlay hero mx-3 overflow-hidden position-relative py-4 py-lg-5 rounded-4 text-white">
-        <img class="bg-image" src="{{ asset('front/assets/images/testimonilabg.webp') }}" alt="About Us Image">
-        <div class="container overlay-content py-5">
-            <div class="row justify-content-center">
-                <div class="col-sm-10 col-md-10 col-lg-10">
-                    <!-- start section header -->
-                    <div class="section-header text-center" data-aos="fade-down">
-                        <!-- start description -->
-                        <div class="bg-primary d-inline-block fs-14 mb-3 px-4 py-2 rounded-5 sub-title text-uppercase">
-                            Über Justyfood</div>
-                        <!-- end /. section header sub title -->
+        <!-- start page header -->
+        <section class="dark-overlay hero mx-3 overflow-hidden position-relative py-4 py-lg-5 rounded-4 text-white">
+            <img class="bg-image" src="{{ asset('front/assets/images/testimonilabg.webp') }}" alt="Über uns Bild">
+            <div class="container overlay-content py-5">
+                <div class="row justify-content-center">
+                    <div class="col-sm-10 col-md-10 col-lg-10">
                         <!-- start section header -->
-                        <h2 class="display-4 fw-semibold mb-3 section-header__title text-capitalize">About Us</h2>
-                        <!-- end /. section header title -->
-                        <!-- start description -->
-                        <div class="sub-title fs-16">Discover who we are, our story, and how we’re making a difference in the world of food sustainability.</div>
-                        <!-- end /. section header sub title -->
+                        <div class="section-header text-center" data-aos="fade-down">
+                            <!-- start description -->
+                            <div class="bg-primary d-inline-block fs-14 mb-3 px-4 py-2 rounded-5 sub-title text-uppercase">
+                                Über Justyfood</div>
+                            <!-- end /. section header sub title -->
+                            <!-- start section header -->
+                            <h2 class="display-4 fw-semibold mb-3 section-header__title text-capitalize">Über uns</h2>
+                            <!-- end /. section header title -->
+                            <!-- start description -->
+                            <div class="sub-title fs-16">Entdecken Sie, wer wir sind, unsere Geschichte und wie wir einen Unterschied in der Welt der Lebensmittelnachhaltigkeit machen.</div>
+                            <!-- end /. section header sub title -->
+                        </div>
+                        <!-- end /. section header -->
                     </div>
-                    <!-- end /. section header -->
                 </div>
             </div>
-        </div>
-    </section>
-    <!-- end /. page header -->
+        </section>
+        <!-- end /. page header -->
 
     <!-- start about us -->
     <div class="py-5">

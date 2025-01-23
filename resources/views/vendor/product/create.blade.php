@@ -14,7 +14,7 @@
                                     <div class="card">
                                         <div class="card-inner">
                                             <div class="card-head">
-                                                <h5 class="card-title">Create Food</h5>
+                                                <h5 class="card-title">Lebensmittel erstellen</h5>
                                             </div>
                                             {{-- <!-- Warning Message -->
                                             @if ($paymentSettings && $paymentSettings->payment_approval === 'Unapproved')
@@ -32,12 +32,12 @@
                                                 <div class="row g-4">
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
-                                                            <label class="form-label">Category Name</label>
+                                                            <label class="form-label">Kategoriename</label>
                                                             <div class="form-control-wrap ">
                                                                 <div class="form-control-select">
                                                                     <select class="form-control" id="default-06"
                                                                         name="category_id" id="category_id">
-                                                                        <option selected="" disabled="">Select category
+                                                                        <option selected="" disabled="">Kategorie auswählen
                                                                         </option>
                                                                         @foreach ($categories as $key => $category)
                                                                             <option value="{{ $category->id }}"
@@ -55,15 +55,15 @@
                                                     </div>
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
-                                                            <label class="form-label" for="default-06">Parent Sub category
-                                                                Name</label>
+                                                            <label class="form-label" for="default-06">Übergeordnete
+                                                                Unterkategoriename</label>
                                                             <div class="form-control-wrap ">
                                                                 <div class="form-control-select">
                                                                     <select class="form-control" name="parent_sub_cat"
                                                                         id="parent_sub_cat"
                                                                         {{ old('category_id') ? '' : 'disabled' }}>
-                                                                        <option selected="" disabled="">Select Sub
-                                                                            Category</option>
+                                                                        <option selected="" disabled="">Unterkategorie
+                                                                            auswählen</option>
                                                                     </select>
                                                                     @error('parent_sub_cat')
                                                                         <i class="text-danger">{{ $message }}</i>
@@ -74,15 +74,15 @@
                                                     </div>
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
-                                                            <label class="form-label" for="default-06">Child Sub category
-                                                                Name</label>
+                                                            <label class="form-label" for="default-06">Name der
+                                                                Kind-Unterkategorie</label>
                                                             <div class="form-control-wrap ">
                                                                 <div class="form-control-select">
                                                                     <select class="form-control" name="child_sub_cat"
                                                                         id="child_sub_cat"
                                                                         {{ old('parent_sub_cat') ? '' : 'disabled' }}>
-                                                                        <option selected="" disabled="">Select Sub
-                                                                            Category</option>
+                                                                        <option selected="" disabled="">Unterkategorie
+                                                                            auswählen</option>
                                                                     </select>
                                                                     @error('child_sub_cat')
                                                                         <i class="text-danger">{{ $message }}</i>
@@ -94,11 +94,11 @@
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
                                                             <div class="form-control-wrap">
-                                                                <label for="product_name" class="form-label">Food
-                                                                    Name</label>
+                                                                <label for="product_name" class="form-label">Name des
+                                                                    Lebensmittels</label>
                                                                 <input type="text" class="form-control" name="product_name"
                                                                     id="product_name" value="{{ old('product_name') }}"
-                                                                    placeholder="Enter Food name">
+                                                                    placeholder="Namen des Lebensmittels eingeben">
                                                                 @error('product_name')
                                                                     <i class="text-danger">{{ $message }}</i>
                                                                 @enderror
@@ -108,10 +108,10 @@
                                                     <div class="col-lg-12">
                                                         <div class="form-group">
                                                             <div class="form-control-wrap">
-                                                                <label for="product_description" class="form-label">Food
-                                                                    Description</label>
+                                                                <label for="product_description" class="form-label">Produktbeschreibung
+                                                                    Lebensmittels</label>
                                                                 <textarea class="form-control no-resize summernote-basic" name="product_description" id=""
-                                                                    placeholder="Enter Product Description">{{ old('product_description') }}</textarea>
+                                                                    placeholder="Produktbeschreibung eingeben">{{ old('product_description') }}</textarea>
                                                                 @error('product_description')
                                                                     <i class="text-danger">{{ $message }}</i>
                                                                 @enderror
@@ -121,10 +121,10 @@
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
                                                             <div class="form-control-wrap">
-                                                                <label for="product_code" class="form-label">Food Code</label>
+                                                                <label for="product_code" class="form-label">Lebensmittelcode</label>
                                                                 <input type="text" class="form-control" name="product_code"
                                                                     id="product_code" value="{{ old('product_code') }}"
-                                                                    placeholder="Enter Food Code">
+                                                                    placeholder="Lebensmittelcode eingeben">
                                                                 @error('product_code')
                                                                     <i class="text-danger">{{ $message }}</i>
                                                                 @enderror
@@ -134,12 +134,12 @@
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
                                                             <div class="form-control-wrap">
-                                                                <label for="product_regular_price" class="form-label">Food
-                                                                    Regular Price</label>
+                                                                <label for="product_regular_price" class="form-label">Regulärer
+                                                                    Preis für Lebensmittel</label>
                                                                 <input type="text" class="form-control"
                                                                     name="product_regular_price" id="product_regular_price"
                                                                     value="{{ old('product_regular_price') }}"
-                                                                    placeholder="Enter Food Regular price">
+                                                                    placeholder="Geben Sie den regulären Preis für Lebensmittel ein">
                                                                 @error('product_regular_price')
                                                                     <i class="text-danger">{{ $message }}</i>
                                                                 @enderror
@@ -149,12 +149,11 @@
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
                                                             <div class="form-control-wrap">
-                                                                <label for="product_discount_price" class="form-label">Food
-                                                                    Discount Price</label>
+                                                                <label for="product_discount_price" class="form-label">Lebensmittel-Rabattpreis</label>
                                                                 <input type="text" class="form-control"
                                                                     name="product_discount_price" id="product_discount_price"
                                                                     value="{{ old('product_discount_price') }}"
-                                                                    placeholder="Enter Food Discount price">
+                                                                    placeholder="Geben Sie den Lebensmittel-Rabattpreis ein">
                                                                 @error('product_discount_price')
                                                                     <i class="text-danger">{{ $message }}</i>
                                                                 @enderror
@@ -164,12 +163,11 @@
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
                                                             <div class="form-control-wrap">
-                                                                <label for="product_quantity" class="form-label">Food
-                                                                    Quantity</label>
+                                                                <label for="product_quantity" class="form-label">Lebensmittelmenge</label>
                                                                 <input type="text" class="form-control"
                                                                     name="product_quantity" id="product_quantity"
                                                                     value="{{ old('product_quantity') }}"
-                                                                    placeholder="Enter Food quantity">
+                                                                    placeholder="Geben Sie die Lebensmittelmenge ein">
                                                                 @error('product_quantity')
                                                                     <i class="text-danger">{{ $message }}</i>
                                                                 @enderror
@@ -180,12 +178,13 @@
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
                                                             <div class="form-control-wrap">
-                                                                <label for="product_expires" class="form-label">Product
-                                                                    Expiration Date</label>
-                                                                <input type="date" class="form-control"
+                                                                <label for="product_expires" class="form-label">Verfallsdatum
+                                                                    des Produkts</label>
+                                                                <input type="text" class="form-control date-picker"
                                                                     name="product_expires" id="product_expires"
                                                                     value="{{ old('product_expires') }}"
-                                                                    placeholder="Enter expiration date">
+                                                                    placeholder="Verfallsdatum eingeben">
+                                                                <div class="form-note">Datumsformat <code>mm/tt/jjjj</code></div>
                                                                 @error('product_expires')
                                                                     <i class="text-danger">{{ $message }}</i>
                                                                 @enderror
@@ -194,11 +193,11 @@
                                                     </div>
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
-                                                            <label for="pickup_start_time">Pickup Start Time</label>
-                                                            <input type="time" name="pickup_start_time"
+                                                            <label for="pickup_start_time">Startzeit für die Abholung</label>
+                                                            <input type="text" name="pickup_start_time"
                                                                 id="pickup_start_time"
-                                                                class="form-control @error('pickup_start_time') is-invalid @enderror"
-                                                                value="{{ old('pickup_start_time') }}" required>
+                                                                class="form-control time-picker @error('pickup_start_time') is-invalid @enderror"
+                                                                placeholder="Wählen Sie Ihre Startzeit für die Abholung" value="{{ old('pickup_start_time') }}" required>
 
                                                             @error('pickup_start_time')
                                                                 <span class="invalid-feedback" role="alert">
@@ -209,10 +208,10 @@
                                                     </div>
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
-                                                            <label for="pickup_end_time">Pickup End Time</label>
-                                                            <input type="time" name="pickup_end_time" id="pickup_end_time"
-                                                                class="form-control @error('pickup_end_time') is-invalid @enderror"
-                                                                value="{{ old('pickup_end_time') }}" required>
+                                                            <label for="pickup_end_time">Endzeit für die Abholung</label>
+                                                            <input type="text" name="pickup_end_time" id="pickup_end_time"
+                                                                class="form-control time-picker @error('pickup_end_time') is-invalid @enderror"
+                                                                placeholder="Wählen Sie Ihre Endzeit für die Abholung" value="{{ old('pickup_end_time') }}" required>
 
                                                             @error('pickup_end_time')
                                                                 <span class="invalid-feedback" role="alert">
@@ -224,14 +223,13 @@
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
                                                             <div class="form-group">
-                                                                <label for="product_status" class="form-label">Food
-                                                                    Status</label>
+                                                                <label for="product_status" class="form-label">Lebensmittelstatus</label>
                                                                 <div class="form-check">
                                                                     <input type="radio" name="product_status"
                                                                         class="form-check-input" value="Active"
                                                                         id="Active"
                                                                         {{ old('product_status') == 'Active' ? 'checked' : '' }}>
-                                                                    <label for="active">Active</label>
+                                                                    <label for="active">Aktiv</label>
                                                                 </div>
 
                                                                 <div class="form-check">
@@ -239,7 +237,7 @@
                                                                         class="form-check-input" value="Inactive"
                                                                         id="Inactive"
                                                                         {{ old('product_status') == 'Inactive' ? 'checked' : '' }}>
-                                                                    <label for="inactive">Inactive</label>
+                                                                    <label for="inactive">Inaktiv</label>
                                                                 </div>
                                                                 @error('product_status')
                                                                     <i class="text-danger">{{ $message }}</i>
@@ -249,8 +247,9 @@
                                                     </div>
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
-                                                            <label class="form-label" for="default-06">Upload Thumbnail (Recommended to 350 x 350 px (png, jpg, jpeg, webp).)
-                                                                Image</label>
+                                                            <label class="form-label" for="default-06">Miniaturansicht hochladen
+                                                                (Empfohlen für 350 x 350 px (png, jpg, jpeg, webp).)
+                                                                Bild</label>
                                                             <div class="form-control-wrap">
                                                                 <input type="file" name="thumbnail_image"
                                                                     class="form-control single-image-upload"
@@ -266,8 +265,9 @@
                                                     </div>
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
-                                                            <label class="form-label" for="default-06">Upload Gallery
-                                                                Images(Max 2) (Recommended to 350 x 350 px (png, jpg, jpeg, webp).)</label>
+                                                            <label class="form-label" for="default-06">Galeriebilder
+                                                                hochladen (Max. 2) (Empfohlen für 350 x 350 px (png, jpg,
+                                                                jpeg, webp).)</label>
                                                             <div class="form-control-wrap">
                                                                 <input type="file" name="gallery_images[]"
                                                                     class="form-control multiple-image-upload" multiple
@@ -287,7 +287,7 @@
                                                         <div class="nk-block-head nk-block-head-sm">
                                                             <div class="nk-block-between g-3">
                                                                 <div class="nk-block-head-content">
-                                                                    <h3 class="nk-block-title page-title">Location</h3>
+                                                                    <h3 class="nk-block-title page-title">Standort</h3>
                                                                 </div>
                                                             </div>
                                                             <br>
@@ -307,12 +307,11 @@
                                                             <div class="col-lg-3">
                                                                 <div class="form-group">
                                                                     <div class="form-control-wrap">
-                                                                        <label for="zipcode" class="form-label">Zip
-                                                                            Code</label>
+                                                                        <label for="zipcode" class="form-label">Postleitzahl</label>
                                                                         <input type="text" class="form-control"
                                                                             name="zipcode" id="zipcode"
                                                                             value="{{ old('zipcode') }}"
-                                                                            placeholder="Enter Zipcode">
+                                                                            placeholder="PLZ eingeben">
                                                                         @error('zipcode')
                                                                             <i class="text-danger">{{ $message }}</i>
                                                                         @enderror
@@ -322,14 +321,13 @@
                                                             <div class="col-lg-9">
                                                                 <div class="form-group">
                                                                     <div class="form-control-wrap">
-                                                                        <label for="location_name" class="form-label">Location
-                                                                            Name</label>
+                                                                        <label for="location_name" class="form-label">Standortname</label>
 
                                                                         <!-- Input field (visible for single location or initial state) -->
                                                                         <input type="text" class="form-control"
                                                                             name="location_name" id="location_name"
                                                                             value="{{ old('location_name') }}"
-                                                                            placeholder="Location name" readonly>
+                                                                            placeholder="Standortname" readonly>
 
                                                                         <!-- Custom styled select box (hidden initially) -->
                                                                         <div class="form-control-wrap d-none"
@@ -351,12 +349,12 @@
                                                             <div class="col-lg-12">
                                                                 <div class="form-group">
                                                                     <div class="form-control-wrap">
-                                                                        <label for="custom_address" class="form-label">Street,
-                                                                            No. (optional)</label>
+                                                                        <label for="custom_address" class="form-label">Straße,
+                                                                            Nr. (optional)</label>
                                                                         <input type="text" class="form-control"
                                                                             name="custom_address" id="custom_address"
                                                                             value="{{ old('custom_address') }}"
-                                                                            placeholder="Enter Street, No." disabled>
+                                                                            placeholder="Straße, Nr. eingeben" disabled>
                                                                         @error('custom_address')
                                                                             <i class="text-danger">{{ $message }}</i>
                                                                         @enderror
@@ -367,7 +365,8 @@
                                                                         name="customCheckforadress" id="customCheckforadress"
                                                                         {{ old('customCheckforadress') ? 'checked' : '' }}>
                                                                     <label class="custom-control-label"
-                                                                        for="customCheckforadress">Show full address</label>
+                                                                        for="customCheckforadress">Vollständige Adresse
+                                                                        anzeigen</label>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -376,7 +375,7 @@
                                                         <div class="form-group mt-2">
                                                             <button type="submit" class="btn btn-lg btn-primary"
                                                                 @if ($paymentSettings && $paymentSettings->payment_approval === 'Unapproved') disabled @endif>
-                                                                Submit
+                                                                Absenden
                                                             </button>
                                                         </div>
                                                     </div>
@@ -428,7 +427,7 @@
                                 .css('max-width', '100px')
                                 .css('margin-right', '10px');
 
-                            var removeBtn = $('<button>').text('Remove')
+                            var removeBtn = $('<button>').text('Entfernen')
                                 .addClass('btn btn-danger btn-sm')
                                 .css('margin-left', '10px')
                                 .on('click', function() {
@@ -455,7 +454,7 @@
                     if (input.files && input.files.length > 0) {
                         // Limit the number of files to 2
                         if (input.files.length > 2) {
-                            alert('You can only upload a maximum of 2 images.');
+                            alert('Sie können maximal 2 Bilder hochladen.');
                             $(input).val(''); // Clear the file input
                             return;
                         }
@@ -472,7 +471,7 @@
                                     .css('max-width', '80px')
                                     .css('margin-bottom', '5px');
 
-                                var removeBtn = $('<button>').text('Remove')
+                                var removeBtn = $('<button>').text('Entfernen')
                                     .addClass('btn btn-danger btn-sm d-block mt-1')
                                     .on('click', function() {
                                         preview

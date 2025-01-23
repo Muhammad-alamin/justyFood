@@ -13,11 +13,10 @@
                             Allgemeine Geschäftsbedingungen</div>
                         <!-- end /. section header sub title -->
                         <!-- start section header -->
-                        <h2 class="display-4 fw-semibold mb-3 section-header__title text-capitalize">General Terms and
-                            Conditions</h2>
+                        <h2 class="display-4 fw-semibold mb-3 section-header__title text-capitalize">Allgemeine Geschäftsbedingungen</h2>
                         <!-- end /. section header title -->
                         <!-- start description -->
-                        <div class="sub-title fs-16">Find out the terms that apply when using Justyfood.</div>
+                        <div class="sub-title fs-16">Erfahren Sie mehr über die Bedingungen, die bei der Nutzung von Justyfood gelten.</div>
                         <!-- end /. section header sub title -->
                     </div>
                     <!-- end /. section header -->

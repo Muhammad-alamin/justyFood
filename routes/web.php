@@ -225,50 +225,52 @@ Route::middleware(['auth', 'vendor', 'prevent-back-history'])->group(function ()
 });
 
 //front route
+Route::middleware('prevent-back-history')->group(function () {
+    
+    Route::get('/search-products', [HomeController::class, 'searchProductNames'])->name('search.product-names');
+    Route::get('/search-locations', [HomeController::class, 'searchZipcodeNames'])->name('search.locations');
+    Route::get('/product/search', [\App\Http\Controllers\Front\ProductController::class, 'search'])->name('product.search');
+    Route::get('/front/categories', [HomeController::class, 'seeallcategories'])->name('front.allcategories');
 
-Route::get('/search-products', [HomeController::class, 'searchProductNames'])->name('search.product-names');
-Route::get('/search-locations', [HomeController::class, 'searchZipcodeNames'])->name('search.locations');
-Route::get('/product/search', [\App\Http\Controllers\Front\ProductController::class, 'search'])->name('product.search');
-Route::get('/front/categories', [HomeController::class, 'seeallcategories'])->name('front.allcategories');
-
-Route::get('/disclosure', [HomeController::class, 'disclosure'])->name('front.disclosure');
-Route::get('/faq', [HomeController::class, 'faq'])->name('front.faq');
-Route::get('/aboutus', [HomeController::class, 'aboutus'])->name('front.aboutus');
-Route::get('/blog', [HomeController::class, 'blog'])->name('front.blog');
-Route::get('/front/contact-us', [HomeController::class, 'contactus'])->name('front.contactus');
-Route::post('/fornt/contact-us/store', [HomeController::class, 'contactusStore'])->name('front.contactus.store');
-Route::get('/general-terms-condition', [HomeController::class, 'generalTermsCondition'])->name('front.general-terms-condition');
-Route::get('/privecy-policy', [HomeController::class, 'privecyPolicy'])->name('front.privecy-policy');
-
-
-//prpduct details route
-Route::get('/front/product/details/{id}', [\App\Http\Controllers\Front\ProductController::class, 'productDetails'])->name('front.product.details');
-
-//product rating
-Route::post('/rating-store', [\App\Http\Controllers\Front\RatingController::class, 'addRating'])->name('rating.store');
-
-//coupon apply in ajax
-Route::post('/cart/apply-coupon', [CuponsController::class, 'applyCoupon']);
-
-//coupon apply in php
-Route::post('/cart/apply-coupon/php', [CuponsController::class, 'applyCouponPhp'])->name('cart.applyCoupon.php');
-
-//front cusstomer reg/login
-Route::resource('customer', CustomerController::class);
-
-//wishlist route
-Route::post('/update-wish-list', [HomeController::class, 'updateWishlist']);
-Route::get('/wishlist-count', [HomeController::class, 'getWishlistCount'])->name('wishlist.count');
-Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist');
-
-Route::post('/apply-coupon', [\App\Http\Controllers\Front\CuponsController::class, 'applyCoupon'])->name('apply.coupon');
+    Route::get('/disclosure', [HomeController::class, 'disclosure'])->name('front.disclosure');
+    Route::get('/faq', [HomeController::class, 'faq'])->name('front.faq');
+    Route::get('/aboutus', [HomeController::class, 'aboutus'])->name('front.aboutus');
+    Route::get('/blog', [HomeController::class, 'blog'])->name('front.blog');
+    Route::get('/front/contact-us', [HomeController::class, 'contactus'])->name('front.contactus');
+    Route::post('/fornt/contact-us/store', [HomeController::class, 'contactusStore'])->name('front.contactus.store');
+    Route::get('/general-terms-condition', [HomeController::class, 'generalTermsCondition'])->name('front.general-terms-condition');
+    Route::get('/privecy-policy', [HomeController::class, 'privecyPolicy'])->name('front.privecy-policy');
 
 
-Route::post('/initiate-payment', [\App\Http\Controllers\Front\PaymentController::class, 'initiatePayment'])->name('payment.initiate');
-Route::post('/webhooks/mollie', [\App\Http\Controllers\Front\PaymentController::class, 'handleWebhookNotification'])->name('webhooks.mollie');
-Route::get('/order-success', [\App\Http\Controllers\Front\PaymentController::class, 'paymentSuccess'])->name('order.success');
-Route::get('/vendor-payout-success', [\App\Http\Controllers\Front\PaymentController::class, 'payoutSuccess'])->name('vendor.payout.success');
-Route::post('/vendor-payout-webhook', [\App\Http\Controllers\Front\PaymentController::class, 'payoutWebhook'])->name('vendor.payout.webhook');
+    //prpduct details route
+    Route::get('/front/product/details/{id}', [\App\Http\Controllers\Front\ProductController::class, 'productDetails'])->name('front.product.details');
+
+    //product rating
+    Route::post('/rating-store', [\App\Http\Controllers\Front\RatingController::class, 'addRating'])->name('rating.store');
+
+    //coupon apply in ajax
+    Route::post('/cart/apply-coupon', [CuponsController::class, 'applyCoupon']);
+
+    //coupon apply in php
+    Route::post('/cart/apply-coupon/php', [CuponsController::class, 'applyCouponPhp'])->name('cart.applyCoupon.php');
+
+    //front cusstomer reg/login
+    Route::resource('customer', CustomerController::class);
+
+    //wishlist route
+    Route::post('/update-wish-list', [HomeController::class, 'updateWishlist']);
+    Route::get('/wishlist-count', [HomeController::class, 'getWishlistCount'])->name('wishlist.count');
+    Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist');
+
+    Route::post('/apply-coupon', [\App\Http\Controllers\Front\CuponsController::class, 'applyCoupon'])->name('apply.coupon');
+
+
+    Route::post('/initiate-payment', [\App\Http\Controllers\Front\PaymentController::class, 'initiatePayment'])->name('payment.initiate');
+    Route::post('/webhooks/mollie', [\App\Http\Controllers\Front\PaymentController::class, 'handleWebhookNotification'])->name('webhooks.mollie');
+    Route::get('/order-success', [\App\Http\Controllers\Front\PaymentController::class, 'paymentSuccess'])->name('order.success');
+    Route::get('/vendor-payout-success', [\App\Http\Controllers\Front\PaymentController::class, 'payoutSuccess'])->name('vendor.payout.success');
+    Route::post('/vendor-payout-webhook', [\App\Http\Controllers\Front\PaymentController::class, 'payoutWebhook'])->name('vendor.payout.webhook');
+});
 
 Route::get('/check-auth', function () {
     return response()->json(['authenticated' => Auth::check()]);

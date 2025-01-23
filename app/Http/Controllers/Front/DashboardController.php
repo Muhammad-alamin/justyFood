@@ -120,75 +120,77 @@ class DashboardController extends Controller
     }
 
     public function updateProfile(Request $request, $id)
-    {
-        try {
-            // Decrypt the user ID
-            $userId = decrypt($id);
+{
+    try {
+        // Decrypt the user ID
+        $userId = decrypt($id);
 
-            // Find the user
-            $user = User::find($userId);
+        // Find the user
+        $user = User::find($userId);
 
-            // Validate the input data
-            $request->validate([
-                'name' => 'required|string|max:255',
-                'email' => 'required|email|max:255|unique:users,email,' . $userId,
-            ]);
+        // Validate the input data
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users,email,' . $userId,
+        ]);
 
-            // Update user data
-            $user->name = $request->name;
-            $user->email = $request->email;
-            $user->mobile = $request->mobile;
-            $user->address = $request->address;
-            $user->user_description = $request->description;
-            $user->user_fb = $request->facebook;
-            $user->user_website = $request->website;
+        // Update user data
+        $user->name = $request->name;
+        $user->email = $request->email;
+        $user->mobile = $request->mobile;
+        $user->address = $request->address;
+        $user->user_description = $request->description;
+        $user->user_fb = $request->facebook;
+        $user->user_website = $request->website;
 
-            // Handle profile picture upload
-            if ($request->hasFile('image')) {
-                $path = 'storage/users-avatar/';
-                $img = $request->file('image');
-                $file_name = rand(0000, 9999) . '-' . $img->getFilename() . '.' . $img->getClientOriginalExtension();
-                $img->move($path, $file_name);
-                $user->avatar = $file_name;
-            }
+        // Handle profile picture upload
+        if ($request->hasFile('image')) {
+            $path = 'storage/users-avatar/';
+            $img = $request->file('image');
+            $file_name = rand(0000, 9999) . '-' . $img->getFilename() . '.' . $img->getClientOriginalExtension();
+            $img->move($path, $file_name);
+            $user->avatar = $file_name;
+        }
 
-            // Password update logic
-            if ($request->filled('cur_password') && $request->filled('new_password') && $request->filled('conf_password')) {
-                $db_pass = auth()->user()->password; // Get the current hashed password
-                $old_pass = $request->cur_password; // Get the current password input
-                $new_pass = $request->new_password; // Get the new password input
-                $confirm_pass = $request->conf_password; // Get the confirmation password input
+        // Password update logic
+        if ($request->filled('cur_password') && $request->filled('new_password') && $request->filled('conf_password')) {
+            $db_pass = auth()->user()->password; // Get the current hashed password
+            $old_pass = $request->cur_password; // Get the current password input
+            $new_pass = $request->new_password; // Get the new password input
+            $confirm_pass = $request->conf_password; // Get the confirmation password input
 
-                // Check if the current password matches
-                if (Hash::check($old_pass, $db_pass)) {
-                    // Check if new password matches confirmation password
-                    if ($new_pass == $confirm_pass) {
-                        // Hash and update the new password
-                        $user->password = Hash::make($new_pass);
-                        $user->save(); // Save the updated user data
+            // Check if the current password matches
+            if (Hash::check($old_pass, $db_pass)) {
+                // Check if new password matches confirmation password
+                if ($new_pass == $confirm_pass) {
+                    // Hash and update the new password
+                    $user->password = Hash::make($new_pass);
+                    $user->save(); // Save the updated user data
 
-                        auth()->logout(); // Log out the user after password update
-                        return redirect()->route('login'); // Redirect to the login page
-                    } else {
-                        Toastr::error('New password and confirmation password do not match.', 'error', ["positionClass" => "toast-top-right"]);
-                        return redirect()->back();
-                    }
+                    auth()->logout(); // Log out the user after password update
+                    flash()->addSuccess('Passwort erfolgreich aktualisiert. Bitte melden Sie sich erneut an.');
+                    return redirect()->route('login'); // Redirect to the login page
                 } else {
-                    Toastr::error('Current password does not match.', 'error', ["positionClass" => "toast-top-right"]);
+                    flash()->addError('Neues Passwort und Bestätigungspasswort stimmen nicht überein.');
                     return redirect()->back();
                 }
+            } else {
+                flash()->addError('Aktuelles Passwort stimmt nicht überein.');
+                return redirect()->back();
             }
-
-
-            // Save the updated user data
-            $user->save();
-
-            Toastr::success('Profile updated successfully!', 'Success', ["positionClass" => "toast-top-right"]);
-            return redirect()->back()->with('success', 'Profile updated successfully!');
-        } catch (\Exception $e) {
-            return redirect()->back()->with('error', 'Something went wrong: ' . $e->getMessage());
         }
+
+
+        // Save the updated user data
+        $user->save();
+
+        flash()->addSuccess('Profil erfolgreich aktualisiert!');
+        return redirect()->back();
+    } catch (\Exception $e) {
+        flash()->addError('Etwas ist schief gelaufen: ' . $e->getMessage());
+        return redirect()->back();
     }
+}
 
 
 
@@ -281,35 +283,35 @@ class DashboardController extends Controller
     }
 
     public function uploadHeaderImage(Request $request)
-    {
-        $user = Auth::user();
+{
+    $user = Auth::user();
 
-        // Validate the uploaded file
-        $request->validate([
-            'header_image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+    // Validate the uploaded file
+    $request->validate([
+        'header_image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+    ]);
+
+
+    // Handle profile picture upload
+    if ($request->hasFile('header_image')) {
+
+        $img = $request->file('header_image');
+        $path = public_path('images/user-header-image/');
+        $file_name = rand(0000, 9999) . '-' . $img->getClientOriginalName();
+        $img->move($path, $file_name);
+
+        $user->header_image = $file_name;
+        $user->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Headerbild erfolgreich hochgeladen!',
+            'file' => $file_name
         ]);
 
-
-        // Handle profile picture upload
-        if ($request->hasFile('header_image')) {
-
-            $img = $request->file('header_image');
-            $path = public_path('images/user-header-image/');
-            $file_name = rand(0000, 9999) . '-' . $img->getClientOriginalName();
-            $img->move($path, $file_name);
-
-            $user->header_image = $file_name;
-            $user->save();
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Header image uploaded successfully!',
-                'file' => $file_name
-            ]);
-
-        }
-
-        return response()->json(['success' => false, 'message' => 'Failed to upload header image.']);
     }
+
+    return response()->json(['success' => false, 'message' => 'Headerbild konnte nicht hochgeladen werden.']);
+}
 
 }

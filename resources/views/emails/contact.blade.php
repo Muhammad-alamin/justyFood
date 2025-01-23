@@ -475,10 +475,10 @@
                                 <tr>
                                     <td class="content-cell">
                                         <div class="f-fallback">
-                                            <h1>New Contact Form Submission from {{ $user['customer_name'] }}</h1>
+                                            <h1>Neue Kontaktformular-Einsendung von {{ $user['customer_name'] }}</h1>
                                             <p><strong>Name:</strong> {{ $user['customer_name'] }}</p>
                                             <p><strong>Email:</strong> {{ $user['customer_email'] }}</p>
-                                            <p><strong>Message:</strong></p>
+                                            <p><strong>Nachricht:</strong></p>
                                             <p>{{ $user['description'] }}</p>
 
                                             <!-- Reply Button -->
@@ -488,7 +488,7 @@
                                                         <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
                                                             <tr>
                                                                 <td align="center">
-                                                                    <a href="mailto:{{ $user['customer_email'] }}" class="f-fallback button button--green" style="color: white !important;" target="_blank">Reply</a>
+                                                                    <a href="mailto:{{ $user['customer_email'] }}" class="f-fallback button button--green" style="color: white !important;" target="_blank">Antworten</a>
                                                                 </td>
                                                             </tr>
                                                         </table>
@@ -496,7 +496,7 @@
                                                 </tr>
                                             </table>
 
-                                            <p>Thank you,<br>Justyfood Team</p>
+                                            <p>Vielen Dank,<br>Ihr Justyfood Team</p>
                                         </div>
                                     </td>
                                 </tr>

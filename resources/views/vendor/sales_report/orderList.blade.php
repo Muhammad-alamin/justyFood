@@ -1,4 +1,4 @@
-@extends('admin.layouts.master')
+@extends('vendor.layouts.master')
 
 @section('content')
 
@@ -13,7 +13,7 @@
                         <div class="nk-block nk-block-lg">
                             <div class="nk-block-head">
                                 <div class="nk-block-head-content">
-                                    <h4 class="nk-block-title">Order List</h4>
+                                    <h4 class="nk-block-title">Bestellliste</h4>
                                     <div class="nk-block-des">
                                     </div>
                                 </div>
@@ -24,14 +24,14 @@
                                         <form action="" method="">
                                             <div class="row">
                                                 <div class="col-md-4">
-                                                    <input type="text" value="{{request('client_information')}}" name="client_information" placeholder="Search by customer information" class="form-control">
+                                                    <input type="text" value="{{request('client_information')}}" name="client_information" placeholder="Suche nach Kundeninformationen" class="form-control">
                                                 </div>
                                                 <div class="col-md-3">
-                                                    <input type="text" value="{{request('order_id')}}" id="order_id" name="order_id" placeholder="Search by Order id" class="form-control">
+                                                    <input type="text" value="{{request('order_id')}}" id="order_id" name="order_id" placeholder="Suche nach Bestell-ID" class="form-control">
                                                 </div>
                                                 <div class="col-md-3">
                                                     <select name="status" class="form-control">
-                                                        <option value="" >Select by status</option>
+                                                        <option value="" >Nach Status auswählen</option>
                                                         <option {{(request('status')==\App\Model\Order::STATUS_PENDING? 'selected':null)}} value="{{\App\Model\Order::STATUS_PENDING}}" >{{\App\Model\Order::STATUS_PENDING}}</option>
                                                         <option {{(request('status')==\App\Model\Order::STATUS_PROCESSING?'selected':null)}}value="{{\App\Model\Order::STATUS_PROCESSING}}" >{{\App\Model\Order::STATUS_PROCESSING}}</option>
                                                         <option {{(request('status')==\App\Model\Order::STATUS_SHIPPED?'selected':null)}} value="{{\App\Model\Order::STATUS_SHIPPED}}" >{{\App\Model\Order::STATUS_SHIPPED}}</option>
@@ -40,7 +40,7 @@
                                                     </select>
                                                 </div>
 
-                                                <button type="submit" class="form-control col-md-2 btn btn-primary">Search</button>
+                                                <button type="submit" class="form-control col-md-2 btn btn-primary">Suche</button>
 
                                             </div>
                                         </form>
@@ -53,12 +53,12 @@
                                         <thead>
                                         <tr class="nk-tb-item nk-tb-head">
                                             <th class="nk-tb-col"><span class="sub-text">Id</span></th>
-                                            <th class="nk-tb-col"><span class="sub-text">Order Id</span></th>
-                                            <th class="nk-tb-col"><span class="sub-text">Customer Name</span></th>
-                                            <th class="nk-tb-col"><span class="sub-text">Customer Address</span></th>
-                                            <th class="nk-tb-col"><span class="sub-text">Phone No</span></th>
-                                            <th class="nk-tb-col tb-col-mb"><span class="sub-text">Order Status</span></th>
-                                            <th class="nk-tb-col tb-col-mb"><span class="sub-text">Total Amount</span></th>
+                                            <th class="nk-tb-col"><span class="sub-text">Bestell-ID</span></th>
+                                            <th class="nk-tb-col"><span class="sub-text">Kundenname</span></th>
+                                            <th class="nk-tb-col"><span class="sub-text">Kundenadresse</span></th>
+                                            <th class="nk-tb-col"><span class="sub-text">Telefonnummer</span></th>
+                                            <th class="nk-tb-col tb-col-mb"><span class="sub-text">Bestellstatus</span></th>
+                                            <th class="nk-tb-col tb-col-mb"><span class="sub-text">Gesamtbetrag</span></th>
                                             <th class="nk-tb-col tb-col-md"><span class="sub-text">Details</span></th>
                                         </tr>
                                         </thead>

@@ -2,7 +2,6 @@
 
 @section('content')
 
-
     <!-- content @s -->
     <div class="nk-content ">
 
@@ -13,7 +12,7 @@
                         <div class="nk-block nk-block-lg">
                             <div class="nk-block-head">
                                 <div class="nk-block-head-content">
-                                    <h4 class="nk-block-title">Daily Report</h4>
+                                    <h4 class="nk-block-title">Tagesbericht</h4>
                                     <div class="nk-block-des">
                                     </div>
                                 </div>
@@ -24,10 +23,10 @@
                                     <form action="" method="">
                                         <div class="row">
                                             <div class="col-md-10 mb-2">
-                                                <input type="text" class="form-control" name="daily_report" id="report" value="{{request('daily_report')}}" placeholder="Search by Date">
+                                                <input type="text" class="form-control" name="daily_report" id="report" value="{{request('daily_report')}}" placeholder="Suche nach Datum">
                                             </div>
                                             <div class="col-md-2 col-lg-2 mb-2">
-                                                <button type="submit" class="form-control btn btn-primary text-center">Search</button>
+                                                <button type="submit" class="form-control btn btn-primary text-center">Suche</button>
                                             </div>
                                         </div>
                                     </form>
@@ -38,12 +37,12 @@
                                     <table class="datatable-init nk-tb-list nk-tb-ulist" data-auto-responsive="false">
                                         <thead>
                                         <tr class="nk-tb-item nk-tb-head">
-                                            <th class="nk-tb-col"><span class="sub-text">Order id</span></th>
-                                            <th class="nk-tb-col tb-col-mb"><span class="sub-text">Customer name</span></th>
-                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">Address</span></th>
-                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Phone</span></th>
+                                            <th class="nk-tb-col"><span class="sub-text">Bestell-ID</span></th>
+                                            <th class="nk-tb-col tb-col-mb"><span class="sub-text">Kundenname</span></th>
+                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">Adresse</span></th>
+                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Telefonnummer</span></th>
                                             <th class="nk-tb-col tb-col-lg"><span class="sub-text">Status</span></th>
-                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Price</span></th>
+                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Preis</span></th>
                                             <th class="nk-tb-col nk-tb-col-tools text-right">
                                             </th>
                                         </tr>

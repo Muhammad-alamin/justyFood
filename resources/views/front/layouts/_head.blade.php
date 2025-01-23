@@ -1,10 +1,11 @@
 <head>
+
     <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="shortcut icon" href="{{asset('front/assets/images/favicon.png')}}">
-    <title>JustyFood - Online Food Market</title>
+    <title>JustyFood - Online-Lebensmittelmarkt</title>
     <link href="{{ asset('front/assets/plugins/aos/aos.min.css') }}" rel="stylesheet">
     <link href="{{ asset('front/assets/plugins/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('front/assets/plugins/fontawesome/css/all.min.css') }}" rel="stylesheet">
@@ -31,9 +32,9 @@
     <!-- Magnific Popup core CSS file -->
     <link rel="stylesheet" href="{{ asset('front/assets/magnific-popup/magnific-popup.css') }}">
 
-    <link rel="stylesheet" href="https://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css">
+    {{-- <link rel="stylesheet" href="https://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css"> --}}
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
-    <link href="{{asset('front/dashboard/assets/plugins/toastr/toastr.css')}}" rel="stylesheet">
-
+    {{-- <link href="{{asset('front/dashboard/assets/plugins/toastr/toastr.css')}}" rel="stylesheet"> --}}
+    <link href="{{ asset('vendor/flasher/flasher.min.css') }}" rel="stylesheet">
 
 </head>

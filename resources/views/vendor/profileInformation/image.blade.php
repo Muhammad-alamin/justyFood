@@ -1,4 +1,5 @@
 @extends('vendor.layouts.master')
+
 @section('content')
 <div class="container py-5">
     <!-- For demo purpose -->
@@ -25,8 +26,8 @@
     <!-- Existing Profile Image Display -->
     @if (!empty(auth()->user()->avatar))
         <div class="existing-profile-image text-center mb-3">
-            <img src="{{ asset('storage/users-avatar/' . auth()->user()->avatar) }}" alt="Current Profile Image" class="img-fluid rounded-circle shadow-sm" style="max-width: 150px;">
-            <span class="text-muted d-block">Current Profile Image</span>
+            <img src="{{ asset('storage/users-avatar/' . auth()->user()->avatar) }}" alt="Aktuelles Profilbild" class="img-fluid rounded-circle shadow-sm" style="max-width: 150px;">
+            <span class="text-muted d-block">Aktuelles Profilbild</span>
         </div>
     @endif
 
@@ -36,11 +37,11 @@
         <input id="upload" type="file" onchange="readURL(this);" name="image" class="form-control border-0" accept=".jpg, .png, image/jpeg, image/png" style="display: none;">
 
         <!-- Placeholder for File Name -->
-        <span id="file-chosen" class="text-muted">No file chosen</span>
+        <span id="file-chosen" class="text-muted">Keine Datei ausgewählt</span>
 
         <!-- Label (Custom Button) -->
         <label for="upload" class="btn btn-light m-0 rounded-pill px-4">
-            <small class="text-uppercase font-weight-bold text-muted">Choose file</small>
+            <small class="text-uppercase font-weight-bold text-muted">Datei auswählen</small>
         </label>
     </div>
 
@@ -52,7 +53,7 @@
     <!-- Upload Button -->
     <div class="col-lg-4 mx-auto">
         <div class="form-group">
-            <button class="btn btn-md btn-primary btn-block">Upload</button>
+            <button class="btn btn-md btn-primary btn-block">Hochladen</button>
         </div>
     </div>
 </form>
@@ -95,7 +96,7 @@
             imageResult.src = '#';
             imageResult.style.display = 'none';
             imageArea.style.display = 'none'; // Hide the image-area
-            fileChosen.textContent = 'No file chosen';
+            fileChosen.textContent = 'Keine Datei ausgewählt';
         }
     }
 </script>

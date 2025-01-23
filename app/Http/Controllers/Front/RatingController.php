@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Shadcn\UI\Components\Toast;
+use Flasher\Prime\FlasherInterface;
 
 
 
@@ -26,19 +27,22 @@ class RatingController extends Controller
 
         // Check if user is logged in
         if (!Auth::check()) {
-            return redirect()->back()->with('error', 'Login to rate this product');
+            flash()->addError('Bitte melden Sie sich an, um dieses Produkt zu bewerten');
+            return redirect()->back();
         }
 
         // Check if the user has already rated this product
         $ratingCount = Rating::where(['user_id' => Auth::user()->id, 'product_id' => $data['pro_id']])->count();
         if ($ratingCount > 0) {
-            return redirect()->back()->with('error', 'Your Rating already exists for this product');
+            flash()->addError('Ihre Bewertung für dieses Produkt existiert bereits');
+            return redirect()->back();
         }
 
         // Retrieve product details to get vendor ID
         $product = Product::find($data['pro_id']);
         if (!$product) {
-            return redirect()->back()->with('error', 'Product not found');
+            flash()->addError('Produkt nicht gefunden');
+            return redirect()->back();
         }
 
         $vendorId = $product->vendor_id;
@@ -73,7 +77,8 @@ class RatingController extends Controller
 
         // Verify that at least one condition is met and the evaluation period has not expired
         if ((!$paidStatus && !$messageInteraction) || ($purchaseDate && Carbon::now()->diffInDays($purchaseDate) > 30)) {
-            return redirect()->back()->with('info', 'You need to either purchase this product or exchange at least two messages with the seller within 30 days to rate this product.');
+            flash()->addInfo('Sie müssen dieses Produkt entweder kaufen oder mindestens zwei Nachrichten mit dem Verkäufer innerhalb von 30 Tagen austauschen, um dieses Produkt zu bewerten.');
+            return redirect()->back();
         }
 
         // Proceed with saving the rating
@@ -102,11 +107,8 @@ class RatingController extends Controller
 
         $rating->save();
 
-        return redirect()->back()->with('success', 'Thanks for rating this product');
+        flash()->addSuccess('Vielen Dank für die Bewertung dieses Produkts');
+        return redirect()->back();
     }
 }
-
-
-
-
 }

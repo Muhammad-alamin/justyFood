@@ -33,7 +33,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Stripe\Stripe;
 use Illuminate\Support\Facades\Session;
-
+use Flasher\Prime\FlasherInterface;
 
 
 class HomeController extends Controller
@@ -79,31 +79,31 @@ class HomeController extends Controller
 
 
     public function contactusStore(Request $request)
-    {
-        // Validate the request data
-        $request->validate([
-            'customer_name' => 'required|string|max:255',
-            'customer_email' => 'required|email',
-            'description' => 'required',
-        ]);
+{
+    // Validate the request data
+    $request->validate([
+        'customer_name' => 'required|string|max:255',
+        'customer_email' => 'required|email',
+        'description' => 'required',
+    ]);
 
-        // Save the data into the `contact_us` table
-        ContactUs::create([
-            'customer_name' => $request->customer_name,
-            'customer_email' => $request->customer_email,
-            'description' => $request->description,
-        ]);
+    // Save the data into the `contact_us` table
+    ContactUs::create([
+        'customer_name' => $request->customer_name,
+        'customer_email' => $request->customer_email,
+        'description' => $request->description,
+    ]);
 
-        // Send email to admin
-        Mail::send('emails.contact', ['user' => $request], function ($message) {
-            $message->to('hello@justyfood.de')
-                ->subject('New Contact Form Submission');
-        });
+    // Send email to admin
+    Mail::send('emails.contact', ['user' => $request], function ($message) {
+        $message->to('hello@justyfood.de')
+            ->subject('Neue Kontaktformular-Einsendung');
+    });
 
-        Toastr::success('Your message has been sent successfully!', 'Success', ["positionClass" => "toast-top-right"]);
+    flash()->addSuccess('Ihre Nachricht wurde erfolgreich gesendet!');
 
-        return redirect()->route('home');
-    }
+    return redirect()->route('home');
+}
     public function index()
     {
         // Fetch 8 categories for homepage display
@@ -158,26 +158,52 @@ class HomeController extends Controller
     }
 
     // Controller Method
-    public function updateWishlist(Request $request)
-    {
-        if ($request->ajax()) {
-            $data = $request->all();
+    public function updateWishlist(Request $request, FlasherInterface $flasher)
+{
+    if ($request->ajax()) {
+        $data = $request->all();
 
-            $countWishlist = Wishlist::where(['user_id' => Auth::user()->id, 'w_product_id' => $data['product_id']])->count();
-            if ($countWishlist == 0) {
-                // Add product to wishlist
-                $wishlist = new Wishlist();
-                $wishlist->user_id = Auth::user()->id;
-                $wishlist->w_product_id = $data['product_id'];
-                $wishlist->save();
-                return response()->json(['status' => true, 'action' => 'add']);
-            } else {
-                // Remove product from wishlist
-                Wishlist::where(['user_id' => Auth::user()->id, 'w_product_id' => $data['product_id']])->delete();
-                return response()->json(['status' => true, 'action' => 'remove']);
-            }
+        if (!Auth::check()) {
+            return response()->json([
+                'status' => false,
+                'action' => 'error',
+                'message' => 'Sie müssen angemeldet sein, um Produkte zur Wunschliste hinzuzufügen',
+                'type' => 'error',
+            ]);
+        }
+
+        $countWishlist = Wishlist::where(['user_id' => Auth::user()->id, 'w_product_id' => $data['product_id']])->count();
+        if ($countWishlist == 0) {
+            // Add product to wishlist
+            $wishlist = new Wishlist();
+            $wishlist->user_id = Auth::user()->id;
+            $wishlist->w_product_id = $data['product_id'];
+            $wishlist->save();
+            return response()->json([
+                'status' => true,
+                'action' => 'add',
+                'message' => 'Produkt zur Wunschliste hinzugefügt',
+                'type' => 'success',
+            ]);
+
+        } else {
+            // Remove product from wishlist
+            Wishlist::where(['user_id' => Auth::user()->id, 'w_product_id' => $data['product_id']])->delete();
+            return response()->json([
+                'status' => true,
+                'action' => 'remove',
+                'message' => 'Produkt von der Wunschliste entfernt',
+                'type' => 'error',
+            ]);
         }
     }
+    return response()->json([
+        'status' => false,
+        'action' => 'error',
+        'message' => 'Fehler beim Aktualisieren der Wunschliste',
+        'type' => 'error',
+    ]); // Handle non-ajax requests
+}
     public function getWishlistCount()
     {
         $count = 0;

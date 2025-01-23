@@ -87,10 +87,10 @@ class ProductController extends Controller
         // }
 
         if (auth()->user()->demo_id == 1) {
-            session()->flash('error', 'Demo account cannot change anything! Thanks.');
+            session()->flash('error', 'Demo-Konto kann nichts ändern! Danke.');
             return redirect()->route('products.index');
         } else {
-            $request->validate([
+            $validatedData = $request->validate([
                 'category_id' => 'required',
                 'product_name' => 'required',
                 'thumbnail_image' => 'mimes:jpeg,png,webp',
@@ -99,9 +99,9 @@ class ProductController extends Controller
                 'product_status' => 'required',
                 'location_name' => 'required',
                 'zipcode' => 'required',
-                'pickup_start_time' => 'required|date_format:H:i',
-                'pickup_end_time' => 'required|date_format:H:i',
-                'product_expires' => 'nullable|date|after:today',
+                'pickup_start_time' => 'required|date_format:h:i A',
+                'pickup_end_time' => 'required|date_format:h:i A',
+                'product_expires' => 'nullable|date_format:m/d/Y',
             ]);
 
             $data = [];
@@ -118,9 +118,18 @@ class ProductController extends Controller
             $data['product_quantity'] = $request->product_quantity;
             $data['custom_address'] = $request->custom_address;
             $data['product_status'] = $request->product_status;
-            $data['pickup_start_time'] = $request->pickup_start_time;
-            $data['pickup_end_time'] = $request->pickup_end_time;
-            $data['product_expires'] = $request->product_expires;
+            // Convert date to YYYY-MM-DD if it is not null
+            if ($validatedData['product_expires']) {
+                $productExpires = Carbon::createFromFormat('m/d/Y', $validatedData['product_expires'])->format('Y-m-d');
+                $data['product_expires'] = $productExpires;
+            }
+
+            // Convert time to 24 hour format for the database
+            $pickupStartTime = Carbon::createFromFormat('h:i A', $validatedData['pickup_start_time'])->format('H:i:s');
+            $pickupEndTime = Carbon::createFromFormat('h:i A', $validatedData['pickup_end_time'])->format('H:i:s');
+
+            $data['pickup_start_time'] = $pickupStartTime;
+            $data['pickup_end_time'] = $pickupEndTime;
             $data['product_approval'] = 'Approved';
             $data['created_at'] = \Carbon\Carbon::now()->toDateTimeString();
 
@@ -144,11 +153,11 @@ class ProductController extends Controller
                     $data['pro_lon'] = $location->lon;
                 } else {
                     // If no valid location was selected, show an error
-                    session()->flash('error', 'Selected location is not valid.');
+                    session()->flash('error', 'Der ausgewählte Standort ist ungültig.');
                     return redirect()->back()->withInput();
                 }
             } else {
-                session()->flash('error', 'No locations found for the given zipcode.');
+                session()->flash('error', 'Für die angegebene Postleitzahl wurden keine Standorte gefunden.');
                 return redirect()->back()->withInput();
             }
 
@@ -187,7 +196,7 @@ class ProductController extends Controller
 
             // Insert product data into the database
             DB::table('products')->insert($data);
-            session()->flash('success', 'Product Created Successfully');
+            session()->flash('success', 'Produkt erfolgreich erstellt');
             return redirect()->route('products.index');
         }
     }
@@ -231,12 +240,13 @@ class ProductController extends Controller
      */
     public function update(Request $request, $id)
     {
+
         if (auth()->user()->demo_id == 1) {
-            session()->flash('error', 'Demo account cannot change anything! Thanks.');
+            session()->flash('error', 'Demo-Konto kann nichts ändern! Danke.');
             return redirect()->route('products.index');
         } else {
             // Validation
-            $request->validate([
+            $validatedData = $request->validate([
                 'category_id' => 'required',
                 'product_name' => 'required',
                 'thumbnail_image' => 'mimes:jpeg,png,webp',
@@ -245,9 +255,9 @@ class ProductController extends Controller
                 'product_status' => 'required',
                 'location_name' => 'required',
                 'zipcode' => 'required',
-                'pickup_start_time' => 'required',
-                'pickup_end_time' => 'required',
-                'product_expires' => 'nullable|date|after:today',
+                'pickup_start_time' => 'required|date_format:h:i A',
+                'pickup_end_time' => 'required|date_format:h:i A',
+                'product_expires' => 'nullable|date_format:m/d/Y',
             ]);
 
             $d_id = decrypt($id);
@@ -266,9 +276,16 @@ class ProductController extends Controller
             $product->product_quantity = $request->product_quantity;
             $product->custom_address = $request->custom_address;
             $product->product_status = $request->product_status;
-            $product->pickup_start_time = $request->pickup_start_time;
-            $product->pickup_end_time = $request->pickup_end_time;
-            $product->product_expires = $request->product_expires;
+            // Convert date to YYYY-MM-DD if it is not null
+            if ($validatedData['product_expires']) {
+                $product->product_expires = Carbon::createFromFormat('m/d/Y', $validatedData['product_expires'])->format('Y-m-d');
+            } else {
+                $product->product_expires = null;
+            }
+
+            // Convert time to 24 hour format for the database
+            $product->pickup_start_time = Carbon::createFromFormat('h:i A', $validatedData['pickup_start_time'])->format('H:i:s');
+            $product->pickup_end_time = Carbon::createFromFormat('h:i A', $validatedData['pickup_end_time'])->format('H:i:s');
             $product->product_approval = 'Approved';
             $product->updated_at = \Carbon\Carbon::now()->toDateTimeString();
 
@@ -288,11 +305,11 @@ class ProductController extends Controller
                     $product->pro_lat = $location->lat;
                     $product->pro_lon = $location->lon;
                 } else {
-                    session()->flash('error', 'Selected location is not valid.');
+                    session()->flash('error', 'Der ausgewählte Standort ist ungültig.');
                     return redirect()->back()->withInput();
                 }
             } else {
-                session()->flash('error', 'No locations found for the given zipcode.');
+                session()->flash('error', 'Für die angegebene Postleitzahl wurden keine Standorte gefunden.');
                 return redirect()->back()->withInput();
             }
 
@@ -339,7 +356,7 @@ class ProductController extends Controller
             // Update product in the database
             $product->save();
 
-            session()->flash('success', 'Product Updated Successfully');
+            session()->flash('success', 'Produkt erfolgreich aktualisiert');
             return redirect()->route('products.index');
         }
     }
@@ -360,7 +377,7 @@ class ProductController extends Controller
     public function delete($id)
     {
         if (auth()->user()->demo_id == 1) {
-            session()->flash('error', 'Demo account are not change anything! thanks');
+            session()->flash('error', 'Demo-Konto kann nichts ändern! Danke.');
             return redirect()->route('products.index');
         } else {
             $d_id = decrypt($id);
@@ -369,7 +386,7 @@ class ProductController extends Controller
                 unlink($product->product_thumbnail_image);
             }
             Product::destroy($d_id);
-            session()->flash('success', 'Food Deleted Successfully');
+            session()->flash('success', 'Lebensmittel erfolgreich gelöscht');
             return redirect()->route('products.index');
         }
     }
@@ -395,7 +412,7 @@ class ProductController extends Controller
     public function stockUpdate(Request $request, $id)
     {
         if (auth()->user()->demo_id == 1) {
-            session()->flash('error', 'Demo account are not change anything! thanks');
+            session()->flash('error', 'Demo-Konto kann nichts ändern! Danke.');
             return redirect()->route('stock.product');
         } else {
             $request->validate([
@@ -406,7 +423,7 @@ class ProductController extends Controller
 
             $product->product_quantity = $request->product_quantity;
             $product->save();
-            session()->flash('success', 'Stock Updated Successfully');
+            session()->flash('success', 'Bestand erfolgreich aktualisiert');
             return redirect()->route('stock.product');
         }
     }

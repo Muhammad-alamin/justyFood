@@ -110,51 +110,55 @@ class CustomerController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
-    {
-        if (auth()->user()->demo_id == 1) {
-            // Set session message for demo account restriction
-            return redirect()->back()->with('error', 'Demo account cannot make changes!');
-        } else {
-            $d_id = decrypt($id);
+{
+    if (auth()->user()->demo_id == 1) {
+        // Set session message for demo account restriction
+        flash()->addError('Demo-Konto kann keine Änderungen vornehmen!');
+        return redirect()->back();
+    } else {
+        $d_id = decrypt($id);
 
-            // Validate the request
-            $request->validate([
-                'username' => 'required|max:20',
-                'email' => 'required|unique:users,email,' . $d_id,
-                'mobile' => 'required|unique:users,mobile,' . $d_id,
-            ]);
+        // Validate the request
+        $request->validate([
+            'username' => 'required|max:20',
+            'email' => 'required|unique:users,email,' . $d_id,
+            'mobile' => 'required|unique:users,mobile,' . $d_id,
+        ]);
 
-            $data = User::find($d_id);
-            $data->name = $request->username;
-            $data->mobile = $request->mobile;
-            $data->email = $request->email;
+        $data = User::find($d_id);
+        $data->name = $request->username;
+        $data->mobile = $request->mobile;
+        $data->email = $request->email;
 
-            // Password change logic
-            $db_pass = auth()->user()->password;
-            $old_pass = $request->cur_password;
-            $new_pass = $request->new_password;
-            $confirm_pass = $request->conf_password;
+        // Password change logic
+        $db_pass = auth()->user()->password;
+        $old_pass = $request->cur_password;
+        $new_pass = $request->new_password;
+        $confirm_pass = $request->conf_password;
 
-            if (Hash::check($old_pass, $db_pass)) {
-                if ($new_pass == $confirm_pass) {
-                    $data->update([
-                        'password' => Hash::make($request->new_password)
-                    ]);
-                    auth()->logout();
-                    return redirect()->route('login')->with('success', 'Password updated successfully. Please log in again.');
-                } else {
-                    return redirect()->back()->with('error', 'New password and confirmation password do not match.');
-                }
+        if (Hash::check($old_pass, $db_pass)) {
+            if ($new_pass == $confirm_pass) {
+                $data->update([
+                    'password' => Hash::make($request->new_password)
+                ]);
+                auth()->logout();
+                flash()->addSuccess('Passwort erfolgreich aktualisiert. Bitte melden Sie sich erneut an.');
+                return redirect()->route('login');
             } else {
-                return redirect()->back()->with('error', 'Old password does not match.');
+                flash()->addError('Neues Passwort und Bestätigungspasswort stimmen nicht überein.');
+                return redirect()->back();
             }
-
-            // Save updated user information
-            $data->save();
-            return redirect()->back()->with('success', 'Information updated successfully.');
+        } else {
+            flash()->addError('Altes Passwort stimmt nicht überein.');
+            return redirect()->back();
         }
-    }
 
+        // Save updated user information
+        $data->save();
+        flash()->addSuccess('Informationen erfolgreich aktualisiert.');
+        return redirect()->back();
+    }
+}
 
     /**
      * Remove the specified resource from storage.

@@ -9,11 +9,11 @@
                     <!-- Section Header -->
                     <div class="section-header text-center mb-5" data-aos="fade-down">
                         <div class="d-inline-block font-caveat fs-1 fw-medium section-header__subtitle text-capitalize">
-                            All Categories
+                            Alle Kategorien
                         </div>
-                        <h2 class="display-5 fw-semibold mb-3 section-header__title text-capitalize">Explore Categories</h2>
-                        <div class="sub-title fs-16">Discover exciting categories. <span class="fw-semibold">Find what
-                                you’re looking for.</span></div>
+                        <h2 class="display-5 fw-semibold mb-3 section-header__title text-capitalize">Kategorien Entdecken</h2>
+                        <div class="sub-title fs-16">Entdecken Sie aufregende Kategorien. <span class="fw-semibold">Finden Sie,
+                                was Sie suchen.</span></div>
                     </div>
                 </div>
             </div>
@@ -33,7 +33,7 @@
                                 </div>
                                 <a href="{{ route('product.search', ['category_id' => $category->id]) }}"
                                     class="align-items-center d-flex fw-semibold justify-content-between mt-auto region-card-link">
-                                    <div class="fs-12 region-card-link-text text-uppercase text-white">Explore more</div>
+                                    <div class="fs-12 region-card-link-text text-uppercase text-white">Mehr Entdecken</div>
                                     <div
                                         class="align-items-center bg-blur text-white btn-icon-md d-flex end-0 justify-content-center rounded-circle">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"

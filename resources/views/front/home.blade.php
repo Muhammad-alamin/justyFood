@@ -11,8 +11,8 @@
         <!-- end /. background header carousel -->
         <div class="inner-header position-relative z-2">
             <div class="container">
-                <h1 class="display-1 fw-bold hero-header_title text-capitalize text-white text-center mb-5">We're Here to Help You<br class="d-none d-lg-block"> <span class="font-caveat text-span">Navigate</span> While Traveling</h1>
-                <div class="lead mb-4 mb-sm-5 text-center text-white">You'll get comprehensive results based on the provided location.</div>
+                <h1 class="display-1 fw-bold hero-header_title text-capitalize text-white text-center mb-5">Rette Lebensmittel in deiner<br class="d-none d-lg-block"> <span class="font-caveat text-span">Nachbarschaft!</span></h1>
+                <div class="lead mb-4 mb-sm-5 text-center text-white">Justyfood verbindet Menschen in deiner Nachbarschaft, um Lebensmittel vor der Tonne zu retten. Privat kostenlos, von Unternehmen günstig. Sei dabei!</div>
                 <div class="row justify-content-center">
                     <div class="col-lg-10">
                         <!-- start search content -->
@@ -29,7 +29,7 @@
                                         </svg>
                                     </div>
                                     <input type="text" id="search-input" class="form-control search-input filter"
-                                        placeholder="What are you looking for?" name="search_input" autocomplete="off">
+                                        placeholder="Wonach suchen Sie?" name="search_input" autocomplete="off">
                                     <ul id="suggestions-list" class="dropdown-menu w-100"></ul>
                                 </div>
 
@@ -153,7 +153,7 @@
                                     <!-- Start Search Select -->
                                     <div class="search-select has-icon position-relative">
                                         <select class="form-select" id="categorySelect" name="category_id">
-                                            <option value="" >All Categories</option>
+                                            <option value="" >Alle Kategorien</option>
                                             @foreach ($categories as $category)
                                                 <option value="{{ $category->id }}" {{ request('category_id') == $category->id ? 'selected' : '' }}>
                                                     {{ $category->category_name }}
@@ -358,7 +358,7 @@
                                         </svg>
                                     </div>
                                     <input type="text" id="location-input" class="form-control search-input filter"
-                                        placeholder="Zip code or city" autocomplete="off">
+                                        placeholder="Postleitzahl oder Stadt" autocomplete="off">
                                     <ul id="location-suggestions" class="dropdown-menu w-100"></ul>
                                 </div>
 
@@ -478,7 +478,7 @@
                                             + 200 km
                                         </button>
                                         <ul class="dropdown-menu" aria-labelledby="distanceDropdown">
-                                            <li class="dropdown-item" data-value="whole_town">whole town</li>
+                                            <li class="dropdown-item" data-value="whole_town">ganze Stadt</li>
                                             <li class="dropdown-item" data-value="5">+ 5 km</li>
                                             <li class="dropdown-item" data-value="10">+ 10 km</li>
                                             <li class="dropdown-item" data-value="20">+ 20 km</li>
@@ -651,7 +651,7 @@
                                 <div class="vertical-divider"></div>
 
                                 <!-- Search Button -->
-                                <button type="submit" class="btn btn-primary btn-sm">Search</button>
+                                <button type="submit" class="btn btn-primary btn-sm">Suche</button>
                             </div>
                         </form>
                         <!-- end /. search content -->
@@ -848,15 +848,15 @@
                         <!-- start subtitle -->
                         <div
                             class="d-inline-block font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-primary">
-                            Brands</div>
+                            Marken</div>
                         <!-- end /. subtitle -->
                         <!-- start title -->
-                        <h2 class="display-6 fw-semibold mb-3 section-header__title text-capitalize">Popular Categories
+                        <h2 class="display-6 fw-semibold mb-3 section-header__title text-capitalize">Beliebte Kategorien
                         </h2>
                         <!-- end /. title -->
                         <!-- start description -->
-                        <div class="sub-title fs-16">Discover exciting categories. <span
-                                class="text-primary fw-semibold">Find what you’re looking for.</span></div>
+                        <div class="sub-title fs-16">Entdecken Sie aufregende Kategorien. <span
+                                class="text-primary fw-semibold">Finden Sie, was Sie suchen.</span></div>
                         <!-- end /. description -->
                     </div>
                     <!-- end /. section header -->
@@ -879,7 +879,7 @@
             <div class="text-center mt-5">
                 <a href="{{ route('front.allcategories') }}"
                     class="align-items-center fw-bold gap-2 justify-content-center justify-content-xl-end l-spacing-1 text-primary text-uppercase">
-                    See All Categories
+                    Alle Kategorien Ansehen
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                         class="bi bi-arrow-up-right" viewBox="0 0 16 16">
                         <path fill-rule="evenodd"
@@ -904,16 +904,16 @@
                         <!-- start subtitle -->
                         <div
                             class="font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-center text-primary text-xl-start">
-                            Popular</div>
+                            Beliebt</div>
                         <!-- end /. subtitle -->
                         <!-- start title -->
                         <h2
                             class="fw-semibold mb-0 section-header__title text-capitalize text-center text-xl-start display-6">
-                            Popular Foods</h2>
+                            Beliebte Lebensmittel</h2>
                         <!-- end /. title -->
                         <!-- start description -->
-                        <div class="sub-title fs-16 text-center text-xl-start">Discover exciting foods. <span
-                                class="text-primary fw-semibold">Find what you’re looking for.</span></div>
+                        <div class="sub-title fs-16 text-center text-xl-start">Entdecken Sie aufregende Lebensmittel. <span
+                                class="text-primary fw-semibold">Finden Sie, was Sie suchen.</span></div>
                         <!-- end /. description -->
                     </div>
                     <!-- end /. section header -->
@@ -1029,16 +1029,16 @@
                             <!-- start subtitle -->
                             <div
                                 class="font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-center text-primary text-xl-start">
-                                Delicious</div>
+                                Köstlich</div>
                             <!-- end /. subtitle -->
                             <!-- start title -->
                             <h2
                                 class="fw-semibold mb-0 section-header__title text-capitalize text-center text-xl-start display-6">
-                                Soon out of stock</h2>
+                                Bald ausverkauft</h2>
                             <!-- end /. title -->
                             <!-- start description -->
-                            <div class="sub-title fs-16 text-center text-xl-start">Discover exciting foods. <span
-                                    class="text-primary fw-semibold">Find what you’re looking for.</span></div>
+                            <div class="sub-title fs-16 text-center text-xl-start">Entdecken Sie aufregende Lebensmittel. <span
+                                    class="text-primary fw-semibold">Finden Sie, was Sie suchen.</span></div>
                             <!-- end /. description -->
                         </div>
                         <!-- end /. section header -->
@@ -1073,7 +1073,7 @@
                                 <img src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
                                     alt="{{ $product->product_thumbnail_image }}" class="img-fluid w-100 img-fit">
                                 <div class="bg-primary card-badge d-inline-block text-white position-absolute">
-                                    {{ $product->product_quantity > 0 ? $product->product_quantity . ' left' : 'Out of stock' }}
+                                    {{ $product->product_quantity > 0 ? $product->product_quantity . ' übrig' : 'Ausverkauft' }}
                                 </div>
                                 <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
                                     @if (Auth::check())
@@ -1087,7 +1087,7 @@
                                         <a href="javascript:void(0)"
                                             class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle updateWishlist"
                                             data-pro_id="{{ $product->id }}" data-bs-toggle="tooltip"
-                                            data-bs-placement="top" data-bs-title="Bookmark">
+                                            data-bs-placement="top" data-bs-title="Lesezeichen">
                                             <!-- Check if product is in wishlist and set correct icon class -->
                                             <i
                                                 class="fa-heart @if ($countWishlist > 0) fa-solid @else fa-regular @endif"></i>
@@ -1097,7 +1097,7 @@
                                         <a href="javascript:void(0)"
                                             class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle userLogin"
                                             data-bs-toggle="tooltip" data-bs-placement="top"
-                                            data-bs-title="Login to Bookmark">
+                                            data-bs-title="Anmelden, um ein Lesezeichen zu setzen">
                                             <i class="fa-regular fa-heart me-1"></i>
                                         </a>
                                     @endif
@@ -1159,14 +1159,14 @@
                         <div class="section-header">
                             <div
                                 class="font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-center text-primary text-xl-start">
-                                Favourite
+                                Favorit
                             </div>
                             <h2
                                 class="fw-semibold mb-0 section-header__title text-capitalize text-center text-xl-start display-6">
-                                Expiring Soon
+                                Läuft bald ab
                             </h2>
-                            <div class="sub-title fs-16 text-center text-xl-start">Discover exciting foods. <span
-                                    class="text-primary fw-semibold">Don’t miss out.</span></div>
+                            <div class="sub-title fs-16 text-center text-xl-start">Entdecken Sie aufregende Lebensmittel. <span
+                                    class="text-primary fw-semibold">Verpassen Sie es nicht.</span></div>
                         </div>
                     </div>
                     <div class="col-12 col-xl-auto">
@@ -1193,7 +1193,7 @@
                                 <img src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
                                     alt="{{ $product->product_thumbnail_image }}" class="img-fluid w-100 img-fit">
                                 <div class="bg-primary card-badge d-inline-block text-white position-absolute">
-                                    Expires on {{ \Carbon\Carbon::parse($product->product_expires)->format('d M, Y') }}
+                                    Läuft ab am {{ \Carbon\Carbon::parse($product->product_expires)->format('d. M, Y') }}
                                 </div>
                             </div>
                             <div class="row g-1 pt-2">
@@ -1242,14 +1242,14 @@
                         <div class="section-header">
                             <div
                                 class="font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-center text-primary text-xl-start">
-                                Pickup Available Now
+                                Abholung jetzt möglich
                             </div>
                             <h2
                                 class="fw-semibold mb-0 section-header__title text-capitalize text-center text-xl-start display-6">
-                                Ready for Pickup
+                                Bereit zur Abholung
                             </h2>
-                            <div class="sub-title fs-16 text-center text-xl-start">Hurry up! These products are available
-                                for pickup now. <span class="text-primary fw-semibold">Don’t miss out.</span></div>
+                            <div class="sub-title fs-16 text-center text-xl-start">Beeilen Sie sich! Diese Produkte sind ab sofort zur
+                                Abholung verfügbar. <span class="text-primary fw-semibold">Verpassen Sie es nicht.</span></div>
                         </div>
                     </div>
                     <div class="col-12 col-xl-auto">
@@ -1276,7 +1276,7 @@
                                 <img src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
                                     alt="{{ $product->product_thumbnail_image }}" class="img-fluid w-100 img-fit">
                                 <div class="bg-primary card-badge d-inline-block text-white position-absolute">
-                                    Pickup Available Now
+                                    Abholung jetzt möglich
                                 </div>
                             </div>
                             <div class="row g-1 pt-2">
@@ -1329,12 +1329,12 @@
                             Testimonial</div>
                         <!-- end /. subtitle -->
                         <!-- start title -->
-                        <h2 class="display-6 fw-semibold mb-3 section-header__title text-capitalize">See What Our Clients
-                            Say About Us</h2>
+                        <h2 class="display-6 fw-semibold mb-3 section-header__title text-capitalize">Sehen Sie, was unsere Kunden
+                            über uns sagen</h2>
                         <!-- end /. title -->
                         <!-- start description -->
-                        <div class="sub-title fs-16">Our customers love the quality and freshness of our products. <span
-                                class="text-primary fw-semibold">Find out why.</span></div>
+                        <div class="sub-title fs-16">Unsere Kunden lieben die Qualität und Frische unserer Produkte. <span
+                                class="text-primary fw-semibold">Finden Sie heraus, warum.</span></div>
                         <!-- end /. description -->
                     </div>
                     <!-- end /. section header -->
@@ -1348,10 +1348,10 @@
                             <div class="text-center mb-3">
                                 <img src="assets/images/quote-white.svg" alt="" class="m-auto w-auto">
                             </div>
-                            <div class="fs-3 text-center">"The freshness and taste of the food are unmatched. Every bite
-                                is full of flavor, and I can always count on getting the best quality. It's like having a
-                                five-star meal at home every time! Highly recommend!"</div>
-                            <div class="text-center mt-4 fw-semibold">JULIA, HAPPY CUSTOMER</div>
+                            <div class="fs-3 text-center">"Die Frische und der Geschmack der Speisen sind unübertroffen. Jeder Bissen
+                                ist voller Geschmack, und ich kann mich immer darauf verlassen, die beste Qualität zu bekommen. Es ist, als hätte man ein
+                                Fünf-Sterne-Menü zu Hause jedes Mal! Sehr empfehlenswert!"</div>
+                            <div class="text-center mt-4 fw-semibold">JULIA, ZUFRIEDENE KUNDIN</div>
                         </div>
 
                         <!-- Testimonial Item 2 -->
@@ -1359,10 +1359,10 @@
                             <div class="text-center mb-3">
                                 <img src="assets/images/quote-white.svg" alt="" class="m-auto w-auto">
                             </div>
-                            <div class="fs-3 text-center">"I’ve tried so many food providers, but nothing compares to the
-                                variety and quality here. The ingredients are fresh, and the meals are always delivered on
-                                time. This is now my go-to for all my meals!"</div>
-                            <div class="text-center mt-4 fw-semibold">TOM, LOYAL CUSTOMER</div>
+                            <div class="fs-3 text-center">"Ich habe schon so viele Lebensmittelanbieter ausprobiert, aber nichts ist vergleichbar mit der
+                                Vielfalt und Qualität hier. Die Zutaten sind frisch, und die Mahlzeiten werden immer pünktlich geliefert.
+                                Das ist jetzt meine erste Wahl für alle meine Mahlzeiten!"</div>
+                            <div class="text-center mt-4 fw-semibold">TOM, TREUER KUNDE</div>
                         </div>
 
                         <!-- Testimonial Item 3 -->
@@ -1370,10 +1370,10 @@
                             <div class="text-center mb-3">
                                 <img src="assets/images/quote-white.svg" alt="" class="m-auto w-auto">
                             </div>
-                            <div class="fs-3 text-center">"Absolutely love the service! The food is delicious and perfect
-                                for my busy schedule. Plus, knowing that it’s made with care and high-quality ingredients
-                                makes me feel good about every meal I order." </div>
-                            <div class="text-center mt-4 fw-semibold">SARAH, SATISFIED CUSTOMER</div>
+                            <div class="fs-3 text-center">"Ich liebe den Service! Das Essen ist köstlich und perfekt
+                                für meinen vollen Terminkalender. Außerdem gibt mir das Wissen, dass es mit Sorgfalt und hochwertigen Zutaten zubereitet wird,
+                                ein gutes Gefühl bei jeder Mahlzeit, die ich bestelle." </div>
+                            <div class="text-center mt-4 fw-semibold">SARAH, ZUFRIEDENE KUNDIN</div>
                         </div>
                     </div>
                 </div>

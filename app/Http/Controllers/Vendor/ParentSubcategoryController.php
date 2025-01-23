@@ -54,7 +54,7 @@ class ParentSubcategoryController extends Controller
         }
 
          $category->save();
-         session()->flash('success', 'Sub Category Created Successfully');
+         session()->flash('success', 'Unterkategorie erfolgreich erstellt');
          return redirect()->route('admin.parent-sub-category.list');
     }
 
@@ -95,7 +95,7 @@ class ParentSubcategoryController extends Controller
         }
 
         $category->save();
-        session()->flash('success', 'Sub Category Updated Successfully');
+        session()->flash('success', 'Unterkategorie erfolgreich aktualisiert');
          return redirect()->route('admin.parent-sub-category.list');
     }
 
@@ -103,7 +103,7 @@ class ParentSubcategoryController extends Controller
         $d_id = decrypt($id);
 
         ParentSubCategory::destroy($d_id);
-        session()->flash('success', 'Sub Category deleted Successfully');
+        session()->flash('success', 'Unterkategorie erfolgreich gelöscht');
         return redirect()->route('admin.parent-sub-category.list');
     }
 }

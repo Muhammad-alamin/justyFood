@@ -5,6 +5,8 @@
 @include('front.layouts._head')
 
 <body>
+
+
 @include('front.layouts._topNav')
 
 @include('front.layouts._mainNav')
@@ -17,7 +19,7 @@
 
 @include('front.layouts._jsScript')
 
-{!! Toastr::message() !!}
+{{-- {!! Toastr::message() !!} --}}
 </body>
 
 </html>

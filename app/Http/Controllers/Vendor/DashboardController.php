@@ -176,7 +176,7 @@ class DashboardController extends Controller
                 $user->password = Hash::make($request->password);
             }
             $user->save();
-            session()->flash('success', 'Update Information Successfully');
+            session()->flash('success', 'Informationen erfolgreich aktualisiert');
             return redirect()->route('vendor.view.profile');
         }
     }
@@ -206,7 +206,7 @@ class DashboardController extends Controller
 
             }
             $user->save();
-            session()->flash('success', 'Upload Image Successfully');
+            session()->flash('success', 'Bild erfolgreich hochgeladen');
             return redirect()->route('vendor.view.profile');
         }
 

@@ -11,13 +11,13 @@
                         <div class="nk-block nk-block-lg">
                             <div class="nk-block-head">
                                 <div class="nk-block-head-content">
-                                    <h4 class="nk-block-title">Product List</h4>
+                                    <h4 class="nk-block-title">Produktliste</h4>
                                 </div>
                             </div>
                             @if(Session::has('success'))
                                 <div class="alert alert-success alert-block">
                                     <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                        <span aria-hidden="true">&times;</span>
+                                        <span aria-hidden="true">×</span>
                                     </button>
                                     <strong>{{ session('success') }}</strong>
                                 </div>
@@ -25,7 +25,7 @@
                             @if(Session::has('error'))
                                 <div class="alert alert-danger alert-block">
                                     <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                        <span aria-hidden="true">&times;</span>
+                                        <span aria-hidden="true">×</span>
                                     </button>
                                     <strong>{{ session('error') }}</strong>
                                 </div>
@@ -35,12 +35,12 @@
                                     <table class="datatable-init nk-tb-list nk-tb-ulist" data-auto-responsive="false">
                                         <thead>
                                         <tr class="nk-tb-item nk-tb-head">
-                                            <th class="nk-tb-col"><span class="sub-text">Product name</span></th>
-                                            <th class="nk-tb-col tb-col-mb"><span class="sub-text">Category name</span></th>
-                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Price</span></th>
-                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Stock</span></th>
-                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Quantity</span></th>
-                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Image</span></th>
+                                            <th class="nk-tb-col"><span class="sub-text">Produktname</span></th>
+                                            <th class="nk-tb-col tb-col-mb"><span class="sub-text">Kategoriename</span></th>
+                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Preis</span></th>
+                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Bestand</span></th>
+                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Menge</span></th>
+                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Bild</span></th>
                                             <th class="nk-tb-col nk-tb-col-tools text-right">
                                             </th>
                                         </tr>
@@ -62,11 +62,11 @@
                                                     <td class="nk-tb-col tb-col-lg" data-order="Email Verified - Kyc Unverified">
                                                         <span>€ {{$product->product_regular_price}}</span>
                                                     </td>
-                                                    <td class="nk-tb-col tb-col-md">
+                                                    <td class="nk-tb-col tb-col-lg">
                                                         @if($product->product_quantity >= 1)
-                                                            <span class="tb-status text-success">Available</span>
+                                                            <span class="tb-status text-success">Verfügbar</span>
                                                         @else
-                                                            <span class="tb-status text-danger">Stock Out</span>
+                                                            <span class="tb-status text-danger">Nicht vorrätig</span>
                                                         @endif
                                                     </td>
                                                     <td class="nk-tb-col tb-col-lg">
@@ -83,8 +83,8 @@
                                                                         <a href="#" class="dropdown-toggle btn btn-icon btn-trigger" data-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
-                                                                                <li><a href="#" class="disabled"><em class="icon ni ni-eye"></em><span>View Product</span></a></li>
-                                                                                <li><a href="{{route('stock.update',\Illuminate\Support\Facades\Crypt::encryptString($product->id))}}" class="disabled"><em class="icon ni ni-edit"></em><span>Stock Update</span></a></li>
+                                                                                <li><a href="#" class="disabled"><em class="icon ni ni-eye"></em><span>Produkt anzeigen</span></a></li>
+                                                                                <li><a href="{{route('stock.update',\Illuminate\Support\Facades\Crypt::encryptString($product->id))}}" class="disabled"><em class="icon ni ni-edit"></em><span>Bestand aktualisieren</span></a></li>
                                                                             </ul>
                                                                         </div>
                                                                     </div>
@@ -99,7 +99,7 @@
                                                                         <a href="#" class="dropdown-toggle btn btn-icon btn-trigger" data-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
-                                                                                <li><a href="{{route('stock.edit',\Illuminate\Support\Facades\Crypt::encryptString($product->id))}}" ><em class="icon ni ni-edit"></em><span>Stock Update</span></a></li>
+                                                                                <li><a href="{{route('stock.edit',\Illuminate\Support\Facades\Crypt::encryptString($product->id))}}" ><em class="icon ni ni-edit"></em><span>Bestand aktualisieren</span></a></li>
                                                                             </ul>
                                                                         </div>
                                                                     </div>

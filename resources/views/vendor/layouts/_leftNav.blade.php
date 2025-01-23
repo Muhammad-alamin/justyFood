@@ -34,13 +34,13 @@
                             <li class="nk-menu-item">
                                 <a href="{{route('brand.create')}}" class="nk-menu-link">
                                     <span class="nk-menu-icon"></span>
-                                    <span class="nk-menu-text">Create Shop</span>
+                                    <span class="nk-menu-text">Shop erstellen</span>
                                 </a>
                             </li>
                             <li class="nk-menu-item">
                                 <a href="{{route('brand.index')}}" class="nk-menu-link">
                                     <span class="nk-menu-icon"></span>
-                                    <span class="nk-menu-text">Shop List</span>
+                                    <span class="nk-menu-text">Shop-Liste</span>
                                 </a>
                             </li>
                         </ul><!-- .nk-menu-sub -->
@@ -49,19 +49,19 @@
                     <li class="nk-menu-item has-sub">
                         <a href="#" class="nk-menu-link nk-menu-toggle">
                             <span class="nk-menu-icon"><em class="icon ni ni-package-fill"></em></span>
-                            <span class="nk-menu-text">Food Listing</span>
+                            <span class="nk-menu-text">Lebensmittelangebot</span>
                         </a>
                         <ul class="nk-menu-sub">
                             <li class="nk-menu-item">
                                 <a href="{{route('products.create')}}" class="nk-menu-link">
                                     <span class="nk-menu-icon"></span>
-                                    <span class="nk-menu-text">Add Food</span>
+                                    <span class="nk-menu-text">Lebensmittel hinzufügen</span>
                                 </a>
                             </li>
                             <li class="nk-menu-item">
                                 <a href="{{route('products.index')}}" class="nk-menu-link">
                                     <span class="nk-menu-icon"></span>
-                                    <span class="nk-menu-text">Food List</span>
+                                    <span class="nk-menu-text">Lebensmittelliste</span>
                                 </a>
                             </li>
                         </ul><!-- .nk-menu-sub -->
@@ -76,13 +76,13 @@
                             <li class="nk-menu-item">
                                 <a href="{{route('vendor.service.create')}}" class="nk-menu-link">
                                     <span class="nk-menu-icon"></span>
-                                    <span class="nk-menu-text">Add Service</span>
+                                    <span class="nk-menu-text">Service hinzufügen</span>
                                 </a>
                             </li>
                             <li class="nk-menu-item">
                                 <a href="{{route('vendor.service.index')}}" class="nk-menu-link">
                                     <span class="nk-menu-icon"></span>
-                                    <span class="nk-menu-text">Service List</span>
+                                    <span class="nk-menu-text">Service-Liste</span>
                                 </a>
                             </li>
                         </ul><!-- .nk-menu-sub -->
@@ -91,25 +91,25 @@
                     {{-- <li class="nk-menu-item has-sub">
                         <a href="#" class="nk-menu-link nk-menu-toggle">
                             <span class="nk-menu-icon"><em class="icon ni ni-note-add-fill"></em></span>
-                            <span class="nk-menu-text">Campaign</span>
+                            <span class="nk-menu-text">Kampagne</span>
                         </a>
                         <ul class="nk-menu-sub">
                             <li class="nk-menu-item">
                                 <a href="{{route('vendor.campaign.list')}}" class="nk-menu-link">
                                     <span class="nk-menu-icon"></span>
-                                    <span class="nk-menu-text">Campaign list</span>
+                                    <span class="nk-menu-text">Kampagnenliste</span>
                                 </a>
                             </li>
                             <li class="nk-menu-item">
                                 <a href="{{route('vendor.campaign.allProduct')}}" class="nk-menu-link">
                                     <span class="nk-menu-icon"></span>
-                                    <span class="nk-menu-text">Product List</span>
+                                    <span class="nk-menu-text">Produktliste</span>
                                 </a>
                             </li>
                             <li class="nk-menu-item">
                                 <a href="{{route('campaign.product.list')}}" class="nk-menu-link">
                                     <span class="nk-menu-icon"></span>
-                                    <span class="nk-menu-text">Campaign Product List</span>
+                                    <span class="nk-menu-text">Kampagnenproduktliste</span>
                                 </a>
                             </li>
                         </ul><!-- .nk-menu-sub -->
@@ -123,39 +123,39 @@
                     <li class="nk-menu-item">
                         <a href="{{route('stock.product')}}" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-folder-fill"></em></span>
-                            <span class="nk-menu-text">Stock Management</span>
+                            <span class="nk-menu-text">Bestandsverwaltung</span>
                         </a>
                     </li>
 
                     <li class="nk-menu-item">
                         <a href="{{route('vendor.order.index')}}" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-bag-fill"></em></span>
-                            <span class="nk-menu-text">Orders</span>
+                            <span class="nk-menu-text">Bestellungen</span>
                         </a>
                     </li>
 
                     <li class="nk-menu-item has-sub">
                         <a href="#" class="nk-menu-link nk-menu-toggle">
                             <span class="nk-menu-icon"><em class="icon ni ni-report-fill"></em></span>
-                            <span class="nk-menu-text">Sales Report</span>
+                            <span class="nk-menu-text">Verkaufsbericht</span>
                         </a>
                         <ul class="nk-menu-sub">
                             <li class="nk-menu-item">
                                 <a href="{{route('vendor.daily.report')}}" class="nk-menu-link">
                                     <span class="nk-menu-icon"></span>
-                                    <span class="nk-menu-text">Daily Report</span>
+                                    <span class="nk-menu-text">Tagesbericht</span>
                                 </a>
                             </li>
                             <li class="nk-menu-item">
                                 <a href="{{route('vendor.monthly.report')}}" class="nk-menu-link">
                                     <span class="nk-menu-icon"></span>
-                                    <span class="nk-menu-text">Monthly Report</span>
+                                    <span class="nk-menu-text">Monatsbericht</span>
                                 </a>
                             </li>
                             <li class="nk-menu-item">
                                 <a href="{{route('vendor.yearly.report')}}" class="nk-menu-link">
                                     <span class="nk-menu-icon"></span>
-                                    <span class="nk-menu-text">Yearly Report</span>
+                                    <span class="nk-menu-text">Jahresbericht</span>
                                 </a>
                             </li>
                         </ul><!-- .nk-menu-sub -->
@@ -164,12 +164,12 @@
                     <li class="nk-menu-item has-sub">
                         <a href="#" class="nk-menu-link nk-menu-toggle">
                             <span class="nk-menu-icon"><em class="icon ni ni-wallet"></em></span>
-                            <span class="nk-menu-text">Payment</span>
+                            <span class="nk-menu-text">Zahlung</span>
                         </a>
                         <ul class="nk-menu-sub">
                             <li class="nk-menu-item">
                                 <a href="{{route('vendor.payment.create')}}" class="nk-menu-link @if(request()->routeIs('vendor.payment.create'))  active @endif">
-                                    <span class="nk-menu-text">Add/Edit Account</span>
+                                    <span class="nk-menu-text">Konto hinzufügen/bearbeiten</span>
                                 </a>
                             </li>
                         </ul><!-- .nk-menu-sub -->
@@ -178,11 +178,11 @@
                     {{-- <li class="nk-menu-item has-sub">
                         <a href="javascript:void(0)" class="nk-menu-link nk-menu-toggle">
                             <span class="nk-menu-icon"><em class="ni ni-user-add-fill"></em></span>
-                            <span class="nk-menu-text">Contact</span>
+                            <span class="nk-menu-text">Kontakt</span>
                         </a>
                         <ul class="nk-menu-sub">
                             <li class="nk-menu-item">
-                                <a href="{{route('vendor.customerMessage')}}" class="nk-menu-link @if(request()->routeIs('vendor.customerMessage'))  active @endif"><span class="nk-menu-text">Customer Messages</span></a>
+                                <a href="{{route('vendor.customerMessage')}}" class="nk-menu-link @if(request()->routeIs('vendor.customerMessage'))  active @endif"><span class="nk-menu-text">Kundennachrichten</span></a>
                             </li>
                         </ul><!-- .nk-menu-sub -->
                     </li><!-- .nk-menu-item --> --}}
@@ -192,4 +192,3 @@
     </div><!-- .nk-sidebar-element -->
 </div>
 <!-- sidebar @e -->
-

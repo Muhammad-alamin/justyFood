@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" class="js">
+<html lang="de" class="js">
 
 <head>
     <base href="../">
     <meta charset="utf-8">
     <meta name="author" content="Softnio">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="A powerful and conceptual dashboard template designed specifically for developers and programmers.">
+    <meta name="description" content="Eine leistungsstarke und konzeptionelle Dashboard-Vorlage, die speziell für Entwickler und Programmierer entwickelt wurde.">
     <!-- Fav Icon  -->
     {{-- <link rel="shortcut icon" href="{{asset('assets/favicon.png')}}"> --}}
     <!-- Page Title  -->
@@ -21,11 +21,14 @@
     <div class="invoice invoice-print">
     <div class="invoice-wrap">
         <div class="invoice-brand text-center">
-            <img src="{{ asset('assets/admin_logo1.png') }}" srcset="{{ asset('assets/admin_logo1.png') }} 1x" alt="">
+            <div class="logo-container">
+                <img  class="logo-dark" src="{{ asset('front/assets/images/logowhite.png') }}" data-logo="{{ asset('front/assets/images/logowhite.png') }}" alt="Light Logo">
+                <img  class="logo-white d-none" src="{{ asset('front/assets/images/logodark.png') }}" data-logo="{{ asset('front/assets/images/logodark.png') }}" alt="Dark Logo">
+            </div>
         </div>
         <div class="invoice-head">
             <div class="invoice-contact">
-                <span class="overline-title">Invoice to</span>
+                <span class="overline-title">Rechnung an</span>
                 <div class="invoice-contact-info">
                     <h4 class="title">{{$invoices->full_name}}</h4>
                     <ul class="list-plain">
@@ -35,10 +38,10 @@
                 </div>
             </div>
             <div class="invoice-desc">
-                <h3 class="title">Invoice</h3>
+                <h3 class="title">Rechnung</h3>
                 <ul class="list-plain">
-                    <li class="invoice-id"><span>Invoice ID</span>:<span>{{$invoices->invoice_id}}</span></li>
-                    <li class="invoice-date"><span>Date</span>:<span>{{date('d-m-Y')}}</span></li>
+                    <li class="invoice-id"><span>Rechnungs-ID</span>:<span>{{$invoices->invoice_id}}</span></li>
+                    <li class="invoice-date"><span>Datum</span>:<span>{{date('d-m-Y')}}</span></li>
                 </ul>
             </div>
         </div><!-- .invoice-head -->
@@ -47,12 +50,12 @@
                 <table class="table table-striped">
                     <thead>
                     <tr>
-                        <th>Product</th>
+                        <th>Produkt</th>
                         <th></th>
                         <th></th>
-                        <th>Price</th>
-                        <th>Quantity</th>
-                        <th>Total</th>
+                        <th>Preis</th>
+                        <th>Menge</th>
+                        <th>Gesamt</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -76,17 +79,17 @@
                     <tfoot>
                     <tr>
                         <td colspan="4"></td>
-                        <td colspan="1">Subtotal</td>
+                        <td colspan="1">Zwischensumme</td>
                         <td>{{number_format($total_amount,2)}}</td>
                     </tr>
                     {{-- <tr>
                         <td colspan="4"></td>
-                        <td colspan="1">Delivery Fee</td>
+                        <td colspan="1">Liefergebühr</td>
                         <td>{{number_format($invoices->delivery_charge,2)}}</td>
                     </tr> --}}
                     <tr>
                         <td colspan="4"></td>
-                        <td colspan="1">Coupon Amount</td>
+                        <td colspan="1">Gutscheinbetrag</td>
                         @if($invoices->coupon_amount == null)
                         <td>0.00</td>
                         @else
@@ -95,7 +98,7 @@
                     </tr>
                     {{-- <tr>
                         <td colspan="4"></td>
-                        <td>@lang('public.vat') @if(!empty($invoices->vat_percentage)) {{ $invoices->vat_percentage }}% @endif</td>
+                        <td>MwSt. @if(!empty($invoices->vat_percentage)) {{ $invoices->vat_percentage }}% @endif</td>
                         <td>
                             @if(empty($invoices->vat_amount))
                                 0.00
@@ -106,12 +109,12 @@
                     </tr> --}}
                     <tr>
                         <td colspan="4"></td>
-                        <td colspan="1">Total Amount</td>
+                        <td colspan="1">Gesamtbetrag</td>
                         <td>€ {{number_format($total_amount - $invoices->coupon_amount + $invoices->vat_amount + $invoices->delivery_charge,2)}}</td>
                     </tr>
                     </tfoot>
                 </table>
-                <div class="nk-notes ff-italic fs-12px text-soft"> This invoice was created on a computer and is valid without a signature or seal. </div>
+                <div class="nk-notes ff-italic fs-12px text-soft"> Diese Rechnung wurde am Computer erstellt und ist ohne Unterschrift oder Siegel gültig. </div>
             </div>
         </div><!-- .invoice-bills -->
     </div><!-- .invoice-wrap -->

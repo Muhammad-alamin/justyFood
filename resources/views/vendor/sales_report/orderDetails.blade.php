@@ -10,7 +10,7 @@
                     <div class="nk-block-head nk-block-head-sm">
                         <div class="nk-block-between">
                             <div class="nk-block-head-content">
-                                <h3 class="nk-block-title page-title">Order Details</h3>
+                                <h3 class="nk-block-title page-title">Bestelldetails</h3>
                                 <div class="nk-block-des text-soft">
                                 </div>
                             </div><!-- .nk-block-head-content -->
@@ -29,7 +29,7 @@
             <div class="row">
                 <div class="col-12">
                     @if(session('success'))
-                        <div class="alert alert-success">Order Status Changed Successfully</div>
+                        <div class="alert alert-success">Bestellstatus erfolgreich geändert</div>
                     @endif
                     <div class="card">
                         <div class="card-body table-responsive p-15">
@@ -37,11 +37,11 @@
                                 <div class="col-4">
                                     <table>
                                         <tr>
-                                            <th>Order Id : </th>
+                                            <th>Bestell-ID : </th>
                                             <td>{{$order->order_id}}</td>
                                         </tr>
                                         <tr>
-                                            <th>Total amount : </th>
+                                            <th>Gesamtbetrag : </th>
                                             <td>{{ number_format($order->grand_total,2) }}</td>
                                         </tr>
                                         <tr>
@@ -54,19 +54,19 @@
                                 <div class="col-8">
                                     <table>
                                         <tr>
-                                            <th>Client Name : </th>
+                                            <th>Kundenname : </th>
                                             <td>{{$order->full_name}}</td>
                                         </tr>
                                         <tr>
-                                            <th>Client address : </th>
-                                            <td>{{$order->adress}}</td>
+                                            <th>Kundenadresse : </th>
+                                            <td>{{$order->address}}</td>
                                         </tr>
                                         <tr>
-                                            <th>Client email : </th>
+                                            <th>Kunden E-Mail : </th>
                                             <td>{{$order->user_email}}</td>
                                         </tr>
                                         <tr>
-                                            <th>Client phone no : </th>
+                                            <th>Telefonnummer des Kunden : </th>
                                             <td>{{$order->phone}}</td>
                                         </tr>
                                     </table>
@@ -91,11 +91,11 @@
                         <thead>
                         <tr>
                             <th>ID</th>
-                            <th>Product name</th>
-                            <th>Price</th>
-                            <th>Quantity</th>
-                            <th>Sub total</th>
-                            <th>Profit</th>
+                            <th>Produktname</th>
+                            <th>Preis</th>
+                            <th>Menge</th>
+                            <th>Zwischensumme</th>
+                            <th>Gewinn</th>
 
                         </tr>
                         </thead>

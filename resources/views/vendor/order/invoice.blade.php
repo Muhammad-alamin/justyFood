@@ -25,19 +25,15 @@
 
                             <div class="invoice-wrap">
                                 <div class="invoice-brand text-center">
-                                    <img src="{{ asset('assets/admin_logo1.png') }}" srcset="{{ asset('assets/admin_logo1.png') }} 1x" alt="">
-                                    {{-- <div class="invoice-company-info">
-                                        <p>Prokauf Handels GmbH</p>
-                                        <p>Gustav-Mahler-Promenade 5</p>
-                                        <p>AT- 5020 Salzburg</p>
-                                        <p>@lang('public.tel'): 0039 3333 263 488</p>
-                                        <p>@lang('public.director'): Aaron Rosenthal</p>
-                                    </div> --}}
+                                    <div class="logo-container">
+                                        <img  class="logo-dark" src="{{ asset('front/assets/images/logowhite.png') }}" data-logo="{{ asset('front/assets/images/logowhite.png') }}" alt="Light Logo">
+                                        <img  class="logo-white d-none" src="{{ asset('front/assets/images/logodark.png') }}" data-logo="{{ asset('front/assets/images/logodark.png') }}" alt="Dark Logo">
+                                    </div>
                                 </div>
 
                                 <div class="invoice-head">
                                     <div class="invoice-contact">
-                                        <span class="overline-title">Invoice to</span>
+                                        <span class="overline-title">Rechnung an</span>
                                         <div class="invoice-contact-info">
                                             <h4 class="title">{{$invoices->full_name}}</h4>
                                             <ul class="list-plain">
@@ -47,10 +43,10 @@
                                         </div>
                                     </div>
                                     <div class="invoice-desc">
-                                        <h3 class="title">Invoice</h3>
+                                        <h3 class="title">Rechnung</h3>
                                         <ul class="list-plain">
-                                            <li class="invoice-id"><span>Invoice ID</span>:<span>{{$invoices->invoice_id}}</span></li>
-                                            <li class="invoice-date"><span>Date</span>:<span>{{date('d-m-Y')}}</span></li>
+                                            <li class="invoice-id"><span>Rechnungs-ID</span>:<span>{{$invoices->invoice_id}}</span></li>
+                                            <li class="invoice-date"><span>Datum</span>:<span>{{date('d-m-Y')}}</span></li>
                                         </ul>
                                     </div>
                                 </div><!-- .invoice-head -->
@@ -59,12 +55,12 @@
                                         <table class="table table-striped">
                                             <thead>
                                             <tr>
-                                                <th>Product</th>
+                                                <th>Produkt</th>
                                                 <th></th>
                                                 <th></th>
-                                                <th>Price</th>
-                                                <th>Quantity</th>
-                                                <th>Total</th>
+                                                <th>Preis</th>
+                                                <th>Menge</th>
+                                                <th>Gesamt</th>
                                             </tr>
                                             </thead>
                                             <tbody>
@@ -88,17 +84,17 @@
                                             <tfoot>
                                             <tr>
                                                 <td colspan="4"></td>
-                                                <td colspan="1">Subtotal</td>
+                                                <td colspan="1">Zwischensumme</td>
                                                 <td>{{number_format($total_amount,2)}}</td>
                                             </tr>
                                             {{-- <tr>
                                                 <td colspan="4"></td>
-                                                <td colspan="1">Delivery Fee</td>
+                                                <td colspan="1">Liefergebühr</td>
                                                 <td>{{number_format($invoices->delivery_charge,2)}}</td>
                                             </tr> --}}
                                             <tr>
                                                 <td colspan="4"></td>
-                                                <td colspan="1">Coupon Discount</td>
+                                                <td colspan="1">Gutscheinrabatt</td>
                                                 @if($invoices->coupon_amount == null)
                                                 <td>0.00</td>
                                                 @else
@@ -107,7 +103,7 @@
                                             </tr>
                                             {{-- <tr>
                                                 <td colspan="4"></td>
-                                                <td>VAT @if(!empty($invoices->vat_percentage)) {{ $invoices->vat_percentage }}% @endif</td>
+                                                <td>MwSt. @if(!empty($invoices->vat_percentage)) {{ $invoices->vat_percentage }}% @endif</td>
                                                 <td>
                                                     @if(empty($invoices->vat_amount))
                                                         0.00
@@ -118,12 +114,12 @@
                                             </tr> --}}
                                             <tr>
                                                 <td colspan="4"></td>
-                                                <td colspan="1">Total</td>
+                                                <td colspan="1">Gesamt</td>
                                                 <td>€ {{number_format($total_amount - $invoices->coupon_amount + $invoices->vat_amount + $invoices->delivery_charge,2)}}</td>
                                             </tr>
                                             </tfoot>
                                         </table>
-                                        <div class="nk-notes ff-italic fs-12px text-soft"> The invoice was generated electronically and is valid without a signature or seal. </div>
+                                        <div class="nk-notes ff-italic fs-12px text-soft"> Die Rechnung wurde elektronisch erstellt und ist ohne Unterschrift oder Siegel gültig. </div>
                                     </div>
                                 </div><!-- .invoice-bills -->
                             </div><!-- .invoice-wrap -->

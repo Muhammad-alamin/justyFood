@@ -30,7 +30,7 @@
                 <a href="{{ route('customer.wishlist.index') }}"
                     class="d-flex align-items-center justify-content-center p-0 btn-user position-relative"
                     data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
-                    data-bs-title="Favourite">
+                    data-bs-title="Favorit">
                     <i class="fa-solid fa-heart"></i>
                     <span id="wishlist-count"
                         class="align-items-center bg-primary d-flex end-0 fs-11 justify-content-center nav-count position-absolute rounded-circle text-white wishlist-count">
@@ -41,7 +41,7 @@
                 <a href="{{ route('login') }}"
                     class="d-flex align-items-center justify-content-center p-0 btn-user position-relative"
                     data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
-                    data-bs-title="Favourite">
+                    data-bs-title="Favorit">
                     <i class="fa-solid fa-heart"></i>
                     <span id="wishlist-count"
                         class="align-items-center bg-primary d-flex end-0 fs-11 justify-content-center nav-count position-absolute rounded-circle text-white">0</span>
@@ -56,7 +56,7 @@
                         <a href="{{ route('admin.dashboard') }}"
                             class="d-flex align-items-center justify-content-center p-0 btn-user" data-bs-toggle="tooltip"
                             data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
-                            data-bs-title="Admin Dashboard">
+                            data-bs-title="Admin-Dashboard">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                                 class="bi bi-house-add" viewBox="0 0 16 16">
                                 <path
@@ -71,7 +71,7 @@
                         <a href="{{ route('vendor.dashboard') }}"
                             class="d-flex align-items-center justify-content-center p-0 btn-user" data-bs-toggle="tooltip"
                             data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
-                            data-bs-title="Seller Dashboard">
+                            data-bs-title="Verkäufer-Dashboard">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                                 class="bi bi-house-add" viewBox="0 0 16 16">
                                 <path
@@ -100,7 +100,7 @@
                 @else
                     <a href="{{ route('login') }}" class="d-flex align-items-center justify-content-center p-0 btn-user"
                         data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
-                        data-bs-title="Sign In">
+                        data-bs-title="Anmelden">
                         <i class="fa-solid fa-user-plus"></i>
                     </a>
                 @endauth
@@ -123,7 +123,7 @@
                         d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z" />
                 </svg>
                 <div class="vr d-none d-sm-inline-block"></div>
-                <span class="d-none d-sm-inline-block">Add Listing</span>
+                <span class="d-none d-sm-inline-block">Angebot hinzufügen</span>
             </a>
             @elseif(auth()->check() && auth()->user()->role_as === 'admin')
             <a href="{{ route('front.addlisting.create') }}"
@@ -135,7 +135,7 @@
                         d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z" />
                 </svg>
                 <div class="vr d-none d-sm-inline-block"></div>
-                <span class="d-none d-sm-inline-block">Add Listing</span>
+                <span class="d-none d-sm-inline-block">Angebot hinzufügen</span>
             </a>
             @else
             <a href="{{ route('front.addlisting.create') }}"
@@ -147,14 +147,14 @@
                         d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z" />
                 </svg>
                 <div class="vr d-none d-sm-inline-block"></div>
-                <span class="d-none d-sm-inline-block">Add Listing</span>
+                <span class="d-none d-sm-inline-block">Angebot hinzufügen</span>
             </a>
             @endif
             <!-- end /. button -->
             <!-- start navbar toggle button -->
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
-                aria-label="Toggle navigation">
+                aria-label="Navigation umschalten">
                 <span id="nav-icon" class="">
                     <span></span>
                     <span></span>
@@ -166,16 +166,16 @@
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav m-auto mb-2 mb-lg-0">
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('home') }}">Home</a>
+                    <a class="nav-link" href="{{ route('home') }}">Startseite</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('seller.create') }}">Register as a business</a>
+                    <a class="nav-link" href="{{ route('seller.create') }}">Als Unternehmen registrieren</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('front.blog') }}">Blogs</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('front.aboutus') }}">About us</a>
+                    <a class="nav-link" href="{{ route('front.aboutus') }}">Über uns</a>
                 </li>
             </ul>
             <div class="d-sm-none">
@@ -188,7 +188,7 @@
                             d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z" />
                     </svg>
                     <div class="vr d-none d-sm-inline-block"></div>
-                    <span>Add Listing</span>
+                    <span>Angebot hinzufügen</span>
                 </a>
                 <!-- end /. button -->
             </div>

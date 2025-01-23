@@ -11,8 +11,8 @@
                 <!-- search bar title -->
                 <div class="col-12 d-xl-none">
                     <div class="collapse show" id="CollapseText">
-                        <h2 class="fw-semibold text-center search-bar-title mb-0">Find what<br> you <span
-                                class="font-caveat text-primary">want</span></h2>
+                        <h2 class="fw-semibold text-center search-bar-title mb-0">Finde was du<br> <span
+                                class="font-caveat text-primary">willst</span></h2>
                     </div>
                 </div>
                 <div class="col-md-8 col-lg-5 col-xl-5">
@@ -20,7 +20,7 @@
                     <div class="search-select-input has-icon has-icon-y position-relative search-bar-field">
                         <!-- Input -->
                         <input class="form-control" type="text" id="product-search-input" name="search_input"
-                            placeholder="Search.." value="{{ request('search_input') }}" autocomplete="off">
+                            placeholder="Suche.." value="{{ request('search_input') }}" autocomplete="off">
 
                         <!-- Icon -->
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="form-icon-start position-absolute top-50 bi bi-search" viewBox="0 0 16 16">
@@ -36,10 +36,10 @@
                         </svg>
                         <!-- Select Dropdown for Distance -->
                         <select class="input-select position-absolute top-50" name="distance" id="distanceDropdown">
-                            <option value="" {{ request('distance') == '' ? 'selected' : '' }}>Select Distance
+                            <option value="" {{ request('distance') == '' ? 'selected' : '' }}>Distanz Wählen
                             </option>
-                            <option value="whole_town" {{ request('distance') == 'whole_town' ? 'selected' : '' }}>whole
-                                town</option>
+                            <option value="whole_town" {{ request('distance') == 'whole_town' ? 'selected' : '' }}>ganze
+                                Stadt</option>
                             <option value="5" {{ request('distance') == '5' ? 'selected' : '' }}>+5 km</option>
                             <option value="10" {{ request('distance') == '10' ? 'selected' : '' }}>+10 km</option>
                             <option value="20" {{ request('distance') == '20' ? 'selected' : '' }}>+20 km</option>
@@ -153,7 +153,7 @@
                     <!-- Start Search Select -->
                     <div class="search-select has-icon position-relative">
                         <select class="form-select" id="categorySelect" name="category_id">
-                            <option value="" >All Categories</option>
+                            <option value="" >Alle Kategorien</option>
                             @foreach ($categories as $category)
                                 <option value="{{ $category->id }}" {{ request('category_id') == $category->id ? 'selected' : '' }}>
                                     {{ $category->category_name }}
@@ -471,7 +471,7 @@
                     <div class="search-select-input has-icon has-icon-y position-relative search-bar-field">
                         <!-- input -->
                         <input type="text" id="location-input-product" class="form-control search-input filter"
-                            placeholder="Zip code or city" autocomplete="off"
+                            placeholder="Postleitzahl oder Stadt" autocomplete="off"
                             value="{{ request('location_name') ? request('location_name') . ' (' . request('location_zipcode') . ')' : '' }}"
                             style="border-width: 1px 1px 1px 1px !important; border-radius: 10px;">
                         <!-- icon -->
@@ -546,7 +546,7 @@
 
                             if (searchTerm.length > 1) {
                                 $.ajax({
-                                    url: /search-locations?term=${encodeURIComponent(searchTerm)},
+                                    url: `/search-locations?term=${encodeURIComponent(searchTerm)}`,
                                     method: 'GET',
                                     success: function(data) {
                                         $suggestionsList.empty();
@@ -910,14 +910,14 @@
                             <!-- Categories Filter -->
                             <div class="mb-4 border-bottom pb-4">
                                 <div class="mb-3">
-                                    <h4 class="fs-5 fw-semibold mb-2">Categories</h4>
-                                    <p class="mb-0 small">Choose a category to filter by.</p>
+                                    <h4 class="fs-5 fw-semibold mb-2">Kategorien</h4>
+                                    <p class="mb-0 small">Wählen Sie eine Kategorie zum Filtern aus.</p>
                                 </div>
                                 <div id="category-filters">
                                     <div class="form-check mb-2">
                                         <input class="form-check-input category-checkbox" type="checkbox" value=""
                                             id="all-categories">
-                                        <label class="form-check-label" for="all-categories">All Categories<span
+                                        <label class="form-check-label" for="all-categories">Alle Kategorien<span
                                                 class="count fs-13 ms-1 text-muted">({{ $totalProductsCount }})</span></label>
                                     </div>
                                     @foreach ($categories as $category)
@@ -937,12 +937,12 @@
                             <!-- Order By Filter -->
                             <div class="mb-4 border-bottom pb-4">
                                 <div class="mb-3">
-                                    <h4 class="fs-5 fw-semibold mb-1">Order by</h4>
-                                    <p class="mb-0 small">Sort products based on your preference.</p>
+                                    <h4 class="fs-5 fw-semibold mb-1">Sortieren nach</h4>
+                                    <p class="mb-0 small">Sortieren Sie Produkte nach Ihren Vorlieben.</p>
                                 </div>
                                 <select class="form-select" id="order-by">
-                                    <option value="" disabled selected>Select sort</option>
-                                    <option value="1" @if (request()->order_by == '1') selected @endif>Latest
+                                    <option value="" disabled selected>Sortierung auswählen</option>
+                                    <option value="1" @if (request()->order_by == '1') selected @endif>Neueste
                                     </option>
                                     <option value="5" @if (request()->order_by == '5') selected @endif>A-Z</option>
                                 </select>
@@ -962,7 +962,7 @@
                     <!-- Start toolbox -->
                     <div class="d-flex flex-wrap align-items-center mb-3 gap-2">
                         <div class="col fs-18 text-nowrap">
-                            All <span class="fw-bold text-dark">{{ $products->total() }}</span> listings found
+                            Alle <span class="fw-bold text-dark">{{ $products->total() }}</span> Einträge gefunden
                         </div>
                     </div>
                     <!-- End toolbox -->
@@ -1023,7 +1023,7 @@
                                                     <a href="javascript:void(0)"
                                                         class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle updateWishlist"
                                                         data-pro_id="{{ $product->id }}" data-bs-toggle="tooltip"
-                                                        data-bs-placement="top" data-bs-title="Bookmark">
+                                                        data-bs-placement="top" data-bs-title="Lesezeichen">
                                                         <!-- Check if product is in wishlist and set correct icon class -->
                                                         <i
                                                             class="fa-heart @if ($countWishlist > 0) fa-solid @else fa-regular @endif"></i>
@@ -1033,7 +1033,7 @@
                                                     <a href="javascript:void(0)"
                                                         class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle userLogin"
                                                         data-bs-toggle="tooltip" data-bs-placement="top"
-                                                        data-bs-title="Login to Bookmark">
+                                                        data-bs-title="Anmelden, um ein Lesezeichen zu setzen">
                                                         <i class="fa-regular fa-heart me-1"></i>
                                                     </a>
                                                 @endif
@@ -1086,7 +1086,7 @@
                             </div>
                         </div>
                     @empty
-                        <p class="text-center">No products found based on your search criteria.</p>
+                        <p class="text-center">Keine Produkte gefunden, die Ihren Suchkriterien entsprechen.</p>
                     @endforelse
                     <!-- End card list -->
 
