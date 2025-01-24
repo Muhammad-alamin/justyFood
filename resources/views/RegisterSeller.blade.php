@@ -43,7 +43,7 @@
                     <div class="form-group mb-4">
                         <label class="mb-5 font-sm color-gray-700" for="country">Land</label><span style="color: gray !important; display: inline; float: none;"></span>
                         <select id="country" name="country" class="form-control">
-                            <option value="" disabled selected>Select Country</option>
+                            <option value="" disabled selected>Land auswählen</option>
                             <option value="Afghanistan">Afghanistan</option>
                             <option value="Åland Islands">Ålandinseln</option>
                             <option value="Albania">Albanien</option>

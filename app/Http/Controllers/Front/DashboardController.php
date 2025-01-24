@@ -296,7 +296,7 @@ class DashboardController extends Controller
     if ($request->hasFile('header_image')) {
 
         $img = $request->file('header_image');
-        $path = public_path('images/user-header-image/');
+        $path = 'images/user-header-image/';
         $file_name = rand(0000, 9999) . '-' . $img->getClientOriginalName();
         $img->move($path, $file_name);
 
