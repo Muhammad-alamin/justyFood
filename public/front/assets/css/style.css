@@ -2966,7 +2966,7 @@ hr {
 
 .search-bar .search-select .select2-container--bootstrap-5 .select2-selection {
     font-size: 15px;
-    border-radius: 30px;
+    /* border-radius: 30px; */
     min-height: calc(2.375em + 0.75rem + 2px);
     padding: 0.775rem 2.25rem 0.775rem 3rem;
 }
@@ -2999,7 +2999,7 @@ hr {
     border: 0;
     right: 48px;
     /* background: transparent; */
-    
+
 }
 
 [dir=rtl] .input-select {

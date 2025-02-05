@@ -1,7 +1,7 @@
 @extends('front.layouts.master')
 @section('content')
     <!-- start hero header (waves) -->
-    <div class="hero-header-waves mx-3 overflow-hidden dark-overlay position-relative rounded-4">
+    <div class="hero-header-waves overflow-hidden dark-overlay position-relative">
         <!-- start background header carousel -->
         <div class="header-carousel owl-carousel owl-theme position-absolute top-0 start-0 end-0 h-100">
             @foreach ($sliders as $slider)
@@ -142,7 +142,7 @@
 
                                 <div class="vertical-divider"></div>
                                 <!-- Categories Dropdown -->
-                                <div class="dropdown align-items-center d-flex search-field w-100">
+                                {{-- <div class="dropdown align-items-center d-flex search-field w-100">
                                     <div class="svg-icon">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                             fill="currentColor" class="bi bi-box" viewBox="0 0 16 16">
@@ -182,7 +182,7 @@
                                             border-radius: 10;
                                         }
                                     } */
-                                </style>
+                                </style> --}}
                                 {{-- <script>
                                     $(document).ready(function () {
                                         const $categorySelect = $("#categorySelect");
@@ -326,7 +326,7 @@
                                             position: static;
                                             width: 100%;
                                             box-shadow: none;
-                                            width: 200px !important;
+                                            /* width: 200px !important; */
                                         }
 
                                         .dropdown-item.dropdown:hover>.dropdown-menu {
@@ -471,7 +471,7 @@
 
                                 <div class="vertical-divider"></div>
 
-                                <div class="align-items-center d-flex search-field w-100 d-none d-lg-block">
+                                {{-- <div class="align-items-center d-flex search-field w-100 d-none d-lg-block">
                                     <div class="custom-dropdown">
                                         <button class="btn btn-light dropdown-toggle" type="button"
                                             id="distanceDropdown" data-bs-toggle="dropdown" aria-expanded="false">
@@ -646,7 +646,7 @@
                                             console.log("Hidden Zip Code Changed:", locationZipcode.value);
                                         });
                                     });
-                                </script>
+                                </script> --}}
 
                                 <div class="vertical-divider"></div>
 
@@ -1313,6 +1313,336 @@
             </div>
         </div>
     @endif
+<!-- start process -->
+<div class="py-5 position-relative overflow-hidden">
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-sm-10 col-md-10 col-lg-8 col-xl-7">
+                <!-- start section header -->
+                <div class="section-header text-center mb-5" data-aos="fade-down">
+                    <!-- start subtitle -->
+
+                    <!-- end /. subtitle -->
+                    <!-- start title -->
+                    <h2 class="display-5 fw-semibold mb-3 section-header__title text-capitalize">So einfach geht's</h2>
+                    <!-- end /. title -->
+                    <!-- start description -->
+                    <div class="sub-title fs-16">Entdecke unsere Kategorien und finde gerettete Lebensmittel <span class="text-primary fw-semibold">in deiner Nähe.</span></div>
+                    <!-- end /. description -->
+                </div>
+                <!-- end /. section header -->
+            </div>
+        </div>
+        <div class="bg-no-repeat numbers-wrapper">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="mx-xl-4 number-wrap text-center" data-aos="fade" data-aos-delay="300">
+                        <div class="align-items-center bg-primary d-flex font-caveat fs-1 justify-content-center mb-4 mx-auto number-circle rounded-circle text-white">1</div>
+                        <h4>Lebensmittel anbieten</h4>
+                        <p class="fs-15 m-0 opacity-75">Du hast Lebensmittel übrig, die du nicht wegwerfen möchtest? Mache ein Foto und stelle sie kostenlos auf Justyfood ein.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="mx-xl-4 number-wrap text-center second" data-aos="fade" data-aos-delay="400">
+                        <div class="align-items-center bg-primary d-flex font-caveat fs-1 justify-content-center mb-4 mx-auto number-circle rounded-circle text-white">2</div>
+                        <h4>Abholer finden</h4>
+                        <p class="fs-15 m-0 opacity-75">Vernetze dich mit Menschen in deiner Nachbarschaft und vereinbare einen Abholtermin.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="mx-xl-4 number-wrap text-center" data-aos="fade" data-aos-delay="500">
+                        <div class="align-items-center bg-primary d-flex font-caveat fs-1 justify-content-center mb-4 mx-auto number-circle rounded-circle text-white">3</div>
+                        <h4>Lebensmittel entdecken</h4>
+                        <p class="fs-15 m-0 opacity-75">Du suchst Lebensmittel? Entdecke kostenlose Angebote von Privatpersonen oder günstige Angebote von lokalen Unternehmen in deiner Nähe.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end /. process -->
+
+
+
+
+<!-- start about section -->
+<div class="bg-primary bg-size-contain home-about js-bg-image mx-3 position-relative pt-5 rounded-4 text-white" data-image-src="assets/images/lines.svg">
+    <div class="container pt-5">
+        <div class="row">
+            <div class="col-lg-10">
+                <h1 class="display-1 fw-bold mb-5" data-aos="fade-up">Iss Die Welt Ein Bisschen <span class="text-white font-caveat">BESSER</span>.</h1>
+            </div>
+        </div>
+        <p class="display-6" data-aos="fade-up">Die Idee zu Justyfood entstand aus der einfachen Beobachtung, dass täglich Unmengen an Lebensmitteln im Müll landen, <span class="opacity-75">während gleichzeitig viele Menschen Schwierigkeiten haben,</span> sich ausreichend zu ernähren. <span class="opacity-75">Wir wollten eine Lösung schaffen, die diese beiden Probleme angeht.</span> So entstand Justyfood <span class="opacity-75">– eine Plattform,</span> die Menschen verbindet und den bewussten Umgang mit Lebensmitteln fördert.</p>
+        <div class="row g-4 mt-5 pt-5">
+            <div class="col-md-6">
+                <h2 class="display-4 mb-5">Wir träumen von einer Welt, in der Lebensmittel wertgeschätzt und <span class="font-caveat">nicht verschwendet werden.</span></h2>
+                <img src="assets/images/about-2.jpg" alt="" class="home-about-image w-100 rounded-4 object-fit-cover">
+            </div>
+            <div class="col-md-6 ps-xxl-5">
+                <p class="lead mb-4">Mit Justyfood wollen wir einen Beitrag dazu leisten, indem wir:</p>
+                <ul class="d-flex flex-column gap-4 lead mb-4">
+                    <li>Private Haushalte verbinden: Lebensmittel teilen<br> statt wegwerfen.</li>
+                    <li>Gewerblichen Anbietern eine Plattform bieten: <br>Lebensmittelüberschüsse zu fairen Preisen anbieten.</li>
+                    <li>Bewusstsein schaffen: Für einen verantwortungsvollen Umgang mit Lebensmitteln.</li>
+                    <li>Mach mit!</li>
+                </ul>
+                <a href="contact.html" class="btn btn-dark mt-4">Get Started Now</a>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end /. about section -->
+<!-- start video % faq section -->
+<div class="pb-5 bg-light">
+    <div class="container pb-4">
+        <div class="home-video mx-3 mx-sm-0">
+            <!-- Start About Video Section -->
+            <div class="about-video position-relative rounded-4 overflow-hidden">
+                <!-- Image Parallax -->
+                <img src="assets/images/about.jpg" alt="" class="about-img js-image-parallax">
+                <a class="align-items-center bg-blur d-flex justify-content-center popup-youtube position-absolute rounded-circle start-50 text-white top-50 translate-middle video-icon z-1" href="https://www.youtube.com/watch?v=0O2aH4XLbto">
+                    <i class="fa-solid fa-play fs-20"></i>
+                </a>
+            </div>
+            <!-- /. End About Video Section -->
+        </div>
+        <div class="row mt-5">
+            <div class="col-md-4 sidebar">
+                <!-- start section header -->
+                <div class="section-header mb-5" data-aos="fade-down">
+                    <!-- start subtitle -->
+                    <div class="d-inline-block font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-primary">FAQ</div>
+                    <!-- end /. subtitle -->
+                    <!-- start title -->
+                    <h2 class="display-5 fw-semibold mb-3 section-header__title text-capitalize">Frequently Asked Questions</h2>
+                    <!-- end /. title -->
+                    <!-- start description -->
+                    <div class="sub-title fs-16">Wir haben die häufigsten Fragen zu Justyfood, der Plattform zur Rettung von Lebensmitteln, für Sie zusammengestellt. Hier erfahren Sie alles Wichtige über die Nutzung der Plattform, das Anbieten und Abholen von Lebensmitteln sowie die Vorteile für private und gewerbliche Nutzer. Sollten Sie weitere Fragen haben, kontaktieren Sie uns gerne.</div>
+                    <!-- end /. description -->
+                    <!-- <button type="button" class="btn btn-primary mt-3">View All Posts</button> -->
+                </div>
+                <!-- end /. section header -->
+            </div>
+            <div class="col-md-8 ps-xxl-5 content">
+                <div class="accordion accordion-2" id="accordionExample">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fs-5 px-0 py-4 text-dark fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                Was ist Justyfood?
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+                            <div class="accordion-body p-0 pb-4">
+                                Justyfood ist eine Online-Plattform, die es ermöglicht, Lebensmittel zu teilen und zu retten. Private Nutzer können überschüssige Lebensmittel kostenlos anbieten und abholen, während gewerbliche Anbieter Lebensmittelreste kostengünstig verkaufen können.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fs-5 fw-semibold px-0 py-4 text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                Wie funktioniert Justyfood?
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                            <div class="accordion-body p-0 pb-4">
+                                Registriere dich einfach auf unserer Plattform und erstelle ein Profil. Als privater Nutzer kannst du dann Angebote einstellen oder nach Lebensmitteln in deiner Nähe suchen. Als gewerblicher Anbieter kannst du nach der Registrierung und Auswahl eines Abonnements ebenfalls Angebote erstellen. Die Kontaktaufnahme und Abwicklung erfolgt direkt zwischen den Nutzern.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fs-5 fw-semibold px-0 py-4 text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                Ist Justyfood kostenlos?
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                            <div class="accordion-body p-0 pb-4">
+                                Für private Nutzer ist die Nutzung von Justyfood komplett kostenlos. Gewerbliche Anbieter wählen ein kostenpflichtiges Abonnement gemäß unserer Preisliste.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fs-5 fw-semibold px-0 py-4 text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                Welche Lebensmittel kann ich anbieten/abholen?
+                            </button>
+                        </h2>
+                        <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                            <div class="accordion-body p-0 pb-4">
+                                Grundsätzlich können alle Lebensmittel angeboten werden, die noch genießbar sind. Achte jedoch darauf, dass die Lebensmittel den geltenden Hygienevorschriften entsprechen. Biete keine Lebensmittel an, die bereits verdorben sind.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fs-5 fw-semibold px-0 py-4 text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                Wie erfolgt die Übergabe der Lebensmittel?
+                            </button>
+                        </h2>
+                        <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                            <div class="accordion-body p-0 pb-4">
+                                Die Übergabe der Lebensmittel wird zwischen den Nutzern individuell vereinbart. Dies kann z.B. eine persönliche Übergabe an einem vereinbarten Ort oder eine Abholung beim Anbieter sein.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fs-5 fw-semibold px-0 py-4 text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+                                Was passiert, wenn ich Lebensmittel anbiete, die nicht abgeholt werden?
+                            </button>
+                        </h2>
+                        <div id="collapseSix" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                            <div class="accordion-body p-0 pb-4">
+                                Wir empfehlen, im Angebotstext anzugeben, was mit den Lebensmitteln geschehen soll, falls sie nicht abgeholt werden. So können andere Nutzer sie z.B. direkt beim Anbieter abholen oder du spendest sie an eine soziale Einrichtung.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fs-5 fw-semibold px-0 py-4 text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">
+                                Welche Vorteile bietet Justyfood für gewerbliche Anbieter?
+                            </button>
+                        </h2>
+                        <div id="collapseSeven" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                            <div class="accordion-body p-0 pb-4">
+                                Justyfood bietet gewerblichen Anbietern die Möglichkeit, Lebensmittelüberschüsse zu reduzieren, neue Kunden zu gewinnen und einen Beitrag zur Nachhaltigkeit zu leisten.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end /. video % faq section -->
+
+
+
+
+
+<!-- start news section -->
+<div class="py-5 bg-light overflow-hidden position-relative">
+    <div class="decoration blur-2 z-1"></div>
+    <div class="decoration blur-3 z-1"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-4 sidebar">
+                <!-- start section header -->
+                <div class="section-header mb-5" data-aos="fade-down">
+                    <!-- start subtitle -->
+                    <div class="d-inline-block font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-primary">News & Tipps</div>
+                    <!-- end /. subtitle -->
+                    <!-- start title -->
+                    <h2 class="display-6 fw-semibold mb-3 section-header__title text-capitalize">Dein Blog für weniger Verschwendung</h2>
+                    <!-- end /. title -->
+                    <!-- start description -->
+                    <div class="sub-title fs-16">Hier findest du hilfreiche Tipps, leckere Rezepte und Neuigkeiten rund um Justyfood und nachhaltigen Konsum.</div>
+                    <!-- end /. description -->
+                    <div>
+                        <a href="blog.html" class="btn btn-primary mt-4">Jetzt entdecken</a>
+                    </div>
+                    <svg class="text-primary mt-4 d-none d-xl-block" width="200" height="211" viewBox="0 0 200 211" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M198.804 194.488C189.279 189.596 179.529 185.52 169.407 182.07L169.384 182.049C169.227 181.994 169.07 181.939 168.912 181.884C166.669 181.139 165.906 184.546 167.669 185.615C174.053 189.473 182.761 191.837 189.146 195.695C156.603 195.912 119.781 196.591 91.266 179.049C62.5221 161.368 48.1094 130.695 56.934 98.891C84.5539 98.7247 112.556 84.0176 129.508 62.667C136.396 53.9724 146.193 35.1448 129.773 30.2717C114.292 25.6624 93.7109 41.8875 83.1971 51.3147C70.1109 63.039 59.63 78.433 54.2039 95.0087C52.1221 94.9842 50.0776 94.8683 48.0703 94.6608C30.1803 92.8027 11.2197 83.6338 5.44902 65.1074C-1.88449 41.5699 14.4994 19.0183 27.9202 1.56641C28.6411 0.625793 27.2862 -0.561638 26.5419 0.358501C13.4588 16.4098 -0.221091 34.5242 0.896608 56.5659C1.8218 74.6941 14.221 87.9401 30.4121 94.2058C37.7076 97.0203 45.3454 98.5003 53.0334 98.8449C47.8679 117.532 49.2961 137.487 60.7729 155.283C87.7615 197.081 139.616 201.147 184.786 201.155L174.332 206.827C172.119 208.033 174.345 211.287 176.537 210.105C182.06 207.125 187.582 204.122 193.084 201.144C193.346 201.147 195.161 199.887 195.423 199.868C197.08 198.548 193.084 201.144 195.528 199.81C196.688 199.192 197.846 198.552 199.006 197.935C200.397 197.167 200.007 195.087 198.804 194.488ZM60.8213 88.0427C67.6894 72.648 78.8538 59.1566 92.1207 49.0388C98.8475 43.9065 106.334 39.2953 114.188 36.1439C117.295 34.8947 120.798 33.6609 124.168 33.635C134.365 33.5511 136.354 42.9911 132.638 51.031C120.47 77.4222 86.8639 93.9837 58.0983 94.9666C58.8971 92.6666 59.783 90.3603 60.8213 88.0427Z" fill="currentColor"></path>
+                    </svg>
+                </div>
+                <!-- end /. section header -->
+            </div>
+            <div class="col-xl-8 content ps-xxl-5">
+                <!-- start blog list card -->
+                <div class="blog-list-card border-0 card d-md-flex flex-md-row mb-3 p-4 rounded-4 z-2">
+                    <div class="flex-grow-1 p-post me-md-5">
+                        <!-- start meta info -->
+                        <div class="hstack gap-3 mb-3">
+                            <span class="fs-sm small text-muted">9 hours ago</span>
+                            <span class="opacity-25">|</span>
+                            <a class="badge border fw-semibold text-primary bg-white" href="#">Events</a>
+                        </div>
+                        <!-- end /. meta info -->
+                        <!-- start title -->
+                        <h2 class="fw-semibold news-title overflow-hidden text-capitalize"><a href="blog-details.html">Justyfood: Die Revolution des Containerns - Legal, Digital und für Alle!</a></h2>
+                        <!-- end /. title -->
+                        <p class="mb-0">Containern – ein Begriff, der polarisiert. Für die einen ist es ein Akt des Widerstands gegen die Wegwerfgesellschaft, für die anderen schlicht Diebstahl. Doch was steckt wirklich dahinter? Und wie kann man Lebensmittel retten, ohne mit dem Gesetz in Konflikt zu geraten? Die Antwort lautet: Justyfood – die digitale und legale Form des Containerns.</p>
+                    </div>
+                    <div class="flex-shrink-0 img-wrapper mt-4 mt-md-0">
+                        <!-- start image thumb -->
+                        <a href="blog-details.html" class="thumb position-relative d-block overflow-hidden position-relative rounded-4"><img src="assets/images/blog/blog.jpeg" alt="" height="300" width="300" class="image-zoom-hover object-fit-cover w-100"></a>
+                        <!-- end /. image thumb -->
+                    </div>
+                </div>
+                <!-- end /. blog list card -->
+                <!-- start blog list card -->
+                <div class="blog-list-card border-0 card d-md-flex flex-md-row mb-3 p-4 rounded-4 z-2">
+                    <div class="flex-grow-1 p-post me-md-5">
+                        <!-- start meta info -->
+                        <div class="hstack gap-3 mb-3">
+                            <span class="fs-sm small text-muted">9 hours ago</span>
+                            <span class="opacity-25">|</span>
+                            <a class="badge border fw-semibold text-primary bg-white" href="#">Events</a>
+                        </div>
+                        <!-- end /. meta info -->
+                        <!-- start title -->
+                        <h2 class="fw-semibold news-title overflow-hidden text-capitalize"><a href="blog-details.html">"Mindestens haltbar bis..." - und oft viel länger!</a></h2>
+                        <!-- end /. title -->
+                        <p>Das Mindesthaltbarkeitsdatum (MHD) sorgt oft für Verwirrung. Viele denken, nach Ablauf des MHD seien Lebensmittel automatisch verdorben und landen im Müll. Dabei ist das MHD kein Verfallsdatum, sondern ein Qualitätsversprechen des Herstellers.</p>
+                    </div>
+                    <div class="flex-shrink-0 img-wrapper mt-4 mt-md-0">
+                        <!-- start image thumb -->
+                        <a href="blog-details.html" class="thumb position-relative d-block overflow-hidden position-relative rounded-4"><img src="assets/images/blog/blog2.jpeg" alt="" height="300" width="300" class="image-zoom-hover object-fit-cover w-100"></a>
+                        <!-- end /. image thumb -->
+                    </div>
+                </div>
+                <!-- end /. blog list card -->
+                <!-- start blog list card -->
+                <div class="blog-list-card border-0 card d-md-flex flex-md-row mb-3 p-4 rounded-4 z-2">
+                    <div class="flex-grow-1 p-post me-md-5">
+                        <!-- start meta info -->
+                        <div class="hstack gap-3 mb-3">
+                            <span class="fs-sm small text-muted">9 hours ago</span>
+                            <span class="opacity-25">|</span>
+                            <a class="badge border fw-semibold text-primary bg-white" href="#">Events</a>
+                        </div>
+                        <!-- end /. meta info -->
+                        <!-- start title -->
+                        <h2 class="fw-semibold news-title overflow-hidden text-capitalize"><a href="blog-details.html">"Zu verbrauchen bis..." - Hier ist Vorsicht geboten!</a></h2>
+                        <!-- end /. title -->
+                        <p>Während das Mindesthaltbarkeitsdatum (MHD) oft für Verwirrung sorgt, ist das Verbrauchsdatum eine viel ernstere Angelegenheit.  Es findet sich auf besonders leicht verderblichen Lebensmitteln, die nach kurzer Zeit eine unmittelbare Gesundheitsgefahr darstellen können.</p>
+                    </div>
+                    <div class="flex-shrink-0 img-wrapper mt-4 mt-md-0">
+                        <!-- start image thumb -->
+                        <a href="blog-details.html" class="thumb position-relative d-block overflow-hidden position-relative rounded-4"><img src="assets/images/blog/blog3.jpeg" alt="" height="300" width="300" class="image-zoom-hover object-fit-cover w-100"></a>
+                        <!-- end /. image thumb -->
+                    </div>
+                </div>
+                <!-- end /. blog list card -->
+                <!-- start blog list card -->
+                <div class="blog-list-card border-0 card d-md-flex flex-md-row mb-3 p-4 rounded-4 z-2">
+                    <div class="flex-grow-1 p-post me-md-5">
+                        <!-- start meta info -->
+                        <div class="hstack gap-3 mb-3">
+                            <span class="fs-sm small text-muted">29.12.2024</span>
+                            <span class="opacity-25">|</span>
+                            <a class="badge border fw-semibold text-primary bg-white" href="#">Events</a>
+                        </div>
+                        <!-- end /. meta info -->
+                        <!-- start title -->
+                        <h2 class="fw-semibold news-title overflow-hidden text-capitalize"><a href="blog-details.html">Zero Waste: Mit kleinen Schritten zum großen Ziel</a></h2>
+                        <!-- end /. title -->
+                        <p>Zero Waste – ein Leben ohne Müll. Klingt erstmal radikal, oder?  Doch keine Sorge,  es geht nicht darum, von heute auf morgen perfekt zu sein.  Zero Waste ist ein Prozess,  eine Reise zu einem nachhaltigeren Lebensstil. Mit kleinen Schritten und bewussten Entscheidungen kannst auch du deinen Alltag müllfreier gestalten und einen Beitrag zum Umweltschutz leisten.</p>
+                    </div>
+                    <div class="flex-shrink-0 img-wrapper mt-4 mt-md-0">
+                        <!-- start image thumb -->
+                        <a href="blog-details.html" class="thumb position-relative d-block overflow-hidden position-relative rounded-4"><img src="assets/images/blog/blog4.jpeg" alt="" height="300" width="300" class="image-zoom-hover object-fit-cover w-100"></a>
+                        <!-- end /. image thumb -->
+                    </div>
+                </div>
+                <!-- end /. blog list card -->
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end /. news section -->
+
 
     <!-- start testimonial -->
     <div class="py-5 dark-overlay position-relative overflow-hidden mx-3 mb-3 rounded-4 text-white">

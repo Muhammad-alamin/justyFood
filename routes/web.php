@@ -226,7 +226,6 @@ Route::middleware(['auth', 'vendor', 'prevent-back-history'])->group(function ()
 
 //front route
 Route::middleware('prevent-back-history')->group(function () {
-    
     Route::get('/search-products', [HomeController::class, 'searchProductNames'])->name('search.product-names');
     Route::get('/search-locations', [HomeController::class, 'searchZipcodeNames'])->name('search.locations');
     Route::get('/product/search', [\App\Http\Controllers\Front\ProductController::class, 'search'])->name('product.search');

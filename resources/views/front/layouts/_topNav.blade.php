@@ -1,11 +1,9 @@
 <!-- start navbar -->
-<nav class="navbar navbar-expand-lg navbar-light sticky-top">
+<nav class="custom-navbar navbar navbar-expand-lg @if(request()->routeIs('home')) navbar-fixed navbar-transfarent @endif">
     <div class="container">
         <a class="navbar-brand m-0" href="{{ route('home') }}">
-            <span class="logo-container">
                 <img class="logo-white" src="{{ asset('front/assets/images/logodark.png') }}" alt="">
                 <img class="logo-dark" src="{{ asset('front/assets/images/logowhite.png') }}" alt="">
-            </span>
         </a>
         <style>
             .logo-container {
@@ -52,51 +50,66 @@
             <!-- start button -->
             @if (Route::has('login'))
                 @auth()
-                    @if (auth()->user()->role_as == 'admin')
-                        <a href="{{ route('admin.dashboard') }}"
-                            class="d-flex align-items-center justify-content-center p-0 btn-user" data-bs-toggle="tooltip"
-                            data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
-                            data-bs-title="Admin-Dashboard">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                class="bi bi-house-add" viewBox="0 0 16 16">
-                                <path
-                                    d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h4a.5.5 0 1 0 0-1h-4a.5.5 0 0 1-.5-.5V7.207l5-5 6.646 6.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293z">
-                                </path>
-                                <path
-                                    d="M16 12.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0m-3.5-2a.5.5 0 0 0-.5.5v1h-1a.5.5 0 0 0 0 1h1v1a.5.5 0 1 0 1 0v-1h1a.5.5 0 1 0 0-1h-1v-1a.5.5 0 0 0-.5-.5">
-                                </path>
-                            </svg>
-                        </a>
-                    @elseif (auth()->user()->role_as == 'vendor')
-                        <a href="{{ route('vendor.dashboard') }}"
-                            class="d-flex align-items-center justify-content-center p-0 btn-user" data-bs-toggle="tooltip"
-                            data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
-                            data-bs-title="Verkäufer-Dashboard">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                class="bi bi-house-add" viewBox="0 0 16 16">
-                                <path
-                                    d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h4a.5.5 0 1 0 0-1h-4a.5.5 0 0 1-.5-.5V7.207l5-5 6.646 6.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293z">
-                                </path>
-                                <path
-                                    d="M16 12.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0m-3.5-2a.5.5 0 0 0-.5.5v1h-1a.5.5 0 0 0 0 1h1v1a.5.5 0 1 0 1 0v-1h1a.5.5 0 1 0 0-1h-1v-1a.5.5 0 0 0-.5-.5">
-                                </path>
-                            </svg>
-                        </a>
-                    @else
-                        <a href="{{ route('customer.dashboard', \Illuminate\Support\Facades\Crypt::encryptString(\Illuminate\Support\Facades\Auth::user()->id)) }}"
-                            class="d-flex align-items-center justify-content-center p-0 btn-user" data-bs-toggle="tooltip"
-                            data-bs-placement="bottom" data-bs-custom-class="custom-tooltip" data-bs-title="Dashboard">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                class="bi bi-house-add" viewBox="0 0 16 16">
-                                <path
-                                    d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h4a.5.5 0 1 0 0-1h-4a.5.5 0 0 1-.5-.5V7.207l5-5 6.646 6.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293z">
-                                </path>
-                                <path
-                                    d="M16 12.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0m-3.5-2a.5.5 0 0 0-.5.5v1h-1a.5.5 0 0 0 0 1h1v1a.5.5 0 1 0 1 0v-1h1a.5.5 0 1 0 0-1h-1v-1a.5.5 0 0 0-.5-.5">
-                                </path>
-                            </svg>
-                        </a>
-                    @endif
+                <div class="nav-item dropdown" style="margin-top: 10px; margin-left: 5px;">
+                    <a class="nav-link  material-ripple" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        @if (!empty(auth()->user()->avatar))
+                            @if (auth()->user()->role_as == 'admin')
+                                <img src="{{ asset('storage/users-avatar/' . auth()->user()->avatar) }}" alt="" class="rounded-circle me-2" width="30" height="30">  <!-- Or dynamic avatar URL -->
+                            @elseif (auth()->user()->role_as == 'vendor')
+                                <img src="{{ asset('storage/users-avatar/' . auth()->user()->avatar) }}" alt="" class="rounded-circle me-2" width="30" height="30">  <!-- Or dynamic avatar URL -->
+                            @else
+                                <img src="{{ asset('storage/users-avatar/' . auth()->user()->avatar) }}" alt="r" class="rounded-circle me-2" width="30" height="30">  <!-- Or dynamic avatar URL -->
+                            @endif
+                        @else
+                        <img src="{{ asset('storage/users-avatar/avatar.png') }}" alt="" class="rounded-circle me-2" width="30" height="30">  <!-- Or dynamic avatar URL -->
+                        @endif
+                    </a>
+                    <ul class="dropdown-menu">
+
+                        @if (auth()->user()->role_as == 'admin')
+                            <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}">Dashboard</a></li>
+                            <li><a class="dropdown-item" href="{{ route('category.create') }}">Category Create</a></li>
+                            <li><a class="dropdown-item" href="{{ route('category.index') }}">Category List</a></li>
+                            <li><a class="dropdown-item" href="{{ route('admin.parent-sub-category') }}">Parent Sub Category Create</a></li>
+                            <li><a class="dropdown-item" href="{{ route('admin.parent-sub-category.list') }}">Parent Sub Category List</a></li>
+                            <li><a class="dropdown-item" href="{{ route('admin.child-sub-category') }}">Child Sub Category Create</a></li>
+                            <li><a class="dropdown-item" href="{{ route('admin.child-sub-category.list') }}">Child Sub Category List</a></li>
+                            <li><a class="dropdown-item" href="{{ route('slider.create') }}">Slider Create</a></li>
+                            <li><a class="dropdown-item" href="{{ route('slider.index') }}">Slider List</a></li>
+                            <li><a class="dropdown-item" href="{{ route('brand-commission.create') }}">Set Commission</a></li>
+                            <li><a class="dropdown-item" href="{{ route('brand-commission.index') }}">Commission List</a></li>
+                            <li><a class="dropdown-item" href="{{ route('add-coupon') }}">Add Coupon</a></li>
+                            <li><a class="dropdown-item" href="{{ route('view-coupons') }}">View Coupon</a></li>
+                            <li><a class="dropdown-item" href="{{ route('admin.mainPage_seo.create') }}">Main Page Seo</a></li>
+                            <li><a class="dropdown-item" href="{{ route('order.index') }}">Orders</a></li>
+                            <li><a class="dropdown-item" href="{{ route('daily.report') }}">Daily Report</a></li>
+                            <li><a class="dropdown-item" href="{{ route('monthly.report') }}">Monthly Report</a></li>
+                            <li><a class="dropdown-item" href="{{ route('yearly.report') }}">Yearly Report</a></li>
+                            <li><a class="dropdown-item" href="{{ route('withdraw.index') }}">Approved Payment ID</a></li>
+
+                        @elseif (auth()->user()->role_as == 'vendor')
+                           <li><a class="dropdown-item" href="{{ route('vendor.dashboard') }}">Dashboard</a></li>
+                           <li><a class="dropdown-item" href="{{ route('products.create') }}">Lebensmittel hinzufügen</a></li>
+                           <li><a class="dropdown-item" href="{{ route('products.index') }}">Lebensmittelliste</a></li>
+                           <li><a class="dropdown-item" href="{{ route('stock.product') }}">Bestandsverwaltung</a></li>
+                           <li><a class="dropdown-item" href="{{ route('vendor.order.index') }}">Bestellungen</a></li>
+                           <li><a class="dropdown-item" href="{{ route('vendor.daily.report') }}">Tagesbericht</a></li>
+                           <li><a class="dropdown-item" href="{{ route('vendor.monthly.report') }}">Monatsbericht</a></li>
+                           <li><a class="dropdown-item" href="{{ route('vendor.yearly.report') }}">Jahresbericht</a></li>
+                           <li><a class="dropdown-item" href="{{ route('vendor.payment.create') }}">Konto hinzufügen/bearbeiten</a></li>
+                        @else
+                            <li><a class="dropdown-item" href="{{ route('customer.dashboard', \Illuminate\Support\Facades\Crypt::encryptString(\Illuminate\Support\Facades\Auth::user()->id)) }}">Dashboard</a></li>
+                            <li><a class="dropdown-item" href="{{ route('front.addlisting.create') }}">Angebot hinzufügen</a></li>
+                            <li><a class="dropdown-item" href="{{ route('front.addlisting.index') }}">Liste der Angebote</a></li>
+                            <li><a class="dropdown-item" href="{{ route('customer.order.index') }}">Bestellungen</a></li>
+                            <li><a class="dropdown-item" href="{{ URL('/chatify/'.auth()->user()->id) }}">Nachricht</a></li>
+                            <li><a class="dropdown-item" href="{{ route('your.ratings.index') }}">Dein Feedback</a></li>
+                            <li><a class="dropdown-item" href="{{ route('customer.ratings.index') }}">Kundenfeedback</a></li>
+                            <li><a class="dropdown-item" href="{{ route('customer.wishlist.index') }}">Wunschliste</a></li>
+                            <li><a class="dropdown-item" href="{{ route('logout') }}">Abmelden</a></li>
+                        @endif
+                    </ul>
+                </div>
                 @else
                     <a href="{{ route('login') }}" class="d-flex align-items-center justify-content-center p-0 btn-user"
                         data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"

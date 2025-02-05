@@ -152,7 +152,7 @@
                 <div class="col-md-2 col-lg-2 col-xl-2">
                     <!-- Start Search Select -->
                     <div class="search-select has-icon position-relative">
-                        <select class="form-select" id="categorySelect" name="category_id">
+                        <select class="form-select select2" id="categorySelect" name="category_id">
                             <option value="" >Alle Kategorien</option>
                             @foreach ($categories as $category)
                                 <option value="{{ $category->id }}" {{ request('category_id') == $category->id ? 'selected' : '' }}>
@@ -178,7 +178,7 @@
                             padding: 12px 20px;
                             font-size: 16px;
                             border: var(--bs-border-width) solid var(--bs-border-color);
-                            border-radius: 10;
+                            border-radius: 10 !important;
                         }
                     }
                 </style>

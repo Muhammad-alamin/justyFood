@@ -38,12 +38,19 @@
                     </ul>
                     <ul class="fs-14 fw-medium list-inline list-separator mb-0 text-muted" style="margin-bottom: 10px !important;">
                         {{-- <li class="list-inline-item">Published 7 hours ago</li> --}}
-                        <li class="list-inline-item">Standort: {{ $product->pro_location_name }},
-                            ({{ $product->pro_zipcode }})</li>
+                        <!-- Vendor Address -->
+                        @if ($product->vendor)
+                            @if ($product->vendor->address)
+                            <li style="font-weight: bold; font-size: 15px;"><i class="fa-solid fa-location-dot fs-13 me-2"></i>Adresse:
+                                {{ $product->vendor->address }}</li>
+                            @endif
+                        @else
+                            <li><i class="fa-solid fa-user fs-13 me-2"></i>Anbieter: Keine Informationen verfügbar</li>
+                        @endif
                     </ul>
                     <ul class="fs-14 fw-medium list-inline list-separator mb-0 text-muted">
                         @if (isset($product->custom_address))
-                            <li class="list-inline-item">Zusätzliche Adresse: ({{ $product->custom_address }}) </li>
+                            <li class="list-inline-item" style="font-weight: bold; font-size: 15px;"><i class="fa-solid fa-location-dot fs-13 me-2"></i>Zusätzliche Adresse: {{ $product->custom_address }} </li>
                         @endif
                     </ul>
                 </div>

@@ -132,7 +132,7 @@
                         <div class="border-0 card listing-form mb-4 p-4 rounded-4 shadow-sm">
                             <div class="align-items-sm-center bg-light d-sm-flex mb-4 p-4 rounded-3">
                                 <div class="d-flex flex-shrink-0 gap-1">
-                                    <span class="fw-semibold text-dark">04/</span>
+                                    <span class="fw-semibold text-dark">02/</span>
                                     <div
                                         class="align-items-center bg-primary card-icon d-flex justify-content-center mb-2 rounded-circle text-white">
                                         <i class="fa-solid fa-circle-info fs-5"></i>
@@ -195,7 +195,7 @@
                         <div class="border-0 card listing-form mb-4 p-4 rounded-4 shadow-sm">
                             <div class="align-items-sm-center bg-light d-sm-flex mb-4 p-4 rounded-3">
                                 <div class="d-flex flex-shrink-0 gap-1">
-                                    <span class="fw-semibold text-dark">05/</span>
+                                    <span class="fw-semibold text-dark">03/</span>
                                     <div
                                         class="align-items-center bg-primary card-icon d-flex justify-content-center mb-2 rounded-circle text-white">
                                         <i class="fa-solid fa-clock fs-5"></i>
@@ -242,7 +242,7 @@
                         <div class="border-0 card listing-form mb-4 p-4 rounded-4 shadow-sm">
                             <div class="align-items-sm-center bg-light d-sm-flex mb-4 p-4 rounded-3">
                                 <div class="d-flex flex-shrink-0 gap-1">
-                                    <span class="fw-semibold text-dark">03/</span>
+                                    <span class="fw-semibold text-dark">04/</span>
                                     <div
                                         class="align-items-center bg-primary card-icon d-flex justify-content-center mb-2 rounded-circle text-white">
                                         <i class="fa-solid fa-image fs-5"></i>
@@ -257,54 +257,63 @@
                                 <!-- Thumbnail Image -->
                                 <div class="col-sm-6">
                                     <label class="required fw-medium mb-2">Miniaturansicht</label>
-
-                                    <!-- Display the existing thumbnail image if available -->
-                                    @if (!empty($product->product_thumbnail_image))
-                                        <div class="existing-thumbnail mt-2">
-                                            <img src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
-                                                alt="Aktuelle Miniaturansicht" style="max-width: 100px; margin-bottom: 10px;">
-                                            <span class="text-muted d-block">Aktuelle Miniaturansicht</span>
+                                    <div class="upload-container">
+                                        <input type="file" name="thumbnail_image" class="file-input single-image-upload"
+                                            accept=".jpg, .png, image/jpeg, image/png">
+                                        <div class="upload-placeholder">
+                                            <i class="upload-icon fa fa-cloud-upload"></i>
+                                            <p>Bild hochladen</p>
                                         </div>
-                                    @endif
+                                    </div>
+                                    <div class="preview-container mt-2">
+                                        @if ($product->product_thumbnail_image)
+                                            <div class="image-preview-container">
+                                                <img src="{{ asset('images/products/' . $product->product_thumbnail_image) }}"
+                                                    alt="Thumbnail">
+                                                <div class="image-info">
+                                                    <div class="file-name">{{ $product->product_thumbnail_image }}</div>
+                                                    <div class="file-size">{{-- You might need to calculate file size --}}</div>
+                                                </div>
+                                            </div>
+                                        @endif
+                                    </div>
 
-                                    <!-- Upload new thumbnail image -->
-                                    <input type="file" name="thumbnail_image" class="form-control single-image-upload"
-                                        accept=".jpg, .png, image/jpeg, image/png" style="height: 38px;">
+                                    <div class="form-text">Empfohlene Größe: 350 x 350 px (png, jpg, jpeg).</div>
                                     @error('thumbnail_image')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
-                                    <div class="preview-container mt-2"></div>
-                                    <div class="form-text">Empfohlene Größe: 350 x 350 px (png, jpg, jpeg).</div>
                                 </div>
 
                                 <!-- Multiple Image Upload -->
                                 <div class="col-sm-6">
                                     <label class="required fw-medium mb-2">Galeriebilder (Max. 2)</label>
-
-                                    <!-- Display the existing gallery images if available -->
-                                    @if (!empty($product->product_image))
-                                        <div class="existing-gallery mt-2">
-                                            @foreach (json_decode($product->product_image, true) as $galleryImage)
-                                                <div class="image-preview"
-                                                    style="display: inline-block; margin-right: 10px;">
-                                                    <img src="{{ asset('images/products/' . $galleryImage) }}"
-                                                        alt="Galeriebild" style="max-width: 80px; margin-bottom: 5px;">
-                                                    <span class="text-muted d-block">Aktuell</span>
+                                    <div class="upload-container">
+                                        <input type="file" name="gallery_images[]" class="file-input multiple-image-upload"
+                                            multiple accept=".jpg, .png, image/jpeg, image/png">
+                                        <div class="upload-placeholder">
+                                            <i class="upload-icon fa fa-cloud-upload"></i>
+                                            <p>Bis zu 2 Bilder hochladen</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-preview-container mt-2">
+                                        @if ($product->product_image)
+                                            @foreach (json_decode($product->product_image) as $image)
+                                                <div class="image-preview-container">
+                                                    <img src="{{ asset('images/products/' . $image) }}" alt="Gallery Image">
+                                                    <div class="image-info">
+                                                        <div class="file-name">{{ $image }}</div>
+                                                        <div class="file-size">{{-- Calculate file size here --}}</div>
+                                                    </div>
                                                 </div>
                                             @endforeach
-                                        </div>
-                                    @endif
+                                        @endif
+                                    </div>
 
-                                    <!-- Upload new gallery images -->
-                                    <input type="file" name="gallery_images[]"
-                                        class="form-control multiple-image-upload" multiple
-                                        accept=".jpg, .png, image/jpeg, image/png" style="height: 38px;">
+                                    <div class="form-text">Sie können bis zu 2 Bilder hochladen. Empfohlene Größe: 350 x 350 px
+                                        (png, jpg, jpeg).</div>
                                     @error('gallery_images')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
-                                    <div class="gallery-preview-container mt-2"></div>
-                                    <div class="form-text">Sie können bis zu 2 Bilder hochladen. Empfohlene Größe: 350 x 350 px
-                                        (png, jpg, jpeg).</div>
                                 </div>
                             </div>
                         </div>
@@ -312,7 +321,7 @@
                         <div class="border-0 card listing-form mb-4 p-4 rounded-4 shadow-sm">
                             <div class="align-items-sm-center bg-light d-sm-flex mb-4 p-4 rounded-3">
                                 <div class="d-flex flex-shrink-0 gap-1">
-                                    <span class="fw-semibold text-dark">02/</span>
+                                    <span class="fw-semibold text-dark">05/</span>
                                     <div
                                         class="align-items-center bg-primary card-icon d-flex justify-content-center mb-2 rounded-circle text-white">
                                         <i class="fa-solid fa-location-dot fs-5"></i>
@@ -359,8 +368,8 @@
                                 <div class="col-sm-12">
                                     <label class="fw-medium mb-2">Straße, Nr. (optional)</label>
                                     <input type="text" class="form-control" name="custom_address" id="custom_address"
-                                    placeholder="Straße, Nr. eingeben"
-                                    value="{{ old('custom_address', $product->custom_address ?? '') }}" disabled>
+                                        placeholder="Straße, Nr. eingeben"
+                                        value="{{ old('custom_address', $product->custom_address ?? '') }}" disabled>
                                     @error('custom_address')
                                         <i class="text-danger">{{ $message }}</i>
                                     @enderror
@@ -391,110 +400,186 @@
     </div>
     <!-- end /. add listing section -->
 
-    <!-- upload image css -->
     <style>
-        .image-preview {
-            display: flex;
-            align-items: center;
+        /* General Styling */
+        .upload-container {
+            border: 2px dashed #dc3545;
+            border-radius: 5px;
+            padding: 10px;
             margin-bottom: 10px;
+            position: relative;
+            text-align: center;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
         }
 
-        .image-preview img {
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            padding: 5px;
+        .upload-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             background-color: #f8f9fa;
+            border-radius: 5px;
+            pointer-events: none;
+        }
+
+        .upload-icon {
+            font-size: 2em;
+            color: #dc3545;
+            margin-bottom: 5px;
+        }
+
+        .file-input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        /* Image Preview Styles */
+        .image-preview-container {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            padding: 5px;
+        }
+
+        .image-preview-container img {
+            max-width: 50px;
+            max-height: 50px;
+            border-radius: 4px;
+            margin-right: 10px;
+            object-fit: cover; /* Ensure images fill the space without distortion */
+        }
+
+        .image-info {
+            flex-grow: 1;
+        }
+
+        .file-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .file-size {
+            font-size: 0.8em;
+            color: #777;
+        }
+
+        .remove-btn {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* Gallery Styling */
+        .gallery-preview-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .remove-btn i {
+            margin-right: 0 !important;
+        }
+
+        .remove-btn i:hover {
+            color: #000000;
         }
     </style>
 
     <!-- upload image js -->
     <script>
         $(document).ready(function() {
-            // Single image upload
-            $('.single-image-upload').on('change', function(e) {
-                var input = e.target;
-                var container = $(input).next(); // Preview container
+            function handleImageUpload(input, previewContainer) {
+                var container = $(input).closest('.upload-container');
+                var placeholder = container.find('.upload-placeholder');
 
-                // Clear previous preview
-                container.html('');
+                previewContainer.empty();
+                placeholder.hide();
 
-                // Check if a file was selected
-                if (input.files && input.files[0]) {
-                    var reader = new FileReader();
-                    reader.onload = function(e) {
-                        // Create preview and remove button
-                        var preview = $('<div>').addClass('image-preview');
-
-                        var img = $('<img>').attr('src', e.target.result)
-                            .css('max-width', '100px')
-                            .css('margin-right', '10px');
-
-                        var removeBtn = $('<button>').text('Entfernen')
-                            .addClass('btn btn-danger btn-sm')
-                            .css('margin-left', '10px')
-                            .on('click', function() {
-                                $(input).val(''); // Clear the file input
-                                container.html(''); // Clear the preview
-                            });
-
-                        preview.append(img).append(removeBtn);
-                        container.append(preview);
-                    };
-                    reader.readAsDataURL(input.files[0]);
-                }
-            });
-
-            // Multiple image upload (limited to 2)
-            $('.multiple-image-upload').on('change', function(e) {
-                var input = e.target;
-                var container = $(input).next(); // Preview container
-
-                // Clear previous previews
-                container.html('');
-
-                // Check if files were selected
                 if (input.files && input.files.length > 0) {
-                    // Limit the number of files to 2
-                    if (input.files.length > 2) {
-                        alert('Sie können maximal 2 Bilder hochladen.');
-                        $(input).val(''); // Clear the file input
-                        return;
-                    }
+                    // Limit the number of files to 2 for multiple uploads
+                    var filesToUpload = (input.multiple && input.files.length > 2) ? Array.from(input.files).slice(0, 2) :
+                        input.files;
 
-                    $.each(input.files, function(index, file) {
+                    $.each(filesToUpload, function(index, file) {
                         var reader = new FileReader();
                         reader.onload = function(e) {
-                            // Create preview and remove button
-                            var preview = $('<div>').addClass('image-preview')
-                                .css('display', 'inline-block')
-                                .css('margin-right', '10px');
-
-                            var img = $('<img>').attr('src', e.target.result)
-                                .css('max-width', '80px')
-                                .css('margin-bottom', '5px');
-
-                            var removeBtn = $('<button>').text('Entfernen')
-                                .addClass('btn btn-danger btn-sm d-block mt-1')
+                            var preview = $('<div>').addClass('image-preview-container');
+                            var img = $('<img>').attr('src', e.target.result).css({
+                                'max-width': '50px',
+                                'max-height': '50px',
+                                'border-radius': '4px',
+                                'margin-right': '10px',
+                                'object-fit': 'cover'
+                            });
+                            var imageInfo = $('<div>').addClass('image-info');
+                            var fileName = $('<div class="file-name">').text(file.name);
+                            var fileSize = $('<div class="file-size">').text((file.size / 1024).toFixed(2) + ' KB');
+                            var removeBtn = $('<button>').addClass('btn btn-danger btn-sm remove-btn')
+                                .html('<i class="fa fa-remove"></i>') // Font Awesome trash icon
                                 .on('click', function() {
-                                    preview
-                                        .remove(); // Remove this image from the container
-
-                                    // Update file input (rebuild file list without this file)
-                                    var dataTransfer = new DataTransfer();
-                                    $.each(input.files, function(i, f) {
-                                        if (i !== index) {
-                                            dataTransfer.items.add(f);
-                                        }
-                                    });
-                                    input.files = dataTransfer.files;
+                                    removePreview(preview, input, index);
                                 });
 
-                            preview.append(img).append(removeBtn);
-                            container.append(preview);
+                            imageInfo.append(fileName).append(fileSize);
+                            preview.append(img).append(imageInfo).append(removeBtn);
+                            previewContainer.append(preview);
                         };
                         reader.readAsDataURL(file);
                     });
+                } else {
+                    placeholder.show();
                 }
+            }
+
+            function removePreview(preview, input, index) {
+                preview.remove();
+                updateFileInput(input, index);
+                var container = $(input).closest('.upload-container');
+                var placeholder = container.find('.upload-placeholder');
+                if (!input.files || input.files.length === 0) {
+                    placeholder.show();
+                }
+            }
+
+            function updateFileInput(input, removeIndex) {
+                var files = Array.from(input.files);
+                files.splice(removeIndex, 1);
+
+                var dataTransfer = new DataTransfer();
+                files.forEach(function(file) {
+                    dataTransfer.items.add(file);
+                });
+
+                input.files = dataTransfer.files;
+            }
+
+            $('.single-image-upload').on('change', function(e) {
+                var previewContainer = $(this).closest('.col-sm-6').find('.preview-container');
+                handleImageUpload(this, previewContainer);
+            });
+
+            $('.multiple-image-upload').on('change', function(e) {
+                var previewContainer = $(this).closest('.col-sm-6').find('.gallery-preview-container');
+                handleImageUpload(this, previewContainer);
             });
         });
     </script>
