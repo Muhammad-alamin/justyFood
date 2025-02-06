@@ -124,7 +124,7 @@
                                                         </div>
                                                     </div>
 
-                                                    <div class="col-lg-6">
+                                                    {{-- <div class="col-lg-6">
                                                         <div class="form-group">
                                                             <div class="form-control-wrap">
                                                                 <label for="product_code" class="form-label">Lebensmittelcode</label>
@@ -137,7 +137,7 @@
                                                                 @enderror
                                                             </div>
                                                         </div>
-                                                    </div>
+                                                    </div> --}}
                                                     <div class="col-lg-6">
                                                         <div class="form-group">
                                                             <div class="form-control-wrap">

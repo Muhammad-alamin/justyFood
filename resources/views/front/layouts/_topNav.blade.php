@@ -65,7 +65,6 @@
                         @endif
                     </a>
                     <ul class="dropdown-menu">
-
                         @if (auth()->user()->role_as == 'admin')
                             <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}">Dashboard</a></li>
                             <li><a class="dropdown-item" href="{{ route('category.create') }}">Category Create</a></li>
@@ -86,7 +85,12 @@
                             <li><a class="dropdown-item" href="{{ route('monthly.report') }}">Monthly Report</a></li>
                             <li><a class="dropdown-item" href="{{ route('yearly.report') }}">Yearly Report</a></li>
                             <li><a class="dropdown-item" href="{{ route('withdraw.index') }}">Approved Payment ID</a></li>
-
+                            <li>
+                                <a class="dropdown-item" href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Abmelden</a>
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                    @csrf
+                                </form>
+                            </li>
                         @elseif (auth()->user()->role_as == 'vendor')
                            <li><a class="dropdown-item" href="{{ route('vendor.dashboard') }}">Dashboard</a></li>
                            <li><a class="dropdown-item" href="{{ route('products.create') }}">Lebensmittel hinzufügen</a></li>
@@ -97,6 +101,12 @@
                            <li><a class="dropdown-item" href="{{ route('vendor.monthly.report') }}">Monatsbericht</a></li>
                            <li><a class="dropdown-item" href="{{ route('vendor.yearly.report') }}">Jahresbericht</a></li>
                            <li><a class="dropdown-item" href="{{ route('vendor.payment.create') }}">Konto hinzufügen/bearbeiten</a></li>
+                           <li>
+                                <a class="dropdown-item" href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Abmelden</a>
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                    @csrf
+                                </form>
+                            </li>
                         @else
                             <li><a class="dropdown-item" href="{{ route('customer.dashboard', \Illuminate\Support\Facades\Crypt::encryptString(\Illuminate\Support\Facades\Auth::user()->id)) }}">Dashboard</a></li>
                             <li><a class="dropdown-item" href="{{ route('front.addlisting.create') }}">Angebot hinzufügen</a></li>
@@ -106,7 +116,12 @@
                             <li><a class="dropdown-item" href="{{ route('your.ratings.index') }}">Dein Feedback</a></li>
                             <li><a class="dropdown-item" href="{{ route('customer.ratings.index') }}">Kundenfeedback</a></li>
                             <li><a class="dropdown-item" href="{{ route('customer.wishlist.index') }}">Wunschliste</a></li>
-                            <li><a class="dropdown-item" href="{{ route('logout') }}">Abmelden</a></li>
+                            <li>
+                                <a class="dropdown-item" href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Abmelden</a>
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                    @csrf
+                                </form>
+                            </li>
                         @endif
                     </ul>
                 </div>

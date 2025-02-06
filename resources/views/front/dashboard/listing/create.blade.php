@@ -130,13 +130,13 @@
                             </div>
                             <div class="row g-4">
                                 <!-- Product Code -->
-                                <div class="col-sm-6">
+                                {{-- <div class="col-sm-6">
                                     <label class="required fw-medium mb-2">Produktcode</label>
                                     <input type="text" name="product_code" class="form-control @error('product_code') is-invalid @enderror" placeholder="Code eingeben" value="{{ old('product_code') }}" required>
                                     @error('product_code')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
-                                </div>
+                                </div> --}}
 
                                 {{-- <!-- Quantity -->
                                 <div class="col-sm-6">
@@ -148,7 +148,7 @@
                                 </div> --}}
 
                                 <!-- Product Status -->
-                                <div class="col-sm-6">
+                                <div class="col-sm-12">
                                     <label class="required fw-medium mb-2">Produktstatus</label>
                                     <select name="product_status" class="form-select @error('product_status') is-invalid @enderror" required>
                                         <option selected disabled>Status auswählen</option>

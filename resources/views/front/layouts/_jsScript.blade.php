@@ -35,6 +35,9 @@
 <!-- Magnific Popup core JS file -->
 <script src="{{ asset('front/assets/magnific-popup/jquery.magnific-popup.js') }}"></script>
 <script src="{{ asset('vendor/flasher/flasher.min.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/timepicker.js/latest/timepicker.min.js"></script>
+
+<!-- Time picker js code -->
 
 
 <script>
