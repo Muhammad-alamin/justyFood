@@ -35,5 +35,5 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
     {{-- <link href="{{asset('front/dashboard/assets/plugins/toastr/toastr.css')}}" rel="stylesheet"> --}}
     <link href="{{ asset('vendor/flasher/flasher.min.css') }}" rel="stylesheet">
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/timepicker/1.3.5/jquery.timepicker.min.css">
 </head>

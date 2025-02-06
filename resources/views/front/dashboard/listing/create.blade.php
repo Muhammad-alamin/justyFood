@@ -187,16 +187,15 @@
                                 <!-- Pickup Start Time -->
                                 <div class="col-sm-6">
                                     <label class="required fw-medium mb-2">Abholstartzeit</label>
-                                    <input type="time" name="pickup_start_time" class="form-control @error('pickup_start_time') is-invalid @enderror" value="{{ old('pickup_start_time') }}" required>
+                                    <input type="text" name="pickup_start_time" class="form-control timepicker @error('pickup_start_time') is-invalid @enderror" value="{{ old('pickup_start_time') }}" required>
                                     @error('pickup_start_time')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
                                 </div>
-
                                 <!-- Pickup End Time -->
                                 <div class="col-sm-6">
                                     <label class="required fw-medium mb-2">Abholendzeit</label>
-                                    <input type="time" name="pickup_end_time" class="form-control @error('pickup_end_time') is-invalid @enderror" value="{{ old('pickup_end_time') }}" required>
+                                    <input type="text" name="pickup_end_time" class="form-control timepicker @error('pickup_end_time') is-invalid @enderror" value="{{ old('pickup_end_time') }}" required>
                                     @error('pickup_end_time')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
