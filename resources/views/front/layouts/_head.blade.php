@@ -37,3 +37,4 @@
     <link href="{{ asset('vendor/flasher/flasher.min.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/timepicker/1.3.5/jquery.timepicker.min.css">
 </head>
+

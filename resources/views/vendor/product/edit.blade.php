@@ -202,8 +202,8 @@
                                                         <div class="form-group">
                                                             <label for="pickup_start_time">Startzeit für die Abholung</label>
                                                             <input type="text" name="pickup_start_time" id="pickup_start_time"
-                                                                class="form-control time-picker @error('pickup_start_time') is-invalid @enderror"
-                                                                value="{{ old('pickup_start_time', $product->pickup_start_time ? \Carbon\Carbon::parse($product->pickup_start_time)->format('h:i A') : null) }}"
+                                                                class="form-control timepicker @error('pickup_start_time') is-invalid @enderror"
+                                                                value="{{ old('pickup_start_time') ?? substr($product->pickup_start_time, 0, 5) }}"
                                                                 required>
                                                             @error('pickup_start_time')
                                                             <span class="invalid-feedback" role="alert">
@@ -217,8 +217,8 @@
                                                         <div class="form-group">
                                                             <label for="pickup_end_time">Endzeit für die Abholung</label>
                                                             <input type="text" name="pickup_end_time" id="pickup_end_time"
-                                                                class="form-control time-picker @error('pickup_end_time') is-invalid @enderror"
-                                                                value="{{ old('pickup_end_time', $product->pickup_end_time ? \Carbon\Carbon::parse($product->pickup_end_time)->format('h:i A') : null) }}"
+                                                                class="form-control timepicker @error('pickup_end_time') is-invalid @enderror"
+                                                                value="{{ old('pickup_end_time') ?? substr($product->pickup_end_time, 0, 5) }}"
                                                                 required>
                                                             @error('pickup_end_time')
                                                             <span class="invalid-feedback" role="alert">

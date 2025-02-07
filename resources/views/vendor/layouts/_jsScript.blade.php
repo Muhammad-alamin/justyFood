@@ -12,6 +12,33 @@
 <script src="https://cdn.jsdelivr.net/jquery.modal/0.9.1/jquery.modal.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
+<script src="https://cdn.jsdelivr.net/timepicker.js/latest/timepicker.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/timepicker/1.3.5/jquery.timepicker.min.js"></script>
+<!-- Time picker js code -->
+<script>
+     $(document).ready(function() {
+       $('.timepicker').timepicker({
+           timeFormat: 'HH:mm',
+           interval: 30,
+           startTime: '00:00',
+           dynamic: false,
+           dropdown: true,
+           scrollbar: true,
+           change: function(time) {  // Add the change event
+               if (time) {
+                   const hours = String(time.getHours()).padStart(2, '0');
+                   const minutes = String(time.getMinutes()).padStart(2, '0');
+                   const formattedTime = `${hours}:${minutes}`;
+                   $(this).val(formattedTime); // Update the input's value
+               } else {
+                   $(this).val(''); // Clear the input if time is cleared
+               }
+           }
+       });
+   });
+
+</script>
 <script>
 $(document).ready(function() {
      // Initial Theme Check on Page Load

@@ -195,7 +195,7 @@
                                 <!-- Pickup End Time -->
                                 <div class="col-sm-6">
                                     <label class="required fw-medium mb-2">Abholendzeit</label>
-                                    <input type="text" name="pickup_end_time" class="form-control timepicker @error('pickup_end_time') is-invalid @enderror" value="{{ old('pickup_end_time') }}" required>
+                                    <input type="text" name="pickup_end_time" class="form-control timepicker @error('pickup_end_time') is-invalid @enderror" value="{{ old('pickup_end_time')}}" required>
                                     @error('pickup_end_time')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror

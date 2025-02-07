@@ -440,99 +440,136 @@
 
                     </div>
                     <div class="col-lg-4 ps-xxl-5 sidebar">
-                        <div class="border mb-4 p-4 rounded-4">
-                            <h4 class="fw-semibold mb-4">Anbieter-<span class="font-caveat text-primary">Informationen</span>
-                            </h4>
-                            <hr class="my-5" style="margin-top: 0px !important; margin-bottom: 0px !important;">
-                            <div class="col-sm-12">
-                                <!-- Product Details -->
-                                <ul class="d-flex flex-column fs-14 gap-2 list-unstyled mb-1 mt-4 text-muted">
-                                    <!-- Vendor Address -->
-                                    @if ($product->vendor)
-                                        <li><i class="fa-solid fa-user fs-13 me-2"></i>Name: {{ $product->vendor->name }}</li>
-                                        @if ($product->vendor->address)
-                                        <li><i class="fa-solid fa-location-dot fs-13 me-2"></i>Adresse:
-                                             {{ $product->vendor->address }}</li>
-                                        @endif
-                                        @if ($product->vendor->role_as === null)
-                                            <li><i class="fa-solid fa-envelope fs-13 me-2"></i>Email:
-                                                {{ $product->vendor->email }}</li>
-                                                @if ($product->vendor->mobile)
-                                            <li><i class="fa-solid fa-phone fs-13 me-2"></i>Telefon:
-                                                 {{ $product->vendor->mobile }}</li>
-                                                 @endif
-                                        @endif
-                                    @else
-                                        <li><i class="fa-solid fa-user fs-13 me-2"></i>Anbieter: Keine Informationen verfügbar</li>
-                                    @endif
-                                </ul>
+                        <!-- start profile card -->
+                        <div class="card border-0 p-4 p-xl-5 position-relative profile-card rounded-4 shadow-sm text-center">
+                            <!-- profile image -->
+                            <div class="bg-cover bg-dark bg-no-repeat js-bg-image overflow-hidden position-absolute profile-card_bg--img start-0 top-0 w-100"
+                                data-image-src="{{ $product->vendor->header_image ? asset('images/user-header-image/' . $product->vendor->header_image) : asset('assets/images/profile-cover.jpg') }}"
+                                style="background-image: url('{{ $product->vendor->header_image ? asset('images/user-header-image/' . $product->vendor->header_image) : asset('assets/images/profile-cover.jpg') }}');">
+                            </div>
+                            <div class="border border-3 border-white d-block position-relative profile-image-wrap rounded-circle">
+                                <!-- profile photo -->
+                                <img src="{{ $product->vendor->avatar ? asset('storage/users-avatar/' . $product->vendor->avatar) : asset('assets/images/avatar/01.jpg') }}"
+                                    class="h-100 img-fluid object-fit-cover profile-image rounded-circle w-100" alt="Vendor Avatar">
+                                <div class="align-items-center bg-white d-flex end-0 justify-content-center position-absolute rounded-circle star-circle text-primary top-0 btn-icon">
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
 
-                                @if ($product->vendor->role_as === 'vendor')
-                                    <!-- Product Price Section -->
-                                    <div class="row g-0">
-                                        <div class="col-sm-6 ps-0 py-3">
-                                            @if ($product->product_discount_price)
-                                                <p id="product-price" class="fs-5 fw-bold fw-medium mb-0 text-primary">
-                                                    €<span id="price">{{ $product->product_discount_price }}</span>
-                                                    <del class="text-muted fs-6">€{{ $product->product_regular_price }}</del>
-                                                </p>
-                                            @else
-                                                <p id="product-price" class="fs-5 fw-bold fw-medium mb-0 text-primary">
-                                                    €<span id="price">{{ $product->product_regular_price }}</span>
-                                                </p>
-                                            @endif
+                            <!--profile title-->
+                            <h3 class="profile-card__name">{{ $product->vendor->name }}</h3>
+                            <div class="profile-card__txt">{{ $product->vendor->country ?? '' }}</div>
+
+                            <!--profile socials-->
+                            <div class="card-social d-flex flex-wrap fs-19 gap-3 justify-content-center mb-4 mt-2">
+                                @if($product->vendor->user_fb)
+                                    <a class="facebook" target="_blank" href="{{ $product->vendor->user_fb }}"><i class="fab fa-facebook"></i></a>
+                                @endif
+                                @if($product->vendor->user_website)
+                                    <a class="globe" target="_blank" href="{{ $product->vendor->user_website }}"><i class="fa fa-globe"></i></a>
+                                @endif
+                                <!-- Add other social links as needed -->
+                            </div>
+
+                            <div class="mb-5">
+                                <div class="border-bottom border-top py-3 fs-15">
+                                    @if (isset($product->vendor->mobile))
+                                        <div class="align-items-center d-flex justify-content-between">
+                                            <span class="text-muted">Mobil</span>
+                                            <span class="fw-semibold">{{ $product->vendor->mobile}}</span>
                                         </div>
+                                    @endif
+                                    <div class="align-items-center d-flex justify-content-between mb-2">
+                                        <span class="text-muted">Email</span>
+                                        <span class="fw-semibold">{{ $product->vendor->email }}</span>
                                     </div>
-                                @endif
-                            </div>
-
-                            <div class="col-sm-12">
-                                @if ($product->vendor->role_as === null)
-                                    <br>
-                                    <!-- Chat and Buy Now -->
-                                    <a href="{{ URL('/chatify/' . $product->vendor->id) }}"
+                                </div>
+                                <div class="border-bottom py-3 fs-15">
+                                    @if (isset($product->vendor->address))
+                                        <div class="align-items-center d-flex justify-content-between mb-2">
+                                            <span class="text-muted">Adresse</span>
+                                            <span class="fw-semibold">{{ $product->vendor->address }}</span>
+                                        </div>
+                                    @endif
+                                    @if (isset($product->vendor->city))
+                                        <div class="align-items-center d-flex justify-content-between mb-2">
+                                            <span class="text-muted">Stadt</span>
+                                            <span class="fw-semibold">{{ $product->vendor->city }}</span>
+                                        </div>
+                                    @endif
+                                    @if (isset($product->vendor->zip))
+                                        <div class="align-items-center d-flex justify-content-between mb-2">
+                                            <span class="text-muted">Postleitzahl</span>
+                                            <span class="fw-semibold">{{ $product->vendor->zip }}</span>
+                                        </div>
+                                    @endif
+                                </div>
+                                <div class="pt-3 fs-15">
+                                    @if ($product->vendor->role_as === 'vendor')
+                                        <!-- Product Price Section -->
+                                        <div class="row g-0">
+                                            <div class="col-sm-12 ps-0 py-3">
+                                                @if ($product->product_discount_price)
+                                                    <p id="product-price" class="fs-3 fw-bold fw-medium mb-0 text-primary text-center">
+                                                        €<span id="price">{{ $product->product_discount_price }}</span>
+                                                        <del class="text-muted fs-5">€{{ $product->product_regular_price }}</del>
+                                                    </p>
+                                                @else
+                                                    <p id="product-price" class="fs-3 fw-bold fw-medium mb-0 text-primary text-center">
+                                                        €<span id="price">{{ $product->product_regular_price }}</span>
+                                                    </p>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    @endif
+                                    @if ($product->vendor->role_as === null)
+                                        <!-- Chat and Buy Now -->
+                                        <a href="{{ URL('/chatify/' . $product->vendor->id) }}"
                                         class="btn btn-dark w-100" style="margin-bottom: 10px;">
-                                        <i class="fa-solid fa-envelope" style="margin-right: 5px;"></i> Nachricht senden
-                                    </a>
-                                @elseif ($product->vendor->role_as === 'vendor')
-                                    <!-- users website and facebook button -->
-                                    @if (!empty($product->vendor->user_website))
-                                        <!-- Website Button -->
-                                        <a href="{{ $product->vendor->user_website }}"
-                                            class="btn btn-success w-100" style="margin-bottom: 10px;">
-                                            <i class="fa-solid fa-globe" style="margin-right: 5px;"></i> Webseite besuchen
+                                            <i class="fa-solid fa-envelope" style="margin-right: 5px;"></i> Nachricht senden
                                         </a>
-                                    @endif
+                                    @elseif ($product->vendor->role_as === 'vendor')
+                                        <!-- Example: Adding vendor ID dynamically in the DOM -->
+                                        <input type="hidden" id="vendor-id" value="{{ $product->vendor->id }}">
+                                        <button type="button" id="buy-now" class="btn btn-primary w-100">
+                                            <i class="fa-solid fa-bag-shopping" style="margin-right: 5px;"></i> Jetzt kaufen
+                                            <span id="loading-indicator" class="spinner-border spinner-border-sm text-light ms-2"
+                                                style="display: none;" role="status" aria-hidden="true"></span>
+                                        </button>
 
-                                    @if (!empty($product->vendor->user_fb))
-                                        <!-- Facebook Button -->
-                                        <a href="{{ $product->vendor->user_fb }}"  class="btn btn-info w-100"
-                                            style="margin-bottom: 10px; ">
-                                            <i class="fab fa-facebook" style="margin-right: 5px;"></i> Facebook ansehen
-                                        </a>
+                                        <!-- Apply Coupon Section -->
+                                        <div class="small text-center mt-2">
+                                            <a href="javascript:void(0)" id="apply-coupon-link">Gutschein einlösen?</a>
+                                        </div>
+                                        <div id="coupon-box" class="mt-3" style="display: none;">
+                                            <input type="text" id="coupon-code" class="form-control"
+                                                placeholder="Gutscheincode eingeben">
+                                            <small id="coupon-message" class="text-muted"></small>
+                                        </div>
                                     @endif
-                                    <br>
-                                    <br>
-                                    <!-- Example: Adding vendor ID dynamically in the DOM -->
-                                    <input type="hidden" id="vendor-id" value="{{ $product->vendor->id }}">
-                                    <button type="button" id="buy-now" class="btn btn-primary w-100">
-                                        <i class="fa-solid fa-bag-shopping" style="margin-right: 5px;"></i> Jetzt kaufen
-                                        <span id="loading-indicator" class="spinner-border spinner-border-sm text-light ms-2"
-                                            style="display: none;" role="status" aria-hidden="true"></span>
-                                    </button>
-
-                                    <!-- Apply Coupon Section -->
-                                    <div class="small text-center mt-2">
-                                        <a href="javascript:void(0)" id="apply-coupon-link">Gutschein einlösen?</a>
-                                    </div>
-                                    <div id="coupon-box" class="mt-3" style="display: none;">
-                                        <input type="text" id="coupon-code" class="form-control"
-                                            placeholder="Gutscheincode eingeben">
-                                        <small id="coupon-message" class="text-muted"></small>
-                                    </div>
-                                @endif
+                                </div>
                             </div>
+                            @if($product->vendor->role_as === 'vendor')
+                                <!--card buttons (Adjust these as needed)-->
+                                <div class="bottom-0 card-btn_wrap g-0 position-absolute row start-0 w-100">
+                                    @if (!empty($product->vendor->user_website))
+                                        <a href="{{ $product->vendor->user_website }}"
+                                        class="align-items-center card-btn col-6 d-flex fs-13 fw-bold gap-2 justify-content-center position-relative text-uppercase">
+                                            <span class="text">Webseite</span>
+                                            <i class="fa-solid fa-globe fs-18"></i>
+                                        </a>
+                                    @endif
+                                    @if (!empty($product->vendor->user_fb))
+                                        <a href="{{ $product->vendor->user_fb }}"
+                                        class="align-items-center card-btn col-6 d-flex fs-13 fw-bold gap-2 justify-content-center position-relative text-uppercase">
+                                            <span class="text">Facebook</span>
+                                            <i class="fab fa-facebook fs-18"></i>
+                                        </a>
+                                    @endif
+                                </div>
+                            @endif
                         </div>
+                        <!-- end /. profile card -->
                         <!-- start opening hours -->
                         <div class="border p-4 rounded-4">
                             <div class="align-items-center d-flex justify-content-between mb-4">

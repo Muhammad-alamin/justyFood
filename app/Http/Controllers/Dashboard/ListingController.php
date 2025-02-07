@@ -68,7 +68,6 @@ class ListingController extends Controller
         $request->validate([
             'product_name' => 'required|string|max:255',
             'category_id' => 'required|integer',
-            'product_code' => 'required|string|max:255',
             'product_status' => 'required|string|in:Active,Inactive',
             'pickup_start_time' => 'required|date_format:H:i',
             'pickup_end_time' => 'required|date_format:H:i',
@@ -87,7 +86,6 @@ class ListingController extends Controller
             'category_id' => $request->category_id,
             'sub_cat_id' => $request->parent_sub_cat,
             'child_sub_cat_id' => $request->child_sub_cat,
-            'product_code' => $request->product_code,
             'product_quantity' => null,
             'product_status' => $request->product_status,
             'pickup_start_time' => $request->pickup_start_time,
@@ -181,7 +179,6 @@ class ListingController extends Controller
         $request->validate([
             'product_name' => 'required|string|max:255',
             'category_id' => 'required|integer',
-            'product_code' => 'required|string|max:255',
             'product_status' => 'required|string|in:Active,Inactive',
             'pickup_start_time' => 'required',
             'pickup_end_time' => 'required',
@@ -300,12 +297,16 @@ class ListingController extends Controller
         if ($product->product_thumbnail_image != null && file_exists($product->product_thumbnail_image)) {
             unlink($product->product_thumbnail_image);
         }
-        $images = json_decode($product->product_image);
-        $path = 'images/products/';
+        if(isset($product->product_image))
+        {
+            $images = json_decode($product->product_image);
+            $path = 'images/products/';
 
-        foreach ($images as $eachImage) {
-            unlink($path . $eachImage);
+            foreach ($images as $eachImage) {
+                unlink($path . $eachImage);
+            }
         }
+
         // Delete the product from the database
         $product->delete();
 

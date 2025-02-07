@@ -196,7 +196,7 @@
                                                             <label for="pickup_start_time">Startzeit für die Abholung</label>
                                                             <input type="text" name="pickup_start_time"
                                                                 id="pickup_start_time"
-                                                                class="form-control time-picker @error('pickup_start_time') is-invalid @enderror"
+                                                                class="form-control timepicker @error('pickup_start_time') is-invalid @enderror"
                                                                 placeholder="Wählen Sie Ihre Startzeit für die Abholung" value="{{ old('pickup_start_time') }}" required>
 
                                                             @error('pickup_start_time')
@@ -210,7 +210,7 @@
                                                         <div class="form-group">
                                                             <label for="pickup_end_time">Endzeit für die Abholung</label>
                                                             <input type="text" name="pickup_end_time" id="pickup_end_time"
-                                                                class="form-control time-picker @error('pickup_end_time') is-invalid @enderror"
+                                                                class="form-control timepicker @error('pickup_end_time') is-invalid @enderror"
                                                                 placeholder="Wählen Sie Ihre Endzeit für die Abholung" value="{{ old('pickup_end_time') }}" required>
 
                                                             @error('pickup_end_time')

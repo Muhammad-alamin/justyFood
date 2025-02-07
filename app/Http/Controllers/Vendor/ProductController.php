@@ -124,12 +124,9 @@ class ProductController extends Controller
                 $data['product_expires'] = $productExpires;
             }
 
-            // Convert time to 24 hour format for the database
-            $pickupStartTime = Carbon::createFromFormat('h:i A', $validatedData['pickup_start_time'])->format('H:i:s');
-            $pickupEndTime = Carbon::createFromFormat('h:i A', $validatedData['pickup_end_time'])->format('H:i:s');
 
-            $data['pickup_start_time'] = $pickupStartTime;
-            $data['pickup_end_time'] = $pickupEndTime;
+            $data['pickup_start_time'] = $request->pickup_start_time;
+            $data['pickup_end_time'] = $request->pickup_end_time;
             $data['product_approval'] = 'Approved';
             $data['created_at'] = \Carbon\Carbon::now()->toDateTimeString();
 
@@ -284,8 +281,8 @@ class ProductController extends Controller
             }
 
             // Convert time to 24 hour format for the database
-            $product->pickup_start_time = Carbon::createFromFormat('h:i A', $validatedData['pickup_start_time'])->format('H:i:s');
-            $product->pickup_end_time = Carbon::createFromFormat('h:i A', $validatedData['pickup_end_time'])->format('H:i:s');
+            $product->pickup_start_time = $request->pickup_start_time;
+            $product->pickup_end_time = $request->pickup_end_time;
             $product->product_approval = 'Approved';
             $product->updated_at = \Carbon\Carbon::now()->toDateTimeString();
 

@@ -40,19 +40,29 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/timepicker/1.3.5/jquery.timepicker.min.js"></script>
 <!-- Time picker js code -->
 <script>
-    $(document).ready(function() {
-        $('.timepicker').timepicker({
-        timeFormat: 'HH:mm',
-        interval: 30,
-        defaultTime: '08',
-        startTime: '00:00',
-        dynamic: false,
-        dropdown: true,
-        scrollbar: true
-        });
-        });
-        
+     $(document).ready(function() {
+       $('.timepicker').timepicker({
+           timeFormat: 'HH:mm',
+           interval: 30,
+           startTime: '00:00',
+           dynamic: false,
+           dropdown: true,
+           scrollbar: true,
+           change: function(time) {  // Add the change event
+               if (time) {
+                   const hours = String(time.getHours()).padStart(2, '0');
+                   const minutes = String(time.getMinutes()).padStart(2, '0');
+                   const formattedTime = `${hours}:${minutes}`;
+                   $(this).val(formattedTime); // Update the input's value
+               } else {
+                   $(this).val(''); // Clear the input if time is cleared
+               }
+           }
+       });
+   });
+
 </script>
+
 <script>
     @if (session('success'))
         toastr.options = {
