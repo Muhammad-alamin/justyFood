@@ -1,29 +1,41 @@
+<!doctype html>
+<html lang="en">
 
 @include('vendor.layouts._head')
 
-<body class="nk-body npc-general has-sidebar no-touch nk-nio-theme {{ session('theme') === 'dark' ? 'dark-mode' : 'light-mode' }}" theme="{{ session('theme') ?? 'light' }}">
-
-
-<div class="nk-app-root">
-    <!-- main @s -->
-    <div class="nk-main ">
-        @include('vendor.layouts._leftNav')
-        <!-- wrap @s -->
-        @include('vendor.layouts._topNav')
-
-
-        @yield('content')
-
-@include('vendor.layouts._footer')
+<body class="fixed sidebar-mini">
+    <!-- Start preloader -->
+    {{-- <!-- <div class="page-loader page-loader-active">
+        <div class="page-loader-content">
+            <div class="page-loader-logo">
+                <img src="assets/dist/img/logo.png" alt="Logo">
+            </div>
+            <div class="page-loader-progress">
+                <div class="page-loader-bar"></div>
+                <div class="page-loader-percent">0%</div>
+            </div>
         </div>
-        <!-- wrap @e -->
-    </div>
-    <!-- main @e -->
-</div>
-<!-- app-root @e -->
+    </div> --> --}}
+    <!-- End /. preloader -->
+    <div class="wrapper">
+        @include('vendor.layouts._leftNav')
+        <!-- Page Content  -->
+        <div class="content-wrapper">
+            <div class="main-content">
+                @include('vendor.layouts._topNav')
+                <!-- End /. navbar -->
+                @yield('content')
 
-@include('vendor.layouts._jsScript')
+            </div>
+            <!--/.main content-->
+            @include('vendor.layouts._footer')
+            <div class="overlay"></div>
+        </div>
+        <!--/.wrapper-->
+    </div>
+    @include('vendor.layouts._jsScript')
+    {{-- {!! Toastr::message() !!} --}}
+
 </body>
 
 </html>
-

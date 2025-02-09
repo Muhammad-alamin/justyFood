@@ -33,10 +33,20 @@ class ProductController extends Controller
             ->join('categories', 'products.category_id', 'categories.id')
             ->join('users', 'products.vendor_id', 'users.id')
             ->select('categories.category_name', 'users.name', 'products.*')
+            ->where('product_status','Active')
             ->orderBy('products.id', 'DESC')
-            ->get();
+            ->paginate(8);
 
         return view('vendor.product.index', $data);
+    }
+
+    public function expired()
+    {
+        $currentDate = Carbon::now()->format('Y-m-d'); // Current date
+        $data['products'] = DB::table('products')
+            ->where('product_expires', '<', $currentDate) // Select expired products
+            ->paginate(8);
+        return view('vendor.product.expired', $data);
     }
 
     public function details($id)
@@ -99,9 +109,9 @@ class ProductController extends Controller
                 'product_status' => 'required',
                 'location_name' => 'required',
                 'zipcode' => 'required',
-                'pickup_start_time' => 'required|date_format:h:i A',
-                'pickup_end_time' => 'required|date_format:h:i A',
-                'product_expires' => 'nullable|date_format:m/d/Y',
+                'pickup_start_time' => 'required',
+                'pickup_end_time' => 'required',
+                'product_expires' => 'nullable|date|after:today',
             ]);
 
             $data = [];
@@ -118,13 +128,7 @@ class ProductController extends Controller
             $data['product_quantity'] = $request->product_quantity;
             $data['custom_address'] = $request->custom_address;
             $data['product_status'] = $request->product_status;
-            // Convert date to YYYY-MM-DD if it is not null
-            if ($validatedData['product_expires']) {
-                $productExpires = Carbon::createFromFormat('m/d/Y', $validatedData['product_expires'])->format('Y-m-d');
-                $data['product_expires'] = $productExpires;
-            }
-
-
+            $data['product_expires'] = $request->product_expires;
             $data['pickup_start_time'] = $request->pickup_start_time;
             $data['pickup_end_time'] = $request->pickup_end_time;
             $data['product_approval'] = 'Approved';
@@ -252,9 +256,9 @@ class ProductController extends Controller
                 'product_status' => 'required',
                 'location_name' => 'required',
                 'zipcode' => 'required',
-                'pickup_start_time' => 'required|date_format:h:i A',
-                'pickup_end_time' => 'required|date_format:h:i A',
-                'product_expires' => 'nullable|date_format:m/d/Y',
+                'pickup_start_time' => 'required',
+                'pickup_end_time' => 'required',
+                'product_expires' => 'nullable|date|after:today',
             ]);
 
             $d_id = decrypt($id);
@@ -273,13 +277,7 @@ class ProductController extends Controller
             $product->product_quantity = $request->product_quantity;
             $product->custom_address = $request->custom_address;
             $product->product_status = $request->product_status;
-            // Convert date to YYYY-MM-DD if it is not null
-            if ($validatedData['product_expires']) {
-                $product->product_expires = Carbon::createFromFormat('m/d/Y', $validatedData['product_expires'])->format('Y-m-d');
-            } else {
-                $product->product_expires = null;
-            }
-
+            $product->product_expires = $request->product_expires;
             // Convert time to 24 hour format for the database
             $product->pickup_start_time = $request->pickup_start_time;
             $product->pickup_end_time = $request->pickup_end_time;
@@ -395,7 +393,7 @@ class ProductController extends Controller
             ->join('users', 'products.vendor_id', 'users.id')
             ->select('categories.category_name', 'users.name', 'products.*')
             ->orderBy('products.id', 'DESC')
-            ->get();
+            ->paginate(8);
         return view('vendor.stock.product', $data);
     }
 

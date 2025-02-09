@@ -176,6 +176,7 @@ Route::middleware(['auth', 'vendor', 'prevent-back-history'])->group(function ()
 
     //products
     Route::resource('vendor/products', ProductController::class);
+    Route::get('vendor/expired/products', [ProductController::class, 'expired'])->name('products.expired');
     Route::get('vendor/products/delete/{id}', [ProductController::class, 'delete'])->name('products.delete');
     Route::get('vendor/products/details/{id}', [ProductController::class, 'details'])->name('vendor.product.details');
 

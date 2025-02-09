@@ -1,266 +1,166 @@
 @extends('vendor.layouts.master')
 @section('content')
     <!-- content @s -->
-    <div class="nk-content ">
-        <div class="container-fluid">
+    <div class="body-content">
+        <div class="decoration blur-2"></div>
+        <div class="decoration blur-3"></div>
+        <div class="container-fluid"> <!-- Use container-fluid for full width -->
             <div class="nk-content-inner">
                 <div class="nk-content-body">
-                    <div class="nk-block-head nk-block-head-sm">
-                        <div class="nk-block-between">
-                            <div class="nk-block-head-content">
-                                <h4 class="nk-block-title page-title">Dashboard</h4>
-                            </div><!-- .nk-block-head-content -->
-                        </div><!-- .nk-block-between -->
-                    </div><!-- .nk-block-head -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6 col-md-6 col-lg-6 col-xl-3 d-flex">
+                            <div class="card flex-column flex-fill p-4 position-relative shadow w-100 widget-card" style="background-image: linear-gradient(120deg, #a6c0fe 0%, #f68084 100%); color: white;">
+                                <div class="d-flex">
+                                    <div class="flex-grow-1 ms-3">
+                                        <div class="fs-14 ">Heutiger Verkauf</div>
+                                        <h3 class="fw-semi-bold mb-0">£ {{ number_format($today_sale) }}</h3>
+                                    </div>
+                                    <div class="flex-shrink-0">
+                                        <i class="fas fa-calendar fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6 col-lg-6 col-xl-3 d-flex">
+                            <div class="card flex-column flex-fill p-4 position-relative shadow w-100 widget-card" style="background-image: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%); color: white;">
+                                <div class="d-flex">
+                                    <div class="flex-grow-1 ms-3">
+                                        <div class="fs-14 ">Heutige Bestellungen</div>
+                                        <h3 class="fw-semi-bold mb-0">{{ $today_orders }}</h3>
+                                    </div>
+                                    <div class="flex-shrink-0">
+                                        <i class="fas fa-calendar fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6 col-lg-6 col-xl-3 d-flex">
+                            <div class="card flex-column flex-fill p-4 position-relative shadow w-100 widget-card" style="background-image: linear-gradient(-225deg, #69EACB 0%, #EACCF8 48%, #6654F1 100%); color: white;">
+                                <div class="d-flex">
+                                    <div class="flex-grow-1 ms-3">
+                                        <div class="fs-14 ">Aktive Kampagne</div>
+                                        <h3 class="fw-semi-bold mb-0" style="color: green">{{ $active_campaign }}</h3>
+                                    </div>
+                                    <div class="flex-shrink-0">
+                                        <i class="fas fa-calendar fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6 col-lg-6 col-xl-3 d-flex">
+                            <div class="card flex-column flex-fill p-4 position-relative shadow w-100 widget-card" style="background-image: linear-gradient(to top, #fddb92 0%, #d1fdff 100%); color: white;">
+                                <div class="d-flex">
+                                    <div class="flex-grow-1 ms-3">
+                                        <div class="fs-14 ">Nicht vorrätiges Produkt</div>
+                                        <h3 class="fw-semi-bold mb-0" style="color: red">{{ $stockOut_pro }}</h3>
+                                    </div>
+                                    <div class="flex-shrink-0">
+                                        <i class="fas fa-calendar fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-                    <div class="nk-block">
-                        <div class="row">
-                            <div class="col-xl-3 col-md-6 mb-4">
-                                <div class="card h-75" style="background-image: linear-gradient(120deg, #a6c0fe 0%, #f68084 100%);">
-                                    <div class="card-body">
-                                        <div class="row align-items-center">
-                                            <div class="col mr-2">
-                                                <div class="text-xs font-weight-bold text-uppercase mb-1">Heutiger Verkauf</div>
-                                                <div class="h5 mb-0 font-weight-bold text-gray-800">£ {{number_format($today_sale)}}</div>
-                                                {{-- <span class="text-success mr-2">including delivery charge</span> --}}
-                                                <div class="mt-2 mb-0 text-muted text-xs">
-                                                    <span class="text-success mr-2"><i class="fa fa-arrow-up"></i></span>
-                                                    <span></span>
-                                                </div>
-                                            </div>
-                                            <div class="col-auto">
-                                                <i class="fas fa-calendar fa-2x text-primary"></i>
-                                            </div>
-                                        </div>
-                                    </div>
+                    <!-- Charts -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">Monatsbericht</div>
+                                <div class="card-body">
+                                    <div id="monthly_orders_chart"></div>
                                 </div>
                             </div>
-                            <div class="col-xl-3 col-md-6 mb-4">
-                                <div class="card h-75" style="background-image: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);">
-                                    <div class="card-body">
-                                        <div class="row align-items-center">
-                                            <div class="col mr-2">
-                                                <div class="text-xs font-weight-bold text-uppercase mb-1">Heutige Bestellungen</div>
-                                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{$today_orders}}</div>
-                                                <div class="mt-2 mb-0 text-muted text-xs">
-                                                    <span class="text-success mr-2"><i class="fa fa-arrow-up"></i></span>
-                                                    <span></span>
-                                                </div>
-                                            </div>
-                                            <div class="col-auto">
-                                                <i class="fas fa-calendar fa-2x text-primary"></i>
-                                            </div>
-                                        </div>
-                                    </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">Bestellstatus</div>
+                                <div class="card-body">
+                                    <div id="status_chart"></div>
                                 </div>
                             </div>
-                            <div class="col-xl-3 col-md-6 mb-4">
-                                <div class="card h-75" style="background-image: linear-gradient(-225deg, #69EACB 0%, #EACCF8 48%, #6654F1 100%);">
-                                    <div class="card-body">
-                                        <div class="row align-items-center">
-                                            <div class="col mr-2">
-                                                <div class="text-xs font-weight-bold text-uppercase mb-1">Aktive Kampagne</div>
-                                                        <div class="h5 mb-0 font-weight-bold text-gray-800" style="color: green">{{$active_campaign}}</div>
-                                                <div class="mt-2 mb-0 text-muted text-xs">
-                                                    <span class="text-success mr-2"><i class="fa fa-arrow-up"></i></span>
-                                                    <span></span>
-                                                </div>
-                                            </div>
-                                            <div class="col-auto">
-                                                <i class="fas fa-calendar fa-2x text-primary"></i>
-                                            </div>
-                                        </div>
-                                    </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-header">Jahresumsatz</div>
+                                <div class="card-body">
+                                    <div id="yearly_orders_chart"></div>
                                 </div>
                             </div>
-                            <div class="col-xl-3 col-md-6 mb-4">
-                                <div class="card h-75" style="background-image: linear-gradient(to top, #fddb92 0%, #d1fdff 100%);">
-                                    <div class="card-body">
-                                        <div class="row align-items-center">
-                                            <div class="col mr-2">
-                                                <div class="text-xs font-weight-bold text-uppercase mb-1">Nicht vorrätiges Produkt</div>
-                                                <div class="h5 mb-0 font-weight-bold text-gray-800" style="color: red">{{$stockOut_pro}}</div>
-                                                <div class="mt-2 mb-0 text-muted text-xs">
-                                                    <span class="text-success mr-2"><i class="fa fa-arrow-up"></i></span>
-                                                    <span></span>
-                                                </div>
-                                            </div>
-                                            <div class="col-auto">
-                                                <i class="fas fa-calendar fa-2x text-primary"></i>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-xxl-4">
-                                <div class="row g-gs">
-                                    <div class="col-xxl-12 col-md-6">
-                                        <div class="card">
-                                            <div class="nk-ecwg nk-ecwg3">
-                                                <div class="card-inner pb-0">
-                                                    <div class="card-title-group">
-                                                        <div class="card-title">
-                                                            <h6 class="title">Monatsbericht</h6>
-                                                        </div>
-                                                    </div>
-                                                    <div id="monthly_orders_chart"></div>
-                                                    {{-- <div class="data">
-                                                        <div class="data-group">
-                                                            <span id="donutchart" style="width: 400px; height: 300px;"></span>
-                                                        </div>
-                                                    </div> --}}
-                                                </div><!-- .card-inner -->
-                                            </div><!-- .nk-ecwg -->
-                                        </div><!-- .card -->
-                                    </div><!-- .col -->
-                                    <div class="col-xxl-12 col-md-6">
-                                        <div class="card">
-                                            <div class="nk-ecwg nk-ecwg3">
-                                                <div class="card-inner pb-0" style="height: 414px;">
-                                                    <div class="card-title-group">
-                                                        <div class="card-title">
-                                                            <h6 class="title">Bestellstatus</h6>
-                                                        </div>
-                                                    </div>
-                                                    <div id="status_chart"></div>
-                                                    {{-- <div class="data">
-                                                        <div class="data-group">
-                                                            <span id="donutchart" style="width: 400px; height: 300px;"></span>
-                                                        </div>
-                                                    </div> --}}
-                                                </div><!-- .card-inner -->
-                                            </div><!-- .nk-ecwg -->
-                                        </div><!-- .card -->
-                                    </div><!-- .col -->
-                                </div><!-- .row -->
-                            </div><!-- .col -->
-                            <div class="col-xxl-8" style="padding-top: 30px">
-                                <div class="card card-full">
-                                    <div class="nk-ecwg nk-ecwg8 h-100">
-                                        <div class="card-inner">
-                                            <div class="card-title-group mb-3">
-                                                <div class="card-title">
-                                                    <h6 class="title">Jahresumsatz</h6>
-                                                </div>
-                                            </div>
-                                            <div id="yearly_orders_chart"></div>
-                                            {{-- <div id="area_chart" style="width: 100%; height: 300px;"></div> --}}
-                                        </div><!-- .card-inner -->
-                                    </div>
-                                </div><!-- .card -->
-                            </div><!-- .col -->
+                        </div>
+                    </div>
 
-                            <div class="col-xxl-8" style="padding-top: 30px">
-                                <div class="card card-full">
-                                    <div class="card-inner">
-                                        <div class="card-title-group">
-                                            <div class="card-title">
-                                                <h6 class="title">Liste der nicht vorrätigen Produkte</h6>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="card card-preview">
-                                        <div class="card-inner">
-                                            <table class="datatable-init nk-tb-list nk-tb-ulist" data-auto-responsive="false">
-                                                <thead>
-                                                <tr class="nk-tb-item nk-tb-head">
-                                                    <th class="nk-tb-col"><span class="sub-text">Produktname</span></th>
-                                                    <th class="nk-tb-col tb-col-mb"><span class="sub-text">Bestand</span></th>
-                                                    <th class="nk-tb-col tb-col-lg"><span class="sub-text">Preis</span></th>
-                                                    <th class="nk-tb-col tb-col-lg"><span class="sub-text">Kategoriename</span></th>
-                                                    <th class="nk-tb-col tb-col-lg"><span class="sub-text">Menge</span></th>
-                                                    <th class="nk-tb-col tb-col-lg"><span class="sub-text">Bild</span></th>
-                                                    <th class="nk-tb-col tb-col-md"><span class="sub-text">Genehmigung</span></th>
-                                                    <th class="nk-tb-col nk-tb-col-tools text-right">
-                                                    </th>
-                                                </tr>
-                                                </thead>
-                                                <tbody>
-                                                @foreach($products as $key=>$product )
-                                                    @if($product->vendor_id == auth()->user()->id)
-                                                        <tr class="nk-tb-item">
-                                                            <td class="nk-tb-col">
-                                                                <div class="user-card">
-                                                                    <div class="user-info">
-                                                                        <span class="tb-lead">{{$product->product_name}}<span class="dot dot-success d-md-none ml-1"></span></span>
-                                                                    </div>
-                                                                </div>
-                                                            </td>
-                                                            <td class="nk-tb-col tb-col-mb" data-order="35040.34">
-                                                                @if($product->product_quantity >= 1)
-                                                                    <span class="tb-status text-success">Verfügbar</span>
-                                                                @else
-                                                                    <span class="tb-status text-danger">Nicht vorrätig</span>
-                                                                @endif
-                                                            </td>
-                                                            <td class="nk-tb-col tb-col-lg" data-order="Email Verified - Kyc Unverified">
-                                                                <span>{{$product->product_regular_price}}</span>
-                                                            </td>
-                                                            <td class="nk-tb-col tb-col-md">
-                                                                <span>{{$product->category_name}}</span>
-                                                            </td>
-                                                            <td class="nk-tb-col tb-col-lg">
-                                                                <span>{{$product->product_quantity}}</span>
-                                                            </td>
-                                                            <td class="nk-tb-col tb-col-lg">
-                                                                <img src="{{asset('images/products/' . $product->product_thumbnail_image)}}" class="img-fluid" alt="" style="height: 20px; width: 20px;">
-                                                            </td>
-                                                            <td class="nk-tb-col tb-col-md">
-                                                                @if($product->product_approval == 'Approved')
-                                                                    <span class="tb-status text-success">{{$product->product_approval}}</span>
-                                                                @else
-                                                                    <span class="tb-status text-danger">{{$product->product_approval}}</span>
-                                                                @endif
-                                                            </td>
-                                                            @if($product->product_approval == 'Unapproved')
-                                                                <td class="nk-tb-col nk-tb-col-tools">
-                                                                    <ul class="nk-tb-actions gx-1">
-                                                                        <li>
-                                                                            <div class="drodown">
-                                                                                <a href="#" class="dropdown-toggle btn btn-icon btn-trigger" data-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
-                                                                                <div class="dropdown-menu dropdown-menu-right">
-                                                                                    <ul class="link-list-opt no-bdr">
-                                                                                        <li><a href="#" class="disabled"><em class="icon ni ni-eye"></em><span>Produkt anzeigen</span></a></li>
-                                                                                        <li><a href="{{route('stock.update',\Illuminate\Support\Facades\Crypt::encryptString($product->id))}}" class="disabled"><em class="icon ni ni-edit"></em><span>Bestand aktualisieren</span></a></li>
-                                                                                    </ul>
-                                                                                </div>
-                                                                            </div>
-                                                                        </li>
-                                                                    </ul>
-                                                                </td>
-                                                            @else
-                                                                <td class="nk-tb-col nk-tb-col-tools">
-                                                                    <ul class="nk-tb-actions gx-1">
-                                                                        <li>
-                                                                            <div class="drodown">
-                                                                                <a href="#" class="dropdown-toggle btn btn-icon btn-trigger" data-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
-                                                                                <div class="dropdown-menu dropdown-menu-right">
-                                                                                    <ul class="link-list-opt no-bdr">
-                                                                                        <li><a href="{{route('stock.edit',\Illuminate\Support\Facades\Crypt::encryptString($product->id))}}" ><em class="icon ni ni-edit"></em><span>Bestand aktualisieren</span></a></li>
-                                                                                    </ul>
-                                                                                </div>
-                                                                            </div>
-                                                                        </li>
-                                                                    </ul>
-                                                                </td>
-                                                            @endif
-                                                        </tr><!-- .nk-tb-item  -->
-                                                    @endif
-                                                @endforeach
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div><!-- .card-preview -->
-                                </div><!-- .card -->
+                    <div class="card">
+                        <div class="card-header position-relative">
+                            <h6 class="fs-17 fw-semi-bold my-1">Nicht vorrätige Produkte</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-borderless text-nowrap category-list">
+                                    <thead>
+                                        <tr>
+                                            <th class="nk-tb-col"><span class="sub-text">Produktname</span></th>
+                                            <th class="nk-tb-col tb-col-mb"><span class="sub-text">Bestand</span></th>
+                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Preis</span></th>
+                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Kategoriename</span></th>
+                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Menge</span></th>
+                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Bild</span></th>
+                                            <th class="nk-tb-col nk-tb-col-tools text-right">
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach($products as $key=>$product )
+                                            @if($product->vendor_id == auth()->user()->id)
+                                                <tr class="nk-tb-item">
+                                                    <td class="nk-tb-col">
+                                                        <div class="user-card">
+                                                            <div class="user-info">
+                                                                <span class="tb-lead">{{$product->product_name}}<span class="dot dot-success d-md-none ml-1"></span></span>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="nk-tb-col tb-col-mb" data-order="35040.34">
+                                                        @if($product->product_quantity >= 1)
+                                                            <span class="tb-status text-success">Verfügbar</span>
+                                                        @else
+                                                            <span class="tb-status text-danger">Nicht vorrätig</span>
+                                                        @endif
+                                                    </td>
+                                                    <td class="nk-tb-col tb-col-lg" data-order="Email Verified - Kyc Unverified">
+                                                        <span>{{$product->product_regular_price}}</span>
+                                                    </td>
+                                                    <td class="nk-tb-col tb-col-md">
+                                                        <span>{{$product->category_name}}</span>
+                                                    </td>
+                                                    <td class="nk-tb-col tb-col-lg">
+                                                        <span>{{$product->product_quantity}}</span>
+                                                    </td>
+                                                    <td class="nk-tb-col tb-col-lg">
+                                                        <img src="{{asset('images/products/' . $product->product_thumbnail_image)}}" class="img-fluid" alt="" style="height: 20px; width: 20px;">
+                                                    </td>
+                                                    <td class="text-end">
+                                                        <a href="{{route('stock.edit',\Illuminate\Support\Facades\Crypt::encryptString($product->id))}}" class="btn btn-primary fw-medium btn-sm d-inline-flex align-items-center justify-content-center gap-1">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16">
+                                                                <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z" />
+                                                                <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0" />
+                                                            </svg>
+                                                            Bestand aktualisieren
+                                                        </a>
+                                                    </td>
+                                                </tr><!-- .nk-tb-item  -->
+                                            @endif
+                                        @endforeach
+                                    </tbody>
+                                </table>
                             </div>
-                        </div><!-- .row -->
-                    </div><!-- .nk-block -->
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </div>
     </div>
-    <!-- content @e -->
-
 
     <!-- Include ApexCharts -->
 <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>

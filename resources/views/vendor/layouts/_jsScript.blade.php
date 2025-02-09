@@ -1,4 +1,4 @@
-<script src="{{ asset('assets/js/bundle.js?ver=3.0.0') }}"></script>
+{{-- <script src="{{ asset('assets/js/bundle.js?ver=3.0.0') }}"></script>
 <script src="{{ asset('assets/js/scripts.js?ver=3.0.0') }}"></script>
 <script src="{{ asset('assets/js/libs/editors/summernote.js') }}"></script>
 <script src="{{ asset('assets/js/editors.js?ver=2.2.0') }}"></script>
@@ -14,7 +14,54 @@
 
 <script src="https://cdn.jsdelivr.net/timepicker.js/latest/timepicker.min.js"></script>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/timepicker/1.3.5/jquery.timepicker.min.js"></script> --}}
+<!-- Global script(used by all pages) -->
+
+
+<script src="{{ asset('front/dashboard/assets/plugins/jQuery/jquery.min.js') }}"></script>
+<script src="{{ asset('front/dashboard/assets/plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ asset('front/dashboard/assets/plugins/metisMenu/metisMenu.min.js') }}"></script>
+<script src="{{ asset('front/dashboard/assets/plugins/perfect-scrollbar/perfect-scrollbar.min.js') }}"></script>
+<!-- Third Party Scripts(used by this page) -->
+{{-- <script src="{{ asset('front/dashboard/assets/plugins/toastr/toastr.min.js') }}"></script> --}}
+<script src="{{ asset('front/dashboard/assets/plugins/datatables/jquery.dataTables.min.js') }}"></script>
+<script src="{{ asset('front/dashboard/assets/plugins/datatables/dataTables.bootstrap5.min.js') }}"></script>
+<script src="{{ asset('front/dashboard/assets/plugins/apexcharts/apexcharts.min.js') }}"></script>
+<script src="{{ asset('front/dashboard/assets/plugins/jquery.counterup/jquery.waypoints.min.js') }}"></script>
+<script src="{{ asset('front/dashboard/assets/plugins/jquery.counterup/jquery.counterup.min.js') }}"></script>
+<!-- Page Scripts(used by all page) -->
+<script src="{{ asset('front/dashboard/assets/dist/js/app.min.js') }}"></script>
+<!-- Page Active Scripts(used by this page) -->
+<script src="{{ asset('front/dashboard/assets/dist/js/dashboard.js') }}"></script>
+
+<script
+    src="{{ asset('front/dashboard/assets/plugins/jquery-fancyfileuploader/fancy-file-uploader/jquery.ui.widget.js') }}">
+</script>
+<script
+    src="{{ asset('front/dashboard/assets/plugins/jquery-fancyfileuploader/fancy-file-uploader/jquery.fileupload.js') }}">
+</script>
+<script
+    src="{{ asset('front/dashboard/assets/plugins/jquery-fancyfileuploader/fancy-file-uploader/jquery.iframe-transport.js') }}">
+</script>
+<script
+    src="{{ asset('front/dashboard/assets/plugins/jquery-fancyfileuploader/fancy-file-uploader/jquery.fancy-fileupload.js') }}">
+</script>
+
+
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
+<script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+<script src="{{ asset('vendor/flasher/flasher.min.js') }}"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+    integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/timepicker.js/latest/timepicker.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/timepicker/1.3.5/jquery.timepicker.min.js"></script>
+<!-- Magnific Popup core JS file -->
+{{-- <script src="{{ asset('front/assets/magnific-popup/jquery.magnific-popup.js') }}"></script> --}}
 <!-- Time picker js code -->
 <script>
      $(document).ready(function() {
@@ -172,6 +219,7 @@ $(document).ready(function() {
     });
 </script>
 
+
 <!-- Product create categories, subcategories, child sub categories javascript -->
 <script>
     $(document).ready(function() {
@@ -188,8 +236,8 @@ $(document).ready(function() {
 
         // Function to populate parent subcategories
         function loadParentSubcategories(category_id, selectedParentSubCatId = null) {
-            $("#parent_sub_cat").empty().attr('disabled', 'disabled');
-            $("#parent_sub_cat").append(
+            $("#parentSubCategorySelect").empty().attr('disabled', 'disabled');
+            $("#parentSubCategorySelect").append(
                 '<option value="" selected disabled>Unterkategorie auswählen</option>');
 
             if (category_id) {
@@ -198,10 +246,10 @@ $(document).ready(function() {
                     type: "get",
                     dataType: "json",
                     success: function(data) {
-                        $("#parent_sub_cat").removeAttr('disabled');
+                        $("#parentSubCategorySelect").removeAttr('disabled');
                         if (data.length > 0) {
                             $.each(data, function(key, value) {
-                                $("#parent_sub_cat").append(
+                                $("#parentSubCategorySelect").append(
                                     '<option value="' + value.id + '">' + value
                                     .sub_cat_name + '</option>'
                                 );
@@ -209,10 +257,10 @@ $(document).ready(function() {
 
                             // Apply old value only once
                             if (!oldValuesApplied.parentSubCat && oldParentSubCatId) {
-                                $('#parent_sub_cat').val(oldParentSubCatId).trigger('change');
+                                $('#parentSubCategorySelect').val(oldParentSubCatId).trigger('change');
                                 oldValuesApplied.parentSubCat = true; // Prevent re-application
                             } else if (selectedParentSubCatId) {
-                                $('#parent_sub_cat').val(selectedParentSubCatId).trigger('change');
+                                $('#parentSubCategorySelect').val(selectedParentSubCatId).trigger('change');
                             }
                         }
                     },
@@ -223,11 +271,10 @@ $(document).ready(function() {
             }
         }
 
-
         // Function to populate child subcategories
         function loadChildSubcategories(parent_sub_cat_id, selectedChildSubCatId = null) {
-            $("#child_sub_cat").empty().attr('disabled', 'disabled');
-            $("#child_sub_cat").append(
+            $("#childSubCategorySelect").empty().attr('disabled', 'disabled');
+            $("#childSubCategorySelect").append(
                 '<option value="" selected disabled>Wählen Sie die untergeordnete Unterkategorie aus</option>');
 
             if (parent_sub_cat_id) {
@@ -236,10 +283,10 @@ $(document).ready(function() {
                     type: "get",
                     dataType: "json",
                     success: function(data) {
-                        $("#child_sub_cat").removeAttr('disabled');
+                        $("#childSubCategorySelect").removeAttr('disabled');
                         if (data.length > 0) {
                             $.each(data, function(key, value) {
-                                $("#child_sub_cat").append(
+                                $("#childSubCategorySelect").append(
                                     '<option value="' + value.id + '">' + value
                                     .child_sub_cat_name + '</option>'
                                 );
@@ -247,10 +294,10 @@ $(document).ready(function() {
 
                             // Apply old value only once
                             if (!oldValuesApplied.childSubCat && oldChildSubCatId) {
-                                $('#child_sub_cat').val(oldChildSubCatId);
+                                $('#childSubCategorySelect').val(oldChildSubCatId);
                                 oldValuesApplied.childSubCat = true; // Prevent re-application
                             } else if (selectedChildSubCatId) {
-                                $('#child_sub_cat').val(selectedChildSubCatId);
+                                $('#childSubCategorySelect').val(selectedChildSubCatId);
                             }
                         }
                     },
@@ -266,11 +313,11 @@ $(document).ready(function() {
             var category_id = $(this).val();
 
             // Reset parent and child subcategory dropdowns
-            $("#parent_sub_cat").empty().attr('disabled', 'disabled');
-            $("#parent_sub_cat").append(
+            $("#parentSubCategorySelect").empty().attr('disabled', 'disabled');
+            $("#parentSubCategorySelect").append(
                 '<option value="" selected disabled>Select Subcategory</option>');
-            $("#child_sub_cat").empty().attr('disabled', 'disabled');
-            $("#child_sub_cat").append(
+            $("#childSubCategorySelect").empty().attr('disabled', 'disabled');
+            $("#childSubCategorySelect").append(
                 '<option value="" selected disabled>Wählen Sie die untergeordnete Unterkategorie aus</option>');
 
             if (category_id) {
@@ -283,16 +330,14 @@ $(document).ready(function() {
             var parent_sub_cat_id = $(this).val();
 
             // Reset child subcategory dropdown
-            $("#child_sub_cat").empty().attr('disabled', 'disabled');
-            $("#child_sub_cat").append(
+            $("#childSubCategorySelect").empty().attr('disabled', 'disabled');
+            $("#childSubCategorySelect").append(
                 '<option value="" selected disabled>Wählen Sie die untergeordnete Unterkategorie aus</option>');
-
 
             if (parent_sub_cat_id) {
                 loadChildSubcategories(parent_sub_cat_id);
             }
         });
-
 
         // Trigger category change on page load with old values
         if (oldCategoryId) {
@@ -372,7 +417,6 @@ $(document).ready(function() {
         // Zipcode input event (instantly triggers as the user types)
         $('#zipcode').on('input', function() { // Changed 'change' to 'input'
             var zipcode = $(this).val();
-
             // Reset fields
             $('#location_name').val('').removeClass('d-none');
             $('#location_select_wrapper').addClass('d-none');
