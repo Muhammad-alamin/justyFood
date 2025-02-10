@@ -1,135 +1,174 @@
-@extends('vendor.layouts.master')
+<!doctype html>
+<html lang="de">
 
-@section('content')
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{csrf_token()}}">
 
-    <!-- content @s -->
-    <div class="nk-content ">
-        <div class="container-fluid">
-            <div class="nk-content-inner">
-                <div class="nk-content-body">
-{{--                    <div class="nk-block-head">--}}
-{{--                        <div class="nk-block-between g-3">--}}
-{{--                            <div class="nk-block-head-content">--}}
-{{--                                <a href="{{route('admin.order.show',encrypt($invoices->order_id))}}" class="btn btn-outline-light bg-white d-none d-sm-inline-flex"><em class="icon ni ni-arrow-left"></em><span>Back</span></a>--}}
-{{--                                <a href="{{route('admin.order.show',encrypt($invoices->order_id))}}" class="btn btn-icon btn-outline-light bg-white d-inline-flex d-sm-none"><em class="icon ni ni-arrow-left"></em></a>--}}
-{{--                            </div>--}}
-{{--                        </div>--}}
-{{--                    </div><!-- .nk-block-head -->--}}
-                    <div class="nk-block">
-                        <div class="invoice">
-                            <div class="invoice-action">
-                                <a class="btn btn-icon btn-lg btn-white btn-dim btn-outline-primary" style="margin-right: 5px;" href="{{route('vendor.invoice-print',\Illuminate\Support\Facades\Crypt::encryptString($invoices->id))}}" target="_blank"><em class="icon ni ni-printer-fill"></em></a>
-                                <!-- <a class="btn btn-icon btn-lg btn-white btn-dim btn-outline-primary" href="javascript:void(0)" target="_blank"><em class="icon ni ni-download"></em></a> -->
-{{--                                <a class="btn btn-icon btn-lg btn-white btn-dim btn-outline-primary" href="{{route('invoice-pdf',\Illuminate\Support\Facades\Crypt::encryptString($invoices->id))}}" target="_blank"><em class="icon ni ni-download"></em></a>--}}
-                            </div><!-- .invoice-actions -->
+    <title>JustFood - Online-Lebensmittelmarkt</title>
+    <!-- App favicon -->
+    {{--  You might want to add the favicon link if you have a specific one for the vendor  --}}
+    <!-- Global Styles(used by all pages) -->
+    <link href="{{asset('front/dashboard/assets/plugins/bootstrap/css/bootstrap.min.css')}}" rel="stylesheet">
+    <link href="{{asset('front/dashboard/assets/plugins/metisMenu/metisMenu.min.css')}}" rel="stylesheet">
+    <link href="{{asset('front/dashboard/assets/plugins/fontawesome/css/all.min.css')}}" rel="stylesheet">
+    <!-- Third party Styles(used by this page) -->
+    <link rel="stylesheet" href="{{asset('front/dashboard/assets/plugins/jquery-fancyfileuploader/fancy-file-uploader/fancy_fileupload.css')}}">
+    <!-- Third party Styles(used by this page) -->
+    <link href="{{asset('front/dashboard/assets/plugins/toastr/toastr.css')}}" rel="stylesheet">
+    <link href="{{asset('front/dashboard/assets/plugins/datatables/dataTables.bootstrap5.min.css')}}" rel="stylesheet">
+    <!-- App css -->
+    <link href="{{asset('front/dashboard/assets/dist/css/app.min.css')}}" rel="stylesheet">
+    <!-- Start Your Custom Style Now -->
+    <link href="{{asset('front/dashboard/assets/dist/css/style.css')}}" rel="stylesheet">
 
-                            <div class="invoice-wrap">
-                                <div class="invoice-brand text-center">
-                                    <div class="logo-container">
-                                        <img  class="logo-dark" src="{{ asset('front/assets/images/logowhite.png') }}" data-logo="{{ asset('front/assets/images/logowhite.png') }}" alt="Light Logo">
-                                        <img  class="logo-white d-none" src="{{ asset('front/assets/images/logodark.png') }}" data-logo="{{ asset('front/assets/images/logodark.png') }}" alt="Dark Logo">
+</head>
+
+
+<body class="fixed sidebar-mini" onload="printPromot()">
+    <div class="wrapper">
+        <!-- Page Content  -->
+        <div class="content-wrapper">
+            <div class="main-content">
+                <div class="body-content">
+                    <div class="decoration blur-2"></div>
+                    <div class="decoration blur-3"></div>
+                    <div class="container-xxl">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <!-- User Information -->
+                                    <div class="col-sm-6">
+                                        <img src="{{ asset('front/assets/images/logowhite.png') }}" class="mb-3" alt="Logo" height="40">
+                                        <br>
+                                        <address>
+                                            <strong>{{ $invoices->full_name }}</strong><br>
+                                            @if($invoices->address)
+                                                {{ $invoices->address }}<br>
+                                            @endif
+                                            @if($invoices->city)
+                                                {{ $invoices->city }}<br>
+                                            @endif
+                                            @if($invoices->country)
+                                                {{ $invoices->country }} {{$invoices->zip}}<br>
+                                            @endif
+                                            @if($invoices->phone)
+                                                <span title="Telefon">T:</span> {{ $invoices->phone }}<br>
+                                            @endif
+                                        </address>
+                                    </div>
+
+                                    <!-- Order Information -->
+                                    <div class="col-sm-6 text-end">
+                                        <h1 class="h3">Rechnung #{{ $invoices->invoice_id }}</h1>
+                                        <div>Ausgestellt: {{ date('d. F Y') }}</div> {{-- or \Carbon\Carbon::parse()->format('d. F Y') --}}
+                                        <address>
+                                            <strong>Bestellstatus: </strong>{{ ucfirst($invoices->status) }}<br>
+                                            <strong>Zahlungsmethode: </strong>{{ ucfirst($invoices->payment_method) }}<br>
+                                        </address>
                                     </div>
                                 </div>
 
-                                <div class="invoice-head">
-                                    <div class="invoice-contact">
-                                        <span class="overline-title">Rechnung an</span>
-                                        <div class="invoice-contact-info">
-                                            <h4 class="title">{{$invoices->full_name}}</h4>
-                                            <ul class="list-plain">
-                                                <li><em class="icon ni ni-map-pin-fill"></em><span>{{$invoices->address}}<br>{{$invoices->city.' '.$invoices->zip.' '.$invoices->country}}</span></li>
-                                                <li><em class="icon ni ni-call-fill"></em><span>{{$invoices->phone}}</span></li>
-                                            </ul>
-                                        </div>
+                                <!-- Order Items Table -->
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-nowrap">
+                                        <thead>
+                                            <tr>
+                                                <th>Artikelliste</th>
+                                                <th>Menge</th>
+                                                <th>Einzelpreis</th>
+                                                <th>Gesamtpreis</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @php $total_amount = 0; @endphp
+                                            @foreach($invoices->order_details as $item)
+                                                <tr>
+                                                    <td>
+                                                        <div><strong>{{ $item->product_name }}</strong></div>
+                                                        @if($item->product_code)
+                                                            <small>Produktcode: {{ $item->product_code }}</small><br>
+                                                        @endif
+                                                        @if($item->product_color)
+                                                            <small>Farbe: {{ $item->product_color }}</small><br>
+                                                        @endif
+                                                        @if($item->product_size)
+                                                            <small>Größe: {{ $item->product_size }}</small><br>
+                                                        @endif
+                                                    </td>
+                                                    <td>{{ $item->product_qty }}</td>
+                                                    <td>€{{ number_format($item->product_price, 2) }}</td>
+                                                    <td>€{{ number_format($item->product_price * $item->product_qty, 2) }}</td>
+                                                </tr>
+                                                @php $total_amount += ($item->product_price * $item->product_qty); @endphp
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- Order Summary -->
+                                <div class="row">
+                                    <div class="col-sm-8">
+                                        <p><strong>Vielen Dank, dass Sie sich für uns entschieden haben. Es war uns eine Freude, mit Ihnen zusammenzuarbeiten.</strong></p>
                                     </div>
-                                    <div class="invoice-desc">
-                                        <h3 class="title">Rechnung</h3>
-                                        <ul class="list-plain">
-                                            <li class="invoice-id"><span>Rechnungs-ID</span>:<span>{{$invoices->invoice_id}}</span></li>
-                                            <li class="invoice-date"><span>Datum</span>:<span>{{date('d-m-Y')}}</span></li>
+                                    <div class="col-sm-4">
+                                        <ul class="list-unstyled text-end">
+                                            <li>
+                                                <strong>Zwischensumme:</strong> €{{ number_format($total_amount, 2) }}
+                                            </li>
+                                            <li>
+                                                <strong>Coupon-Rabatt:</strong> €{{ number_format($invoices->coupon_amount, 2) }}
+                                            </li>
+                                            <li>
+                                                 <strong>MwSt:</strong> €{{ number_format($invoices->vat_amount, 2) }}
+                                            </li>
+                                                <li>
+                                                <strong>Liefergebühr:</strong> €{{ number_format($invoices->delivery_charge, 2) }}
+                                            </li>
+                                            <li>
+                                                <strong>Gesamtsumme:</strong> €{{ number_format($total_amount - $invoices->coupon_amount + $invoices->vat_amount + $invoices->delivery_charge, 2) }}
+                                            </li>
                                         </ul>
                                     </div>
-                                </div><!-- .invoice-head -->
-                                <div class="invoice-bills">
-                                    <div class="table-responsive">
-                                        <table class="table table-striped">
-                                            <thead>
-                                            <tr>
-                                                <th>Produkt</th>
-                                                <th></th>
-                                                <th></th>
-                                                <th>Preis</th>
-                                                <th>Menge</th>
-                                                <th>Gesamt</th>
-                                            </tr>
-                                            </thead>
-                                            <tbody>
-                                            <?php $total_amount = 0; ?>
-                                            @foreach($invoices->order_details as $invoice)
-                                            <tr>
-                                                <td>{{$invoice->product_name}} @if ($invoice->product_size == null) @else{{$invoice->product_size}} @endif </td>
-                                                @if($invoice->product_color == null)
-                                                <td></td>
-                                                @else
-                                                <td>{{$invoice->product_color}}</td>
-                                                @endif
-                                                <td ></td>
-                                                <td>{{number_format($invoice->product_price)}}</td>
-                                                <td>{{$invoice->product_qty}}</td>
-                                                <td>{{number_format($invoice->product_price*$invoice->product_qty)}}</td>
-                                            </tr>
-                                            <?php $total_amount = $total_amount + ($invoice->product_price*$invoice->product_qty); ?>
-                                            @endforeach
-                                            </tbody>
-                                            <tfoot>
-                                            <tr>
-                                                <td colspan="4"></td>
-                                                <td colspan="1">Zwischensumme</td>
-                                                <td>{{number_format($total_amount,2)}}</td>
-                                            </tr>
-                                            {{-- <tr>
-                                                <td colspan="4"></td>
-                                                <td colspan="1">Liefergebühr</td>
-                                                <td>{{number_format($invoices->delivery_charge,2)}}</td>
-                                            </tr> --}}
-                                            <tr>
-                                                <td colspan="4"></td>
-                                                <td colspan="1">Gutscheinrabatt</td>
-                                                @if($invoices->coupon_amount == null)
-                                                <td>0.00</td>
-                                                @else
-                                                    <td>{{number_format($invoices->coupon_amount,2)}}</td>
-                                                @endif
-                                            </tr>
-                                            {{-- <tr>
-                                                <td colspan="4"></td>
-                                                <td>MwSt. @if(!empty($invoices->vat_percentage)) {{ $invoices->vat_percentage }}% @endif</td>
-                                                <td>
-                                                    @if(empty($invoices->vat_amount))
-                                                        0.00
-                                                    @else
-                                                        {{ number_format($invoices->vat_amount, 2) }}
-                                                    @endif
-                                                </td>
-                                            </tr> --}}
-                                            <tr>
-                                                <td colspan="4"></td>
-                                                <td colspan="1">Gesamt</td>
-                                                <td>€ {{number_format($total_amount - $invoices->coupon_amount + $invoices->vat_amount + $invoices->delivery_charge,2)}}</td>
-                                            </tr>
-                                            </tfoot>
-                                        </table>
-                                        <div class="nk-notes ff-italic fs-12px text-soft"> Die Rechnung wurde elektronisch erstellt und ist ohne Unterschrift oder Siegel gültig. </div>
-                                    </div>
-                                </div><!-- .invoice-bills -->
-                            </div><!-- .invoice-wrap -->
-
-                        </div><!-- .invoice -->
-                    </div><!-- .nk-block -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
+            <!--/.main content-->
+            <div class="overlay"></div>
         </div>
+        <!--/.wrapper-->
     </div>
-    <!-- content @e -->
+    <script>
+        function printPromot() {
+            window.print();
+        }
+    </script>
+    <!-- Global script(used by all pages) -->
+<script src="{{asset('front/dashboard/assets/plugins/jQuery/jquery.min.js')}}"></script>
+<script src="{{asset('front/dashboard/assets/plugins/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
+<script src="{{asset('front/dashboard/assets/plugins/metisMenu/metisMenu.min.js')}}"></script>
+<script src="{{asset('front/dashboard/assets/plugins/perfect-scrollbar/perfect-scrollbar.min.js')}}"></script>
+<!-- Third Party Scripts(used by this page) -->
+<script src="{{asset('front/dashboard/assets/plugins/toastr/toastr.min.js')}}"></script>
+<script src="{{asset('front/dashboard/assets/plugins/datatables/jquery.dataTables.min.js')}}"></script>
+<script src="{{asset('front/dashboard/assets/plugins/datatables/dataTables.bootstrap5.min.js')}}"></script>
+<script src="{{asset('front/dashboard/assets/plugins/apexcharts/apexcharts.min.js')}}"></script>
+<script src="{{asset('front/dashboard/assets/plugins/jquery.counterup/jquery.waypoints.min.js')}}"></script>
+<script src="{{asset('front/dashboard/assets/plugins/jquery.counterup/jquery.counterup.min.js')}}"></script>
+<!-- Page Scripts(used by all page) -->
+<script src="{{asset('front/dashboard/assets/dist/js/app.min.js')}}"></script>
+<!-- Page Active Scripts(used by this page) -->
+<script src="{{asset('front/dashboard/assets/dist/js/dashboard.js')}}"></script>
 
-@endsection
+<script src="{{asset('front/dashboard/assets/plugins/jquery-fancyfileuploader/fancy-file-uploader/jquery.ui.widget.js')}}"></script>
+<script src="{{asset('front/dashboard/assets/plugins/jquery-fancyfileuploader/fancy-file-uploader/jquery.fileupload.js')}}"></script>
+<script src="{{asset('front/dashboard/assets/plugins/jquery-fancyfileuploader/fancy-file-uploader/jquery.iframe-transport.js')}}"></script>
+<script src="{{asset('front/dashboard/assets/plugins/jquery-fancyfileuploader/fancy-file-uploader/jquery.fancy-fileupload.js')}}"></script>
+</body>
+
+</html>

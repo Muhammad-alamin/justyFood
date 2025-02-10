@@ -60,10 +60,27 @@
     <script src="https://cdn.jsdelivr.net/timepicker.js/latest/timepicker.min.js"></script>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/timepicker/1.3.5/jquery.timepicker.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
 <!-- Magnific Popup core JS file -->
 {{-- <script src="{{ asset('front/assets/magnific-popup/jquery.magnific-popup.js') }}"></script> --}}
 <!-- Time picker js code -->
 <script>
+    $(function () {
+            $("#datepicker").datepicker({
+                dateFormat: 'dd-mm-yy',  // Set the desired date format
+                minDate: 0,           // Prevent selecting past dates
+                changeMonth: true,
+                changeYear: true,
+                yearRange: "2024:2030", // Adjust the year range as needed
+                beforeShow: function() {
+                    setTimeout(function(){
+                        $('.ui-datepicker').css('z-index', 99999999999999);
+                    }, 0);
+                }
+            });
+        });
+
      $(document).ready(function() {
        $('.timepicker').timepicker({
            timeFormat: 'HH:mm',
@@ -486,6 +503,36 @@ $(document).ready(function() {
                 customAddressField.disabled = false;
             } else {
                 customAddressField.disabled = true;
+            }
+        });
+    });
+</script>
+
+<script>
+    $('#headerImage').on('change', function() {
+        var formData = new FormData();
+        formData.append('header_image', this.files[0]);
+        formData.append('_token', $('meta[name="csrf-token"]').attr('content')); // Add the CSRF token
+
+        $.ajax({
+            url: '{{ route('vendor.upload.header.image') }}',
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function(response) {
+                if (response.success) {
+                    alert(response.message);
+                    const timestamp = new Date().getTime();
+                    $('.profile-cover-img').attr('src', '/images/user-header-image/' + response
+                        .file + '?t=' + timestamp);
+                } else {
+                    alert(response.message);
+                }
+            },
+            error: function(xhr) {
+                console.error(xhr.responseText);
+                alert('An error occurred.');
             }
         });
     });

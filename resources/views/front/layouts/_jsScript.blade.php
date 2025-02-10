@@ -235,6 +235,7 @@
      let finalPrice = null; // Global variable to store the final price after applying the coupon
      let appliedCoupon = ""; // Variable to store the currently applied coupon code
      const originalPrice = parseFloat($("#price").text()); // Store the original product price
+     const productId = "{{ $product->id }}"; // Get the product ID from the Blade template
 
      // Toggle the coupon input box
      $("#apply-coupon-link").click(function() {
@@ -266,7 +267,8 @@
              data: {
                  "_token": "{{ csrf_token() }}",
                  "coupon_code": couponCode,
-                 "product_price": originalPrice // Always send the original price
+                 "product_price": originalPrice, // Always send the original price
+                 "product_id": productId // Send the product ID
              },
              success: function(response) {
                  if (response.valid) {
@@ -284,7 +286,7 @@
                  }
              },
              error: function() {
-                flasher.error("Bei der Validierung des Coupons ist ein Fehler aufgetreten.");//Display error message using Flasher
+                 flasher.error("Bei der Validierung des Coupons ist ein Fehler aufgetreten."); //Display error message using Flasher
              }
          });
      });

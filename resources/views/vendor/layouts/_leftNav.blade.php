@@ -47,6 +47,19 @@
                         <li><a href="{{route('products.expired')}}">Abgelaufenes Essen</a></li>
                     </ul>
                 </li>
+                <li class="">
+                    <a class="has-arrow material-ripple" href="#" aria-expanded="false">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-bag" viewBox="0 0 16 16">
+                            <path d="M8 1.5A2.5 2.5 0 0 1 10.5 4H11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h.5A2.5 2.5 0 0 1 8 1.5zm0 1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 8 2.5zM3 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H3z"/>
+                        </svg>
+                        <span class="ms-2">Coupons</span>
+                    </a>
+                    <ul class="nav-second-level mm-collapse" style="height: 0px;">
+                        <li><a href="{{route('add-coupon')}}">Coupon hinzufügen</a></li>
+                        <li><a href="{{route('view-coupons')}}">Coupon anzeigen</a></li>
+                    </ul>
+                </li>
+
                 <li>
                     <a href="{{route('stock.product')}}">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"

@@ -1,6 +1,24 @@
 @extends('front.layouts.master')
 @section('content')
-    <!-- start details header -->
+    @if(session('product_coupon'))
+         @php
+             $coupon = session('product_coupon');
+         @endphp
+         <div class="container mt-3">
+             <div class="alert alert-success text-center" role="alert">
+                 <h4 class="alert-heading">Sonderangebot für dieses Produkt!</h4>
+                 <p>Verwenden Sie den Code: <strong class="text-uppercase">{{ $coupon->coupon_code }}</strong>, um einen Rabatt
+                     zu erhalten.</p>
+                 <hr>
+                 <p class="mb-0">Dieses Angebot ist nur einmal gültig. Verpassen Sie es nicht!</p>
+             </div>
+         </div>
+         @php
+           Session::put('coupon_shown_' . $coupon->coupon_code, true);
+           Session::forget('product_coupon');
+         @endphp
+     @endif
+     <!-- start details header -->
     <div class="py-4">
         <div class="container">
             <div class="justify-content-between row align-items-center g-4">

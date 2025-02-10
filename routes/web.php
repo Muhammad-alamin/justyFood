@@ -5,7 +5,6 @@ use App\Http\Controllers\Admin\ParentSubcategoryController;
 use App\Http\Controllers\Admin\ChildSubcategoryController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\SliderController;
-use App\Http\Controllers\Admin\CouponsController;
 use App\Http\Controllers\Admin\MainPageSeoController;
 use App\Http\Controllers\Admin\WithdrawController;
 use App\Http\Controllers\Admin\OrderController;
@@ -29,6 +28,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Vendor\ZipCoordinateController;
 use App\Http\Controllers\Vendor\ProductController;
 use App\Http\Controllers\Vendor\VendorPaymentController;
+use App\Http\Controllers\Vendor\CouponsController;
 
 
 /*
@@ -116,13 +116,6 @@ Route::middleware(['auth', 'admin', 'prevent-back-history'])->group(function () 
     Route::resource('brand-commission', BrandCommissionController::class);
     Route::get('admin/brand-commission/delete/{id}', [BrandCommissionController::class, 'deleteBrandCommissionList'])->name('admin.brandCommission.delete');
 
-    //Coupons Route
-    Route::match(['get', 'post'], '/admin/add-coupon', [CouponsController::class, 'addCoupon'])->name('add-coupon');
-    Route::match(['get', 'post'], '/admin/view-coupons', [CouponsController::class, 'viewCoupons'])->name('view-coupons');
-    Route::match(['get', 'post'], '/admin/edit-coupon/{id}', [CouponsController::class, 'editCoupon'])->name('edit-coupons');
-    Route::get('/admin/delete-coupon/{id}', [CouponsController::class, 'deleteCoupon'])->name('delete-coupon');
-    Route::post('/admin/update-coupon-status', [CouponsController::class, 'updateStatus'])->name('update-coupon-status');
-
 
     //orderlist
     Route::get('admin/order-list', [OrderController::class, 'index'])->name('order.index');
@@ -157,6 +150,13 @@ Route::middleware(['auth', 'admin', 'prevent-back-history'])->group(function () 
 //vendor route
 Route::middleware(['auth', 'vendor', 'prevent-back-history'])->group(function () {
 
+    //Coupons Route
+    Route::match(['get', 'post'], '/vendor/add-coupon', [CouponsController::class, 'addCoupon'])->name('add-coupon');
+    Route::match(['get', 'post'], '/vendor/view-coupons', [CouponsController::class, 'viewCoupons'])->name('view-coupons');
+    Route::match(['get', 'post'], '/vendor/edit-coupon/{id}', [CouponsController::class, 'editCoupon'])->name('edit-coupons');
+    Route::get('/vendor/delete-coupon/{id}', [CouponsController::class, 'deleteCoupon'])->name('delete-coupon');
+    Route::post('/vendor/update-coupon-status', [CouponsController::class, 'updateStatus'])->name('update-coupon-status');
+
     Route::get('vendor/payment/create', [VendorPaymentController::class, 'create'])->name('vendor.payment.create');
     Route::post('vendor/payment/store', [VendorPaymentController::class, 'store'])->name('vendor.payment.store');
     Route::put('vendor/payment/update/{id}', [VendorPaymentController::class, 'update'])->name('vendor.payment.update');
@@ -171,7 +171,8 @@ Route::middleware(['auth', 'vendor', 'prevent-back-history'])->group(function ()
     Route::get('vendor/profile-info/edit/{id}', [\App\Http\Controllers\Vendor\DashboardController::class, 'editProInfo'])->name('vendor.profile.information.edit');
     Route::put('vendor/profile-info/update/{id}', [\App\Http\Controllers\Vendor\DashboardController::class, 'updateProInfo'])->name('vendor.profile.information.update');
     Route::put('vendor/profile-image/store', [\App\Http\Controllers\Vendor\DashboardController::class, 'proImageStore'])->name('vendor.profile.image.store');
-
+    //user profile header image upload
+    Route::post('/vendor/upload-header-image', [\App\Http\Controllers\Vendor\DashboardController::class, 'uploadHeaderImage'])->name('vendor.upload.header.image');
 
 
     //products

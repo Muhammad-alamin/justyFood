@@ -336,7 +336,6 @@
                                                             @enderror
                                                         </div>
                                                     </div>
-
                                                     <div class="col-sm-6">
                                                         <div class="form-group">
                                                             <label class="fw-medium mb-2">Ablaufdatum</label>

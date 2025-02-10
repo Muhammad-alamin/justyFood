@@ -77,7 +77,7 @@
                         <h6>{{ auth()->user()->name }}</h6>
                         <span>{{ auth()->user()->email }}</span>
                     </div><!-- user-header -->
-                    <a href="{{ route('customer.edit.profile', encrypt(auth()->user()->id)) }}" class="dropdown-item">
+                    <a href="{{ route('vendor.profile.information.edit', encrypt(auth()->user()->id)) }}" class="dropdown-item">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
                             class="bi bi-person" viewBox="0 0 16 16">
                             <path

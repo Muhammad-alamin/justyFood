@@ -9,76 +9,79 @@
                 <div class="nk-content-body">
                     <div class="components-preview wide-md mx-auto">
                         <div class="nk-block nk-block-lg">
-                            <div class="nk-block-head">
-                                <div class="nk-block-head-content">
-                                    <h4 class="nk-block-title">Bestellliste</h4>
-                                    <div class="nk-block-des">
+                            <div class="body-content">
+                                <div class="decoration blur-2"></div>
+                                <div class="decoration blur-3"></div>
+                                <div class="container-xxl">
+                                    <!-- End /. statistics -->
+                                    <div class="card">
+                                        <div class="card-header position-relative">
+                                            <h6 class="fs-17 fw-semi-bold my-1">Bestellliste</h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="table-responsive">
+                                                <table class="table table-borderless text-nowrap category-list">
+                                                    <thead>
+                                                    <tr>
+                                                        <th>Nr.</th>
+                                                        <th>Kundenname</th>
+                                                        <th>Adresse</th>
+                                                        <th>Telefonnummer</th>
+                                                        <th>Status</th>
+                                                        <th>Preis</th>
+                                                        <th class="text-end">Details</th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    @foreach($orders as $key => $order)
+                                                        @if($order->vendor_id == auth()->user()->id)
+                                                            <tr>
+                                                                <th>{{ $key + 1 }}</th>
+                                                                <td>{{ $order->full_name }}</td>
+                                                                <td>{{ $order->address }}</td>
+                                                                <td>{{ $order->phone }}</td>
+                                                                <td>
+                                                                    @php
+                                                                        $statusColor = '';
+                                                                        switch ($order->status) {
+                                                                            case 'Approved':
+                                                                                $statusColor = 'text-success';
+                                                                                break;
+                                                                            case 'Pending':
+                                                                                $statusColor = 'text-primary';
+                                                                                break;
+                                                                            case 'Canceled':
+                                                                                $statusColor = 'text-danger';
+                                                                                break;
+                                                                            default:
+                                                                                $statusColor = 'text-secondary'; // Or any default color
+                                                                        }
+                                                                    @endphp
+                                                                    <div class="align-items-center d-flex fw-medium gap-1 {{ $statusColor }} fs-14">
+                                                                        <i class="fa-circle fa-solid fs-10"></i>
+                                                                        <span>{{ $order->status }}</span>
+                                                                    </div>
+                                                                </td>
+                                                                <td>{{ number_format($order->grand_total, 2) }}</td>
+                                                                <td class="text-end">
+                                                                    <a href="{{ route('vendor.order.show',\Illuminate\Support\Facades\Crypt::encryptString($order->id)) }}" class="btn btn-primary fw-medium btn-sm d-inline-flex align-items-center justify-content-center gap-1">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16">
+                                                                            <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/>
+                                                                            <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
+                                                                        </svg>
+                                                                        Details
+                                                                    </a>
+                                                                </td>
+                                                            </tr>
+                                                        @endif
+                                                    @endforeach
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                            <!-- /.content-header -->
-                            <div class="card card-preview">
-                                <div class="card-inner">
-                                    <table class="datatable-init nk-tb-list nk-tb-ulist" data-auto-responsive="false">
-                                        <thead>
-                                        <tr class="nk-tb-item nk-tb-head">
-                                            <th class="nk-tb-col"><span class="sub-text">Bestell-ID</span></th>
-                                            <th class="nk-tb-col tb-col-mb"><span class="sub-text">Kundenname</span></th>
-                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">Adresse</span></th>
-                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Telefonnummer</span></th>
-                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Status</span></th>
-                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Preis</span></th>
-                                            <th class="nk-tb-col nk-tb-col-tools text-right">
-                                            </th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        @foreach($orders as $key=>$order)
-                                            @if($order->vendor_id == auth()->user()->id)
-                                                <tr class="nk-tb-item">
-                                                    <td class="nk-tb-col">
-                                                        <div class="user-card">
-                                                            <div class="user-info">
-                                                                <span class="tb-lead">{{$order->order_id}}<span class="dot dot-success d-md-none ml-1"></span></span>
-                                                            </div>
-                                                        </div>
-                                                    </td>
-                                                    <td class="nk-tb-col tb-col-mb" data-order="35040.34">
-                                                        <span>{{$order->full_name}}</span>
-                                                    </td>
-                                                    <td class="nk-tb-col tb-col-md">
-                                                        <span>{{$order->address}}</span>
-                                                    </td>
-                                                    <td class="nk-tb-col tb-col-lg" data-order="Email Verified - Kyc Unverified">
-                                                        <span>{{$order->phone}}</span>
-                                                    </td>
-                                                    <td class="nk-tb-col tb-col-lg">
-                                                        <span>{{$order->status}}</span>
-                                                    </td>
-                                                    <td class="nk-tb-col tb-col-lg">
-                                                        <span class="tb-lead">{{number_format( $order->grand_total,2)}}<span class="dot dot-success d-md-none ml-1"></span></span>
-                                                    </td>
-                                                    <td class="nk-tb-col nk-tb-col-tools">
-                                                        <ul class="nk-tb-actions gx-1">
-                                                            <li>
-                                                                <div class="drodown">
-                                                                    <a href="#" class="dropdown-toggle btn btn-icon btn-trigger" data-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
-                                                                    <div class="dropdown-menu dropdown-menu-right">
-                                                                        <ul class="link-list-opt no-bdr">
-                                                                            <li><a href="{{route('vendor.order.show',\Illuminate\Support\Facades\Crypt::encryptString($order->id))}}"><em class="icon ni ni-edit"></em><span>Details</span></a></li>
-                                                                        </ul>
-                                                                    </div>
-                                                                </div>
-                                                            </li>
-                                                        </ul>
-                                                    </td>
-                                                </tr><!-- .nk-tb-item  -->
-                                            @endif
-                                        @endforeach
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div><!-- .card-preview -->
                         </div> <!-- nk-block -->
                     </div><!-- .components-preview -->
                 </div>
@@ -88,9 +91,3 @@
     <!-- content @e -->
 
 @endsection
-<script>
-    import App from "../../../../public/js/app";
-    export default {
-        components: {App}
-    }
-</script>

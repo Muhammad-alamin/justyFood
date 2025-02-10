@@ -4,137 +4,153 @@
 
     <!-- content @s -->
     <div class="nk-content ">
-
         <div class="container-fluid">
             <div class="nk-content-inner">
                 <div class="nk-content-body">
                     <div class="components-preview wide-md mx-auto">
                         <div class="nk-block nk-block-lg">
-                            <div class="nk-block-head">
-                                <div class="nk-block-head-content">
-                                    <h4 class="nk-block-title">Monatsbericht</h4>
-                                    <div class="nk-block-des">
+                            <div class="body-content">
+                                <div class="decoration blur-2"></div>
+                                <div class="decoration blur-3"></div>
+                                <div class="container-xxl">
+                                    <!-- End /. statistics -->
+                                    <div class="card">
+                                        <div class="card-header position-relative">
+                                            <h6 class="fs-17 fw-semi-bold my-1">Monatsbericht</h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <form action="" method="">
+                                                <div class="row mb-3">
+                                                    <div class="col-md-5">
+                                                        <select class="form-control" name="monthly_report"
+                                                                id="monthly_report">
+                                                            <option selected disabled>Monat auswählen</option>
+                                                            <option value="January" @if(request('monthly_report') == 'January') selected @endif>
+                                                                Januar
+                                                            </option>
+                                                            <option value="February" @if(request('monthly_report') == 'February') selected @endif>
+                                                                Februar
+                                                            </option>
+                                                            <option value="March" @if(request('monthly_report') == 'March') selected @endif>
+                                                                März
+                                                            </option>
+                                                            <option value="April" @if(request('monthly_report') == 'April') selected @endif>
+                                                                April
+                                                            </option>
+                                                            <option value="May" @if(request('monthly_report') == 'May') selected @endif>
+                                                                Mai
+                                                            </option>
+                                                            <option value="June" @if(request('monthly_report') == 'June') selected @endif>
+                                                                Juni
+                                                            </option>
+                                                            <option value="July" @if(request('monthly_report') == 'July') selected @endif>
+                                                                Juli
+                                                            </option>
+                                                            <option value="August" @if(request('monthly_report') == 'August') selected @endif>
+                                                                August
+                                                            </option>
+                                                            <option value="September" @if(request('monthly_report') == 'September') selected @endif>
+                                                                September
+                                                            </option>
+                                                            <option value="October" @if(request('monthly_report') == 'October') selected @endif>
+                                                                Oktober
+                                                            </option>
+                                                            <option value="November" @if(request('monthly_report') == 'November') selected @endif>
+                                                                November
+                                                            </option>
+                                                            <option value="December" @if(request('monthly_report') == 'December') selected @endif>
+                                                                Dezember
+                                                            </option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-5">
+                                                        <select class="form-control" name="yearly_report"
+                                                                id="yearly_report">
+                                                            <option selected disabled>Jahr auswählen</option>
+                                                            @php
+                                                                $currentYear = date('Y');
+                                                                $startYear = 2017; // Or your desired start year
+                                                            @endphp
+                                                            @for ($year = $currentYear; $year >= $startYear; $year--)
+                                                                <option value="{{ $year }}" @if(request('yearly_report') == $year) selected @endif>{{ $year }}</option>
+                                                            @endfor
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-2">
+                                                        <button type="submit"
+                                                                class="btn btn-primary w-100">Suche
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                            <div class="table-responsive">
+                                                <table class="table table-borderless text-nowrap category-list">
+                                                    <thead>
+                                                    <tr>
+                                                        <th>Nr.</th>
+                                                        <th>Bestell-ID</th>
+                                                        <th>Kundenname</th>
+                                                        <th>Adresse</th>
+                                                        <th>Telefonnummer</th>
+                                                        <th>Status</th>
+                                                        <th>Preis</th>
+                                                        <th class="text-end">Details</th>
+                                                    </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                    @foreach($orders as $key => $order)
+                                                        <tr >
+                                                            <th>{{ $key + 1 }}</th>
+                                                            <td>{{ $order->order_id }}</td>
+                                                            <td>{{ $order->full_name }}</td>
+                                                            <td>{{ $order->address }}</td>
+                                                            <td>{{ $order->phone }}</td>
+                                                            <td>
+                                                                @php
+                                                                    $statusColor = '';
+                                                                    switch ($order->status) {
+                                                                        case 'Approved':
+                                                                            $statusColor = 'text-success';
+                                                                            break;
+                                                                        case 'Pending':
+                                                                            $statusColor = 'text-primary';
+                                                                            break;
+                                                                        case 'Canceled':
+                                                                            $statusColor = 'text-danger';
+                                                                            break;
+                                                                        default:
+                                                                            $statusColor = 'text-secondary'; // Or any default color
+                                                                    }
+                                                                @endphp
+                                                                <div class="align-items-center d-flex fw-medium gap-1 {{ $statusColor }} fs-14">
+                                                                    <i class="fa-circle fa-solid fs-10"></i>
+                                                                    <span>{{ $order->status }}</span>
+                                                                </div>
+                                                            </td>
+                                                            <td>{{ number_format($order->grand_total, 2) }}</td>
+                                                            <td class="text-end">
+                                                                <a href="{{ route('vendor.order.show',\Illuminate\Support\Facades\Crypt::encryptString($order->id)) }}"
+                                                                   class="btn btn-primary fw-medium btn-sm d-inline-flex align-items-center justify-content-center gap-1">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                                                         height="16" fill="currentColor"
+                                                                         class="bi bi-eye" viewBox="0 0 16 16">
+                                                                        <path
+                                                                            d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/>
+                                                                        <path
+                                                                            d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
+                                                                    </svg>
+                                                                    Details
+                                                                </a>
+                                                            </td>
+                                                        </tr>
+                                                    @endforeach
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                            <!-- /.content-header -->
-                            <div class="card">
-                                <div class="card-body">
-                                    <form action="" method="">
-                                        <div class="row">
-                                            <div class="col-md-5 mb-2">
-                                                <select class="form-control" name="monthly_report" id="monthly_report">
-                                                    <option selected="" disabled="" >Monat auswählen</option>
-                                                        <option  value="January">Januar</option>
-                                                        <option  value="February">Februar</option>
-                                                        <option  value="March">März</option>
-                                                        <option  value="April">April</option>
-                                                        <option  value="May">Mai</option>
-                                                        <option  value="June">Juni</option>
-                                                        <option  value="July">Juli</option>
-                                                        <option  value="August">August</option>
-                                                        <option  value="September">September</option>
-                                                        <option  value="October">Oktober</option>
-                                                        <option  value="November">November</option>
-                                                        <option  value="December">Dezember</option>
-                                                </select>
-                                            </div>
-                                            <div class="col-md-5 mb-2">
-                                                <select class="form-control" name="yearly_report" id="yearly_report">
-                                                    <option selected="" disabled="" >Jahr auswählen</option>
-                                                    <option  value="2017">2017</option>
-                                                    <option  value="2018">2018</option>
-                                                    <option  value="2019">2019</option>
-                                                    <option  value="2020">2020</option>
-                                                    <option  value="2021">2021</option>
-                                                    <option  value="2022">2022</option>
-                                                    <option  value="2023">2023</option>
-                                                    <option  value="2024">2024</option>
-                                                    <option  value="2025">2025</option>
-                                                    <option  value="2026">2026</option>
-                                                    <option  value="2027">2027</option>
-                                                    <option  value="2028">2028</option>
-                                                    <option  value="2029">2029</option>
-                                                    <option  value="2030">2030</option>
-                                                    <option  value="2031">2031</option>
-                                                    <option  value="2032">2032</option>
-                                                    <option  value="2033">2033</option>
-                                                    <option  value="2034">2034</option>
-                                                    <option  value="2035">2035</option>
-                                                    <option  value="2036">2036</option>
-                                                    <option  value="2037">2037</option>
-                                                    <option  value="2038">2038</option>
-                                                    <option  value="2039">2039</option>
-                                                    <option  value="2040">2040</option>
-                                                </select>
-                                            </div>
-                                            <div class="col-md-2 col-lg-2 mb-2">
-                                                <button type="submit" class="form-control btn btn-primary text-center">Suche</button>
-                                            </div>
-                                        </div>
-                                    </form>
-                                </div>
-                            </div>
-                            <div class="card card-preview">
-                                <div class="card-inner">
-                                    <table class="datatable-init nk-tb-list nk-tb-ulist" data-auto-responsive="false">
-                                        <thead>
-                                        <tr class="nk-tb-item nk-tb-head">
-                                            <th class="nk-tb-col"><span class="sub-text">Bestell-ID</span></th>
-                                            <th class="nk-tb-col tb-col-mb"><span class="sub-text">Kundenname</span></th>
-                                            <th class="nk-tb-col tb-col-md"><span class="sub-text">Adresse</span></th>
-                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Telefonnummer</span></th>
-                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Status</span></th>
-                                            <th class="nk-tb-col tb-col-lg"><span class="sub-text">Preis</span></th>
-                                            <th class="nk-tb-col nk-tb-col-tools text-right">
-                                            </th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        @foreach($orders as $key=>$order)
-                                            <tr class="nk-tb-item">
-                                                <td class="nk-tb-col">
-                                                    <div class="user-card">
-                                                        <div class="user-info">
-                                                            <span class="tb-lead">{{$order->order_id}}<span class="dot dot-success d-md-none ml-1"></span></span>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td class="nk-tb-col tb-col-mb" data-order="35040.34">
-                                                    <span>{{$order->full_name}}</span>
-                                                </td>
-                                                <td class="nk-tb-col tb-col-md">
-                                                    <span>{{$order->address}}</span>
-                                                </td>
-                                                <td class="nk-tb-col tb-col-lg" data-order="Email Verified - Kyc Unverified">
-                                                    <span>{{$order->phone}}</span>
-                                                </td>
-                                                <td class="nk-tb-col tb-col-lg">
-                                                    <span>{{$order->status}}</span>
-                                                </td>
-                                                <td class="nk-tb-col tb-col-lg">
-                                                    <span class="tb-lead">{{number_format( $order->grand_total,2)}}<span class="dot dot-success d-md-none ml-1"></span></span>
-                                                </td>
-                                                <td class="nk-tb-col nk-tb-col-tools">
-                                                    <ul class="nk-tb-actions gx-1">
-                                                        <li>
-                                                            <div class="drodown">
-                                                                <a href="#" class="dropdown-toggle btn btn-icon btn-trigger" data-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
-                                                                <div class="dropdown-menu dropdown-menu-right">
-                                                                    <ul class="link-list-opt no-bdr">
-                                                                        <li><a href="{{route('vendor.order.show',\Illuminate\Support\Facades\Crypt::encryptString($order->id))}}"><em class="icon ni ni-edit"></em><span>Details</span></a></li>
-                                                                    </ul>
-                                                                </div>
-                                                            </div>
-                                                        </li>
-                                                    </ul>
-                                                </td>
-                                            </tr><!-- .nk-tb-item  -->
-                                        @endforeach
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div><!-- .card-preview -->
                         </div> <!-- nk-block -->
                     </div><!-- .components-preview -->
                 </div>
