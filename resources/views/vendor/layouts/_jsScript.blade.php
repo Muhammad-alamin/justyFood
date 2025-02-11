@@ -1,23 +1,3 @@
-{{-- <script src="{{ asset('assets/js/bundle.js?ver=3.0.0') }}"></script>
-<script src="{{ asset('assets/js/scripts.js?ver=3.0.0') }}"></script>
-<script src="{{ asset('assets/js/libs/editors/summernote.js') }}"></script>
-<script src="{{ asset('assets/js/editors.js?ver=2.2.0') }}"></script>
-<script src="{{ asset('assets/js/charts/chart-ecommerce.js') }}"></script>
-<script src="https://code.jquery.com/jquery-3.6.0.js"></script>
-<script src="https://code.jquery.com/ui/1.13.0/jquery-ui.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
-    integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
-    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
-<script src="https://cdn.jsdelivr.net/jquery.modal/0.9.1/jquery.modal.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-
-<script src="https://cdn.jsdelivr.net/timepicker.js/latest/timepicker.min.js"></script>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/timepicker/1.3.5/jquery.timepicker.min.js"></script> --}}
-<!-- Global script(used by all pages) -->
-
-
 <script src="{{ asset('front/dashboard/assets/plugins/jQuery/jquery.min.js') }}"></script>
 <script src="{{ asset('front/dashboard/assets/plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 <script src="{{ asset('front/dashboard/assets/plugins/metisMenu/metisMenu.min.js') }}"></script>
@@ -47,7 +27,6 @@
     src="{{ asset('front/dashboard/assets/plugins/jquery-fancyfileuploader/fancy-file-uploader/jquery.fancy-fileupload.js') }}">
 </script>
 
-
 <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
 <script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
 <script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
@@ -60,8 +39,8 @@
     <script src="https://cdn.jsdelivr.net/timepicker.js/latest/timepicker.min.js"></script>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/timepicker/1.3.5/jquery.timepicker.min.js"></script>
-<script src="https://code.jquery.com/jquery-3.6.0.js"></script>
-    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+
 <!-- Magnific Popup core JS file -->
 {{-- <script src="{{ asset('front/assets/magnific-popup/jquery.magnific-popup.js') }}"></script> --}}
 <!-- Time picker js code -->
@@ -80,8 +59,10 @@
                 }
             });
         });
+</script>
 
-     $(document).ready(function() {
+<script>
+    $(document).ready(function() {
        $('.timepicker').timepicker({
            timeFormat: 'HH:mm',
            interval: 30,
@@ -101,8 +82,8 @@
            }
        });
    });
-
 </script>
+
 <script>
 $(document).ready(function() {
      // Initial Theme Check on Page Load

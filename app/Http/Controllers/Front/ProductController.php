@@ -146,26 +146,31 @@ class ProductController extends Controller
 
 
 
-        public function productDetails(Request $request, $id)
+    public function productDetails(Request $request, $id)
     {
         // Decrypt product ID
-        $d_id = decrypt($id);
+        $productId = decrypt($id);
 
         // Fetch product details
         $product = Product::with('vendor', 'category')
-            ->where('id', $d_id)
+            ->where('id', $productId)
             ->where('product_status', 'Active')
             ->firstOrFail();
 
         // Fetch ratings for the product
-        $ratings = Rating::where('product_id', $d_id)
+        $ratings = Rating::where('product_id', $productId)
             ->where('rating_status', 'Active')
             ->get();
 
         // Calculate average rating and count
         $averageRating = $ratings->avg('rating') ?? 0;
         $totalRatings = $ratings->count();
-        $totalReviews = $ratings->whereNotNull('review')->count();
+
+        // Efficiently count reviews using a database query
+        $totalReviews = Rating::where('product_id', $productId)
+            ->where('rating_status', 'Active')
+            ->whereNotNull('review')
+            ->count();
 
         // Calculate rating breakdown
         $ratingBreakdown = [];
@@ -174,41 +179,40 @@ class ProductController extends Controller
             $ratingBreakdown[$i] = $totalRatings > 0 ? ($count / $totalRatings) * 100 : 0;
         }
 
-        // Fetch related products
-        $relatedProducts = Product::with([
-            'ratings' => function ($query) {
-                $query->where('rating_status', 'Active');
-            }
-        ])
-            ->where('category_id', $product->category_id)
-            ->where('id', '!=', $d_id)
-            ->where('product_status', 'Active')
-            ->has('ratings') // Fetch only related products with ratings
+        // Fetch related products with average rating and review count
+        $relatedProducts = Product::select('products.*', DB::raw('AVG(ratings.rating) as average_rating'), DB::raw('COUNT(CASE WHEN ratings.review IS NOT NULL THEN 1 END) as reviews_count'))
+            ->leftJoin('ratings', 'products.id', '=', 'ratings.product_id')
+            ->where('products.category_id', $product->category_id)
+            ->where('products.id', '!=', $productId)
+            ->where('products.product_status', 'Active')
+            ->where('ratings.rating_status', 'Active')  // Ensure active ratings are used
+            ->groupBy('products.id')
+            ->orderBy('average_rating', 'desc')
             ->take(4)
             ->get();
 
-        // Add average rating and review count to each product
-        foreach ($relatedProducts as $relatedProduct) {
-            $relatedRatings = $relatedProduct->ratings;
+        // Fetch vendor products with average rating and review count
+        $vendorProducts = Product::select('products.*', DB::raw('AVG(ratings.rating) as average_rating'), DB::raw('COUNT(CASE WHEN ratings.review IS NOT NULL THEN 1 END) as reviews_count'))
+            ->leftJoin('ratings', 'products.id', '=', 'ratings.product_id')
+            ->where('products.vendor_id', $product->vendor_id)
+            ->where('products.product_status', 'Active')
+            ->where('products.id', '!=', $productId)
+            ->where('ratings.rating_status', 'Active')  // Ensure active ratings are used
+            ->groupBy('products.id')
+            ->orderBy('average_rating', 'desc')
+            ->take(4)
+            ->get();
 
-            if ($relatedRatings->isNotEmpty()) {
-                $relatedProduct->average_rating = $relatedRatings->avg('rating');
-                $relatedProduct->reviews_count = $relatedRatings->whereNotNull('review')->count();
-            } else {
-                $relatedProduct->average_rating = 0;
-                $relatedProduct->reviews_count = 0;
-            }
-        }
-            //get todays date for expire_date
-            $today = Carbon::now()->format('Y-m-d');
+        // Get today's date for expire_date
+        $today = Carbon::now()->format('Y-m-d');
 
-            // Check for a valid coupon for this product that hasn't been shown
-            $coupon = Cupon::where('coupon_product_id', $product->id)
-                ->where('status', 1)
-                ->whereDate(DB::raw("STR_TO_DATE(expiry_date, '%d-%m-%Y')"), '>=', $today)
-                ->first();
+        // Check for a valid coupon for this product that hasn't been shown
+        $coupon = Cupon::where('coupon_product_id', $product->id)
+            ->where('status', 1)
+            ->whereDate(DB::raw("STR_TO_DATE(expiry_date, '%d-%m-%Y')"), '>=', $today)
+            ->first();
 
         // Return data to the view
-        return view('front.productDetails', compact('product', 'ratings', 'averageRating', 'totalRatings', 'totalReviews', 'ratingBreakdown', 'relatedProducts','coupon'));
+        return view('front.productDetails', compact('product', 'ratings', 'averageRating', 'totalRatings', 'totalReviews', 'ratingBreakdown', 'relatedProducts', 'coupon', 'vendorProducts'));
     }
 }

@@ -104,7 +104,10 @@ class ProductController extends Controller
                 'category_id' => 'required',
                 'product_name' => 'required',
                 'thumbnail_image' => 'mimes:jpeg,png,webp',
-                'product_regular_price' => 'required',
+                'product_regular_price' => [
+                    'required',
+                    'regex:/^\d+(\.\d{1,2})?$/', // Ensures the price has a dot as decimal separator
+                ],
                 'product_quantity' => 'required',
                 'product_status' => 'required',
                 'location_name' => 'required',
@@ -112,7 +115,11 @@ class ProductController extends Controller
                 'pickup_start_time' => 'required',
                 'pickup_end_time' => 'required',
                 'product_expires' => 'nullable|date|after:today',
+            ], [
+                'product_regular_price.regex' => 'Bitte verwenden Sie einen Punkt (.) für die Dezimalstelle (z.B. 18.99)',
+                'product_discount_price.regex' => 'Bitte verwenden Sie einen Punkt (.) für die Dezimalstelle (z.B. 18.99)',
             ]);
+
 
             $data = [];
 
@@ -131,6 +138,20 @@ class ProductController extends Controller
             $data['product_expires'] = $request->product_expires;
             $data['pickup_start_time'] = $request->pickup_start_time;
             $data['pickup_end_time'] = $request->pickup_end_time;
+            $data['monday_open'] = $request->monday_open;
+            $data['monday_close'] = $request->monday_close;
+            $data['tuesday_open'] = $request->tuesday_open;
+            $data['tuesday_close'] = $request->tuesday_close;
+            $data['wednesday_open'] = $request->wednesday_open;
+            $data['wednesday_close'] = $request->wednesday_close;
+            $data['thursday_open'] = $request->thursday_open;
+            $data['thursday_close'] = $request->thursday_close;
+            $data['friday_open'] = $request->friday_open;
+            $data['friday_close'] = $request->friday_close;
+            $data['saturday_open'] = $request->saturday_open;
+            $data['saturday_close'] = $request->saturday_close;
+            $data['sunday_open'] = $request->sunday_open;
+            $data['sunday_close'] = $request->sunday_close;
             $data['product_approval'] = 'Approved';
             $data['created_at'] = \Carbon\Carbon::now()->toDateTimeString();
 
@@ -251,7 +272,10 @@ class ProductController extends Controller
                 'category_id' => 'required',
                 'product_name' => 'required',
                 'thumbnail_image' => 'mimes:jpeg,png,webp',
-                'product_regular_price' => 'required',
+                'product_regular_price' => [
+                    'required',
+                    'regex:/^\d+(\.\d{1,2})?$/', // Ensures the price has a dot as decimal separator
+                ],
                 'product_quantity' => 'required',
                 'product_status' => 'required',
                 'location_name' => 'required',
@@ -259,6 +283,9 @@ class ProductController extends Controller
                 'pickup_start_time' => 'required',
                 'pickup_end_time' => 'required',
                 'product_expires' => 'nullable|date|after:today',
+            ], [
+                'product_regular_price.regex' => 'Bitte verwenden Sie einen Punkt (.) für die Dezimalstelle (z.B. 18.99)',
+                'product_discount_price.regex' => 'Bitte verwenden Sie einen Punkt (.) für die Dezimalstelle (z.B. 18.99)',
             ]);
 
             $d_id = decrypt($id);
@@ -281,6 +308,20 @@ class ProductController extends Controller
             // Convert time to 24 hour format for the database
             $product->pickup_start_time = $request->pickup_start_time;
             $product->pickup_end_time = $request->pickup_end_time;
+            $product->monday_open = $request->monday_open;
+            $product->monday_close = $request->monday_close;
+            $product->tuesday_open = $request->tuesday_open;
+            $product->tuesday_close = $request->tuesday_close;
+            $product->wednesday_open = $request->wednesday_open;
+            $product->wednesday_close = $request->wednesday_close;
+            $product->thursday_open = $request->thursday_open;
+            $product->thursday_close = $request->thursday_close;
+            $product->friday_open = $request->friday_open;
+            $product->friday_close = $request->friday_close;
+            $product->saturday_open = $request->saturday_open;
+            $product->saturday_close = $request->saturday_close;
+            $product->sunday_open = $request->sunday_open;
+            $product->sunday_close = $request->sunday_close;
             $product->product_approval = 'Approved';
             $product->updated_at = \Carbon\Carbon::now()->toDateTimeString();
 
