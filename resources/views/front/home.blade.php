@@ -994,16 +994,16 @@
                         <!-- Start price -->
                         <div class="fs-6 fw-bold text-primary text-uppercase mt-3">
                             @if (!empty($product->product_regular_price))
-                                    @if ($product->product_discount_price)
+                                @if ($product->product_discount_price)
                                     <span class="text-success fw-semibold">
-                                        €{{ number_format($product->product_discount_price, 2) }}
+                                        €{{ number_format($product->product_discount_price, 2, ',', '.') }}
                                     </span>
                                     <del class="text-muted">
-                                        €{{ number_format($product->product_regular_price, 2) }}
+                                        €{{ number_format($product->product_regular_price, 2, ',', '.') }}
                                     </del>
                                 @else
                                     <span class="text-primary fw-semibold">
-                                        €{{ number_format($product->product_regular_price, 2) }}
+                                        €{{ number_format($product->product_regular_price, 2, ',', '.') }}
                                     </span>
                                 @endif
                             @endif
@@ -1124,18 +1124,18 @@
                             <div class="fs-6 fw-bold text-primary text-uppercase mt-3">
                                 @if (!empty($product->product_regular_price))
                                     @if ($product->product_discount_price)
-                                    <span class="text-success fw-semibold">
-                                        €{{ number_format($product->product_discount_price, 2) }}
-                                    </span>
-                                    <del class="text-muted">
-                                        €{{ number_format($product->product_regular_price, 2) }}
-                                    </del>
-                                @else
-                                    <span class="text-primary fw-semibold">
-                                        €{{ number_format($product->product_regular_price, 2) }}
-                                    </span>
+                                        <span class="text-success fw-semibold">
+                                            €{{ number_format($product->product_discount_price, 2, ',', '.') }}
+                                        </span>
+                                        <del class="text-muted">
+                                            €{{ number_format($product->product_regular_price, 2, ',', '.') }}
+                                        </del>
+                                    @else
+                                        <span class="text-primary fw-semibold">
+                                            €{{ number_format($product->product_regular_price, 2, ',', '.') }}
+                                        </span>
+                                    @endif
                                 @endif
-                            @endif
                             </div>
                             <!-- End price -->
                         </div>
@@ -1210,18 +1210,18 @@
                             <div class="fs-6 fw-bold text-primary text-uppercase mt-3">
                                 @if (!empty($product->product_regular_price))
                                     @if ($product->product_discount_price)
-                                    <span class="text-success fw-semibold">
-                                        €{{ number_format($product->product_discount_price, 2) }}
-                                    </span>
-                                    <del class="text-muted">
-                                        €{{ number_format($product->product_regular_price, 2) }}
-                                    </del>
-                                @else
-                                    <span class="text-primary fw-semibold">
-                                        €{{ number_format($product->product_regular_price, 2) }}
-                                    </span>
+                                        <span class="text-success fw-semibold">
+                                            €{{ number_format($product->product_discount_price, 2, ',', '.') }}
+                                        </span>
+                                        <del class="text-muted">
+                                            €{{ number_format($product->product_regular_price, 2, ',', '.') }}
+                                        </del>
+                                    @else
+                                        <span class="text-primary fw-semibold">
+                                            €{{ number_format($product->product_regular_price, 2, ',', '.') }}
+                                        </span>
+                                    @endif
                                 @endif
-                            @endif
                             </div>
                         </div>
                     @endforeach
@@ -1293,18 +1293,18 @@
                             <div class="fs-6 fw-bold text-primary text-uppercase mt-3">
                                 @if (!empty($product->product_regular_price))
                                     @if ($product->product_discount_price)
-                                    <span class="text-success fw-semibold">
-                                        €{{ number_format($product->product_discount_price, 2) }}
-                                    </span>
-                                    <del class="text-muted">
-                                        €{{ number_format($product->product_regular_price, 2) }}
-                                    </del>
-                                @else
-                                    <span class="text-primary fw-semibold">
-                                        €{{ number_format($product->product_regular_price, 2) }}
-                                    </span>
+                                        <span class="text-success fw-semibold">
+                                            €{{ number_format($product->product_discount_price, 2, ',', '.') }}
+                                        </span>
+                                        <del class="text-muted">
+                                            €{{ number_format($product->product_regular_price, 2, ',', '.') }}
+                                        </del>
+                                    @else
+                                        <span class="text-primary fw-semibold">
+                                            €{{ number_format($product->product_regular_price, 2, ',', '.') }}
+                                        </span>
+                                    @endif
                                 @endif
-                            @endif
                             </div>
                         </div>
                     @endforeach

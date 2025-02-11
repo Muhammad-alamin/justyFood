@@ -76,7 +76,7 @@
                                                                 @if($coupon->amount_type == "Percentage")
                                                                     {{$coupon->amount}} %
                                                                 @else
-                                                                    {{$coupon->amount}} euro
+                                                                    €{{ number_format($coupon->amount, 2, ',', '.') }}
                                                                 @endif
                                                             </td>
                                                             <td>{{ $coupon->amount_type }}</td>

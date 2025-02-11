@@ -13,7 +13,8 @@
                                 <div class="d-flex">
                                     <div class="flex-grow-1 ms-3">
                                         <div class="fs-14 ">Heutiger Verkauf</div>
-                                        <h3 class="fw-semi-bold mb-0">£ {{ number_format($today_sale) }}</h3>
+                                        <h3 class="fw-semi-bold mb-0">£ {{ number_format($today_sale, 2, ',', '.') }}
+                                        </h3>
                                     </div>
                                     <div class="flex-shrink-0">
                                         <i class="fas fa-calendar fa-2x"></i>
@@ -128,7 +129,7 @@
                                                         @endif
                                                     </td>
                                                     <td class="nk-tb-col tb-col-lg" data-order="Email Verified - Kyc Unverified">
-                                                        <span>{{$product->product_regular_price}}</span>
+                                                        <span>{{ number_format($product->product_regular_price, 2, ',', '.') }}</span>
                                                     </td>
                                                     <td class="nk-tb-col tb-col-md">
                                                         <span>{{$product->category_name}}</span>

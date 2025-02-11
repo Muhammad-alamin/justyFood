@@ -31,12 +31,21 @@ class CouponsController extends Controller
                     'product_id' => 'required', // Check if product belongs to vendor
                 ];
 
-                $validator = Validator::make($data, $rules, );
+                $validator = Validator::make($data, $rules);
 
                 if ($validator->fails()) {
                     return redirect()->back()->withErrors($validator)->withInput();
                 }
 
+                // Check if the product already has a coupon
+                $existingCoupon = Cupon::where('coupon_product_id', $data['product_id'])->first();
+
+                if ($existingCoupon) {
+                    session()->flash('error', 'Dieses Produkt hat bereits ein Gutschein!');
+                    return redirect('/vendor/view-coupons')->with('error', 'Dieses Produkt hat bereits ein Gutschein!');
+                }
+
+                // If no existing coupon found, proceed to add the new coupon
                 $coupon = new Cupon();
                 $coupon->coupon_code = $data['coupon_code'];
                 $coupon->amount = $data['coupon_amount'];
@@ -57,6 +66,7 @@ class CouponsController extends Controller
 
         return view('vendor.coupons.add_coupon', compact('products')); // Pass the products to the view
     }
+
 
     public function viewCoupons()
     {

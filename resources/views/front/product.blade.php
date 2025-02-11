@@ -1067,18 +1067,18 @@
                                             <div class="d-flex flex-wrap gap-3 mt-auto z-1">
                                                 @if (!empty($product->product_regular_price))
                                                     @if ($product->product_discount_price)
-                                                    <span class="text-success fw-semibold">
-                                                        €{{ number_format($product->product_discount_price, 2) }}
-                                                    </span>
-                                                    <del class="text-muted">
-                                                        €{{ number_format($product->product_regular_price, 2) }}
-                                                    </del>
-                                                @else
-                                                    <span class="text-primary fw-semibold">
-                                                        €{{ number_format($product->product_regular_price, 2) }}
-                                                    </span>
+                                                        <span class="text-success fw-semibold">
+                                                            €{{ number_format($product->product_discount_price, 2, ',', '.') }}
+                                                        </span>
+                                                        <del class="text-muted">
+                                                            €{{ number_format($product->product_regular_price, 2, ',', '.') }}
+                                                        </del>
+                                                    @else
+                                                        <span class="text-primary fw-semibold">
+                                                            €{{ number_format($product->product_regular_price, 2, ',', '.') }}
+                                                        </span>
+                                                    @endif
                                                 @endif
-                                            @endif
                                             </div>
                                         </div>
                                     </div>

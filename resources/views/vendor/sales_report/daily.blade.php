@@ -77,7 +77,7 @@
                                                                     <span>{{ $order->status }}</span>
                                                                 </div>
                                                             </td>
-                                                            <td>{{ number_format($order->grand_total, 2) }}</td>
+                                                            <td>{{ number_format($order->grand_total, 2, ',', '.') }}</td>
                                                             <td class="text-end">
                                                                 <a href="{{ route('vendor.order.show',\Illuminate\Support\Facades\Crypt::encryptString($order->id)) }}"
                                                                    class="btn btn-primary fw-medium btn-sm d-inline-flex align-items-center justify-content-center gap-1">

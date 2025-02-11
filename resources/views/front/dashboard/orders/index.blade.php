@@ -34,7 +34,7 @@
                                     <td>{{ $order->order_id }}</td>
                                     <td>{{ $order->full_name }}</td>
                                     <td>{{ ucfirst($order->status) }}</td>
-                                    <td>€ {{ number_format($order->grand_total, 2) }}</td>
+                                    <td>€ {{ number_format($order->grand_total, 2, ',', '.') }}</td>
                                     <td>
                                         <div class="d-flex gap-1">
                                             <a href="{{ route('customer.order.details', encrypt($order->id)) }}" class="btn btn-primary btn-sm">Details</a>

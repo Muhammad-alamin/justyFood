@@ -74,9 +74,11 @@
                                                             <small>Größe: {{ $order_deatail->product_size }}</small><br>
                                                         @endif
                                                     </td>
-                                                    <td>{{ number_format($order_deatail->product_price, 2) }}</td>
+                                                    <td>€{{ number_format($order_deatail->product_price, 2, ',', '.') }}
+                                                    </td>
                                                     <td>{{ $order_deatail->product_qty }}</td>
-                                                    <td>{{ number_format($order_deatail->product_price * $order_deatail->product_qty, 2) }}</td>
+                                                    <td>€{{ number_format($order_deatail->product_price * $order_deatail->product_qty, 2, ',', '.') }}
+                                                    </td>
 
                                                 </tr>
                                             @endforeach
@@ -92,13 +94,13 @@
                                         <div class="col-sm-4">
                                             <ul class="list-unstyled text-end">
                                                 <li>
-                                                    <strong>Zwischensumme:</strong> ${{ number_format($order->product_price, 2) }}
+                                                    <strong>Zwischensumme:</strong> €{{ number_format($order->product_price, 2, ',', '.') }}
                                                 </li>
                                                 <li>
-                                                    <strong>Coupon-Rabatt:</strong> ${{ number_format($order->coupon_amount, 2) }}
+                                                    <strong>Coupon-Rabatt:</strong> €{{ number_format($order->coupon_amount, 2, ',', '.') }}
                                                 </li>
                                                 <li>
-                                                    <strong>Gesamtsumme:</strong> ${{ number_format($order->grand_total, 2) }}
+                                                    <strong>Gesamtsumme:</strong> €{{ number_format($order->grand_total, 2, ',', '.') }}
                                                 </li>
                                             </ul>
                                         </div>

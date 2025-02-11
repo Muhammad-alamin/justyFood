@@ -62,7 +62,7 @@
                                                                         <span>{{ $order->status }}</span>
                                                                     </div>
                                                                 </td>
-                                                                <td>{{ number_format($order->grand_total, 2) }}</td>
+                                                                <td>€{{ number_format($order->grand_total, 2, ',', '.') }}</td>
                                                                 <td class="text-end">
                                                                     <a href="{{ route('vendor.order.show',\Illuminate\Support\Facades\Crypt::encryptString($order->id)) }}" class="btn btn-primary fw-medium btn-sm d-inline-flex align-items-center justify-content-center gap-1">
                                                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16">

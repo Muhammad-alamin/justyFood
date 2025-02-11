@@ -1,23 +1,57 @@
 @extends('front.layouts.master')
 @section('content')
-    @if(session('product_coupon'))
-         @php
-             $coupon = session('product_coupon');
-         @endphp
-         <div class="container mt-3">
-             <div class="alert alert-success text-center" role="alert">
-                 <h4 class="alert-heading">Sonderangebot für dieses Produkt!</h4>
-                 <p>Verwenden Sie den Code: <strong class="text-uppercase">{{ $coupon->coupon_code }}</strong>, um einen Rabatt
-                     zu erhalten.</p>
-                 <hr>
-                 <p class="mb-0">Dieses Angebot ist nur einmal gültig. Verpassen Sie es nicht!</p>
-             </div>
-         </div>
-         @php
-           Session::put('coupon_shown_' . $coupon->coupon_code, true);
-           Session::forget('product_coupon');
-         @endphp
-     @endif
+@if(!empty($coupon))
+
+<!-- Coupon Modal -->
+<div class="modal fade" id="couponModal" tabindex="-1" aria-labelledby="couponModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content shadow-lg" style="border-radius: 20px; overflow: hidden;">
+            <div class="modal-header bg-gradient text-white" style="background-color: #521C70;">
+                <h5 class="modal-title fw-bold" id="couponModalLabel">🎉 Sonderangebot für dieses Produkt!</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center py-5">
+                <h4 class="fw-bold">Ihr exklusiver Rabattcode:</h4>
+                <div class="coupon-code-box my-3 p-3" style="background-color: #f8f9fa; border: 2px dashed #521C70; border-radius: 10px;">
+                    <span class="fs-3 text-uppercase text-danger">{{ $coupon->coupon_code }}</span>
+                </div>
+                <p class="text-muted">Verwenden Sie diesen Code an der Kasse, um Ihren Rabatt zu erhalten.</p>
+                <p class="text-success">⚠️ Dieses Angebot ist nur einmal gültig. Verpassen Sie es nicht!</p>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button id="copyCouponButton" type="button" class="btn btn-success rounded-pill px-4">📋 Code kopieren</button>
+                <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Schließen</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const couponModal = new bootstrap.Modal(document.getElementById('couponModal'));
+        const copyCouponButton = document.getElementById('copyCouponButton');
+
+        if (document.getElementById('couponModal')) {
+            couponModal.show();
+        }
+
+        copyCouponButton.addEventListener('click', function () {
+            const couponCode = '{{ $coupon->coupon_code ?? "" }}';
+            if (couponCode) {
+                navigator.clipboard.writeText(couponCode).then(() => {
+                    copyCouponButton.innerHTML = '✅ Code kopiert!';
+                    setTimeout(() => {
+                        copyCouponButton.innerHTML = '📋 Code kopieren';
+                    }, 2000);
+                });
+            }
+        });
+    });
+</script>
+@endif
+
+
+
      <!-- start details header -->
     <div class="py-4">
         <div class="container">
@@ -409,7 +443,6 @@
                                 enctype="multipart/form-data">
                                 @csrf
                                 <input type="hidden" name="pro_id" value="{{ $product->id }}">
-
                                 <!-- Rating Section -->
                                 <div class="col-sm-12">
                                     <label class="required fw-medium mb-2">Produkt bewerten</label>
@@ -528,15 +561,23 @@
                                         <div class="row g-0">
                                             <div class="col-sm-12 ps-0 py-3">
                                                 @if ($product->product_discount_price)
-                                                    <p id="product-price" class="fs-3 fw-bold fw-medium mb-0 text-primary text-center">
-                                                        €<span id="price">{{ $product->product_discount_price }}</span>
-                                                        <del class="text-muted fs-5">€{{ $product->product_regular_price }}</del>
-                                                    </p>
-                                                @else
-                                                    <p id="product-price" class="fs-3 fw-bold fw-medium mb-0 text-primary text-center">
-                                                        €<span id="price">{{ $product->product_regular_price }}</span>
-                                                    </p>
-                                                @endif
+                                                @php
+                                                    $formattedDiscountPrice = number_format($product->product_discount_price, 2, ',', '.');
+                                                    $formattedRegularPrice = number_format($product->product_regular_price, 2, ',', '.');
+                                                @endphp
+                                                <p id="product-price" class="fs-3 fw-bold fw-medium mb-0 text-primary text-center">
+                                                    €<span id="price">{{ $formattedDiscountPrice }}</span>
+                                                    <del class="text-muted fs-5">€{{ $formattedRegularPrice }}</del>
+                                                </p>
+                                            @else
+                                                @php
+                                                    $formattedRegularPrice = number_format($product->product_regular_price, 2, ',', '.');
+                                                @endphp
+                                                <p id="product-price" class="fs-3 fw-bold fw-medium mb-0 text-primary text-center">
+                                                    €<span id="price">{{ $formattedRegularPrice }}</span>
+                                                </p>
+                                            @endif
+
                                             </div>
                                         </div>
                                     @endif
@@ -554,7 +595,6 @@
                                             <span id="loading-indicator" class="spinner-border spinner-border-sm text-light ms-2"
                                                 style="display: none;" role="status" aria-hidden="true"></span>
                                         </button>
-
                                         <!-- Apply Coupon Section -->
                                         <div class="small text-center mt-2">
                                             <a href="javascript:void(0)" id="apply-coupon-link">Gutschein einlösen?</a>

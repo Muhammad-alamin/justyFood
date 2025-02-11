@@ -38,6 +38,11 @@
 <script src="https://cdn.jsdelivr.net/timepicker.js/latest/timepicker.min.js"></script>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/timepicker/1.3.5/jquery.timepicker.min.js"></script>
+
+
+{{-- <!-- Bootstrap 5 and jQuery modal js -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script> --}}
 <!-- Time picker js code -->
 <script>
      $(document).ready(function() {
@@ -232,121 +237,125 @@
 
 
     $(document).ready(function() {
-     let finalPrice = null; // Global variable to store the final price after applying the coupon
-     let appliedCoupon = ""; // Variable to store the currently applied coupon code
-     const originalPrice = parseFloat($("#price").text()); // Store the original product price
-     const productId = "{{ $product->id }}"; // Get the product ID from the Blade template
+         let finalPrice = null; // Global variable to store the final price after applying the coupon
+         let appliedCoupon = ""; // Variable to store the currently applied coupon code
+         const originalPrice = parseFloat($("#price").text()); // Store the original product price
+         const productId = "{{ isset($product) ? $product->id : null }}"; // Get the product ID from the Blade template
+         if (productId) {
+             // Product-specific logic here
+             // Toggle the coupon input box
+             $("#apply-coupon-link").click(function() {
+                 $("#apply-coupon-link").hide(); // Hide the "Apply Coupon" link
+                 $("#coupon-box").slideDown(); // Show the input box
+             });
 
-     // Toggle the coupon input box
-     $("#apply-coupon-link").click(function() {
-         $("#apply-coupon-link").hide(); // Hide the "Apply Coupon" link
-         $("#coupon-box").slideDown(); // Show the input box
-     });
+             // Handle coupon code input
+             $("#coupon-code").on("blur keyup", function(event) {
+                 // Check if Enter key is pressed (key code 13) or if input field lost focus
+                 if (event.type === "keyup" && event.keyCode !== 13) return; // Ignore non-Enter key presses
 
-     // Handle coupon code input
-     $("#coupon-code").on("blur keyup", function(event) {
-         // Check if Enter key is pressed (key code 13) or if input field lost focus
-         if (event.type === "keyup" && event.keyCode !== 13) return; // Ignore non-Enter key presses
+                 const couponCode = $(this).val().trim();
 
-         const couponCode = $(this).val().trim();
-
-         if (couponCode === "") {
-             flasher.error("Geben Sie einen Gutscheincode ein");
-             return;
-         }
-
-         if (couponCode === appliedCoupon) {
-             flasher.error("Gutschein bereits eingelöst!");
-             return;
-         }
-
-         // AJAX request to validate the coupon
-         $.ajax({
-             type: "POST",
-             url: "/apply-coupon",
-             data: {
-                 "_token": "{{ csrf_token() }}",
-                 "coupon_code": couponCode,
-                 "product_price": originalPrice, // Always send the original price
-                 "product_id": productId // Send the product ID
-             },
-             success: function(response) {
-                 if (response.valid) {
-                     // Update the price and store the applied coupon
-                     finalPrice = response.discounted_price; // Update the final price with the new discount
-                     appliedCoupon = couponCode; // Update the applied coupon code
-                     $("#price").text(response.discounted_price.toFixed(2)); // Display the new discounted price
-                     flasher.success(response.message); // Show success message using Flasher
-                 } else {
-                     // Invalid coupon - reset price and show error
-                     finalPrice = originalPrice; // Revert to original price
-                     appliedCoupon = ""; // Clear the applied coupon code
-                     $("#price").text(originalPrice.toFixed(2)); // Reset the price to original
-                     flasher.error(response.message); // Show error message using Flasher
+                 if (couponCode === "") {
+                     flasher.error("Geben Sie einen Gutscheincode ein");
+                     return;
                  }
-             },
-             error: function() {
-                 flasher.error("Bei der Validierung des Coupons ist ein Fehler aufgetreten."); //Display error message using Flasher
-             }
-         });
-     });
 
-     // Handle "Buy Now" button click
-     $("#buy-now").click(function() {
-         const couponCode = $("#coupon-code").val().trim(); // Get the coupon code if entered
-         const priceToUse = finalPrice !== null ? finalPrice : originalPrice;
-
-         // Show loading indicator
-         $("#loading-indicator").show();
-
-         // AJAX request to check if user is authenticated
-         $.ajax({
-             type: "GET",
-             url: "/check-auth", // A route to check if the user is authenticated
-             success: function(response) {
-                 if (!response.authenticated) {
-                     // Redirect to login if not authenticated
-                      window.location.href = "/login";
-                 } else {
-                     // Proceed to initiate payment
-                     initiatePayment(priceToUse, couponCode);
+                 if (couponCode === appliedCoupon) {
+                     flasher.error("Gutschein bereits eingelöst!");
+                     return;
                  }
-             },
-             error: function(xhr, status, error) {
-                 console.error("Error checking authentication:", xhr.responseText);
-                  flasher.error("Fehler bei der Überprüfung der Authentifizierung. Bitte versuchen Sie es erneut."); // Show error message using Flasher
-                 // Hide loading indicator in case of an error
-                 $("#loading-indicator").hide();
+
+                 // AJAX request to validate the coupon
+                 $.ajax({
+                     type: "POST",
+                     url: "/apply-coupon",
+                     data: {
+                         "_token": "{{ csrf_token() }}",
+                         "coupon_code": couponCode,
+                         "product_price": originalPrice, // Always send the original price
+                         "product_id": productId // Send the product ID
+                     },
+                     success: function(response) {
+                         if (response.valid) {
+                             // Update the price and store the applied coupon
+                             finalPrice = response.discounted_price; // Update the final price with the new discount
+                             appliedCoupon = couponCode; // Update the applied coupon code
+                             $("#price").text(response.discounted_price.toFixed(2)); // Display the new discounted price
+                             flasher.success(response.message); // Show success message using Flasher
+                         } else {
+                             // Invalid coupon - reset price and show error
+                             finalPrice = originalPrice; // Revert to original price
+                             appliedCoupon = ""; // Clear the applied coupon code
+                             $("#price").text(originalPrice.toFixed(2)); // Reset the price to original
+                             flasher.error(response.message); // Show error message using Flasher
+                         }
+                     },
+                     error: function() {
+                         flasher.error("Bei der Validierung des Coupons ist ein Fehler aufgetreten."); //Display error message using Flasher
+                     }
+                 });
+             });
+
+             // Handle "Buy Now" button click
+             $("#buy-now").click(function() {
+                 const couponCode = $("#coupon-code").val().trim(); // Get the coupon code if entered
+                 const priceToUse = finalPrice !== null ? finalPrice : originalPrice;
+
+                 // Show loading indicator
+                 $("#loading-indicator").show();
+
+                 // AJAX request to check if user is authenticated
+                 $.ajax({
+                     type: "GET",
+                     url: "/check-auth", // A route to check if the user is authenticated
+                     success: function(response) {
+                         if (!response.authenticated) {
+                             // Redirect to login if not authenticated
+                             window.location.href = "/login";
+                         } else {
+                             // Proceed to initiate payment
+                             initiatePayment(priceToUse, couponCode);
+                         }
+                     },
+                     error: function(xhr, status, error) {
+                         console.error("Error checking authentication:", xhr.responseText);
+                         flasher.error("Fehler bei der Überprüfung der Authentifizierung. Bitte versuchen Sie es erneut."); // Show error message using Flasher
+                         // Hide loading indicator in case of an error
+                         $("#loading-indicator").hide();
+                     }
+                 });
+             });
+
+             // Function to initiate payment
+             function initiatePayment(price, couponCode) {
+                 const vendorId = $("#vendor-id").val(); // Dynamically fetch vendor ID
+
+                 $.ajax({
+                     type: "POST",
+                     url: "/initiate-payment",
+                     data: {
+                         "_token": "{{ csrf_token() }}",
+                         "price": price,
+                         "coupon_code": couponCode,
+                         "vendor_id": vendorId // Pass vendor ID
+                     },
+                     success: function(response) {
+                         // Redirect to Mollie payment page
+                         window.location.href = response.payment_url;
+                     },
+                     error: function(xhr, status, error) {
+                         console.error("Error initiating payment:", xhr.responseText);
+                         flasher.error("Fehler bei der Verarbeitung der Zahlung. Bitte versuchen Sie es erneut."); // Show error message using Flasher
+                         // Hide loading indicator in case of an error
+                         $("#loading-indicator").hide();
+                     }
+                 });
              }
-         });
+         } else {
+             console.log("Product ID is not available.");
+         }
      });
-
-     // Function to initiate payment
-     function initiatePayment(price, couponCode) {
-         const vendorId = $("#vendor-id").val(); // Dynamically fetch vendor ID
-
-         $.ajax({
-             type: "POST",
-             url: "/initiate-payment",
-             data: {
-                 "_token": "{{ csrf_token() }}",
-                 "price": price,
-                 "coupon_code": couponCode,
-                 "vendor_id": vendorId // Pass vendor ID
-             },
-             success: function(response) {
-                 // Redirect to Mollie payment page
-                 window.location.href = response.payment_url;
-             },
-             error: function(xhr, status, error) {
-                 console.error("Error initiating payment:", xhr.responseText);
-                 flasher.error("Fehler bei der Verarbeitung der Zahlung. Bitte versuchen Sie es erneut."); // Show error message using Flasher
-                 // Hide loading indicator in case of an error
-                 $("#loading-indicator").hide();
-             }
-         });
-     }
- });
 </script>
 
 <!-- add listing javascript -->
