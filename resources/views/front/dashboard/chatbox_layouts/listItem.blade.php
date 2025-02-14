@@ -1,87 +1,46 @@
-{{-- -------------------- Gespeicherte Nachrichten -------------------- --}}
-@if($get == 'saved')
-    <table class="messenger-list-item" data-contact="{{ Auth::user()->id }}">
-        <tr data-action="0">
-            {{-- Avatar-Seite --}}
-            <td>
-            <div class="saved-messages avatar av-m">
-                <span class="far fa-bookmark"></span>
-            </div>
-            </td>
-            {{-- Mittelteil --}}
-            <td>
-                <p data-id="{{ Auth::user()->id }}" data-type="user">Gespeicherte Nachrichten <span>Sie</span></p>
-                <span>Nachrichten heimlich speichern</span>
-            </td>
-        </tr>
-    </table>
-@endif
-
-{{-- -------------------- Kontaktliste -------------------- --}}
 @if($get == 'users' && !!$lastMessage)
-<?php
-$lastMessageBody = mb_convert_encoding($lastMessage->body, 'UTF-8', 'UTF-8');
-$lastMessageBody = strlen($lastMessageBody) > 30 ? mb_substr($lastMessageBody, 0, 30, 'UTF-8').'..' : $lastMessageBody;
-?>
-<table class="messenger-list-item" data-contact="{{ $user->id }}">
-    <tr data-action="0">
-        {{-- Avatar-Seite --}}
-        <td style="position: relative">
-            @if($user->active_status)
-                <span class="activeStatus"></span>
+    <a class="item-list item-list__chat d-flex align-items-start unseen" id="list-item-{{ $user->id }}-tab" data-bs-toggle="tab" href="#list-item-{{ $user->id }}" role="tab" aria-controls="list-item-{{ $user->id }}" aria-selected="true" data-contact="{{ $user->id }}">
+        <div class="avatar">
+            <img src="{{ Chatify::getUserWithAvatar($user)->avatar }}" alt="avatar">
+            <div class="status online"></div>
+            @if($unseenCounter > 0)
+             <div class="new bg-pink"><span>{{ $unseenCounter }}</span></div>
             @endif
-        <div class="avatar av-m"
-        style="background-image: url('{{ $user->avatar }}');">
         </div>
-        </td>
-        {{-- Mittelteil --}}
-        <td>
-        <p data-id="{{ $user->id }}" data-type="user">
-            {{ strlen($user->name) > 12 ? trim(substr($user->name,0,12)).'..' : $user->name }}
-            <span class="contact-item-time" data-time="{{$lastMessage->created_at}}">{{ $lastMessage->timeAgo }}</span></p>
-        <span>
-            {{-- Letzte Nachrichtenbenachrichtigung --}}
-            {!!
+        <div class="info-text">
+            <h5>{{ $user->name }}</h5>
+            <span>{{ $lastMessage->timeAgo }}</span>
+            <p>
+             {!!
                 $lastMessage->from_id == Auth::user()->id
-                ? '<span class="lastMessageIndicator">Sie :</span>'
+                ? '<span class="lastMessageIndicator">You:</span>'
                 : ''
             !!}
-            {{-- Letzte Nachrichteninhalt --}}
-            @if($lastMessage->attachment == null)
-            {!!
-                $lastMessageBody
-            !!}
+             @if($lastMessage->attachment == null)
+                {{ $lastMessageBody }}
             @else
-            <span class="fas fa-file"></span> Anhang
+                <span class="fas fa-file"></span> Attachment
             @endif
-        </span>
-        {{-- Zähler für neue Nachrichten --}}
-            {!! $unseenCounter > 0 ? "<b>".$unseenCounter."</b>" : '' !!}
-        </td>
-    </tr>
-</table>
-@endif
-
-{{-- -------------------- Suchergebnis -------------------- --}}
-@if($get == 'search_item')
-<table class="messenger-list-item" data-contact="{{ $user->id }}">
-    <tr data-action="0">
-        {{-- Avatar-Seite --}}
-        <td>
-        <div class="avatar av-m"
-        style="background-image: url('{{ $user->avatar }}');">
+            </p>
         </div>
-        </td>
-        {{-- Mittelteil --}}
-        <td>
-            <p data-id="{{ $user->id }}" data-type="user">
-            {{ strlen($user->name) > 12 ? trim(substr($user->name,0,12)).'..' : $user->name }}
-        </td>
-    </tr>
-</table>
+    </a><!--/.chat list item-->
 @endif
 
-{{-- -------------------- Geteilte Fotos -------------------- --}}
-@if($get == 'sharedPhoto')
-<div class="shared-photo chat-image" style="background-image: url('{{ $image }}')"></div>
+@if($get == 'contacts')
+    <a class="item-list item-list__contact d-flex align-items-center" data-contact="{{ $user->id }}">
+        <div class="avatar">
+            <img src="{{ Chatify::getUserWithAvatar($user)->avatar }}" alt="avatar">
+            <div class="status online"></div>
+        </div>
+        <div class="info-text">
+            <h5>{{ $user->name }}</h5>
+            <p>Some Location</p>  <!-- Replace with actual location if available -->
+        </div>
+        <div class="person-add">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-person-check-fill" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M15.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L12.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0z" />
+                <path d="M1 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+            </svg>
+        </div>
+    </a><!--/.chat list item-->
 @endif

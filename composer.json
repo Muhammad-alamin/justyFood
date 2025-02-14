@@ -15,6 +15,7 @@
         "mollie/laravel-mollie": "^2.21",
         "munafio/chatify": "^1.6",
         "php-flasher/flasher-laravel": "^1.15",
+        "pusher/pusher-php-server": "^7.2",
         "u/i": "^0.0.1"
     },
     "require-dev": {

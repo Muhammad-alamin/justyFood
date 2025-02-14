@@ -12,6 +12,8 @@ use App\Http\Controllers\Admin\DashboardController;
 
 
 use App\Http\Controllers\BaseController;
+use App\Http\Controllers\ChatController;
+use App\Http\Controllers\ChatMessageController;
 use App\Http\Controllers\Dashboard\ListingController;
 use App\Http\Controllers\Dashboard\OfferController;
 use App\Http\Controllers\Dashboard\RatingController;
@@ -29,7 +31,6 @@ use App\Http\Controllers\Vendor\ZipCoordinateController;
 use App\Http\Controllers\Vendor\ProductController;
 use App\Http\Controllers\Vendor\VendorPaymentController;
 use App\Http\Controllers\Vendor\CouponsController;
-
 
 /*
 |--------------------------------------------------------------------------
@@ -310,9 +311,6 @@ Route::middleware('auth', 'prevent-back-history')->group(function () {
     Route::post('front/offer/status/{id}', [OfferController::class, 'statusUpdate'])->name('front.offer.statusUpdate');
     Route::delete('/offer/{id}', [OfferController::class, 'destroy'])->name('front.offer.destroy');
 
-
-    //customer chatbox
-    Route::get('/chatify/{id}', [\App\Http\Controllers\Front\DashboardController::class, 'chatbox'])->name('customer.chatbox');
 
     //customer wishlist
     Route::get('front/customer/wishlist', [WishlistController::class, 'getWishlist'])->name('customer.wishlist.index');

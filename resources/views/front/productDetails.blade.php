@@ -627,112 +627,116 @@
                                 </div>
                             @endif
                         </div>
+                        <br>
                         <!-- end /. profile card -->
-                        <!-- start pickup times -->
-                        <div class="border p-4 rounded-4">
-                            <div class="align-items-center d-flex justify-content-between mb-4">
-                                <h4 class="w-semibold mb-0">Abhol-<span class="font-caveat text-primary">Zeit</span></h4>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor"
-                                    class="bi bi-clock" viewBox="0 0 16 16">
-                                    <path
-                                        d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z">
-                                    </path>
-                                    <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"></path>
-                                </svg>
-                            </div>
-                            <div class="align-items-center d-flex justify-content-between mb-3">
-                                {{-- <span class="fw-semibold">Monday</span> --}}
-                                <span class="fw-semibold">
-                                    @if ($product->pickup_start_time && $product->pickup_end_time)
-                                        {{ \Carbon\Carbon::parse($product->pickup_start_time)->format('g:i a') }} -
-                                        {{ \Carbon\Carbon::parse($product->pickup_end_time)->format('g:i a') }}
-                                    @else
-                                        Abholzeit nicht verfügbar
-                                    @endif
-                                </span>
-                            </div>
-                        </div>
-                        <!-- end /. pickup times -->
-                        <!-- start opening hours -->
-                        <div class="border p-4 rounded-4">
-                            <div class="align-items-center d-flex justify-content-between mb-4">
-                                <h4 class="w-semibold mb-0">Opening <span class="font-caveat text-primary">Hours</span></h4>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-clock" viewBox="0 0 16 16">
-                                    <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"></path>
-                                    <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"></path>
-                                </svg>
-                            </div>
-                            <div class="align-items-center d-flex justify-content-between mb-3">
-                                <span class="fw-semibold">Monday</span>
-                                <span class="fs-14">
-                                    @if($product->monday_open && $product->monday_close)
-                                        {{ date('H:i', strtotime($product->monday_open)) }} - {{ date('H:i', strtotime($product->monday_close)) }}
-                                    @else
-                                    <span class="fw-semibold text-danger">Closed</span>
-                                    @endif
-                                </span>
-                            </div>
-                            <div class="align-items-center d-flex justify-content-between mb-3">
-                                <span class="fw-semibold">Tuesday</span>
-                                <span class="fs-14">
-                                    @if($product->tuesday_open && $product->tuesday_close)
-                                        {{ date('H:i', strtotime($product->tuesday_open)) }} - {{ date('H:i', strtotime($product->tuesday_close)) }}
-                                    @else
-                                    <span class="fw-semibold text-danger">Closed</span>
-                                    @endif
-                                </span>
-                            </div>
-                            <div class="align-items-center d-flex justify-content-between mb-3">
-                                <span class="fw-semibold">Wednesday</span>
-                                <span class="fs-14">
-                                    @if($product->wednesday_open && $product->wednesday_close)
-                                        {{ date('H:i', strtotime($product->wednesday_open)) }} - {{ date('H:i', strtotime($product->wednesday_close)) }}
-                                    @else
-                                    <span class="fw-semibold text-danger">Closed</span>
-                                    @endif
-                                </span>
-                            </div>
+                        @if ($product->vendor->role_as === null)
+                            <!-- start pickup times -->
+                            <div class="border p-4 rounded-4">
+                                <div class="align-items-center d-flex justify-content-between mb-4">
+                                    <h4 class="w-semibold mb-0">Abhol-<span class="font-caveat text-primary">Zeit</span></h4>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor"
+                                        class="bi bi-clock" viewBox="0 0 16 16">
+                                        <path
+                                            d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z">
+                                        </path>
+                                        <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"></path>
+                                    </svg>
+                                </div>
                                 <div class="align-items-center d-flex justify-content-between mb-3">
-                                <span class="fw-semibold">Thursday</span>
-                                <span class="fs-14">
-                                    @if($product->thursday_open && $product->thursday_close)
-                                        {{ date('H:i', strtotime($product->thursday_open)) }} - {{ date('H:i', strtotime($product->thursday_close)) }}
-                                    @else
-                                    <span class="fw-semibold text-danger">Closed</span>
-                                    @endif
-                                </span>
+                                    {{-- <span class="fw-semibold">Monday</span> --}}
+                                    <span class="fw-semibold">
+                                        @if ($product->pickup_start_time && $product->pickup_end_time)
+                                            {{ \Carbon\Carbon::parse($product->pickup_start_time)->format('g:i a') }} -
+                                            {{ \Carbon\Carbon::parse($product->pickup_end_time)->format('g:i a') }}
+                                        @else
+                                            Abholzeit nicht verfügbar
+                                        @endif
+                                    </span>
+                                </div>
                             </div>
+                            <!-- end /. pickup times -->
+                        @else
+                            <!-- start opening hours -->
+                            <div class="border p-4 rounded-4">
+                                <div class="align-items-center d-flex justify-content-between mb-4">
+                                    <h4 class="w-semibold mb-0">Öffnungs<span class="font-caveat text-primary"> zeiten</span></h4>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-clock" viewBox="0 0 16 16">
+                                        <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"></path>
+                                        <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"></path>
+                                    </svg>
+                                </div>
                                 <div class="align-items-center d-flex justify-content-between mb-3">
-                                <span class="fw-semibold">Friday</span>
-                                <span class="fs-14">
-                                    @if($product->friday_open && $product->friday_close)
-                                        {{ date('H:i', strtotime($product->friday_open)) }} - {{ date('H:i', strtotime($product->friday_close)) }}
-                                    @else
-                                    <span class="fw-semibold text-danger">Closed</span>
-                                    @endif
-                                </span>
-                            </div>
+                                    <span class="fw-semibold">Montag</span>
+                                    <span class="fs-14">
+                                        @if($product->monday_open && $product->monday_close)
+                                            {{ date('H:i', strtotime($product->monday_open)) }} - {{ date('H:i', strtotime($product->monday_close)) }}
+                                        @else
+                                        <span class="fw-semibold text-danger">Geschlossen</span>
+                                        @endif
+                                    </span>
+                                </div>
                                 <div class="align-items-center d-flex justify-content-between mb-3">
-                                <span class="fw-semibold">Saturday</span>
-                                <span class="fs-14">
-                                    @if($product->saturday_open && $product->saturday_close)
-                                        {{ date('H:i', strtotime($product->saturday_open)) }} - {{ date('H:i', strtotime($product->saturday_close)) }}
-                                    @else
-                                        <span class="fw-semibold text-danger">Closed</span>
-                                    @endif
-                                </span>
-                            </div>
+                                    <span class="fw-semibold">Dienstag</span>
+                                    <span class="fs-14">
+                                        @if($product->tuesday_open && $product->tuesday_close)
+                                            {{ date('H:i', strtotime($product->tuesday_open)) }} - {{ date('H:i', strtotime($product->tuesday_close)) }}
+                                        @else
+                                        <span class="fw-semibold text-danger">Geschlossen</span>
+                                        @endif
+                                    </span>
+                                </div>
                                 <div class="align-items-center d-flex justify-content-between mb-3">
-                                <span class="fw-semibold">Sunday</span>
-                                <span class="fs-14">
-                                    @if($product->sunday_open && $product->sunday_close)
-                                        {{ date('H:i', strtotime($product->sunday_open)) }} - {{ date('H:i', strtotime($product->sunday_close)) }}
-                                    @else
-                                    <span class="fw-semibold text-danger">Closed</span>
-                                    @endif
-                                </span>
+                                    <span class="fw-semibold">Mittwoch</span>
+                                    <span class="fs-14">
+                                        @if($product->wednesday_open && $product->wednesday_close)
+                                            {{ date('H:i', strtotime($product->wednesday_open)) }} - {{ date('H:i', strtotime($product->wednesday_close)) }}
+                                        @else
+                                        <span class="fw-semibold text-danger">Geschlossen</span>
+                                        @endif
+                                    </span>
+                                </div>
+                                    <div class="align-items-center d-flex justify-content-between mb-3">
+                                    <span class="fw-semibold">Donnerstag</span>
+                                    <span class="fs-14">
+                                        @if($product->thursday_open && $product->thursday_close)
+                                            {{ date('H:i', strtotime($product->thursday_open)) }} - {{ date('H:i', strtotime($product->thursday_close)) }}
+                                        @else
+                                        <span class="fw-semibold text-danger">Geschlossen</span>
+                                        @endif
+                                    </span>
+                                </div>
+                                    <div class="align-items-center d-flex justify-content-between mb-3">
+                                    <span class="fw-semibold">Freitag</span>
+                                    <span class="fs-14">
+                                        @if($product->friday_open && $product->friday_close)
+                                            {{ date('H:i', strtotime($product->friday_open)) }} - {{ date('H:i', strtotime($product->friday_close)) }}
+                                        @else
+                                        <span class="fw-semibold text-danger">Geschlossen</span>
+                                        @endif
+                                    </span>
+                                </div>
+                                    <div class="align-items-center d-flex justify-content-between mb-3">
+                                    <span class="fw-semibold">Samstag</span>
+                                    <span class="fs-14">
+                                        @if($product->saturday_open && $product->saturday_close)
+                                            {{ date('H:i', strtotime($product->saturday_open)) }} - {{ date('H:i', strtotime($product->saturday_close)) }}
+                                        @else
+                                            <span class="fw-semibold text-danger">Geschlossen</span>
+                                        @endif
+                                    </span>
+                                </div>
+                                    <div class="align-items-center d-flex justify-content-between mb-3">
+                                    <span class="fw-semibold">Sonntag</span>
+                                    <span class="fs-14">
+                                        @if($product->sunday_open && $product->sunday_close)
+                                            {{ date('H:i', strtotime($product->sunday_open)) }} - {{ date('H:i', strtotime($product->sunday_close)) }}
+                                        @else
+                                        <span class="fw-semibold text-danger">Geschlossen</span>
+                                        @endif
+                                    </span>
+                                </div>
                             </div>
-                        </div>
+                        @endif
                     </div>
                 </div>
             </div>

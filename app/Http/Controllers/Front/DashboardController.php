@@ -35,16 +35,6 @@ class DashboardController extends Controller
 
         return response()->json(['new_theme' => $newTheme]);
     }
-    public function chatbox($id = null)
-    {
-
-        $messenger_color = Auth::user()->messenger_color;
-        return view('front.dashboard.chatbox', [
-            'id' => $id ?? 0,
-            'messengerColor' => $messenger_color ? $messenger_color : Chatify::getFallbackColor(),
-            'dark_mode' => Auth::user()->dark_mode < 1 ? 'light' : 'dark',
-        ]);
-    }
 
     public function index($id)
     {
