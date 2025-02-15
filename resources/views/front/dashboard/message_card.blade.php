@@ -15,7 +15,7 @@
                     @endphp
 
                     @if ($attachmentData && property_exists($attachmentData, 'new_name') && in_array(strtolower(pathinfo($attachmentData->new_name, PATHINFO_EXTENSION)), ['jpg', 'jpeg', 'png', 'gif']))
-                        <img src="{{ asset('storage/attachments/' . $attachmentData->new_name) }}" alt="Image Attachment" style="max-width: 200px; max-height: 200px;">
+                        <img src="{{ $attachmentData->url }}" alt="Image Attachment" style="max-width: 200px; max-height: 200px;">
                     @elseif ($attachmentData && property_exists($attachmentData, 'new_name'))
                         <a href="{{ route(config('chatify.attachments.download_route_name'), ['fileName' => $attachmentData->new_name]) }}">
                             <i class="fas fa-file"></i> Download File
@@ -25,4 +25,4 @@
             </div>
         </div>
     </div>
-</div><!--/.message-->
+</div>

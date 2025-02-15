@@ -172,43 +172,31 @@
                                     </div>
                                 </div>
                                 <!--/.tab content-->
+<!-- File Name Display (Placed Above chat-area-bottom) -->
+<div id="file-display-area" class="d-flex align-items-center" style="display: none !important;">
+    <span id="file-name-display"></span>
+    <button type="button" id="remove-file" class="remove-file-btn">X</button>
+</div>
                                 <div class="chat-area-bottom d-flex align-items-center">
-                                    <form class="position-relative w-100" id="send-message-form"
-                                        enctype="multipart/form-data">
+                                    <form class="position-relative w-100" id="send-message-form" enctype="multipart/form-data">
                                         @csrf
                                         <input type="hidden" name="to_id" value="{{ $id }}">
-                                        <!-- Add a hidden field for the recipient ID -->
-                                        <button type="button"
-                                            class="align-items-center btn d-flex start-0 justify-content-center p-0 position-absolute send top-0 emoji-button">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                                fill="currentColor" class="bi bi-emoji-smile" viewBox="0 0 16 16">
-                                                <path
-                                                    d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
-                                                <path
-                                                    d="M4.285 9.567a.5.5 0 0 1 .683.183A3.498 3.498 0 0 0 8 11.5a3.498 3.498 0 0 0 3.032-1.75.5.5 0 1 1 .866.5A4.498 4.498 0 0 1 8 12.5a4.498 4.498 0 0 1-3.898-2.25.5.5 0 0 1 .183-.683M7 6.5C7 7.328 6.552 8 6 8s-1-.672-1-1.5S5.448 5 6 5s1 .672 1 1.5m4 0c0 .828-.448 1.5-1 1.5s-1-.672-1-1.5S9.448 5 10 5s1 .672 1 1.5" />
-                                            </svg>
-                                        </button>
-                                        <textarea class="form-control" name="message" id="message-text"
-                                            placeholder="Type a message here..." rows="1"></textarea>
-                                        <button type="submit"
-                                            class="align-items-center btn d-flex end-0 justify-content-center p-0 position-absolute send top-0">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                                fill="currentColor" class="bi bi-send" viewBox="0 0 16 16">
-                                                <path
-                                                    d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576zm6.787-8.201L1.591 6.602l4.339 2.76 7.494-7.493Z" />
-                                            </svg>
-                                        </button>
+                                        <textarea class="form-control" name="message" id="message-text" placeholder="Type a message here..." rows="1"></textarea>
+
                                         <label>
                                             <input type="file" name="file" id="attachment-file">
-                                            <span
-                                                class="align-items-center attach btn btn-primary d-flex justify-content-center ms-3 p-0 rounded-circle text-white">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                                    fill="currentColor" class="bi bi-paperclip" viewBox="0 0 16 16">
-                                                    <path
-                                                        d="M4.5 3a2.5 2.5 0 0 1 5 0v9a1.5 1.5 0 0 1-3 0V5a.5.5 0 0 1 1 0v7a.5.5 0 0 0 1 0V3a1.5 1.5 0 1 0-3 0v9a2.5 2.5 0 0 0 5 0V5a.5.5 0 0 1 1 0v7a3.5 3.5 0 1 1-7 0z" />
+                                            <span class="align-items-center attach btn btn-primary d-flex justify-content-center ms-3 p-0 rounded-circle text-white">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-paperclip" viewBox="0 0 16 16">
+                                                    <path d="M4.5 3a2.5 2.5 0 0 1 5 0v9a1.5 1.5 0 0 1-3 0V5a.5.5 0 0 1 1 0v7a.5.5 0 0 0 1 0V3a1.5 1.5 0 1 0-3 0v9a2.5 2.5 0 0 0 5 0V5a.5.5 0 0 1 1 0v7a3.5 3.5 0 1 1-7 0z"/>
                                                 </svg>
                                             </span>
                                         </label>
+
+                                        <button type="submit" class="align-items-center btn d-flex end-0 justify-content-center p-0 position-absolute send top-0">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-send" viewBox="0 0 16 16">
+                                                <path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576zm6.787-8.201L1.591 6.602l4.339 2.76 7.494-7.493Z"/>
+                                            </svg>
+                                        </button>
                                     </form>
                                 </div>
                             </div>
@@ -313,78 +301,127 @@
         .chat-area-bottom .attach {
             cursor: pointer;
         }
+
+        /* File display area styling (Now above chat-area-bottom) */
+#file-display-area {
+    display: none; /* Initially hidden */
+    align-items: center;
+    justify-content: space-between;
+    background: #f1f1f1;
+    padding: 8px 12px;
+    border-radius: 5px;
+    margin-bottom: 5px; /* Ensures spacing before chat input */
+    max-width: 100%;
+    word-break: break-word;
+}
+
+/* File name styling */
+#file-name-display {
+    font-size: 14px;
+    color: #333;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 80%;
+}
+
+/* Remove file button */
+.remove-file-btn {
+    background: red;
+    color: white;
+    border: none;
+    padding: 2px 6px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+/* Chat Bottom Styling */
+.chat-area-bottom {
+    background: white;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+}
+
     </style>
 
-    <script>
-        $(document).ready(function() {
-            // Prevent file name from showing in textarea
-            $('#attachment-file').on('change', function(e) {
-                e.preventDefault(); // Prevent the default behavior
-            });
+<script>
+    $(document).ready(function() {
+    const fileInput = $('#attachment-file');
+    const fileNameDisplay = $('#file-name-display');
+    const removeFileButton = $('#remove-file');
+    const fileDisplayArea = $('#file-display-area');
 
-            $('#send-message-form').on('submit', function(e) {
-                e.preventDefault(); // Prevent the default form submission
+    // When a file is selected
+    fileInput.on('change', function(e) {
+        const file = e.target.files[0];
 
-                let formData = new FormData(this); // Create a FormData object to handle files
+        if (file) {
+            fileNameDisplay.text(file.name);  // Display the file name
+            fileDisplayArea.show();           // Show the file display area
+            removeFileButton.show();          // Show remove button
+        } else {
+            clearFileDisplay();
+        }
+    });
 
-                $.ajax({
-                    url: "{{ route('send.message') }}", // Use the named route
-                    type: "POST",
-                    data: formData,
-                    contentType: false, // Required for file uploads
-                    processData: false, // Required for file uploads
-                    success: function(response) {
-                        if (response.status === '200') {
-                            // Message sent successfully
-                            console.log(response);
-                            // Clear the message input and file input
-                            $('#message-text').val('');
-                            $('#attachment-file').val(''); // Clear the file input
+    // Remove file event
+    removeFileButton.on('click', function() {
+        fileInput.val('');  // Clear file input
+        clearFileDisplay();
+    });
 
-                            // Add the new message to the chat window
-                            $('.message-content-scroll .position-relative').append(response.message);
+    // Function to clear file display
+    function clearFileDisplay() {
+        fileNameDisplay.text('');
+        fileDisplayArea.hide();
+        removeFileButton.hide();
+    }
 
-                            // Scroll to the bottom of the chat
-                            $('.message-content-scroll').scrollTop($('.message-content-scroll')[0].scrollHeight);
+    // Form submission handling with AJAX
+    $('#send-message-form').on('submit', function(e) {
+        e.preventDefault();
+        let formData = new FormData(this);
 
-                        } else {
-                            // Handle errors (e.g., display an error message)
-                            console.error("Error sending message:", response);
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        console.error("AJAX error:", error);
+        $.ajax({
+            url: "{{ route('send.message') }}",
+            type: "POST",
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function(response) {
+                if (response.status === '200') {
+                    // Remove empty state message
+                    if ($('.message-content-scroll .empty').length) {
+                        $('.message-content-scroll .empty').remove();
                     }
-                });
-            });
-
-            // Scroll to the bottom of the chat on load
-            $('.message-content-scroll').scrollTop($('.message-content-scroll')[0].scrollHeight);
+                    // Append new message
+                    $('.message-content-scroll .position-relative').append(response.message);
+                    // Reset form (clears file input and textarea)
+                    $('#send-message-form')[0].reset();
+                    clearFileDisplay();
+                    // Scroll to bottom
+                    $('.message-content-scroll').scrollTop($('.message-content-scroll')[0].scrollHeight);
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error("AJAX error:", error);
+            }
         });
+    });
 
-          Pusher.logToConsole = true;
+    // Pusher real-time updates
+    var pusher = new Pusher('e97a95b293c9d374717b', { cluster: 'ap1' });
+    var channel = pusher.subscribe('private-chatify.{{ $id }}');
+    channel.bind('messaging', function(data) {
+        if ($('.message-content-scroll .empty').length) {
+            $('.message-content-scroll .empty').remove();
+        }
+        $('.message-content-scroll .position-relative').append(data.message);
+        $('.message-content-scroll').scrollTop($('.message-content-scroll')[0].scrollHeight);
+    });
+});
 
-        var pusher = new Pusher('e97a95b293c9d374717b', {
-          cluster: 'ap1'
-        });
-
-        var channel = pusher.subscribe('private-chatify.{{ $id }}');
-        channel.bind('messaging', function(data) {
-            // Append to message array
-            $('.message-content-scroll .position-relative').append(data.message);
-
-            // Scroll to the bottom of the chat
-            $('.message-content-scroll').scrollTop($('.message-content-scroll')[0].scrollHeight);
-        });
-    </script>
-
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-
-    <script>
-        $(document).ready(function() {
-            $(".emoji-button").on("click", function() {
-                // Show Emoji Picket
-            })
-        })
-    </script>
+</script>
 @endsection
+
