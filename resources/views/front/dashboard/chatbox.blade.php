@@ -38,8 +38,8 @@
                             </button>
                             <!-- chat list sidebar collapse button -->
                             <div class="meta-info data">
-                                <h5><a href="#">Alexander Kaminski</a></h5>
-                                <span>Last seen 12hour ago</span>
+                                <h5><a href="#">{{ $targetUser->name }}</a></h5>
+                                <span>Last seen {{ $targetUser->active_status ? 'Online' : \Carbon\Carbon::parse($targetUser->updated_at)->diffForHumans() }}</span>
                             </div>
                         </div>
                         <div class="messenger-dialog row m-0">
@@ -157,7 +157,7 @@
         </div>
     </div>
 
-    <style>
+<style>
         .message {
             display: flex;
             margin-bottom: 10px;
@@ -267,7 +267,7 @@
             cursor: pointer;
         }
 
-    </style>
+</style>
 
 <script>
     $(document).ready(function() {
