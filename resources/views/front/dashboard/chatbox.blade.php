@@ -8,32 +8,6 @@
             <div class="chat-container m-0 overflow-hidden position-relative rounded-4 row">
                 <div class="chat-list__sidebar p-0">
                     <!-- ... (Your sidebar content - search, tabs, etc.) ... -->
-
-                    {{-- <div class="tab-content" id="sidebarTabContent">
-                        <div class="tab-pane fade show active" id="chat" role="tabpanel" aria-labelledby="chat-tab">
-                            <div class="chat-list__in position-relative">
-                                <h2>Recent Chat</h2>
-                                <div class="nav chat-list" role="tablist">
-                                    @foreach($users as $user)
-                                        <a class="item-list item-list__chat d-flex align-items-start {{ isset($to_id) && $to_id == $user->id ? 'active' : '' }}"
-                                           href="{{ route('chat.show', $user->id) }}">
-                                            <div class="avatar">
-                                                <img src="{{ asset('storage/' . $user->avatar) }}" alt="avatar">
-                                                <div class="status online"></div>
-                                                <!--<div class="new bg-pink"><span>+10</span></div>-->
-                                            </div>
-                                            <div class="info-text">
-                                                <h5>{{ $user->name }}</h5>
-                                                <!--<span>10:05PM</span>-->
-                                                <!--<p>How can i improve my chances of getting a deposit?</p>-->
-                                            </div>
-                                        </a>
-                                    @endforeach
-                                </div>
-                            </div>
-                        </div>
-                        <!-- ... (Other tabs) ... -->
-                    </div> --}}
                 </div>
 
                 <div class="tab-content chat-panel p-0">
@@ -43,7 +17,7 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                                     class="bi bi-chat-left-quote" viewBox="0 0 16 16">
                                     <path
-                                        d="M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4.414A2 2 0 0 0 3 11.586l-2 2V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12.793a.5.5 0 0 0 .854.353l2.853-2.853A1 1 0 0 1 4.414 12H14a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z" />
+                                        d="M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4.414A2 2 0 0 0 3 11.586l-2 2V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12.793a.5.5 0 0 0 .854.353l2.853-2.853A1 1 0 0 1 4.414 12H14a2 2 0 0 0 2-2V2a2 2 2 0 0 0-2-2z" />
                                     <path
                                         d="M7.066 4.76A1.665 1.665 0 0 0 4 5.668a1.667 1.667 0 0 0 2.561 1.406c-.131.389-.375.804-.777 1.22a.417.417 0 1 0 .6.58c1.486-1.54 1.293-3.214.682-4.112zm4 0A1.665 1.665 0 0 0 8 5.668a1.667 1.667 0 0 0 2.561 1.406c-.131.389-.375.804-.777 1.22a.417.417 0 1 0 .6.58c1.486-1.54 1.293-3.214.682-4.112z" />
                                 </svg>
@@ -63,10 +37,6 @@
                                 </svg>
                             </button>
                             <!-- chat list sidebar collapse button -->
-                            <!--<a href="#" class="position-relative">
-                                <img src="assets/dist/img/avatar.png" data-bs-toggle="tooltip" data-placement="top" title="" alt="avatar" data-original-title="Keith">
-                                <div class="status online"></div>
-                            </a>-->
                             <div class="meta-info data">
                                 <h5><a href="#">Alexander Kaminski</a></h5>
                                 <span>Last seen 12hour ago</span>
@@ -76,30 +46,7 @@
                             <div class="messenger-dialog__area p-0">
                                 <div class="conversation-search">
                                     <div class="d-flex">
-                                        <div class="btn-group" role="group" aria-label="Basic example">
-                                            <button type="button" class="btn">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                                    fill="currentColor" class="bi bi-arrow-up" viewBox="0 0 16 16">
-                                                    <path fill-rule="evenodd"
-                                                        d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5" />
-                                                </svg>
-                                            </button>
-                                            <button type="button" class="btn">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                                    fill="currentColor" class="bi bi-arrow-down" viewBox="0 0 16 16">
-                                                    <path fill-rule="evenodd"
-                                                        d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1" />
-                                                </svg>
-                                            </button>
-                                        </div>
                                         <div class="input-group">
-                                            <div class="search__icon">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                                                    fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
-                                                    <path
-                                                        d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
-                                                </svg>
-                                            </div>
                                             <input type="text" class="form-control" placeholder="Recipient's username"
                                                 aria-label="Recipient's username" aria-describedby="button-addon2">
                                             <button class="btn btn-outline-secondary close-search" type="button"
@@ -172,32 +119,34 @@
                                     </div>
                                 </div>
                                 <!--/.tab content-->
-<!-- File Name Display (Placed Above chat-area-bottom) -->
-<div id="file-display-area" class="d-flex align-items-center" style="display: none !important;">
-    <span id="file-name-display"></span>
-    <button type="button" id="remove-file" class="remove-file-btn">X</button>
-</div>
-                                <div class="chat-area-bottom d-flex align-items-center">
-                                    <form class="position-relative w-100" id="send-message-form" enctype="multipart/form-data">
-                                        @csrf
-                                        <input type="hidden" name="to_id" value="{{ $id }}">
-                                        <textarea class="form-control" name="message" id="message-text" placeholder="Type a message here..." rows="1"></textarea>
+                                <!-- File Name Display (Placed Above chat-area-bottom) -->
+                                <div class="chat-area-container">
+                                    <div id="file-display-area" class="d-flex align-items-center" style="display: none !important;">
+                                        <span id="file-name-display"></span>
+                                        <button type="button" id="remove-file" class="remove-file-btn">X</button>
+                                    </div>
+                                    <div class="chat-area-bottom d-flex align-items-center">
+                                        <form class="position-relative w-100" id="send-message-form" enctype="multipart/form-data">
+                                            @csrf
+                                            <input type="hidden" name="to_id" value="{{ $id }}">
+                                            <textarea class="form-control" name="message" id="message-text" placeholder="Type a message here..." rows="1"></textarea>
 
-                                        <label>
-                                            <input type="file" name="file" id="attachment-file">
-                                            <span class="align-items-center attach btn btn-primary d-flex justify-content-center ms-3 p-0 rounded-circle text-white">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-paperclip" viewBox="0 0 16 16">
-                                                    <path d="M4.5 3a2.5 2.5 0 0 1 5 0v9a1.5 1.5 0 0 1-3 0V5a.5.5 0 0 1 1 0v7a.5.5 0 0 0 1 0V3a1.5 1.5 0 1 0-3 0v9a2.5 2.5 0 0 0 5 0V5a.5.5 0 0 1 1 0v7a3.5 3.5 0 1 1-7 0z"/>
+                                            <label>
+                                                <input type="file" name="file" id="attachment-file" value="">
+                                                <span class="align-items-center attach btn btn-primary d-flex justify-content-center ms-3 p-0 rounded-circle text-white">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-paperclip" viewBox="0 0 16 16">
+                                                        <path d="M4.5 3a2.5 2.5 0 0 1 5 0v9a1.5 1.5 0 0 1-3 0V5a.5.5 0 0 1 1 0v7a.5.5 0 0 0 1 0V3a1.5 1.5 0 1 0-3 0v9a2.5 2.5 0 0 0 5 0V5a.5.5 0 0 1 1 0v7a3.5 3.5 0 1 1-7 0z"/>
+                                                    </svg>
+                                                </span>
+                                            </label>
+
+                                            <button type="submit" class="align-items-center btn d-flex end-0 justify-content-center p-0 position-absolute send top-0">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-send" viewBox="0 0 16 16">
+                                                    <path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576zm6.787-8.201L1.591 6.602l4.339 2.76 7.494-7.493Z"/>
                                                 </svg>
-                                            </span>
-                                        </label>
-
-                                        <button type="submit" class="align-items-center btn d-flex end-0 justify-content-center p-0 position-absolute send top-0">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-send" viewBox="0 0 16 16">
-                                                <path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576zm6.787-8.201L1.591 6.602l4.339 2.76 7.494-7.493Z"/>
-                                            </svg>
-                                        </button>
-                                    </form>
+                                            </button>
+                                        </form>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -213,7 +162,6 @@
             display: flex;
             margin-bottom: 10px;
             align-items: flex-start;
-            /* Align items to the top */
         }
 
         .message .avatar {
@@ -232,7 +180,6 @@
             padding: 8px 12px;
             display: inline-block;
             word-break: break-word;
-            /* Prevent long words from breaking the layout */
         }
 
         .message .time-ago {
@@ -243,21 +190,48 @@
 
         .message.me {
             justify-content: flex-end;
-            /* Align sender's messages to the right */
         }
 
-        .message.me .text-group {
-            /* background-color: #dcf8c6; Green background for sender's messages */
+        .chat-area-container {
+            position: relative;
         }
 
-        .message.me .text.me {
-            text-align: right;
-        }
+        #file-display-area {
+        position: absolute;
+        top: -40px;
+        left: 0;
+        width: 100%;
+        background: transparent;
+        border-radius: 5px;
+        display: none;
+        z-index: 1;
+        box-sizing: border-box;
+        min-height: 0;
+        padding: 0;
+        border: 0;
+        margin: 0;
+        height: 40px;
+    }
 
-        .message.me .avatar {
-            margin-left: 10px;
-            margin-right: 0;
-        }
+    #file-name-display {
+        font-size: 14px;
+        color: #333;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 80%;
+    }
+
+    .remove-file-btn {
+        background: red;
+        color: white;
+        border: none;
+        padding: 2px 6px;
+        cursor: pointer;
+        border-radius: 3px;
+        font-size: 12px;
+        margin-left: 5px;
+    }
 
         .chat-area-bottom {
             display: flex;
@@ -266,162 +240,114 @@
 
         .chat-area-bottom form {
             display: flex;
-            /* Make the form a flex container */
             flex-grow: 1;
-            /* Allow the form to take up remaining space */
             position: relative;
         }
 
         .chat-area-bottom textarea {
             flex-grow: 1;
-            /* Allow the textarea to grow and fill the space */
             margin-right: 30px;
-            /* Add some spacing between the textarea and the send button */
             resize: none;
-            /* Prevent manual resizing of the textarea */
         }
 
         .chat-area-bottom button[type="submit"] {
             position: relative;
             margin-right: 50px;
-            /* Add spacing between send button and file upload */
         }
-
 
         .chat-area-bottom label {
             margin-bottom: 0;
-            /* Remove default margin */
         }
 
         .chat-area-bottom input[type="file"] {
             display: none;
-            /* Hide the actual file input */
         }
 
         .chat-area-bottom .attach {
             cursor: pointer;
         }
 
-        /* File display area styling (Now above chat-area-bottom) */
-#file-display-area {
-    display: none; /* Initially hidden */
-    align-items: center;
-    justify-content: space-between;
-    background: #f1f1f1;
-    padding: 8px 12px;
-    border-radius: 5px;
-    margin-bottom: 5px; /* Ensures spacing before chat input */
-    max-width: 100%;
-    word-break: break-word;
-}
-
-/* File name styling */
-#file-name-display {
-    font-size: 14px;
-    color: #333;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    max-width: 80%;
-}
-
-/* Remove file button */
-.remove-file-btn {
-    background: red;
-    color: white;
-    border: none;
-    padding: 2px 6px;
-    cursor: pointer;
-    border-radius: 3px;
-    font-size: 12px;
-}
-
-/* Chat Bottom Styling */
-.chat-area-bottom {
-    background: white;
-    padding: 10px;
-    border-top: 1px solid #ddd;
-}
-
     </style>
 
 <script>
     $(document).ready(function() {
-    const fileInput = $('#attachment-file');
-    const fileNameDisplay = $('#file-name-display');
-    const removeFileButton = $('#remove-file');
-    const fileDisplayArea = $('#file-display-area');
+        const fileInput = $('#attachment-file');
+        let fileDisplayArea = $('#file-display-area');
+        const fileNameDisplay = $('#file-name-display');
+        const removeFileButton = $('#remove-file');
 
-    // When a file is selected
-    fileInput.on('change', function(e) {
-        const file = e.target.files[0];
+        // Clear file input value before opening the file dialog
+        fileInput.on('click', function() {
+            fileInput.val('');
+        });
 
-        if (file) {
-            fileNameDisplay.text(file.name);  // Display the file name
-            fileDisplayArea.show();           // Show the file display area
-            removeFileButton.show();          // Show remove button
-        } else {
-            clearFileDisplay();
-        }
-    });
+        // Handle file selection
+        fileInput.on('change', function(e) {
+            const file = e.target.files[0];
 
-    // Remove file event
-    removeFileButton.on('click', function() {
-        fileInput.val('');  // Clear file input
-        clearFileDisplay();
-    });
-
-    // Function to clear file display
-    function clearFileDisplay() {
-        fileNameDisplay.text('');
-        fileDisplayArea.hide();
-        removeFileButton.hide();
-    }
-
-    // Form submission handling with AJAX
-    $('#send-message-form').on('submit', function(e) {
-        e.preventDefault();
-        let formData = new FormData(this);
-
-        $.ajax({
-            url: "{{ route('send.message') }}",
-            type: "POST",
-            data: formData,
-            contentType: false,
-            processData: false,
-            success: function(response) {
-                if (response.status === '200') {
-                    // Remove empty state message
-                    if ($('.message-content-scroll .empty').length) {
-                        $('.message-content-scroll .empty').remove();
-                    }
-                    // Append new message
-                    $('.message-content-scroll .position-relative').append(response.message);
-                    // Reset form (clears file input and textarea)
-                    $('#send-message-form')[0].reset();
-                    clearFileDisplay();
-                    // Scroll to bottom
-                    $('.message-content-scroll').scrollTop($('.message-content-scroll')[0].scrollHeight);
-                }
-            },
-            error: function(xhr, status, error) {
-                console.error("AJAX error:", error);
+            if (file) {
+                // Update file name display and show the file display area
+                fileNameDisplay.text(file.name);
+                fileDisplayArea.show();
+                removeFileButton.show();
+            } else {
+                clearFileDisplay();
             }
         });
-    });
 
-    // Pusher real-time updates
-    var pusher = new Pusher('e97a95b293c9d374717b', { cluster: 'ap1' });
-    var channel = pusher.subscribe('private-chatify.{{ $id }}');
-    channel.bind('messaging', function(data) {
-        if ($('.message-content-scroll .empty').length) {
-            $('.message-content-scroll .empty').remove();
+        // Handle file removal
+        removeFileButton.on('click', function() {
+            clearFileDisplay();
+        });
+
+        // Clear file display area
+        function clearFileDisplay() {
+            fileInput.val('');                 // Clear file input value
+            fileNameDisplay.text('');          // Clear file name display
+            fileDisplayArea.hide();            // Hide the file display area
+            removeFileButton.hide();           // Hide the remove button
         }
-        $('.message-content-scroll .position-relative').append(data.message);
-        $('.message-content-scroll').scrollTop($('.message-content-scroll')[0].scrollHeight);
+
+        // Handle form submission
+        $('#send-message-form').on('submit', function(e) {
+            e.preventDefault();
+            let formData = new FormData(this);
+
+            $.ajax({
+                url: "{{ route('send.message') }}",
+                type: "POST",
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function(response) {
+                    if (response.status === '200') {
+                        if ($('.message-content-scroll .empty').length) {
+                            $('.message-content-scroll .empty').remove();
+                        }
+                        $('.message-content-scroll .position-relative').append(response.message);
+                        $('#send-message-form')[0].reset();
+                        clearFileDisplay();
+                        $('.message-content-scroll').scrollTop($('.message-content-scroll')[0].scrollHeight);
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("AJAX error:", error);
+                }
+            });
+        });
+
+        // Pusher setup
+        var pusher = new Pusher('e97a95b293c9d374717b', { cluster: 'ap1' });
+        var channel = pusher.subscribe('private-chatify.{{ $id }}');
+        channel.bind('messaging', function(data) {
+            if ($('.message-content-scroll .empty').length) {
+                $('.message-content-scroll .empty').remove();
+            }
+            $('.message-content-scroll .position-relative').append(data.message);
+            $('.message-content-scroll').scrollTop($('.message-content-scroll')[0].scrollHeight);
+        });
     });
-});
-
 </script>
-@endsection
 
+
+@endsection
