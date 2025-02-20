@@ -7,8 +7,148 @@
         <div class="container-xxl">
             <div class="chat-container m-0 overflow-hidden position-relative rounded-4 row">
                 <div class="chat-list__sidebar p-0">
-                    <!-- ... (Your sidebar content - search, tabs, etc.) ... -->
-                </div>
+                    <div class="chat-list__search position-relative">
+                        <form class="form-inline position-relative">
+                            <input type="search" class="form-control" placeholder="People Groups and Messages">
+                            <button type="button" class="btn btn-link loop">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+                                </svg>
+                            </button>
+                        </form>
+                        <button class="btn create" data-bs-toggle="modal" data-bs-target="#startnewchat">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pen" viewBox="0 0 16 16">
+                                <path d="m13.498.795.149-.149a1.207 1.207 0 1 1 1.707 1.708l-.149.148a1.5 1.5 0 0 1-.059 2.059L4.854 14.854a.5.5 0 0 1-.233.131l-4 1a.5.5 0 0 1-.606-.606l1-4a.5.5 0 0 1 .131-.232l9.642-9.642a.5.5 0 0 0-.642.056L6.854 4.854a.5.5 0 1 1-.708-.708L9.44.854A1.5 1.5 0 0 1 11.5.796a1.5 1.5 0 0 1 1.998-.001m-.644.766a.5.5 0 0 0-.707 0L1.95 11.756l-.764 3.057 3.057-.764L14.44 3.854a.5.5 0 0 0 0-.708l-1.585-1.585z" />
+                            </svg>
+                        </button>
+                    </div><!--/.chat list search-->
+                    <ul class="chat-list__sidebar-tabs nav nav-tabs border-0" id="sidebarTab" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="chat-tab" data-bs-toggle="tab" href="#chat" role="tab" aria-controls="chat" aria-selected="true">
+                                <div class="position-relative">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-chat-square-text" viewBox="0 0 16 16">
+                                        <path d="M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-2.5a2 2 0 0 0-1.6.8L8 14.333 6.1 11.8a2 2 0 0 0-1.6-.8H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2.5a1 1 0 0 1 .8.4l1.9 2.533a1 1 0 0 0 1.6 0l1.9-2.533a1 1 0 0 1 .8-.4H14a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z" />
+                                        <path d="M3 3.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M3 6a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 6m0 2.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5" />
+                                    </svg>
+                                    <div class="counts">5</div>
+                                </div><span class="d-block fs-11 fw-semibold text-truncate">Chats</span>
+                            </a>
+                        </li>
+                    </ul><!--/.chat list sidebar tabs-->
+                    <div class="tab-content" id="sidebarTabContent">
+                        <div class="tab-pane fade show active" id="chat" role="tabpanel" aria-labelledby="chat-tab">
+                            <div class="chat-list__in position-relative">
+                                <h2>Recent Chat</h2>
+                                <div class="nav chat-list" role="tablist">
+                                    <a class="item-list item-list__chat d-flex align-items-start unseen active" id="list-item1-tab" data-bs-toggle="tab" href="#list-item1" role="tab" aria-controls="list-item1" aria-selected="true">
+                                        <div class="avatar">
+                                            <img src="assets/dist/img/avatar/01.jpg" alt="avatar">
+                                            <div class="status online"></div>
+                                            <div class="new bg-yellow"><span>9</span> </div>
+                                        </div>
+                                        <div class="info-text">
+                                            <h5>Alexander Kaminski</h5>
+                                            <span>Sat</span>
+                                            <p>A new feature has been updated to your...</p>
+                                        </div>
+                                    </a><!--/.chat list item-->
+                                    <a class="item-list item-list__chat d-flex align-items-start unseen" id="list-item2-tab" data-bs-toggle="tab" href="#list-item2" role="tab" aria-controls="list-item2" aria-selected="true">
+                                        <div class="avatar">
+                                            <img src="assets/dist/img/avatar/02.jpg" alt="avatar">
+                                            <div class="status online"></div>
+                                            <div class="new bg-pink"><span>+10</span></div>
+                                        </div>
+                                        <div class="info-text">
+                                            <h5>Edwin Martins</h5>
+                                            <span>10:05PM</span>
+                                            <p>How can i improve my chances of getting a deposit?</p>
+                                        </div>
+                                    </a><!--/.chat list item-->
+                                    <a class="item-list item-list__chat d-flex align-items-start seen" id="list-item3-tab" data-bs-toggle="tab" href="#list-item3" role="tab" aria-controls="list-item3" aria-selected="true">
+                                        <div class="avatar">
+                                            <img src="assets/dist/img/avatar/03.jpg" alt="avatar">
+                                            <div class="status ofline"></div>
+                                        </div>
+                                        <div class="info-text">
+                                            <h5>Gabriel North</h5>
+                                            <span>Tus</span>
+                                            <p>Hey Chris, could i ask you to help me out with variation...</p>
+                                        </div>
+                                    </a><!--/.chat list item-->
+                                    <a href="#" class="item-list item-list__chat d-flex align-items-start seen">
+                                        <div class="avatar">
+                                            <img src="assets/dist/img/avatar/04.jpg" alt="avatar">
+                                            <div class="status online"></div>
+                                        </div>
+                                        <div class="info-text">
+                                            <h5>Ethan Blackwood</h5>
+                                            <span>1/22/2019</span>
+                                            <p>By injected humour, or randomised words which...</p>
+                                        </div>
+                                    </a><!--/.chat list item-->
+                                    <a href="#" class="item-list item-list__chat d-flex align-items-start seen">
+                                        <div class="avatar">
+                                            <img src="assets/dist/img/avatar/02.jpg" alt="avatar">
+                                            <div class="status ofline"></div>
+                                            <div class="new bg-pink"><span>10</span></div>
+                                        </div>
+                                        <div class="info-text">
+                                            <h5>Alexander Steele</h5>
+                                            <span>1/18/2019</span>
+                                            <p>No more running out of the office at 4pm on Fridays!</p>
+                                        </div>
+                                    </a><!--/.chat list item-->
+                                    <a href="#" class="item-list item-list__chat d-flex align-items-start seen">
+                                        <div class="avatar">
+                                            <img src="assets/dist/img/avatar/01.jpg" alt="avatar">
+                                            <div class="status ofline"></div>
+                                        </div>
+                                        <div class="info-text">
+                                            <h5>Marcus Knight</h5>
+                                            <span>1/09/2019</span>
+                                            <p>All your favourite books at your reach! We are now mobile.</p>
+                                        </div>
+                                    </a><!--/.chat list item-->
+                                    <a href="#" class="item-list item-list__chat d-flex align-items-start unseen">
+                                        <div class="avatar">
+                                            <img src="assets/dist/img/avatar/02.jpg" alt="avatar">
+                                            <div class="status"></div>
+                                            <div class="new bg-gray"><span>?</span></div>
+                                        </div>
+                                        <div class="info-text">
+                                            <h5>Alexander Kaminski</h5>
+                                            <span>Feb 10</span>
+                                            <p>Hi Keith, I'd like to add you as a contact.</p>
+                                        </div>
+                                    </a><!--/.chat list item-->
+                                    <a href="#" class="item-list item-list__chat d-flex align-items-start seen">
+                                        <div class="avatar">
+                                            <img src="assets/dist/img/avatar/03.jpg" alt="avatar">
+                                            <div class="status"></div>
+                                        </div>
+                                        <div class="info-text">
+                                            <h5>Pranoti Deshpande</h5>
+                                            <span>Feb 9</span>
+                                            <p>Dear Deborah, your Thai massage is today at 5pm.</p>
+                                        </div>
+                                    </a><!--/.chat list item-->
+                                    <a href="#" class="item-list item-list__chat d-flex align-items-start unseen">
+                                        <div class="avatar">
+                                            <img src="assets/dist/img/avatar/04.jpg" alt="avatar">
+                                            <div class="status"></div>
+                                            <div class="new bg-green"><span>+10</span></div>
+                                        </div>
+                                        <div class="info-text">
+                                            <h5>Edwin Martins</h5>
+                                            <span>Thu</span>
+                                            <p>Unfortunately your session today has been cancelled!</p>
+                                        </div>
+                                    </a><!--/.chat list item-->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div><!--/.chat list sidebar-->
 
                 <div class="tab-content chat-panel p-0">
                     <div class="tab-pane fade" id="list-item-empty" role="tabpanel">
@@ -149,10 +289,81 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="chat-list__sidebar--right">
+                                <div class="chat-user__info d-flex align-items-center">
+                                    <div class="avatar">
+                                        <img src="assets/dist/img/avatar/01.jpg" alt="avatar">
+                                        <div class="status online"></div>
+                                    </div>
+                                    <div class="info-text">
+                                        <h5 class="m-0">Alexander Kaminski</h5>
+                                        <p class="writing">Alexander typing a message</p>
+                                    </div>
+                                </div>
+                                <div class="chatting_indicate card-body">
+                                    <h5>Conversation With Auto bot or manual</h5>
+                                    <p>Everyone in this conversation will see this.</p>
+                                    <div class="d-flex align-items-center">
+                                        <label class="toggler toggler--is-active" id="autobot">Auto bot</label>
+                                        <div class="toggle">
+                                            <input type="checkbox" id="switcher" class="check">
+                                            <b class="toggle-switch"></b>
+                                        </div>
+                                        <label class="toggler" id="manual">Manual</label>
+                                    </div>
+                                </div>
+                                <div id="accordion" class="accordion">
+                                    <div class="">
+                                        <div class="accordion-header" id="headingThree">
+                                            <h5 class="card-header__title mb-0">
+                                                <a href="javascript:void(0)" class="collapsed" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" class="bi bi-person-check" viewBox="0 0 16 16">
+                                                        <path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m1.679-4.493-1.335 2.226a.75.75 0 0 1-1.174.144l-.774-.773a.5.5 0 0 1 .708-.708l.547.548 1.17-1.951a.5.5 0 1 1 .858.514ZM11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M8 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4" />
+                                                        <path d="M8.256 14a4.474 4.474 0 0 1-.229-1.004H3c.001-.246.154-.986.832-1.664C4.484 10.68 5.711 10 8 10c.26 0 .507.009.74.025.226-.341.496-.65.804-.918C9.077 9.038 8.564 9 8 9c-5 0-6 3-6 4s1 1 1 1z" />
+                                                    </svg>
+                                                    User Details
+                                                </a>
+                                            </h5>
+                                        </div>
+                                        <div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#accordion">
+                                            <div class="card-body">
+                                                <div class="user-info">
+                                                    <div class="table-responsive">
+                                                        <table class="table border">
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td class="user-info-first">Name</td>
+                                                                    <td>Alexander Kaminski</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td class="user-info-first">ID</td>
+                                                                    <td>123</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td class="user-info-first">E-mail</td>
+                                                                    <td>example@email.com</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td class="user-info-first">URL</td>
+                                                                    <td><a href="#">https://easital.com/</a></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td class="user-info-first">Browser</td>
+                                                                    <td>Chrome</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div><!--/.chat list sidebar right-->
                         </div>
-                        <div class="chat-overlay"></div>
                     </div><!--/.chat container-->
                 </div>
+                <div class="chat-overlay"></div>
             </div>
         </div>
     </div>

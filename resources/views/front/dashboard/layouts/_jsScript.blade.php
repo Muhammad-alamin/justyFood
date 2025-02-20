@@ -27,6 +27,7 @@
 <script
     src="{{ asset('front/dashboard/assets/plugins/jquery-fancyfileuploader/fancy-file-uploader/jquery.fancy-fileupload.js') }}">
 </script>
+<script src="{{ asset('front/dashboard/assets/dist/js/messenger.active.js') }}"></script>
 
 
 <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
