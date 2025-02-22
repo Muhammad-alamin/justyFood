@@ -22,7 +22,7 @@
                             <a class="nav-link active" id="chat-tab" data-bs-toggle="tab" href="#chat" role="tab" aria-controls="chat" aria-selected="true">
                                 <div class="position-relative">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-chat-square-text" viewBox="0 0 16 16">
-                                        <path d="M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-2.5a2 2 0 0 0-1.6.8L8 14.333 6.1 11.8a2 2 0 0 0-1.6-.8H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2.5a1 1 0 0 1 .8.4l1.9 2.533a1 1 0 0 0 1.6 0l1.9-2.533a1 1 0 0 1 .8-.4H14a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z" />
+                                        <path d="M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-2.5a2 2 0 0 0-1.6.8L8 14.333 6.1 11.8a2 2 0 0 0-1.6-.8H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2.5a1 1 0 0 1 .8.4l1.9 2.533a1 1 0 0 0 1.6 0l1.9-2.533a1 1 0 0 1 .8-.4H14a2 2 0 0 0 2-2V2a2 2 2 0 0 0-2-2z" />
                                         <path d="M3 3.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M3 6a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 6m0 2.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5" />
                                     </svg>
                                     {{-- <div class="counts">5</div> --}}
@@ -357,7 +357,7 @@
                                 <!-- File Name Display (Placed Above chat-area-bottom) -->
                                 <div class="chat-area-container">
                                     <div id="file-display-area" class="d-flex align-items-center" style="display: none !important;">
-                                        <span id="file-name-display"></span>
+                                        <span id="file-name-display" style="color: green !important;"></span>
                                         <button type="button" id="remove-file" class="remove-file-btn">X</button>
                                     </div>
                                     <div class="chat-area-bottom d-flex align-items-center">
@@ -370,7 +370,8 @@
                                                 <input type="file" name="file" id="attachment-file" value="">
                                                 <span class="align-items-center attach btn btn-primary d-flex justify-content-center ms-3 p-0 rounded-circle text-white">
                                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-paperclip" viewBox="0 0 16 16">
-                                                        <path d="M4.5 3a2.5 2.5 0 0 1 5 0v9a1.5 1.5 0 0 1-3 0V5a.5.5 0 0 1 1 0v7a.5.5 0 0 0 1 0V3a1.5 1.5 0 1 0-3 0v9a2.5 2.5 0 0 0 5 0V5a.5.5 0 0 1 1 0v7a3.5 3.5 0 1 1-7 0z"/>
+                                                        <path d="M4.5 3a2.5 2.5 0 0 1 5 0v9a1.5 1.5 0 0 1-3 0V5a.5.5 0 0 1 1 0v7a.5.5 0 0 0 1 0V3a1.5 1.5 0 1 0-3
+ 0v9a2.5 2.5 0 0 0 5 0V5a.5.5 0 0 1 1 0v7a3.5 3.5 0 1 1-7 0z"/>
                                                     </svg>
                                                 </span>
                                             </label>
@@ -581,116 +582,164 @@
 
 <script>
     $(document).ready(function() {
-        const fileInput = $('#attachment-file');
-        let fileDisplayArea = $('#file-display-area');
-        const fileNameDisplay = $('#file-name-display');
-        const removeFileButton = $('#remove-file');
-        const sendMessageButton = $('.chat-area-bottom button[type="submit"]');
-        const messageTextarea = $('#message-text');
+    const fileInput = $('#attachment-file');
+    let fileDisplayArea = $('#file-display-area');
+    const fileNameDisplay = $('#file-name-display');
+    const removeFileButton = $('#remove-file');
+    const sendMessageButton = $('.chat-area-bottom button[type="submit"]');
+    const messageTextarea = $('#message-text');
 
-
-        // Function to disable/enable the send button based on input
-        function updateSendButtonState() {
-            if (messageTextarea.val().trim() === '' && fileInput.val() === '') {
-                sendMessageButton.prop('disabled', true);  // Disable the button
-                sendMessageButton.css('opacity', 0.5);   // Optional: Visually indicate it's disabled
-                sendMessageButton.css('cursor', 'not-allowed');
-            } else {
-                sendMessageButton.prop('disabled', false); // Enable the button
-                sendMessageButton.css('opacity', 1);
-                sendMessageButton.css('cursor', 'pointer');
-            }
+    // Function to disable/enable the send button based on input
+    function updateSendButtonState() {
+        if (messageTextarea.val().trim() === '' && fileInput.val() === '') {
+            sendMessageButton.prop('disabled', true);
+            sendMessageButton.css('opacity', 0.5);
+            sendMessageButton.css('cursor', 'not-allowed');
+        } else {
+            sendMessageButton.prop('disabled', false);
+            sendMessageButton.css('opacity', 1);
+            sendMessageButton.css('cursor', 'pointer');
         }
+    }
 
-        // Initial state on page load
+    // Initial state on page load
+    updateSendButtonState();
+
+    // Check state on textarea input
+    messageTextarea.on('input', function() {
         updateSendButtonState();
+    });
 
-        // Check state on textarea input
-        messageTextarea.on('input', function() {
-            updateSendButtonState();
-        });
+    // Check state on file input change
+    fileInput.on('change', function() {
+        updateSendButtonState();
+    });
 
-        // Check state on file input change
-        fileInput.on('change', function() {
-            updateSendButtonState();
-        });
+    // Clear file input value before opening the file dialog
+    fileInput.on('click', function() {
+        fileInput.val('');
+    });
 
+    // Handle file selection
+    fileInput.on('change', function(e) {
+        const file = e.target.files[0];
 
-        // Clear file input value before opening the file dialog
-        fileInput.on('click', function() {
-            fileInput.val('');
-        });
-
-        // Handle file selection
-        fileInput.on('change', function(e) {
-            const file = e.target.files[0];
-
-            if (file) {
-                // Update file name display and show the file display area
-                fileNameDisplay.text(file.name);
-                fileDisplayArea.show();
-                removeFileButton.show();
-            } else {
-                clearFileDisplay();
-            }
-        });
-
-        // Handle file removal
-        removeFileButton.on('click', function() {
+        if (file) {
+            // Update file name display and show the file display area
+            fileNameDisplay.text(file.name);
+            fileDisplayArea.show();
+            removeFileButton.show();
+        } else {
             clearFileDisplay();
-        });
-
-        // Clear file display area
-        function clearFileDisplay() {
-            fileInput.val('');                 // Clear file input value
-            fileNameDisplay.text('');          // Clear file name display
-            fileDisplayArea.hide();            // Hide the file display area
-            removeFileButton.hide();           // Hide the remove button
-            updateSendButtonState();            // Update send button state
         }
+    });
 
-        // Handle form submission
-        $('#send-message-form').on('submit', function(e) {
-            e.preventDefault();
-            updateSendButtonState();            //Ensure button is enabled
-            if(sendMessageButton.prop('disabled')) return; //Prevent submission if disabled
+    // Handle file removal
+    removeFileButton.on('click', function() {
+        clearFileDisplay();
+    });
 
-            let formData = new FormData(this);
+    // Clear file display area
+    function clearFileDisplay() {
+        fileInput.val('');
+        fileNameDisplay.text('');
+        fileDisplayArea.hide();
+        removeFileButton.hide();
+        updateSendButtonState();
+    }
 
-            $.ajax({
-                url: "{{ route('send.message') }}",
-                type: "POST",
-                data: formData,
-                contentType: false,
-                processData: false,
-                success: function(response) {
-                    if (response.status === '200') {
-                        if ($('.message-content-scroll .empty').length) {
-                            $('.message-content-scroll .empty').remove();
-                        }
-                        $('.message-content-scroll .position-relative').append(response.message);
-                        $('#send-message-form')[0].reset();
-                        clearFileDisplay();
-                        $('.message-content-scroll').scrollTop($('.message-content-scroll')[0].scrollHeight);
+    // Handle form submission
+    $('#send-message-form').on('submit', function(e) {
+        e.preventDefault();
+        updateSendButtonState();
+        if(sendMessageButton.prop('disabled')) return;
+
+        let formData = new FormData(this);
+
+        $.ajax({
+            url: "{{ route('send.message') }}",
+            type: "POST",
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function(response) {
+                if (response.status === '200') {
+                    if ($('.message-content-scroll .empty').length) {
+                        $('.message-content-scroll .empty').remove();
                     }
-                },
-                error: function(xhr, status, error) {
-                    console.error("AJAX error:", error);
+                    // Append the message constructed with the array of message
+                        let messageHtml = `
+                            <div class="message ${response.message_array.from_id == {{ Auth::user()->id }} ? 'me' : ''}">
+                                ${response.message_array.from_id != {{ Auth::user()->id }} ? `<img class="avatar" src="${response.message_array.sender_avatar}" data-bs-toggle="tooltip" data-placement="top" title="" alt="avatar" data-original-title="Keith">` : ''}
+                                <div class="text-main">
+                                    <span class="time-ago">${response.message_array.formatted_time}</span>
+                                    <div class="text-group ${response.message_array.from_id == {{ Auth::user()->id }} ? 'me' : ''}">
+                                        <div class="text ${response.message_array.from_id == {{ Auth::user()->id }} ? 'me' : ''}">
+                                            <p>${response.message_array.body}</p>
+                                            ${response.message_array.attachment ? (function() {
+                                                let attachmentData = JSON.parse(response.message_array.attachment);
+                                                if (attachmentData && attachmentData.new_name && ['jpg', 'jpeg', 'png', 'gif'].includes(attachmentData.new_name.split('.').pop().toLowerCase())) {
+                                                    return `<img src="${attachmentData.url}" alt="Image Attachment" style="max-width: 200px; max-height: 200px;">`;
+                                                } else if (attachmentData && attachmentData.new_name) {
+                                                    return `<a href="/chatify/download/${attachmentData.new_name}"><i class="fas fa-file"></i> Download File</a>`;
+                                                }
+                                                return '';
+                                            })() : ''}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    $('.message-content-scroll .position-relative').append(messageHtml);
+                    $('#send-message-form')[0].reset();
+                    clearFileDisplay();
+                    $('.message-content-scroll').scrollTop($('.message-content-scroll')[0].scrollHeight);
                 }
-            });
-        });
-
-        // Pusher setup
-        var pusher = new Pusher('e97a95b293c9d374717b', { cluster: 'ap1' });
-        var channel = pusher.subscribe('private-chatify.{{ $id }}');
-        channel.bind('messaging', function(data) {
-            if ($('.message-content-scroll .empty').length) {
-                $('.message-content-scroll .empty').remove();
+            },
+            error: function(xhr, status, error) {
+                console.error("AJAX error:", error);
             }
-            $('.message-content-scroll .position-relative').append(data.message);
-            $('.message-content-scroll').scrollTop($('.message-content-scroll')[0].scrollHeight);
         });
     });
+
+    // Pusher setup
+    var pusher = new Pusher('e97a95b293c9d374717b', { cluster: 'ap1' });
+    var channel = pusher.subscribe('private-chatify.{{ $id }}');
+    channel.bind('messaging', function(data) {
+        if ($('.message-content-scroll .empty').length) {
+            $('.message-content-scroll .empty').remove();
+        }
+
+        // Construct the HTML for the new message using the received data
+        let messageHtml = `
+            <div class="message ${data.message_array.from_id == {{ Auth::user()->id }} ? 'me' : ''}">
+                ${data.message_array.from_id != {{ Auth::user()->id }} ? `<img class="avatar" src="${data.message_array.sender_avatar}" data-bs-toggle="tooltip" data-placement="top" title="" alt="avatar" data-original-title="Keith">` : ''}
+                <div class="text-main">
+                    <span class="time-ago">${data.message_array.formatted_time}</span>
+                    <div class="text-group ${data.message_array.from_id == {{ Auth::user()->id }} ? 'me' : ''}">
+                        <div class="text ${data.message_array.from_id == {{ Auth::user()->id }} ? 'me' : ''}">
+                            <p>${data.message_array.body}</p>
+                            ${data.message_array.attachment ? (function() {
+                                let attachmentData = JSON.parse(data.message_array.attachment);
+                                if (attachmentData && attachmentData.new_name && ['jpg', 'jpeg', 'png', 'gif'].includes(attachmentData.new_name.split('.').pop().toLowerCase())) {
+                                    return `<img src="${attachmentData.url}" alt="Image Attachment" style="max-width: 200px; max-height: 200px;">`;
+                                } else if (attachmentData && attachmentData.new_name) {
+                                    return `<a href="/chatify/download/${attachmentData.new_name}"><i class="fas fa-file"></i> Download File</a>`;
+                                }
+                                return '';
+                            })() : ''}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        $('.message-content-scroll .position-relative').append(messageHtml);
+        $('.message-content-scroll').scrollTop($('.message-content-scroll')[0].scrollHeight);
+    });
+
+    //The rest of your document.ready() code
+});
 </script>
 
 
