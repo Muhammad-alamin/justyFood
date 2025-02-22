@@ -8,19 +8,14 @@
             <div class="chat-container m-0 overflow-hidden position-relative rounded-4 row">
                 <div class="chat-list__sidebar p-0">
                     <div class="chat-list__search position-relative">
-                        <form class="form-inline position-relative">
-                            <input type="search" class="form-control" placeholder="People Groups and Messages">
-                            <button type="button" class="btn btn-link loop">
+                        <form class="form-inline position-relative" id="searchForm">
+                            <input type="text" class="form-control messenger-search" placeholder="People Groups and Messages" id="searchInput">
+                            <button type="button" class="btn btn-link loop" id="searchButton">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
                                     <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
                                 </svg>
                             </button>
                         </form>
-                        <button class="btn create" data-bs-toggle="modal" data-bs-target="#startnewchat">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pen" viewBox="0 0 16 16">
-                                <path d="m13.498.795.149-.149a1.207 1.207 0 1 1 1.707 1.708l-.149.148a1.5 1.5 0 0 1-.059 2.059L4.854 14.854a.5.5 0 0 1-.233.131l-4 1a.5.5 0 0 1-.606-.606l1-4a.5.5 0 0 1 .131-.232l9.642-9.642a.5.5 0 0 0-.642.056L6.854 4.854a.5.5 0 1 1-.708-.708L9.44.854A1.5 1.5 0 0 1 11.5.796a1.5 1.5 0 0 1 1.998-.001m-.644.766a.5.5 0 0 0-.707 0L1.95 11.756l-.764 3.057 3.057-.764L14.44 3.854a.5.5 0 0 0 0-.708l-1.585-1.585z" />
-                            </svg>
-                        </button>
                     </div><!--/.chat list search-->
                     <ul class="chat-list__sidebar-tabs nav nav-tabs border-0" id="sidebarTab" role="tablist">
                         <li class="nav-item">
@@ -30,8 +25,31 @@
                                         <path d="M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-2.5a2 2 0 0 0-1.6.8L8 14.333 6.1 11.8a2 2 0 0 0-1.6-.8H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2.5a1 1 0 0 1 .8.4l1.9 2.533a1 1 0 0 0 1.6 0l1.9-2.533a1 1 0 0 1 .8-.4H14a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z" />
                                         <path d="M3 3.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M3 6a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 6m0 2.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5" />
                                     </svg>
-                                    <div class="counts">5</div>
+                                    {{-- <div class="counts">5</div> --}}
                                 </div><span class="d-block fs-11 fw-semibold text-truncate">Chats</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="phone-tab" data-bs-toggle="tab" href="#phone" role="tab" aria-controls="phone" aria-selected="true">
+                                <div class="position-relative">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-people" viewBox="0 0 16 16">
+                                        <path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1A.261.261 0 0 1 7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002a.274.274 0 0 1-.014.002H7.022ZM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6.936 9.28a5.88 5.88 0 0 0-1.23-.247A7.35 7.35 0 0 0 5 9c-4 0-5 3-5 4 0 .667.333 1 1 1h4.216A2.238 2.238 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816M4.92 10A5.493 5.493 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4" />
+                                    </svg>
+                                </div><span class="d-block fs-11 fw-semibold text-truncate">Online users</span>
+                            </a>
+                        </li>
+                        <!-- Notifications Tab -->
+                        <li class="nav-item">
+                            <a class="nav-link" id="notifications-tab" data-bs-toggle="tab" href="#notifications" role="tab" aria-controls="notifications" aria-selected="false">
+                                <div class="position-relative">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-bell" viewBox="0 0 16 16">
+                                        <path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2M8 1.918l-.797.161A4.002 4.002 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4.002 4.002 0 0 0-3.203-3.92L8 1.917zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5.002 5.002 0 0 1 13 6c0 .88.32 4.2 1.22 6" />
+                                    </svg>
+                                    @if($unreadNotificationsCount > 0)
+                                        <div class="counts">{{ $unreadNotificationsCount }}</div>
+                                    @endif
+                                </div>
+                                <span class="d-block fs-11 fw-semibold text-truncate">Notifications</span>
                             </a>
                         </li>
                     </ul><!--/.chat list sidebar tabs-->
@@ -39,116 +57,190 @@
                         <div class="tab-pane fade show active" id="chat" role="tabpanel" aria-labelledby="chat-tab">
                             <div class="chat-list__in position-relative">
                                 <h2>Recent Chat</h2>
-                                <div class="nav chat-list" role="tablist">
-                                    <a class="item-list item-list__chat d-flex align-items-start unseen active" id="list-item1-tab" data-bs-toggle="tab" href="#list-item1" role="tab" aria-controls="list-item1" aria-selected="true">
+                                <div class="nav chat-list" role="tablist" id="contactList">
+                                    @foreach($contacts as $contact)
+                                    <a class="item-list item-list__chat d-flex align-items-start unseen @if($targetUser && $contact['user']->id == $targetUser->id) active @endif"
+                                       id="list-item{{ $contact['user']->id }}-tab"
+                                       href="{{ route('user', $contact['user']->id) }}"  {{--  REMOVED data-bs-toggle="tab"  data-bs-target --}}
+                                       role="tab" aria-controls="list-item{{ $contact['user']->id }}"
+                                       aria-selected="{{ $targetUser && $contact['user']->id == $targetUser->id ? 'true' : 'false' }}">
                                         <div class="avatar">
-                                            <img src="assets/dist/img/avatar/01.jpg" alt="avatar">
+                                            <img src="{{ asset('storage/users-avatar/' . $contact['user']->avatar) }}" alt="avatar">
                                             <div class="status online"></div>
-                                            <div class="new bg-yellow"><span>9</span> </div>
+                                            {{-- @if($contact['unread_count'] > 0)
+                                                <div class="new bg-yellow"><span>{{ $contact['unread_count'] }}</span></div>
+                                            @endif --}}
                                         </div>
                                         <div class="info-text">
-                                            <h5>Alexander Kaminski</h5>
-                                            <span>Sat</span>
-                                            <p>A new feature has been updated to your...</p>
+                                            <h5>{{ $contact['user']->name }}</h5>
+                                            <span>{{ $contact['last_message_time'] }}</span>
+                                            <p>
+                                                @if($contact['last_message'])
+                                                    {{ Str::limit($contact['last_message'], 30) }}
+                                                @elseif($contact['last_message_attachment'])
+                                                    Attachment: {{ Str::limit($contact['last_message_attachment'], 30) }}
+                                                @else
+                                                    No messages yet
+                                                @endif
+                                            </p>
                                         </div>
                                     </a><!--/.chat list item-->
-                                    <a class="item-list item-list__chat d-flex align-items-start unseen" id="list-item2-tab" data-bs-toggle="tab" href="#list-item2" role="tab" aria-controls="list-item2" aria-selected="true">
-                                        <div class="avatar">
-                                            <img src="assets/dist/img/avatar/02.jpg" alt="avatar">
-                                            <div class="status online"></div>
-                                            <div class="new bg-pink"><span>+10</span></div>
-                                        </div>
-                                        <div class="info-text">
-                                            <h5>Edwin Martins</h5>
-                                            <span>10:05PM</span>
-                                            <p>How can i improve my chances of getting a deposit?</p>
-                                        </div>
-                                    </a><!--/.chat list item-->
-                                    <a class="item-list item-list__chat d-flex align-items-start seen" id="list-item3-tab" data-bs-toggle="tab" href="#list-item3" role="tab" aria-controls="list-item3" aria-selected="true">
-                                        <div class="avatar">
-                                            <img src="assets/dist/img/avatar/03.jpg" alt="avatar">
-                                            <div class="status ofline"></div>
-                                        </div>
-                                        <div class="info-text">
-                                            <h5>Gabriel North</h5>
-                                            <span>Tus</span>
-                                            <p>Hey Chris, could i ask you to help me out with variation...</p>
-                                        </div>
-                                    </a><!--/.chat list item-->
-                                    <a href="#" class="item-list item-list__chat d-flex align-items-start seen">
-                                        <div class="avatar">
-                                            <img src="assets/dist/img/avatar/04.jpg" alt="avatar">
-                                            <div class="status online"></div>
-                                        </div>
-                                        <div class="info-text">
-                                            <h5>Ethan Blackwood</h5>
-                                            <span>1/22/2019</span>
-                                            <p>By injected humour, or randomised words which...</p>
-                                        </div>
-                                    </a><!--/.chat list item-->
-                                    <a href="#" class="item-list item-list__chat d-flex align-items-start seen">
-                                        <div class="avatar">
-                                            <img src="assets/dist/img/avatar/02.jpg" alt="avatar">
-                                            <div class="status ofline"></div>
-                                            <div class="new bg-pink"><span>10</span></div>
-                                        </div>
-                                        <div class="info-text">
-                                            <h5>Alexander Steele</h5>
-                                            <span>1/18/2019</span>
-                                            <p>No more running out of the office at 4pm on Fridays!</p>
-                                        </div>
-                                    </a><!--/.chat list item-->
-                                    <a href="#" class="item-list item-list__chat d-flex align-items-start seen">
-                                        <div class="avatar">
-                                            <img src="assets/dist/img/avatar/01.jpg" alt="avatar">
-                                            <div class="status ofline"></div>
-                                        </div>
-                                        <div class="info-text">
-                                            <h5>Marcus Knight</h5>
-                                            <span>1/09/2019</span>
-                                            <p>All your favourite books at your reach! We are now mobile.</p>
-                                        </div>
-                                    </a><!--/.chat list item-->
-                                    <a href="#" class="item-list item-list__chat d-flex align-items-start unseen">
-                                        <div class="avatar">
-                                            <img src="assets/dist/img/avatar/02.jpg" alt="avatar">
-                                            <div class="status"></div>
-                                            <div class="new bg-gray"><span>?</span></div>
-                                        </div>
-                                        <div class="info-text">
-                                            <h5>Alexander Kaminski</h5>
-                                            <span>Feb 10</span>
-                                            <p>Hi Keith, I'd like to add you as a contact.</p>
-                                        </div>
-                                    </a><!--/.chat list item-->
-                                    <a href="#" class="item-list item-list__chat d-flex align-items-start seen">
-                                        <div class="avatar">
-                                            <img src="assets/dist/img/avatar/03.jpg" alt="avatar">
-                                            <div class="status"></div>
-                                        </div>
-                                        <div class="info-text">
-                                            <h5>Pranoti Deshpande</h5>
-                                            <span>Feb 9</span>
-                                            <p>Dear Deborah, your Thai massage is today at 5pm.</p>
-                                        </div>
-                                    </a><!--/.chat list item-->
-                                    <a href="#" class="item-list item-list__chat d-flex align-items-start unseen">
-                                        <div class="avatar">
-                                            <img src="assets/dist/img/avatar/04.jpg" alt="avatar">
-                                            <div class="status"></div>
-                                            <div class="new bg-green"><span>+10</span></div>
-                                        </div>
-                                        <div class="info-text">
-                                            <h5>Edwin Martins</h5>
-                                            <span>Thu</span>
-                                            <p>Unfortunately your session today has been cancelled!</p>
-                                        </div>
-                                    </a><!--/.chat list item-->
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="phone" role="tabpanel" aria-labelledby="phone-tab">
+                            <div class="chat-list__in position-relative">
+                                <h2>Online Users</h2>
+                                <div class="online-visitor">
+                                    @foreach($onlineUsers as $user)
+                                        <a href="{{ route('user', $user->id) }}" class="visitor-history"
+                                           data-bs-toggle="popover" data-trigger="hover" data-placement="right"
+                                           title="User Info"
+                                           data-content="<div class='chat-user__info chat-user__info-popover user-info d-flex align-items-center'>
+                                                            <div class='avatar'>
+                                                                <img src='{{ asset('storage/users-avatar/' . $user->avatar) }}' alt='avatar'>
+                                                                <div class='status online'></div>
+                                                            </div>
+                                                            <div class='info-text'>
+                                                                <table class='table m-0'>
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td class='user-info-first'>Name</td>
+                                                                            <td class='text-muted'>{{ $user->name }}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td class='user-info-first'>ID</td>
+                                                                            <td class='text-muted'>{{ $user->id }}</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td class='user-info-first'>E-mail</td>
+                                                                            <td class='text-muted'>{{ $user->email }}</td>
+                                                                        </tr>
+                                                                        {{-- You can add more user details here --}}
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>">
+                                            <div><span class="visitor-id">{{ $user->name }}</span></div>
+                                        </a><!--/.visitor history-->
+                                    @endforeach
+                                    @if(count($onlineUsers) == 0)
+                                        <p class="message-hint center-el"><span>No online users at the moment.</span></p>
+                                    @endif
+                                </div><!--/.online visitor-->
+                            </div>
+                        </div>
+                        <script>
+                            $(function () {
+                              $('[data-bs-toggle="popover"]').popover({
+                                html: true // Enable HTML content for popovers
+                              })
+                            })
+                          </script>
+                        <!-- Notifications Tab Content -->
+                        <div class="tab-pane fade" id="notifications" role="tabpanel" aria-labelledby="notifications-tab">
+                            <div class="chat-list__in position-relative">
+                                <h2>Notifications</h2>
+                                <div class="nav notification-list">
+                                    @if(count($unreadNotifications) > 0)
+                                        @foreach($unreadNotifications as $notification)
+                                            <a class="item-list item-list__contact d-flex align-items-center" href="{{ route('user', $notification->data['sender_id']) }}">  <!-- Assuming your route is named 'user' and requires the sender's ID -->
+                                                <div class="avatar">
+                                                    <img src="{{ asset('storage/users-avatar/' . $notification->data['sender_avatar']) }}" alt="avatar">  <!--  Use sender's avatar from the notification data -->
+                                                </div>
+                                                <div class="info-text">
+                                                    <h5>{{ $notification->data['sender_name'] }} sent you a new message.</h5>  <!-- Use sender's name from the notification data -->
+                                                    <p>{{ $notification->created_at->format('F d, Y h:i A') }}</p>  <!-- Format the notification timestamp -->
+                                                </div>
+                                            </a><!--/.chat list item-->
+                                        @endforeach
+                                    @else
+                                        <p class="message-hint center-el"><span>No new notifications.</span></p>
+                                    @endif
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div><!--/.chat list sidebar-->
+
+                <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+                <script>
+                    $(document).ready(function() {
+                        $('#searchButton').on('click', function(e) {
+                            e.preventDefault();
+                            let searchText = $('#searchInput').val();
+
+                            if (searchText) {
+                                $.ajax({
+                                    url: "{{ route('chatify.search') }}", // Your search route
+                                    type: "GET",
+                                    data: {
+                                        input: searchText
+                                    },
+                                    success: function(response) {
+                                        // Update the contact list with the search results
+                                        $('#contactList').html(response.records);
+                                        // Hide or show elements based on search results
+
+                                        // Clear contacts list if there are no records
+                                        if (response.total < 1) {
+                                            $('#contactList').html('<p class="message-hint center-el"><span>Nothing to show.</span></p>');
+                                        }
+                                        //Hide the default contactlist div
+                                        //$('.nav chat-list').hide();
+                                        // Show the search results
+                                        //$('.search-records').show();
+
+                                    },
+                                    error: function(xhr, status, error) {
+                                        console.error("AJAX error:", error);
+                                        // Optionally display an error message to the user
+                                        $('#contactList').html('<p class="message-hint center-el"><span>Search failed. Please try again.</span></p>');
+                                    }
+                                });
+                            } else {
+                                // If the search input is empty, restore the original contact list
+                                $.ajax({
+                                    url: "{{ route('chatify.search') }}", // Your search route
+                                    type: "GET",
+                                    data: {
+                                        input: searchText
+                                    },
+                                    success: function(response) {
+                                        // Update the contact list with the search results
+                                        $('#contactList').html(response.records);
+                                        // Hide or show elements based on search results
+
+                                        // Clear contacts list if there are no records
+                                        if (response.total < 1) {
+                                            $('#contactList').html('<p class="message-hint center-el"><span>Nothing to show.</span></p>');
+                                        }
+                                        //Hide the default contactlist div
+                                        //$('.nav chat-list').hide();
+                                        // Show the search results
+                                        //$('.search-records').show();
+
+                                    },
+                                    error: function(xhr, status, error) {
+                                        console.error("AJAX error:", error);
+                                        // Optionally display an error message to the user
+                                        $('#contactList').html('<p class="message-hint center-el"><span>Search failed. Please try again.</span></p>');
+                                    }
+                                });
+
+                            }
+                        });
+
+                        //Trigger search when pressing Enter key
+                        $('#searchInput').keypress(function(e) {
+                            if (e.which == 13) { // 13 is the Enter key's keycode
+                                $('#searchButton').click();
+                                return false; //Prevent the default form submission
+                            }
+                        });
+                    });
+                </script>
 
                 <div class="tab-content chat-panel p-0">
                     <div class="tab-pane fade" id="list-item-empty" role="tabpanel">
@@ -170,10 +262,8 @@
                         aria-labelledby="list-item1-tab">
                         <div class="chat-header d-flex align-items-center">
                             <button type="button" class="btn chat-sidebar-collapse d-block d-xl-none">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="currentColor"
-                                    class="bi bi-grid" viewBox="0 0 16 16">
-                                    <path
-                                        d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5zM2.5 2a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zm6.5.5A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zM1 10.5A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zm6.5.5A1.5 1.5 0 0 1 10.5 9h3A1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5z" />
+                                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="currentColor" class="bi bi-grid" viewBox="0 0 16 16">
+                                    <path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5zM2.5 2a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zm6.5.5A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zM1 10.5A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zm6.5.5A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5z"></path>
                                 </svg>
                             </button>
                             <!-- chat list sidebar collapse button -->
@@ -181,6 +271,11 @@
                                 <h5><a href="#">{{ $targetUser->name }}</a></h5>
                                 <span>Last seen {{ $targetUser->active_status ? 'Online' : \Carbon\Carbon::parse($targetUser->updated_at)->diffForHumans() }}</span>
                             </div>
+                            <button class="btn d-block d-lg-none chat-settings-collapse" title="Settings">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="currentColor" class="bi bi-sliders" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M11.5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M9.05 3a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0V3zM4.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M2.05 8a2.5 2.5 0 0 1 4.9 0H16v1H6.95a2.5 2.5 0 0 1-4.9 0H0V8zm9.45 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m-2.45 1a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0v-1z"></path>
+                                </svg>
+                            </button>
                         </div>
                         <div class="messenger-dialog row m-0">
                             <div class="messenger-dialog__area p-0">
@@ -292,24 +387,12 @@
                             <div class="chat-list__sidebar--right">
                                 <div class="chat-user__info d-flex align-items-center">
                                     <div class="avatar">
-                                        <img src="assets/dist/img/avatar/01.jpg" alt="avatar">
-                                        <div class="status online"></div>
+                                        <img src="{{ asset('storage/users-avatar/' . $targetUser->avatar) }}" alt="avatar">
+                                        <div class="status {{ $targetUser->active_status ? 'online' : 'offline' }}"></div>
                                     </div>
                                     <div class="info-text">
-                                        <h5 class="m-0">Alexander Kaminski</h5>
-                                        <p class="writing">Alexander typing a message</p>
-                                    </div>
-                                </div>
-                                <div class="chatting_indicate card-body">
-                                    <h5>Conversation With Auto bot or manual</h5>
-                                    <p>Everyone in this conversation will see this.</p>
-                                    <div class="d-flex align-items-center">
-                                        <label class="toggler toggler--is-active" id="autobot">Auto bot</label>
-                                        <div class="toggle">
-                                            <input type="checkbox" id="switcher" class="check">
-                                            <b class="toggle-switch"></b>
-                                        </div>
-                                        <label class="toggler" id="manual">Manual</label>
+                                        <h5 class="m-0">{{ $targetUser->name }}</h5>
+                                        <p class="writing">{{ $targetUser->active_status ? $targetUser->name . ' is online' : 'Last seen ' . \Carbon\Carbon::parse($targetUser->updated_at)->diffForHumans() }}</p>
                                     </div>
                                 </div>
                                 <div id="accordion" class="accordion">
@@ -333,23 +416,23 @@
                                                             <tbody>
                                                                 <tr>
                                                                     <td class="user-info-first">Name</td>
-                                                                    <td>Alexander Kaminski</td>
+                                                                    <td>{{ $targetUser->name }}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td class="user-info-first">ID</td>
-                                                                    <td>123</td>
+                                                                    <td class="user-info-first">Country</td>
+                                                                    <td>{{ $targetUser->country }}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td class="user-info-first">E-mail</td>
-                                                                    <td>example@email.com</td>
+                                                                    <td>{{ $targetUser->email }}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td class="user-info-first">URL</td>
-                                                                    <td><a href="#">https://easital.com/</a></td>
+                                                                    <td class="user-info-first">Address</td>
+                                                                    <td>{{ $targetUser->address }}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td class="user-info-first">Browser</td>
-                                                                    <td>Chrome</td>
+                                                                    <td class="user-info-first">Mobile</td>
+                                                                    <td>{{ $targetUser->mobile }}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
@@ -560,5 +643,35 @@
     });
 </script>
 
+
+<script>
+    $(document).ready(function() {
+  $('#notifications-tab').on('shown.bs.tab', function (e) { // Use 'shown.bs.tab'
+
+    // Make an AJAX request to mark all notifications as read
+    $.ajax({
+      url: "{{ route('notifications.markAllRead') }}", // The route to your controller method
+      type: "POST",
+      data: {
+        _token: "{{ csrf_token() }}" // Include the CSRF token for security
+      },
+      success: function (response) {
+        if (response.status === 'success') {
+          // Update the notification count to 0 on the page
+          $('.counts').remove(); // Remove the count badge
+
+          // You might also want to refresh the notification list to remove already seen ones:
+          // $('#notifications').load(location.href + ' #notifications > *'); // Reload just the content of the notification tab
+        } else {
+          console.error('Failed to mark notifications as read.');
+        }
+      },
+      error: function (xhr, status, error) {
+        console.error("AJAX error:", error);
+      }
+    });
+  });
+});
+</script>
 
 @endsection

@@ -9,9 +9,10 @@ use Illuminate\Notifications\Notifiable;
 use App\Notifications\ResetPasswordNotification;
 
 
+
 class User extends Authenticatable
 {
-    use Notifiable;
+    use Notifiable, Notifiable;
 
     /**
      * The attributes that are mass assignable.

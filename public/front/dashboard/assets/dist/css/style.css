@@ -4,7 +4,7 @@
 * Author URL: https://themeforest.net/user/easital_tech
 * Version: 2.2
 */
-/* Table of contents 
+/* Table of contents
 -------------------------------------------
     - Google fonts
     - General Styles
@@ -2334,7 +2334,7 @@ div.dt-button-info {
 .chat-list__sidebar .chat-list__in .item-list .status.online,
 .chat-user__info .status.online,
 .chat-panel .chat-header .online {
-    background-color: #F84525;
+    background-color: green;
 }
 
 .chat-list__sidebar .chat-list__in .item-list .status.ofline,
