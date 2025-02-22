@@ -1550,7 +1550,7 @@ div.dt-button-info {
 .dark .form-select {
     background-color: #191e25;
     border-color: rgba(239, 242, 247, 0.2);
-    color: #fff;
+    /* color: #fff; */
 }
 
 .dark .form-control::-moz-placeholder {

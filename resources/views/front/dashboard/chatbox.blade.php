@@ -151,7 +151,7 @@
                                                 </div>
                                                 <div class="info-text">
                                                     <h5>{{ $notification->data['sender_name'] }} sent you a new message.</h5>  <!-- Use sender's name from the notification data -->
-                                                    <p>{{ $notification->created_at->format('F d, Y h:i A') }}</p>  <!-- Format the notification timestamp -->
+                                                    <p>{{ $notification->created_at->format('F d, Y H:i') }}</p>  <!-- Format the notification timestamp -->
                                                 </div>
                                             </a><!--/.chat list item-->
                                         @endforeach
@@ -343,7 +343,7 @@
                                                 @endif
                                             @endforeach
                                         @else
-                                            <div class="align-items-center d-flex empty justify-content-center p-0 position-relative">
+                                            <div class="align-items-center d-flex empty justify-content-center p-0 position-relative" style="margin-bottom: 20px;">
                                                 <div class="no-messages">
                                                     <img src="{{ asset('front/dashboard/assets/dist/img/message.png') }}"
                                                         alt="" height="150" class="mb-3">
@@ -375,7 +375,7 @@
                                                 </span>
                                             </label>
 
-                                            <button type="submit" class="align-items-center btn d-flex end-0 justify-content-center p-0 position-absolute send top-0">
+                                            <button type="submit" class="align-items-center btn d-flex end-0 justify-content-center p-0 position-absolute send top-0" style="border: none !important;">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-send" viewBox="0 0 16 16">
                                                     <path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576zm6.787-8.201L1.591 6.602l4.339 2.76 7.494-7.493Z"/>
                                                 </svg>
@@ -393,6 +393,18 @@
                                     <div class="info-text">
                                         <h5 class="m-0">{{ $targetUser->name }}</h5>
                                         <p class="writing">{{ $targetUser->active_status ? $targetUser->name . ' is online' : 'Last seen ' . \Carbon\Carbon::parse($targetUser->updated_at)->diffForHumans() }}</p>
+                                    </div>
+                                </div>
+                                <div class="chatting_indicate card-body" style="display: none !important;">
+                                    <h5>Conversation With Auto bot or manual</h5>
+                                    <p>Everyone in this conversation will see this.</p>
+                                    <div class="d-flex align-items-center">
+                                        <label class="toggler toggler--is-active" id="autobot">Auto bot</label>
+                                        <div class="toggle">
+                                            <input type="checkbox" id="switcher" class="check">
+                                            <b class="toggle-switch"></b>
+                                        </div>
+                                        <label class="toggler" id="manual">Manual</label>
                                     </div>
                                 </div>
                                 <div id="accordion" class="accordion">
@@ -560,7 +572,11 @@
         .chat-area-bottom .attach {
             cursor: pointer;
         }
-
+        .message-content-scroll {
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column-reverse; /* New messages push content up */
+        }
 </style>
 
 <script>
@@ -569,6 +585,36 @@
         let fileDisplayArea = $('#file-display-area');
         const fileNameDisplay = $('#file-name-display');
         const removeFileButton = $('#remove-file');
+        const sendMessageButton = $('.chat-area-bottom button[type="submit"]');
+        const messageTextarea = $('#message-text');
+
+
+        // Function to disable/enable the send button based on input
+        function updateSendButtonState() {
+            if (messageTextarea.val().trim() === '' && fileInput.val() === '') {
+                sendMessageButton.prop('disabled', true);  // Disable the button
+                sendMessageButton.css('opacity', 0.5);   // Optional: Visually indicate it's disabled
+                sendMessageButton.css('cursor', 'not-allowed');
+            } else {
+                sendMessageButton.prop('disabled', false); // Enable the button
+                sendMessageButton.css('opacity', 1);
+                sendMessageButton.css('cursor', 'pointer');
+            }
+        }
+
+        // Initial state on page load
+        updateSendButtonState();
+
+        // Check state on textarea input
+        messageTextarea.on('input', function() {
+            updateSendButtonState();
+        });
+
+        // Check state on file input change
+        fileInput.on('change', function() {
+            updateSendButtonState();
+        });
+
 
         // Clear file input value before opening the file dialog
         fileInput.on('click', function() {
@@ -600,11 +646,15 @@
             fileNameDisplay.text('');          // Clear file name display
             fileDisplayArea.hide();            // Hide the file display area
             removeFileButton.hide();           // Hide the remove button
+            updateSendButtonState();            // Update send button state
         }
 
         // Handle form submission
         $('#send-message-form').on('submit', function(e) {
             e.preventDefault();
+            updateSendButtonState();            //Ensure button is enabled
+            if(sendMessageButton.prop('disabled')) return; //Prevent submission if disabled
+
             let formData = new FormData(this);
 
             $.ajax({
