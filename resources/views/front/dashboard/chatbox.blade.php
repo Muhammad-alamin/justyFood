@@ -9,7 +9,7 @@
                 <div class="chat-list__sidebar p-0">
                     <div class="chat-list__search position-relative">
                         <form class="form-inline position-relative" id="searchForm">
-                            <input type="text" class="form-control messenger-search" placeholder="People Groups and Messages" id="searchInput">
+                            <input type="text" class="form-control messenger-search" placeholder="Personen, Gruppen und Nachrichten" id="searchInput">
                             <button type="button" class="btn btn-link loop" id="searchButton">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
                                     <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
@@ -35,7 +35,7 @@
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-people" viewBox="0 0 16 16">
                                         <path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1A.261.261 0 0 1 7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002a.274.274 0 0 1-.014.002H7.022ZM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6.936 9.28a5.88 5.88 0 0 0-1.23-.247A7.35 7.35 0 0 0 5 9c-4 0-5 3-5 4 0 .667.333 1 1 1h4.216A2.238 2.238 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816M4.92 10A5.493 5.493 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4" />
                                     </svg>
-                                </div><span class="d-block fs-11 fw-semibold text-truncate">Online users</span>
+                                </div><span class="d-block fs-11 fw-semibold text-truncate">Online Benutzer</span>
                             </a>
                         </li>
                         <!-- Notifications Tab -->
@@ -49,14 +49,14 @@
                                         <div class="counts">{{ $unreadNotificationsCount }}</div>
                                     @endif
                                 </div>
-                                <span class="d-block fs-11 fw-semibold text-truncate">Notifications</span>
+                                <span class="d-block fs-11 fw-semibold text-truncate">Benachrichtigungen</span>
                             </a>
                         </li>
                     </ul><!--/.chat list sidebar tabs-->
                     <div class="tab-content" id="sidebarTabContent">
                         <div class="tab-pane fade show active" id="chat" role="tabpanel" aria-labelledby="chat-tab">
                             <div class="chat-list__in position-relative">
-                                <h2>Recent Chat</h2>
+                                <h2>Letzte Chats</h2>
                                 <div class="nav chat-list" role="tablist" id="contactList">
                                     @foreach($contacts as $contact)
                                     <a class="item-list item-list__chat d-flex align-items-start unseen @if($targetUser && $contact['user']->id == $targetUser->id) active @endif"
@@ -78,9 +78,9 @@
                                                 @if($contact['last_message'])
                                                     {{ Str::limit($contact['last_message'], 30) }}
                                                 @elseif($contact['last_message_attachment'])
-                                                    Attachment: {{ Str::limit($contact['last_message_attachment'], 30) }}
+                                                    Anhang: {{ Str::limit($contact['last_message_attachment'], 30) }}
                                                 @else
-                                                    No messages yet
+                                                    Noch keine Nachrichten
                                                 @endif
                                             </p>
                                         </div>
@@ -91,12 +91,12 @@
                         </div>
                         <div class="tab-pane fade" id="phone" role="tabpanel" aria-labelledby="phone-tab">
                             <div class="chat-list__in position-relative">
-                                <h2>Online Users</h2>
+                                <h2>Online Benutzer</h2>
                                 <div class="online-visitor">
                                     @foreach($onlineUsers as $user)
                                         <a href="{{ route('user', $user->id) }}" class="visitor-history"
                                            data-bs-toggle="popover" data-trigger="hover" data-placement="right"
-                                           title="User Info"
+                                           title="Benutzerinfo"
                                            data-content="<div class='chat-user__info chat-user__info-popover user-info d-flex align-items-center'>
                                                             <div class='avatar'>
                                                                 <img src='{{ asset('storage/users-avatar/' . $user->avatar) }}' alt='avatar'>
@@ -126,7 +126,7 @@
                                         </a><!--/.visitor history-->
                                     @endforeach
                                     @if(count($onlineUsers) == 0)
-                                        <p class="message-hint center-el"><span>No online users at the moment.</span></p>
+                                        <p class="message-hint center-el"><span>Im Moment sind keine Benutzer online.</span></p>
                                     @endif
                                 </div><!--/.online visitor-->
                             </div>
@@ -141,7 +141,7 @@
                         <!-- Notifications Tab Content -->
                         <div class="tab-pane fade" id="notifications" role="tabpanel" aria-labelledby="notifications-tab">
                             <div class="chat-list__in position-relative">
-                                <h2>Notifications</h2>
+                                <h2>Benachrichtigungen</h2>
                                 <div class="nav notification-list">
                                     @if(count($unreadNotifications) > 0)
                                         @foreach($unreadNotifications as $notification)
@@ -150,13 +150,13 @@
                                                     <img src="{{ asset('storage/users-avatar/' . $notification->data['sender_avatar']) }}" alt="avatar">  <!--  Use sender's avatar from the notification data -->
                                                 </div>
                                                 <div class="info-text">
-                                                    <h5>{{ $notification->data['sender_name'] }} sent you a new message.</h5>  <!-- Use sender's name from the notification data -->
+                                                    <h5>{{ $notification->data['sender_name'] }} hat dir eine neue Nachricht geschickt.</h5>  <!-- Use sender's name from the notification data -->
                                                     <p>{{ $notification->created_at->format('F d, Y H:i') }}</p>  <!-- Format the notification timestamp -->
                                                 </div>
                                             </a><!--/.chat list item-->
                                         @endforeach
                                     @else
-                                        <p class="message-hint center-el"><span>No new notifications.</span></p>
+                                        <p class="message-hint center-el"><span>Keine neuen Benachrichtigungen.</span></p>
                                     @endif
                                 </div>
                             </div>
@@ -185,7 +185,7 @@
 
                                         // Clear contacts list if there are no records
                                         if (response.total < 1) {
-                                            $('#contactList').html('<p class="message-hint center-el"><span>Nothing to show.</span></p>');
+                                            $('#contactList').html('<p class="message-hint center-el"><span>Nichts anzuzeigen.</span></p>');
                                         }
                                         //Hide the default contactlist div
                                         //$('.nav chat-list').hide();
@@ -196,7 +196,7 @@
                                     error: function(xhr, status, error) {
                                         console.error("AJAX error:", error);
                                         // Optionally display an error message to the user
-                                        $('#contactList').html('<p class="message-hint center-el"><span>Search failed. Please try again.</span></p>');
+                                        $('#contactList').html('<p class="message-hint center-el"><span>Suche fehlgeschlagen. Bitte versuche es erneut.</span></p>');
                                     }
                                 });
                             } else {
@@ -214,7 +214,7 @@
 
                                         // Clear contacts list if there are no records
                                         if (response.total < 1) {
-                                            $('#contactList').html('<p class="message-hint center-el"><span>Nothing to show.</span></p>');
+                                            $('#contactList').html('<p class="message-hint center-el"><span>Nichts anzuzeigen.</span></p>');
                                         }
                                         //Hide the default contactlist div
                                         //$('.nav chat-list').hide();
@@ -225,7 +225,7 @@
                                     error: function(xhr, status, error) {
                                         console.error("AJAX error:", error);
                                         // Optionally display an error message to the user
-                                        $('#contactList').html('<p class="message-hint center-el"><span>Search failed. Please try again.</span></p>');
+                                        $('#contactList').html('<p class="message-hint center-el"><span>Suche fehlgeschlagen. Bitte versuche es erneut.</span></p>');
                                     }
                                 });
 
@@ -253,7 +253,7 @@
                                     <path
                                         d="M7.066 4.76A1.665 1.665 0 0 0 4 5.668a1.667 1.667 0 0 0 2.561 1.406c-.131.389-.375.804-.777 1.22a.417.417 0 1 0 .6.58c1.486-1.54 1.293-3.214.682-4.112zm4 0A1.665 1.665 0 0 0 8 5.668a1.667 1.667 0 0 0 2.561 1.406c-.131.389-.375.804-.777 1.22a.417.417 0 1 0 .6.58c1.486-1.54 1.293-3.214.682-4.112z" />
                                 </svg>
-                                <p>Seems people are shy to start the chat. Break the ice send the first message.</p>
+                                <p>Scheinbar sind die Leute schüchtern, um den Chat zu starten. Brechen Sie das Eis und senden Sie die erste Nachricht.</p>
                             </div>
                         </div><!-- App empty page -->
                     </div>
@@ -269,9 +269,9 @@
                             <!-- chat list sidebar collapse button -->
                             <div class="meta-info data">
                                 <h5><a href="#">{{ $targetUser->name }}</a></h5>
-                                <span>Last seen {{ $targetUser->active_status ? 'Online' : \Carbon\Carbon::parse($targetUser->updated_at)->diffForHumans() }}</span>
+                                <span>Zuletzt gesehen {{ $targetUser->active_status ? 'Online' : \Carbon\Carbon::parse($targetUser->updated_at)->diffForHumans() }}</span>
                             </div>
-                            <button class="btn d-block d-lg-none chat-settings-collapse" title="Settings">
+                            <button class="btn d-block d-lg-none chat-settings-collapse" title="Einstellungen">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="currentColor" class="bi bi-sliders" viewBox="0 0 16 16">
                                     <path fill-rule="evenodd" d="M11.5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M9.05 3a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0V3zM4.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M2.05 8a2.5 2.5 0 0 1 4.9 0H16v1H6.95a2.5 2.5 0 0 1-4.9 0H0V8zm9.45 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m-2.45 1a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0v-1z"></path>
                                 </svg>
@@ -282,10 +282,10 @@
                                 <div class="conversation-search">
                                     <div class="d-flex">
                                         <div class="input-group">
-                                            <input type="text" class="form-control" placeholder="Recipient's username"
+                                            <input type="text" class="form-control" placeholder="Benutzername des Empfängers"
                                                 aria-label="Recipient's username" aria-describedby="button-addon2">
                                             <button class="btn btn-outline-secondary close-search" type="button"
-                                                id="button-addon2">Cancel</button>
+                                                id="button-addon2">Abbrechen</button>
                                         </div>
                                     </div>
                                 </div>
@@ -332,7 +332,7 @@
                                                                                 style="max-width: 200px; max-height: 200px;">
                                                                         @elseif ($attachmentData && property_exists($attachmentData, 'new_name'))
                                                                             <a href="{{ route(config('chatify.attachments.download_route_name'), ['fileName' => $attachmentData->new_name]) }}">
-                                                                                <i class="fas fa-file"></i> Download File
+                                                                                <i class="fas fa-file"></i> Datei herunterladen
                                                                             </a>
                                                                         @endif
                                                                     @endif
@@ -347,7 +347,7 @@
                                                 <div class="no-messages">
                                                     <img src="{{ asset('front/dashboard/assets/dist/img/message.png') }}"
                                                         alt="" height="150" class="mb-3">
-                                                    <p class="mb-0">This chat is empty.<br> Be the first one to start it.</p>
+                                                    <p class="mb-0">Dieser Chat ist leer.<br> Seien Sie der Erste, der ihn startet.</p>
                                                 </div>
                                             </div>
                                         @endif
@@ -364,14 +364,13 @@
                                         <form class="position-relative w-100" id="send-message-form" enctype="multipart/form-data">
                                             @csrf
                                             <input type="hidden" name="to_id" value="{{ $id }}">
-                                            <textarea class="form-control" name="message" id="message-text" placeholder="Type a message here..." rows="1"></textarea>
+                                            <textarea class="form-control" name="message" id="message-text" placeholder="Schreibe hier eine Nachricht..." rows="1"></textarea>
 
                                             <label>
                                                 <input type="file" name="file" id="attachment-file" value="">
                                                 <span class="align-items-center attach btn btn-primary d-flex justify-content-center ms-3 p-0 rounded-circle text-white">
                                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-paperclip" viewBox="0 0 16 16">
-                                                        <path d="M4.5 3a2.5 2.5 0 0 1 5 0v9a1.5 1.5 0 0 1-3 0V5a.5.5 0 0 1 1 0v7a.5.5 0 0 0 1 0V3a1.5 1.5 0 1 0-3
- 0v9a2.5 2.5 0 0 0 5 0V5a.5.5 0 0 1 1 0v7a3.5 3.5 0 1 1-7 0z"/>
+                                                        <path d="M4.5 3a2.5 2.5 0 0 1 5 0v9a1.5 1.5 0 0 1-3 0V5a.5.5 0 0 1 1 0v7a.5.5 0 0 0 1 0V3a1.5 1.5 0 1 0-3 0v9a2.5 2.5 0 0 0 5 0V5a.5.5 0 0 1 1 0v7a3.5 3.5 0 1 1-7 0z"/>
                                                     </svg>
                                                 </span>
                                             </label>
@@ -393,19 +392,19 @@
                                     </div>
                                     <div class="info-text">
                                         <h5 class="m-0">{{ $targetUser->name }}</h5>
-                                        <p class="writing">{{ $targetUser->active_status ? $targetUser->name . ' is online' : 'Last seen ' . \Carbon\Carbon::parse($targetUser->updated_at)->diffForHumans() }}</p>
+                                        <p class="writing">{{ $targetUser->active_status ? $targetUser->name . ' ist online' : 'Zuletzt gesehen ' . \Carbon\Carbon::parse($targetUser->updated_at)->diffForHumans() }}</p>
                                     </div>
                                 </div>
                                 <div class="chatting_indicate card-body" style="display: none !important;">
-                                    <h5>Conversation With Auto bot or manual</h5>
-                                    <p>Everyone in this conversation will see this.</p>
+                                    <h5>Konversation mit Auto-Bot oder manuell</h5>
+                                    <p>Jeder in dieser Konversation wird dies sehen.</p>
                                     <div class="d-flex align-items-center">
-                                        <label class="toggler toggler--is-active" id="autobot">Auto bot</label>
+                                        <label class="toggler toggler--is-active" id="autobot">Auto-Bot</label>
                                         <div class="toggle">
                                             <input type="checkbox" id="switcher" class="check">
                                             <b class="toggle-switch"></b>
                                         </div>
-                                        <label class="toggler" id="manual">Manual</label>
+                                        <label class="toggler" id="manual">Manuell</label>
                                     </div>
                                 </div>
                                 <div id="accordion" class="accordion">
@@ -417,7 +416,7 @@
                                                         <path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m1.679-4.493-1.335 2.226a.75.75 0 0 1-1.174.144l-.774-.773a.5.5 0 0 1 .708-.708l.547.548 1.17-1.951a.5.5 0 1 1 .858.514ZM11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M8 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4" />
                                                         <path d="M8.256 14a4.474 4.474 0 0 1-.229-1.004H3c.001-.246.154-.986.832-1.664C4.484 10.68 5.711 10 8 10c.26 0 .507.009.74.025.226-.341.496-.65.804-.918C9.077 9.038 8.564 9 8 9c-5 0-6 3-6 4s1 1 1 1z" />
                                                     </svg>
-                                                    User Details
+                                                    Benutzerdetails
                                                 </a>
                                             </h5>
                                         </div>
@@ -432,7 +431,7 @@
                                                                     <td>{{ $targetUser->name }}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td class="user-info-first">Country</td>
+                                                                    <td class="user-info-first">Land</td>
                                                                     <td>{{ $targetUser->country }}</td>
                                                                 </tr>
                                                                 <tr>
@@ -440,11 +439,11 @@
                                                                     <td>{{ $targetUser->email }}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td class="user-info-first">Address</td>
+                                                                    <td class="user-info-first">Adresse</td>
                                                                     <td>{{ $targetUser->address }}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td class="user-info-first">Mobile</td>
+                                                                    <td class="user-info-first">Handy</td>
                                                                     <td>{{ $targetUser->mobile }}</td>
                                                                 </tr>
                                                             </tbody>
@@ -681,7 +680,7 @@
                                                 if (attachmentData && attachmentData.new_name && ['jpg', 'jpeg', 'png', 'gif'].includes(attachmentData.new_name.split('.').pop().toLowerCase())) {
                                                     return `<img src="${attachmentData.url}" alt="Image Attachment" style="max-width: 200px; max-height: 200px;">`;
                                                 } else if (attachmentData && attachmentData.new_name) {
-                                                    return `<a href="/chatify/download/${attachmentData.new_name}"><i class="fas fa-file"></i> Download File</a>`;
+                                                    return `<a href="/chatify/download/${attachmentData.new_name}"><i class="fas fa-file"></i> Datei herunterladen</a>`;
                                                 }
                                                 return '';
                                             })() : ''}
@@ -724,7 +723,7 @@
                                 if (attachmentData && attachmentData.new_name && ['jpg', 'jpeg', 'png', 'gif'].includes(attachmentData.new_name.split('.').pop().toLowerCase())) {
                                     return `<img src="${attachmentData.url}" alt="Image Attachment" style="max-width: 200px; max-height: 200px;">`;
                                 } else if (attachmentData && attachmentData.new_name) {
-                                    return `<a href="/chatify/download/${attachmentData.new_name}"><i class="fas fa-file"></i> Download File</a>`;
+                                    return `<a href="/chatify/download/${attachmentData.new_name}"><i class="fas fa-file"></i> Datei herunterladen</a>`;
                                 }
                                 return '';
                             })() : ''}
