@@ -61,22 +61,23 @@ class ListingController extends Controller
      */
     public function store(Request $request)
     {
+
         // Ensure the user is authenticated (vendor)
         $vendorId = auth()->id();
 
         // Validate the request inputs
         $request->validate([
-            'product_name' => 'required|string|max:255',
-            'category_id' => 'required|integer',
-            'product_status' => 'required|string|in:Active,Inactive',
-            'pickup_start_time' => 'required|date_format:H:i',
-            'pickup_end_time' => 'required|date_format:H:i',
+            'product_name' => 'required',
+            'category_id' => 'required',
+            'product_status' => 'required',
+            'pickup_start_time' => 'required',
+            'pickup_end_time' => 'required',
             'product_expires' => 'nullable|date|after:today',
-            'product_description' => 'nullable|string',
-            'thumbnail_image' => 'nullable|mimes:jpeg,png,webp|max:2048',
-            'gallery_images' => 'nullable',
-            'zipcode' => 'required|string|max:10',
-            'location_name' => 'required|string',
+            'product_description' => 'nullable',
+            'thumbnail_image' => 'nullable|mimes:jpeg,png,webp',
+            'gallery_images.*' => 'nullable|mimes:jpeg,png,webp',
+            'zipcode' => 'required',
+            'location_name' => 'required',
         ]);
 
         // Prepare the product data
@@ -177,17 +178,17 @@ class ListingController extends Controller
 
         // Validate the request inputs
         $request->validate([
-            'product_name' => 'required|string|max:255',
-            'category_id' => 'required|integer',
-            'product_status' => 'required|string|in:Active,Inactive',
+            'product_name' => 'required',
+            'category_id' => 'required',
+            'product_status' => 'required',
             'pickup_start_time' => 'required',
             'pickup_end_time' => 'required',
             'product_expires' => 'nullable|date|after:today',
-            'product_description' => 'nullable|string',
-            'thumbnail_image' => 'nullable|mimes:jpeg,png,webp|max:2048',
-            'gallery_images' => 'nullable',
-            'zipcode' => 'required|string|max:10',
-            'location_name' => 'required|string',
+            'product_description' => 'nullable',
+            'thumbnail_image' => 'nullable|mimes:jpeg,png,webp',
+            'gallery_images.*' => 'nullable|mimes:jpeg,png,webp',
+            'zipcode' => 'required',
+            'location_name' => 'required',
         ]);
 
         // Update product details

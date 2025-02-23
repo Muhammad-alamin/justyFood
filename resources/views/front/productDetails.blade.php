@@ -646,8 +646,8 @@
                                     {{-- <span class="fw-semibold">Monday</span> --}}
                                     <span class="fw-semibold">
                                         @if ($product->pickup_start_time && $product->pickup_end_time)
-                                            {{ \Carbon\Carbon::parse($product->pickup_start_time)->format('g:i a') }} -
-                                            {{ \Carbon\Carbon::parse($product->pickup_end_time)->format('g:i a') }}
+                                            {{ \Carbon\Carbon::parse($product->pickup_start_time)->format('H:i') }} -
+                                            {{ \Carbon\Carbon::parse($product->pickup_end_time)->format('H:i') }}
                                         @else
                                             Abholzeit nicht verfügbar
                                         @endif
@@ -743,199 +743,206 @@
         </div>
         <!-- end /. listing details -->
         <!-- start listings carousel -->
-        <div class="py-5 position-relative overflow-hidden">
-            <div class="container py-4">
-                <div class="row justify-content-center">
-                    <div class="col-sm-10 col-md-10 col-lg-8 col-xl-7">
-                        <!-- start section header -->
-                        <div class="section-header text-center mb-5" data-aos="fade-down">
-                            <!-- start subtitle -->
-                            <div
-                                class="d-inline-block font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-primary">
-                                Ähnliche Angebote</div>
-                            <!-- end /. subtitle -->
-                            <!-- start title -->
-                            <h2 class="display-5 fw-semibold mb-3 section-header__title text-capitalize">Ähnliche Angebote,
-                                die Ihnen gefallen könnten</h2>
-                            <!-- end /. title -->
-                            <!-- start description -->
-                            <div class="sub-title fs-16">Entdecken Sie spannende Kategorien. <span
-                                    class="text-primary fw-semibold">Finden Sie, was Sie suchen.</span></div>
-                            <!-- end /. description -->
-                        </div>
-                        <!-- end /. section header -->
-                    </div>
-                </div>
-                <div class="listings-carousel owl-carousel owl-theme owl-nav-bottom">
-                    <!-- start listing card -->
-                    @foreach ($relatedProducts as $relatedProduct)
-                        <div class="card rounded-3 w-100 flex-fill overflow-hidden">
-                            <!-- start card link -->
-                            <a href="{{ route('front.product.details', encrypt($relatedProduct->id)) }}"
-                                class="stretched-link"></a>
-                            <!-- end /. card link -->
-
-                            <!-- start card image wrap -->
-                            <div class="card-img-wrap card-image-hover overflow-hidden">
-                                <img src="{{ asset('images/products/' . $relatedProduct->product_thumbnail_image) }}"
-                                    alt="{{ $relatedProduct->product_name }}" class="img-fluid">
-                                <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
-                                    @if (Auth::check())
-                                        @php
-                                            $countWishlist = \App\Models\Wishlist::where([
-                                                'user_id' => auth()->user()->id,
-                                                'w_product_id' => $relatedProduct->id,
-                                            ])->count();
-                                        @endphp
-                                        <!-- Dynamic Wishlist Button -->
-                                        <a href="javascript:void(0)"
-                                            class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle updateWishlist"
-                                            data-pro_id="{{ $relatedProduct->id }}" data-bs-toggle="tooltip"
-                                            data-bs-placement="top" data-bs-title="Lesezeichen setzen">
-                                            <!-- Check if product is in wishlist and set correct icon class -->
-                                            <i
-                                                class="fa-heart @if ($countWishlist > 0) fa-solid @else fa-regular @endif"></i>
-                                        </a>
-                                    @else
-                                        <!-- If the user is not logged in, show empty heart and redirect to login -->
-                                        <a href="javascript:void(0)"
-                                            class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle userLogin"
-                                            data-bs-toggle="tooltip" data-bs-placement="top"
-                                            data-bs-title="Anmelden, um ein Lesezeichen zu setzen">
-                                            <i class="fa-regular fa-heart me-1"></i>
-                                        </a>
-                                    @endif
-                                </div>
-                            </div>
-                            <!-- end /. card image wrap -->
-
-                            <div class="d-flex flex-column h-100 position-relative p-4">
+        @if (isset($relatedProducts) && count($relatedProducts) > 0)
+            <div class="py-5 position-relative overflow-hidden">
+                <div class="container py-4">
+                    <div class="row justify-content-center">
+                        <div class="col-sm-10 col-md-10 col-lg-8 col-xl-7">
+                            <!-- start section header -->
+                            <div class="section-header text-center mb-5" data-aos="fade-down">
+                                <!-- start subtitle -->
                                 <div
-                                    class="align-items-center bg-primary d-flex justify-content-center position-absolute rounded-circle text-white">
-                                </div>
-                                <div class="align-items-center d-flex flex-wrap gap-1 text-primary card-start">
-                                    <!-- start ratings -->
-                                    <i class="fa-solid fa-star"></i>
-                                    <!-- end /. ratings -->
-                                    <!-- start ratings counter text -->
-                                    <span class="fw-medium text-primary">
-                                        <span class="fs-5 fw-semibold me-1">
-                                            {{ number_format($relatedProduct->average_rating, 1) }}
-                                        </span>
-                                        ({{ $relatedProduct->reviews_count }} Bewertungen)
-                                    </span>
-                                    <!-- end /. ratings counter text -->
-                                </div>
-                                <!-- start card title -->
-                                <h4 class="fs-5 fw-semibold mb-0">{{ $relatedProduct->product_name }}</h4>
-                                <p class="location">{{ $relatedProduct->pro_location_name }} &
-                                    ({{ $relatedProduct->pro_zipcode }})</p>
-                                <!-- end /. card title -->
+                                    class="d-inline-block font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-primary">
+                                    Ähnliche Angebote</div>
+                                <!-- end /. subtitle -->
+                                <!-- start title -->
+                                <h2 class="display-5 fw-semibold mb-3 section-header__title text-capitalize">Ähnliche Angebote,
+                                    die Ihnen gefallen könnten</h2>
+                                <!-- end /. title -->
+                                <!-- start description -->
+                                <div class="sub-title fs-16">Entdecken Sie spannende Kategorien. <span
+                                        class="text-primary fw-semibold">Finden Sie, was Sie suchen.</span></div>
+                                <!-- end /. description -->
                             </div>
+                            <!-- end /. section header -->
                         </div>
-                    @endforeach
-                    <!-- end /. listing card -->
+                    </div>
+                    <div class="listings-carousel owl-carousel owl-theme owl-nav-bottom">
+                        <!-- start listing card -->
+                        @foreach ($relatedProducts as $relatedProduct)
+                            <div class="card rounded-3 w-100 flex-fill overflow-hidden">
+                                <!-- start card link -->
+                                <a href="{{ route('front.product.details', encrypt($relatedProduct->id)) }}"
+                                    class="stretched-link"></a>
+                                <!-- end /. card link -->
+
+                                <!-- start card image wrap -->
+                                <div class="card-img-wrap card-image-hover overflow-hidden">
+                                    <img src="{{ asset('images/products/' . $relatedProduct->product_thumbnail_image) }}"
+                                        alt="{{ $relatedProduct->product_name }}" class="img-fluid">
+                                    <div class="d-flex end-0 gap-2 me-3 mt-3 position-absolute top-0 z-1">
+                                        @if (Auth::check())
+                                            @php
+                                                $countWishlist = \App\Models\Wishlist::where([
+                                                    'user_id' => auth()->user()->id,
+                                                    'w_product_id' => $relatedProduct->id,
+                                                ])->count();
+                                            @endphp
+                                            <!-- Dynamic Wishlist Button -->
+                                            <a href="javascript:void(0)"
+                                                class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle updateWishlist"
+                                                data-pro_id="{{ $relatedProduct->id }}" data-bs-toggle="tooltip"
+                                                data-bs-placement="top" data-bs-title="Lesezeichen setzen">
+                                                <!-- Check if product is in wishlist and set correct icon class -->
+                                                <i
+                                                    class="fa-heart @if ($countWishlist > 0) fa-solid @else fa-regular @endif"></i>
+                                            </a>
+                                        @else
+                                            <!-- If the user is not logged in, show empty heart and redirect to login -->
+                                            <a href="javascript:void(0)"
+                                                class="btn-icon shadow-sm d-flex align-items-center justify-content-center text-primary bg-light rounded-circle userLogin"
+                                                data-bs-toggle="tooltip" data-bs-placement="top"
+                                                data-bs-title="Anmelden, um ein Lesezeichen zu setzen">
+                                                <i class="fa-regular fa-heart me-1"></i>
+                                            </a>
+                                        @endif
+                                    </div>
+                                </div>
+                                <!-- end /. card image wrap -->
+
+                                <div class="d-flex flex-column h-100 position-relative p-4">
+                                    <div
+                                        class="align-items-center bg-primary d-flex justify-content-center position-absolute rounded-circle text-white">
+                                    </div>
+                                    <div class="align-items-center d-flex flex-wrap gap-1 text-primary card-start">
+                                        <!-- start ratings -->
+                                        <i class="fa-solid fa-star"></i>
+                                        <!-- end /. ratings -->
+                                        <!-- start ratings counter text -->
+                                        <span class="fw-medium text-primary">
+                                            <span class="fs-5 fw-semibold me-1">
+                                                {{ number_format($relatedProduct->average_rating, 1) }}
+                                            </span>
+                                            ({{ $relatedProduct->reviews_count }} Bewertungen)
+                                        </span>
+                                        <!-- end /. ratings counter text -->
+                                    </div>
+                                    <!-- start card title -->
+                                    <h4 class="fs-5 fw-semibold mb-0">{{ $relatedProduct->product_name }}</h4>
+                                    <p class="location">{{ $relatedProduct->pro_location_name }} &
+                                        ({{ $relatedProduct->pro_zipcode }})</p>
+                                    <!-- end /. card title -->
+                                </div>
+                            </div>
+                        @endforeach
+                        <!-- end /. listing card -->
+                    </div>
+                    <style>
+                        /* Ensuring card's height is consistent */
+                        .listings-carousel .card {
+                            display: flex;
+                            flex-direction: column;
+                            height: 100%;
+                        }
+
+                        /* Ensuring the card's content stays within the same height */
+                        .listings-carousel .card-img-wrap {
+                            position: relative;
+                            overflow: hidden;
+                            height: 200px;
+                            /* Fixed height for images */
+                        }
+
+                        /* Ensuring text doesn't overflow in the location */
+                        .listings-carousel .card .location {
+                            white-space: nowrap;
+                            /* Prevents the location text from wrapping */
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                            /* Shows "..." if the location is too long */
+                            width: 100%;
+                            /* Makes sure it takes full available space */
+                        }
+
+                        /* Make sure all the card content fills the available space equally */
+                        .listings-carousel .card .d-flex.flex-column {
+                            flex-grow: 1;
+                            display: flex;
+                            justify-content: space-between;
+                            /* This makes sure the content is spaced evenly */
+                        }
+                    </style>
                 </div>
-                <style>
-                    /* Ensuring card's height is consistent */
-                    .listings-carousel .card {
-                        display: flex;
-                        flex-direction: column;
-                        height: 100%;
-                    }
-
-                    /* Ensuring the card's content stays within the same height */
-                    .listings-carousel .card-img-wrap {
-                        position: relative;
-                        overflow: hidden;
-                        height: 200px;
-                        /* Fixed height for images */
-                    }
-
-                    /* Ensuring text doesn't overflow in the location */
-                    .listings-carousel .card .location {
-                        white-space: nowrap;
-                        /* Prevents the location text from wrapping */
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                        /* Shows "..." if the location is too long */
-                        width: 100%;
-                        /* Makes sure it takes full available space */
-                    }
-
-                    /* Make sure all the card content fills the available space equally */
-                    .listings-carousel .card .d-flex.flex-column {
-                        flex-grow: 1;
-                        display: flex;
-                        justify-content: space-between;
-                        /* This makes sure the content is spaced evenly */
-                    }
-                </style>
             </div>
-        </div>
-        <!-- end /. listings carousel -->
+            <!-- end /. listings carousel -->
+        @endif
 
-        <!-- start vendor products section -->
-        <div class="py-5 position-relative overflow-hidden">
-            <div class="container py-4">
-                <div class="row justify-content-center">
-                    <div class="col-sm-10 col-md-10 col-lg-8 col-xl-7">
-                        <!-- start section header -->
-                        <div class="section-header text-center mb-5" data-aos="fade-down">
-                            <!-- start subtitle -->
-                            <div
-                                class="d-inline-block font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-primary">
-                                Produkte des Anbieters</div>
-                            <!-- end /. subtitle -->
-                            <!-- start title -->
-                            <h2 class="display-5 fw-semibold mb-3 section-header__title text-capitalize">Weitere Produkte
-                                vom Anbieter {{ $product->vendor->vendor_name }}</h2>
-                            <!-- end /. title -->
-                            <!-- start description -->
-                            <div class="sub-title fs-16">Entdecken Sie ähnliche Produkte von diesem Anbieter.</div>
-                            <!-- end /. description -->
+        @if (isset($vendorProducts) && count($vendorProducts) > 0)
+            <!-- start vendor products section -->
+            <div class="py-5 position-relative overflow-hidden">
+                <div class="container py-4">
+                    <div class="row justify-content-center">
+                        <div class="col-sm-10 col-md-10 col-lg-8 col-xl-7">
+                            <!-- start section header -->
+                            <div class="section-header text-center mb-5" data-aos="fade-down">
+                                <!-- start subtitle -->
+                                <div
+                                    class="d-inline-block font-caveat fs-1 fw-medium section-header__subtitle text-capitalize text-primary">
+                                    Produkte des Anbieters</div>
+                                <!-- end /. subtitle -->
+                                <!-- start title -->
+                                <h2 class="display-5 fw-semibold mb-3 section-header__title text-capitalize">Weitere Produkte
+                                    vom Anbieter {{ $product->vendor->vendor_name }}</h2>
+                                <!-- end /. title -->
+                                <!-- start description -->
+                                <div class="sub-title fs-16">Entdecken Sie ähnliche Produkte von diesem Anbieter.</div>
+                                <!-- end /. description -->
+                            </div>
+                            <!-- end /. section header -->
                         </div>
-                        <!-- end /. section header -->
+                    </div>
+                    <div class="listings-carousel owl-carousel owl-theme owl-nav-bottom">
+                        <!-- start listing card -->
+                        @foreach ($vendorProducts as $vendorProduct)
+                            <div class="card rounded-3 w-100 flex-fill overflow-hidden">
+                                <!-- start card link -->
+                                <a href="{{ route('front.product.details', encrypt($vendorProduct->id)) }}"
+                                    class="stretched-link"></a>
+                                <!-- end /. card link -->
+
+                                <!-- start card image wrap -->
+                                <div class="card-img-wrap card-image-hover overflow-hidden">
+                                    <img src="{{ asset('images/products/' . $vendorProduct->product_thumbnail_image) }}"
+                                        alt="{{ $vendorProduct->product_name }}" class="img-fluid">
+                                </div>
+                                <!-- end /. card image wrap -->
+
+                                <div class="d-flex flex-column h-100 position-relative p-4">
+                                    <div class="align-items-center d-flex flex-wrap gap-1 text-primary card-start">
+                                        <!-- start ratings -->
+                                        <i class="fa-solid fa-star"></i>
+                                        <!-- end /. ratings -->
+                                        <!-- start ratings counter text -->
+                                        <span class="fw-medium text-primary">
+                                            <span
+                                                class="fs-5 fw-semibold me-1">{{ number_format($vendorProduct->average_rating, 1) }}</span>
+                                            ({{ $vendorProduct->reviews_count }} Bewertungen)
+                                        </span>
+                                        <!-- end /. ratings counter text -->
+                                    </div>
+                                    <!-- start card title -->
+                                    <h4 class="fs-5 fw-semibold mb-0">{{ $vendorProduct->product_name }}</h4>
+                                    <p class="location">{{ $vendorProduct->pro_location_name }} &
+                                        ({{ $vendorProduct->pro_zipcode }})</p>
+                                    <!-- end /. card title -->
+                                </div>
+                            </div>
+                        @endforeach
+                        <!-- end /. listing card -->
                     </div>
                 </div>
-                <div class="listings-carousel owl-carousel owl-theme owl-nav-bottom">
-                    <!-- start listing card -->
-                    @foreach ($vendorProducts as $vendorProduct)
-                        <div class="card rounded-3 w-100 flex-fill overflow-hidden">
-                            <!-- start card link -->
-                            <a href="{{ route('front.product.details', encrypt($vendorProduct->id)) }}" class="stretched-link"></a>
-                            <!-- end /. card link -->
-
-                            <!-- start card image wrap -->
-                            <div class="card-img-wrap card-image-hover overflow-hidden">
-                                <img src="{{ asset('images/products/' . $vendorProduct->product_thumbnail_image) }}"
-                                    alt="{{ $vendorProduct->product_name }}" class="img-fluid">
-                            </div>
-                            <!-- end /. card image wrap -->
-
-                            <div class="d-flex flex-column h-100 position-relative p-4">
-                                <div class="align-items-center d-flex flex-wrap gap-1 text-primary card-start">
-                                    <!-- start ratings -->
-                                    <i class="fa-solid fa-star"></i>
-                                    <!-- end /. ratings -->
-                                    <!-- start ratings counter text -->
-                                    <span class="fw-medium text-primary">
-                                        <span class="fs-5 fw-semibold me-1">{{ number_format($vendorProduct->average_rating, 1) }}</span>
-                                        ({{ $vendorProduct->reviews_count }} Bewertungen)
-                                    </span>
-                                    <!-- end /. ratings counter text -->
-                                </div>
-                                <!-- start card title -->
-                                <h4 class="fs-5 fw-semibold mb-0">{{ $vendorProduct->product_name }}</h4>
-                                <p class="location">{{ $vendorProduct->pro_location_name }} & ({{ $vendorProduct->pro_zipcode }})</p>
-                                <!-- end /. card title -->
-                            </div>
-                        </div>
-                    @endforeach
-                    <!-- end /. listing card -->
-                </div>
             </div>
-        </div>
-        <!-- end /. vendor products section -->
+            <!-- end /. vendor products section -->
+        @endif
 
 @endsection

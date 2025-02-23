@@ -47,6 +47,15 @@
                     <!-- end /. section header -->
                 </div>
             </div>
+            @if ($errors->any())
+    <div class="alert alert-danger">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
             <div class="row justify-content-center g-4">
                 <div class="col-xl-10 col-xxl-9">
                     <form action="{{ route('front.addlisting.store') }}" method="POST" enctype="multipart/form-data">
@@ -247,8 +256,7 @@
                                 <div class="col-sm-6">
                                     <label class="required fw-medium mb-2">Mehrere Bilder (Max. 2)</label>
                                     <div class="upload-container">
-                                        <input type="file" name="gallery_images[]" class="file-input multiple-image-upload" multiple accept=".jpg, .png, image/jpeg, image/png">
-                                        <div class="upload-placeholder">
+                                        <input type="file" name="gallery_images[]" class="file-input multiple-image-upload" multiple accept=".jpg, .png, image/jpeg, image/png">                                        <div class="upload-placeholder">
                                             <i class="upload-icon fa fa-cloud-upload"></i>
                                             <p>Bis zu 2 Bilder hochladen</p>
                                         </div>
