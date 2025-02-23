@@ -386,11 +386,38 @@
                             </div>
                             <div class="col-lg-6">
                                 <!-- start form group -->
+                                <div class="form-group">
+                                    <label class=" fw-medium mb-2">Facebook-Link</label>
+                                    <input type="url" class="form-control" name="facebook"
+                                           value="{{ old('facebook', auth()->user()->user_fb ?? null) }}"
+                                           placeholder="https://facebook.com/yourpage">
+                                    @error('user_fb')
+                                    <i class="text-danger">{{ $message }}</i>
+                                    @enderror
+                                </div>
+                                <!-- end /. form group -->
+                            </div>
+
+                            <div class="col-lg-6">
+                                <!-- start form group -->
+                                <div class="form-group">
+                                    <label class=" fw-medium mb-2">Webseiten-Link</label>
+                                    <input type="url" class="form-control" name="website"
+                                           value="{{ old('website', auth()->user()->user_website ?? null) }}"
+                                           placeholder="https://yourwebsite.com">
+                                    @error('user_website')
+                                    <i class="text-danger">{{ $message }}</i>
+                                    @enderror
+                                </div>
+                                <!-- end /. form group -->
+                            </div>
+                            <div class="col-lg-6">
+                                <!-- start form group -->
                                 <!-- Add file input for profile picture -->
                                 <div class="form-group">
                                     <label class=" fw-medium mb-2">Profilbild für ein neues Profil</label>
                                     <input type="file" class="form-control" id="image" name="image"
-                                           placeholder="Profilbild für ein neues Profil">
+                                           placeholder="Profilbild für ein neues Profil" style="height: 38px;">
                                 </div>
                                 <!-- end /. form group -->
                             </div>

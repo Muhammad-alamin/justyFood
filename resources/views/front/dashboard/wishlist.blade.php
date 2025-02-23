@@ -60,7 +60,7 @@
                             </p>
                             <div class="d-flex flex-wrap gap-3 gap-lg-2 gap-xl-3 mt-auto z-1">
                                 <a href="#" class="d-flex gap-2 align-items-center fs-13 fw-semibold">
-                                    <h4>€ {{ $item->product_discount_price ?: $item->product_regular_price }}</h4>
+                                    <h4>€ {{ number_format($item->product_discount_price ?: $item->product_regular_price, 2, ',', '.') }}</h4>
                                 </a>
                             </div>
                         </div>

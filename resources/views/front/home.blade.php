@@ -1377,7 +1377,7 @@
         <div class="row g-4 mt-5 pt-5">
             <div class="col-md-6">
                 <h2 class="display-4 mb-5">Wir träumen von einer Welt, in der Lebensmittel wertgeschätzt und <span class="font-caveat">nicht verschwendet werden.</span></h2>
-                <img src="assets/images/about-2.jpg" alt="" class="home-about-image w-100 rounded-4 object-fit-cover">
+                <img src="{{asset('front/assets/images/homepage_image.jpg')}}" alt="" class="home-about-image w-100 rounded-4 object-fit-cover">
             </div>
             <div class="col-md-6 ps-xxl-5">
                 <p class="lead mb-4">Mit Justyfood wollen wir einen Beitrag dazu leisten, indem wir:</p>
@@ -1387,7 +1387,7 @@
                     <li>Bewusstsein schaffen: Für einen verantwortungsvollen Umgang mit Lebensmitteln.</li>
                     <li>Mach mit!</li>
                 </ul>
-                <a href="contact.html" class="btn btn-dark mt-4">Get Started Now</a>
+                <a href="{{route('front.contactus')}}" class="btn btn-dark mt-4">Legen Sie jetzt los</a>
             </div>
         </div>
     </div>
@@ -1400,8 +1400,8 @@
             <!-- Start About Video Section -->
             <div class="about-video position-relative rounded-4 overflow-hidden">
                 <!-- Image Parallax -->
-                <img src="assets/images/about.jpg" alt="" class="about-img js-image-parallax">
-                <a class="align-items-center bg-blur d-flex justify-content-center popup-youtube position-absolute rounded-circle start-50 text-white top-50 translate-middle video-icon z-1" href="https://www.youtube.com/watch?v=0O2aH4XLbto">
+                <img src="{{asset('front/assets/images/homepage_video.jpg')}}" alt="" class="about-img js-image-parallax">
+                <a class="align-items-center bg-blur d-flex justify-content-center popup-youtube position-absolute rounded-circle start-50 text-white top-50 translate-middle video-icon z-1" href="https://www.youtube.com/watch?v=qEeg5mnLPzA">
                     <i class="fa-solid fa-play fs-20"></i>
                 </a>
             </div>
@@ -1540,7 +1540,7 @@
                     <div class="sub-title fs-16">Hier findest du hilfreiche Tipps, leckere Rezepte und Neuigkeiten rund um Justyfood und nachhaltigen Konsum.</div>
                     <!-- end /. description -->
                     <div>
-                        <a href="blog.html" class="btn btn-primary mt-4">Jetzt entdecken</a>
+                        <a href="{{route('front.blog')}}" class="btn btn-primary mt-4">Jetzt entdecken</a>
                     </div>
                     <svg class="text-primary mt-4 d-none d-xl-block" width="200" height="211" viewBox="0 0 200 211" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M198.804 194.488C189.279 189.596 179.529 185.52 169.407 182.07L169.384 182.049C169.227 181.994 169.07 181.939 168.912 181.884C166.669 181.139 165.906 184.546 167.669 185.615C174.053 189.473 182.761 191.837 189.146 195.695C156.603 195.912 119.781 196.591 91.266 179.049C62.5221 161.368 48.1094 130.695 56.934 98.891C84.5539 98.7247 112.556 84.0176 129.508 62.667C136.396 53.9724 146.193 35.1448 129.773 30.2717C114.292 25.6624 93.7109 41.8875 83.1971 51.3147C70.1109 63.039 59.63 78.433 54.2039 95.0087C52.1221 94.9842 50.0776 94.8683 48.0703 94.6608C30.1803 92.8027 11.2197 83.6338 5.44902 65.1074C-1.88449 41.5699 14.4994 19.0183 27.9202 1.56641C28.6411 0.625793 27.2862 -0.561638 26.5419 0.358501C13.4588 16.4098 -0.221091 34.5242 0.896608 56.5659C1.8218 74.6941 14.221 87.9401 30.4121 94.2058C37.7076 97.0203 45.3454 98.5003 53.0334 98.8449C47.8679 117.532 49.2961 137.487 60.7729 155.283C87.7615 197.081 139.616 201.147 184.786 201.155L174.332 206.827C172.119 208.033 174.345 211.287 176.537 210.105C182.06 207.125 187.582 204.122 193.084 201.144C193.346 201.147 195.161 199.887 195.423 199.868C197.08 198.548 193.084 201.144 195.528 199.81C196.688 199.192 197.846 198.552 199.006 197.935C200.397 197.167 200.007 195.087 198.804 194.488ZM60.8213 88.0427C67.6894 72.648 78.8538 59.1566 92.1207 49.0388C98.8475 43.9065 106.334 39.2953 114.188 36.1439C117.295 34.8947 120.798 33.6609 124.168 33.635C134.365 33.5511 136.354 42.9911 132.638 51.031C120.47 77.4222 86.8639 93.9837 58.0983 94.9666C58.8971 92.6666 59.783 90.3603 60.8213 88.0427Z" fill="currentColor"></path>
@@ -1556,17 +1556,17 @@
                         <div class="hstack gap-3 mb-3">
                             <span class="fs-sm small text-muted">9 hours ago</span>
                             <span class="opacity-25">|</span>
-                            <a class="badge border fw-semibold text-primary bg-white" href="#">Events</a>
+                            <a class="badge border fw-semibold text-primary bg-white" href="{{route('front.blog')}}">Events</a>
                         </div>
                         <!-- end /. meta info -->
                         <!-- start title -->
-                        <h2 class="fw-semibold news-title overflow-hidden text-capitalize"><a href="blog-details.html">Justyfood: Die Revolution des Containerns - Legal, Digital und für Alle!</a></h2>
+                        <h2 class="fw-semibold news-title overflow-hidden text-capitalize"><a href="{{route('front.blog')}}">Justyfood: Die Revolution des Containerns - Legal, Digital und für Alle!</a></h2>
                         <!-- end /. title -->
                         <p class="mb-0">Containern – ein Begriff, der polarisiert. Für die einen ist es ein Akt des Widerstands gegen die Wegwerfgesellschaft, für die anderen schlicht Diebstahl. Doch was steckt wirklich dahinter? Und wie kann man Lebensmittel retten, ohne mit dem Gesetz in Konflikt zu geraten? Die Antwort lautet: Justyfood – die digitale und legale Form des Containerns.</p>
                     </div>
                     <div class="flex-shrink-0 img-wrapper mt-4 mt-md-0">
                         <!-- start image thumb -->
-                        <a href="blog-details.html" class="thumb position-relative d-block overflow-hidden position-relative rounded-4"><img src="assets/images/blog/blog.jpeg" alt="" height="300" width="300" class="image-zoom-hover object-fit-cover w-100"></a>
+                        <a href="{{route('front.blog')}}" class="thumb position-relative d-block overflow-hidden position-relative rounded-4"><img src="{{asset('front/assets/images/blog.jpeg')}}" alt="" height="300" width="300" class="image-zoom-hover object-fit-cover w-100"></a>
                         <!-- end /. image thumb -->
                     </div>
                 </div>
@@ -1578,17 +1578,17 @@
                         <div class="hstack gap-3 mb-3">
                             <span class="fs-sm small text-muted">9 hours ago</span>
                             <span class="opacity-25">|</span>
-                            <a class="badge border fw-semibold text-primary bg-white" href="#">Events</a>
+                            <a class="badge border fw-semibold text-primary bg-white" href="{{route('front.blog')}}">Events</a>
                         </div>
                         <!-- end /. meta info -->
                         <!-- start title -->
-                        <h2 class="fw-semibold news-title overflow-hidden text-capitalize"><a href="blog-details.html">"Mindestens haltbar bis..." - und oft viel länger!</a></h2>
+                        <h2 class="fw-semibold news-title overflow-hidden text-capitalize"><a href="{{route('front.blog')}}">"Mindestens haltbar bis..." - und oft viel länger!</a></h2>
                         <!-- end /. title -->
                         <p>Das Mindesthaltbarkeitsdatum (MHD) sorgt oft für Verwirrung. Viele denken, nach Ablauf des MHD seien Lebensmittel automatisch verdorben und landen im Müll. Dabei ist das MHD kein Verfallsdatum, sondern ein Qualitätsversprechen des Herstellers.</p>
                     </div>
                     <div class="flex-shrink-0 img-wrapper mt-4 mt-md-0">
                         <!-- start image thumb -->
-                        <a href="blog-details.html" class="thumb position-relative d-block overflow-hidden position-relative rounded-4"><img src="assets/images/blog/blog2.jpeg" alt="" height="300" width="300" class="image-zoom-hover object-fit-cover w-100"></a>
+                        <a href="{{route('front.blog')}}" class="thumb position-relative d-block overflow-hidden position-relative rounded-4"><img src="{{asset('front/assets/images/blog2.jpeg')}}" alt="" height="300" width="300" class="image-zoom-hover object-fit-cover w-100"></a>
                         <!-- end /. image thumb -->
                     </div>
                 </div>
@@ -1600,17 +1600,17 @@
                         <div class="hstack gap-3 mb-3">
                             <span class="fs-sm small text-muted">9 hours ago</span>
                             <span class="opacity-25">|</span>
-                            <a class="badge border fw-semibold text-primary bg-white" href="#">Events</a>
+                            <a class="badge border fw-semibold text-primary bg-white" href="{{route('front.blog')}}">Events</a>
                         </div>
                         <!-- end /. meta info -->
                         <!-- start title -->
-                        <h2 class="fw-semibold news-title overflow-hidden text-capitalize"><a href="blog-details.html">"Zu verbrauchen bis..." - Hier ist Vorsicht geboten!</a></h2>
+                        <h2 class="fw-semibold news-title overflow-hidden text-capitalize"><a href="{{route('front.blog')}}">"Zu verbrauchen bis..." - Hier ist Vorsicht geboten!</a></h2>
                         <!-- end /. title -->
                         <p>Während das Mindesthaltbarkeitsdatum (MHD) oft für Verwirrung sorgt, ist das Verbrauchsdatum eine viel ernstere Angelegenheit.  Es findet sich auf besonders leicht verderblichen Lebensmitteln, die nach kurzer Zeit eine unmittelbare Gesundheitsgefahr darstellen können.</p>
                     </div>
                     <div class="flex-shrink-0 img-wrapper mt-4 mt-md-0">
                         <!-- start image thumb -->
-                        <a href="blog-details.html" class="thumb position-relative d-block overflow-hidden position-relative rounded-4"><img src="assets/images/blog/blog3.jpeg" alt="" height="300" width="300" class="image-zoom-hover object-fit-cover w-100"></a>
+                        <a href="{{route('front.blog')}}" class="thumb position-relative d-block overflow-hidden position-relative rounded-4"><img src="{{asset('front/assets/images/blog3.jpeg')}}" alt="" height="300" width="300" class="image-zoom-hover object-fit-cover w-100"></a>
                         <!-- end /. image thumb -->
                     </div>
                 </div>
@@ -1622,17 +1622,17 @@
                         <div class="hstack gap-3 mb-3">
                             <span class="fs-sm small text-muted">29.12.2024</span>
                             <span class="opacity-25">|</span>
-                            <a class="badge border fw-semibold text-primary bg-white" href="#">Events</a>
+                            <a class="badge border fw-semibold text-primary bg-white" href="{{route('front.blog')}}">Events</a>
                         </div>
                         <!-- end /. meta info -->
                         <!-- start title -->
-                        <h2 class="fw-semibold news-title overflow-hidden text-capitalize"><a href="blog-details.html">Zero Waste: Mit kleinen Schritten zum großen Ziel</a></h2>
+                        <h2 class="fw-semibold news-title overflow-hidden text-capitalize"><a href="{{route('front.blog')}}">Zero Waste: Mit kleinen Schritten zum großen Ziel</a></h2>
                         <!-- end /. title -->
                         <p>Zero Waste – ein Leben ohne Müll. Klingt erstmal radikal, oder?  Doch keine Sorge,  es geht nicht darum, von heute auf morgen perfekt zu sein.  Zero Waste ist ein Prozess,  eine Reise zu einem nachhaltigeren Lebensstil. Mit kleinen Schritten und bewussten Entscheidungen kannst auch du deinen Alltag müllfreier gestalten und einen Beitrag zum Umweltschutz leisten.</p>
                     </div>
                     <div class="flex-shrink-0 img-wrapper mt-4 mt-md-0">
                         <!-- start image thumb -->
-                        <a href="blog-details.html" class="thumb position-relative d-block overflow-hidden position-relative rounded-4"><img src="assets/images/blog/blog4.jpeg" alt="" height="300" width="300" class="image-zoom-hover object-fit-cover w-100"></a>
+                        <a href="{{route('front.blog')}}" class="thumb position-relative d-block overflow-hidden position-relative rounded-4"><img src="{{asset('front/assets/images/blog4.jpeg')}}" alt="" height="300" width="300" class="image-zoom-hover object-fit-cover w-100"></a>
                         <!-- end /. image thumb -->
                     </div>
                 </div>
