@@ -343,10 +343,9 @@
                                                 @endif
                                             @endforeach
                                         @else
-                                            <div class="align-items-center d-flex empty justify-content-center p-0 position-relative" style="margin-bottom: 20px;">
+                                            <div class="align-items-center d-flex empty justify-content-center p-0 position-relative">
                                                 <div class="no-messages">
-                                                    <img src="{{ asset('front/dashboard/assets/dist/img/message.png') }}"
-                                                        alt="" height="150" class="mb-3">
+                                                    <img src="{{ asset('front/dashboard/assets/dist/img/message.png') }}" alt="" height="150" class="mb-3">
                                                     <p class="mb-0">Dieser Chat ist leer.<br> Seien Sie der Erste, der ihn startet.</p>
                                                 </div>
                                             </div>
@@ -463,7 +462,8 @@
         </div>
     </div>
 
-<style>
+    <style>
+        /* General Message Styles */
         .message {
             display: flex;
             margin-bottom: 10px;
@@ -498,47 +498,49 @@
             justify-content: flex-end;
         }
 
+        /* Chat Area Container Styles */
         .chat-area-container {
             position: relative;
         }
 
         #file-display-area {
-        position: absolute;
-        top: -40px;
-        left: 0;
-        width: 100%;
-        background: transparent;
-        border-radius: 5px;
-        display: none;
-        z-index: 1;
-        box-sizing: border-box;
-        min-height: 0;
-        padding: 0;
-        border: 0;
-        margin: 0;
-        height: 40px;
-    }
+            position: absolute;
+            top: -40px;
+            left: 0;
+            width: 100%;
+            background: transparent;
+            border-radius: 5px;
+            display: none;
+            z-index: 1;
+            box-sizing: border-box;
+            min-height: 0;
+            padding: 0;
+            border: 0;
+            margin: 0;
+            height: 40px;
+        }
 
-    #file-name-display {
-        font-size: 14px;
-        color: #333;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        max-width: 80%;
-    }
+        #file-name-display {
+            font-size: 14px;
+            color: #333;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 80%;
+        }
 
-    .remove-file-btn {
-        background: red;
-        color: white;
-        border: none;
-        padding: 2px 6px;
-        cursor: pointer;
-        border-radius: 3px;
-        font-size: 12px;
-        margin-left: 5px;
-    }
+        .remove-file-btn {
+            background: red;
+            color: white;
+            border: none;
+            padding: 2px 6px;
+            cursor: pointer;
+            border-radius: 3px;
+            font-size: 12px;
+            margin-left: 5px;
+        }
 
+        /* Chat Area Bottom Styles */
         .chat-area-bottom {
             display: flex;
             align-items: center;
@@ -559,7 +561,18 @@
         .chat-area-bottom button[type="submit"] {
             position: relative;
             margin-right: 50px;
+            border: none !important; /* Overrides potentially conflicting styles */
+            background: none; /* Make the button background transparent by default */
+            padding: 0;
+            cursor: pointer;
+
         }
+
+           /* Button hover effect to make sure people understand where to click */
+        .chat-area-bottom button[type="submit"]:hover {
+            opacity: 0.8;
+        }
+
 
         .chat-area-bottom label {
             margin-bottom: 0;
@@ -572,12 +585,60 @@
         .chat-area-bottom .attach {
             cursor: pointer;
         }
+
+        /* Message Content Scroll Styles */
         .message-content-scroll {
             overflow-y: auto;
             display: flex;
-            flex-direction: column-reverse; /* New messages push content up */
+            flex-direction: column-reverse;
         }
-</style>
+
+         /* Date separator styles */
+         .date {
+            text-align: center;
+            margin: 20px 0;
+            color: #777;
+            font-size: 0.8em;
+        }
+
+        .date hr {
+            border: none;
+            border-top: 1px solid #ccc;
+            width: 30%;
+            display: inline-block;
+            margin: 0 10px;
+            vertical-align: middle;
+        }
+
+        .date span {
+            padding: 0 10px;
+        }
+
+        /* Mobile-specific styles (Target screens smaller than 768px) */
+        @media (max-width: 768px) {
+            .align-items-center.d-flex.empty.justify-content-center.p-0.position-relative {
+                display: flex !important; /* Ensure it's a flex container */
+                flex-direction: column; /* Stack items vertically */
+                align-items: center !important; /* Center items horizontally */
+                justify-content: center !important; /* Center items vertically */
+                text-align: center; /* Ensure text is centered within its container */
+                min-height: 300px; /* Ensure some minimum height for mobile */
+                margin-bottom: 20px; /*  */
+                padding: 20px; /* optional - some spacing between content and border */
+            }
+
+            .no-messages {
+                /* Ensure the content itself is also centered */
+                text-align: center;
+            }
+
+            .no-messages img {
+                /* Optional - Limit image width for mobile */
+                max-width: 80%;
+                height: auto;
+            }
+        }
+    </style>
 
 <script>
     $(document).ready(function() {

@@ -27,50 +27,6 @@
                             <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
                           </svg>
 
-                        <!-- icon -->
-                        <svg class="form-icon-end position-absolute top-50 bi bi-crosshair"
-                            xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#9b9b9b"
-                            viewBox="0 0 16 16">
-                            <path
-                                d="M8.5.5a.5.5 0 0 0-1 0v.518A7.001 7.001 0 0 0 1.018 7.5H.5a.5.5 0 0 0 0 1h.518A7.001 7.001 0 0 0 7.5 14.982v.518a.5.5 0 0 0 1 0v-.518A7.001 7.001 0 0 0 14.982 8.5h.518a.5.5 0 0 0 0-1h-.518A7.001 7.001 0 0 0 8.5 1.018V.5Zm-6.48 7A6.001 6.001 0 0 1 7.5 2.02v.48a.5.5 0 0 0 1 0v-.48a6.001 6.001 0 0 1 5.48 5.48h-.48a.5.5 0 0 0 0 1h.48a6.002 6.002 0 0 1-5.48 5.48v-.48a.5.5 0 0 0-1 0v.48A6.001 6.001 0 0 1 2.02 8.5h.48a.5.5 0 0 0 0-1h-.48ZM8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
-                        </svg>
-                        <!-- Select Dropdown for Distance -->
-                        <select class="input-select position-absolute top-50" name="distance" id="distanceDropdown">
-                            <option value="" {{ request('distance') == '' ? 'selected' : '' }}>Distanz Wählen
-                            </option>
-                            <option value="whole_town" {{ request('distance') == 'whole_town' ? 'selected' : '' }}>ganze
-                                Stadt</option>
-                            <option value="5" {{ request('distance') == '5' ? 'selected' : '' }}>+5 km</option>
-                            <option value="10" {{ request('distance') == '10' ? 'selected' : '' }}>+10 km</option>
-                            <option value="20" {{ request('distance') == '20' ? 'selected' : '' }}>+20 km</option>
-                            <option value="50" {{ request('distance') == '50' ? 'selected' : '' }}>+50 km</option>
-                            <option value="100" {{ request('distance') == '100' ? 'selected' : '' }}>+100 km</option>
-                            <option value="200" {{ request('distance') == '200' ? 'selected' : '' }}>+200 km</option>
-                        </select>
-
-                        <script>
-                            $(document).ready(function() {
-                                const $distanceDropdown = $("#distanceDropdown");
-                                const $searchForm = $("#searchForm");
-
-                                // Update the data-selected attribute when the user changes the dropdown
-                                $distanceDropdown.on("change", function() {
-                                    const selectedValue = $(this).val();
-                                    if (selectedValue) {
-                                        $(this).attr("data-selected", selectedValue); // Store the selected value
-                                    } else {
-                                        $(this).removeAttr("data-selected"); // Clear attribute if no selection
-                                    }
-                                });
-
-                                // Remove `distance` if no explicit selection is made before form submission
-                                $searchForm.on("submit", function() {
-                                    if (!$distanceDropdown.attr("data-selected")) {
-                                        $distanceDropdown.removeAttr("name"); // Remove `name` attribute if no value is selected
-                                    }
-                                });
-                            });
-                        </script>
                         <!-- Suggestions Dropdown -->
                         <ul id="product-suggestions-list" class="dropdown-menu w-100"></ul>
                     </div>
@@ -482,8 +438,51 @@
                                 d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A31.493 31.493 0 0 1 8 14.58a31.481 31.481 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94zM8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10z" />
                             <path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
                         </svg>
-                        <ul id="location-suggestions-product" class="dropdown-menu w-100"></ul>
+                        <!-- icon -->
+                        <svg class="form-icon-end position-absolute top-50 bi bi-crosshair"
+                            xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#9b9b9b"
+                            viewBox="0 0 16 16">
+                            <path
+                                d="M8.5.5a.5.5 0 0 0-1 0v.518A7.001 7.001 0 0 0 1.018 7.5H.5a.5.5 0 0 0 0 1h.518A7.001 7.001 0 0 0 7.5 14.982v.518a.5.5 0 0 0 1 0v-.518A7.001 7.001 0 0 0 14.982 8.5h.518a.5.5 0 0 0 0-1h-.518A7.001 7.001 0 0 0 8.5 1.018V.5Zm-6.48 7A6.001 6.001 0 0 1 7.5 2.02v.48a.5.5 0 0 0 1 0v-.48a6.001 6.001 0 0 1 5.48 5.48h-.48a.5.5 0 0 0 0 1h.48a6.002 6.002 0 0 1-5.48 5.48v-.48a.5.5 0 0 0-1 0v.48A6.001 6.001 0 0 1 2.02 8.5h.48a.5.5 0 0 0 0-1h-.48ZM8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
+                        </svg>
+                        <!-- Select Dropdown for Distance -->
+                        <select class="input-select position-absolute top-50" name="distance" id="distanceDropdown">
+                            <option value="" {{ request('distance') == '' ? 'selected' : '' }}>Distanz Wählen
+                            </option>
+                            <option value="whole_town" {{ request('distance') == 'whole_town' ? 'selected' : '' }}>ganze
+                                Stadt</option>
+                            <option value="5" {{ request('distance') == '5' ? 'selected' : '' }}>+5 km</option>
+                            <option value="10" {{ request('distance') == '10' ? 'selected' : '' }}>+10 km</option>
+                            <option value="20" {{ request('distance') == '20' ? 'selected' : '' }}>+20 km</option>
+                            <option value="50" {{ request('distance') == '50' ? 'selected' : '' }}>+50 km</option>
+                            <option value="100" {{ request('distance') == '100' ? 'selected' : '' }}>+100 km</option>
+                            <option value="200" {{ request('distance') == '200' ? 'selected' : '' }}>+200 km</option>
+                        </select>
 
+                        <script>
+                            $(document).ready(function() {
+                                const $distanceDropdown = $("#distanceDropdown");
+                                const $searchForm = $("#searchForm");
+
+                                // Update the data-selected attribute when the user changes the dropdown
+                                $distanceDropdown.on("change", function() {
+                                    const selectedValue = $(this).val();
+                                    if (selectedValue) {
+                                        $(this).attr("data-selected", selectedValue); // Store the selected value
+                                    } else {
+                                        $(this).removeAttr("data-selected"); // Clear attribute if no selection
+                                    }
+                                });
+
+                                // Remove `distance` if no explicit selection is made before form submission
+                                $searchForm.on("submit", function() {
+                                    if (!$distanceDropdown.attr("data-selected")) {
+                                        $distanceDropdown.removeAttr("name"); // Remove `name` attribute if no value is selected
+                                    }
+                                });
+                            });
+                        </script>
+                        <ul id="location-suggestions-product" class="dropdown-menu w-100"></ul>
                     </div>
                 </div>
 

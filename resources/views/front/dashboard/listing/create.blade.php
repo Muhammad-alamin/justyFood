@@ -47,15 +47,6 @@
                     <!-- end /. section header -->
                 </div>
             </div>
-            @if ($errors->any())
-    <div class="alert alert-danger">
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-@endif
             <div class="row justify-content-center g-4">
                 <div class="col-xl-10 col-xxl-9">
                     <form action="{{ route('front.addlisting.store') }}" method="POST" enctype="multipart/form-data">

@@ -501,7 +501,7 @@
                                                             cellpadding="0" role="presentation">
                                                             <tr>
                                                                 <td align="center">
-                                                                    <a href="{{ url('/chatify') }}"
+                                                                    <a href="{{ url('/chatify/' . $userId) }}"  // Add user id
                                                                         class="f-fallback button button--green"
                                                                         style="color: white !important;"
                                                                         target="_blank">Details ansehen</a>

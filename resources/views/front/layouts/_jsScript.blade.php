@@ -36,7 +36,6 @@
 <script src="{{ asset('front/assets/magnific-popup/jquery.magnific-popup.js') }}"></script>
 <script src="{{ asset('vendor/flasher/flasher.min.js') }}"></script>
 <script src="https://cdn.jsdelivr.net/timepicker.js/latest/timepicker.min.js"></script>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/timepicker/1.3.5/jquery.timepicker.min.js"></script>
 
 

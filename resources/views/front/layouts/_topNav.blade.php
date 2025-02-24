@@ -2,8 +2,8 @@
 <nav class="custom-navbar navbar navbar-expand-lg @if(request()->routeIs('home')) navbar-fixed navbar-transfarent @endif">
     <div class="container">
         <a class="navbar-brand m-0" href="{{ route('home') }}">
-                <img class="logo-white" src="{{ asset('front/assets/images/logodark.png') }}" style="height: 50px !important;" alt="">
-                <img class="logo-dark" src="{{ asset('front/assets/images/logowhite.png') }}" style="height: 50px !important;" alt="">
+                <img class="logo-white" src="{{ asset('front/assets/images/logodark.png') }}" style="height: 48px !important;" alt="">
+                <img class="logo-dark" src="{{ asset('front/assets/images/logowhite.png') }}" style="height: 48px !important;" alt="">
         </a>
         <style>
             .logo-container {
@@ -161,13 +161,23 @@
                 document.addEventListener('DOMContentLoaded', function() {
                     const avatarLink = document.getElementById('avatar-link');
 
-                    if (window.innerWidth <= 768) { // Same breakpoint as CSS
-                        avatarLink.removeAttribute('data-bs-toggle'); // Remove the dropdown trigger
+                    if (window.innerWidth <= 768) {
+                        if (avatarLink.getAttribute('data-bs-toggle') !== null) {
+                            avatarLink.removeAttribute('data-bs-toggle');
+                        }
 
-                        // Set the redirect URL
-                        avatarLink.href = @json(auth()->user()->role_as == 'admin' ? route('admin.dashboard')
-                                                    : (auth()->user()->role_as == 'vendor' ? route('vendor.dashboard')
-                                                        : route('customer.dashboard', \Illuminate\Support\Facades\Crypt::encryptString(\Illuminate\Support\Facades\Auth::user()->id))))
+                        // Check if the user is authenticated before accessing role_as
+                        @if(auth()->check())
+                            avatarLink.href = @json(auth()->user()->role_as == 'admin' ? route('admin.dashboard')
+                                                        : (auth()->user()->role_as == 'vendor' ? route('vendor.dashboard')
+                                                            : route('customer.dashboard', \Illuminate\Support\Facades\Crypt::encryptString(\Illuminate\Support\Facades\Auth::user()->id))))
+                        @else
+                            avatarLink.href = "{{ route('login') }}"; // Or any default route for unauthenticated users
+                        @endif
+                    } else {
+                        // Add back the dropdown functionality
+                        avatarLink.setAttribute('data-bs-toggle', 'dropdown');
+                        avatarLink.href = '#'; // or whatever default href you need for the dropdown to work
                     }
                 });
 
@@ -180,9 +190,14 @@
                             avatarLink.removeAttribute('data-bs-toggle');
                         }
 
-                        avatarLink.href = @json(auth()->user()->role_as == 'admin' ? route('admin.dashboard')
-                                                    : (auth()->user()->role_as == 'vendor' ? route('vendor.dashboard')
-                                                        : route('customer.dashboard', \Illuminate\Support\Facades\Crypt::encryptString(\Illuminate\Support\Facades\Auth::user()->id))))
+                        // Check if the user is authenticated before accessing role_as
+                        @if(auth()->check())
+                            avatarLink.href = @json(auth()->user()->role_as == 'admin' ? route('admin.dashboard')
+                                                        : (auth()->user()->role_as == 'vendor' ? route('vendor.dashboard')
+                                                            : route('customer.dashboard', \Illuminate\Support\Facades\Crypt::encryptString(\Illuminate\Support\Facades\Auth::user()->id))))
+                        @else
+                            avatarLink.href = "{{ route('login') }}"; // Or any default route for unauthenticated users
+                        @endif
                     } else {
                         // Add back the dropdown functionality
                         avatarLink.setAttribute('data-bs-toggle', 'dropdown');
